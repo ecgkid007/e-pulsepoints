@@ -28,7 +28,7 @@ export const optimizedLesson73: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module9/lesson73/stemi-mimics-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule9%2Flesson73%2Fstemi-mimics-intro.jpg?alt=media',
         imageAlt: 'Overview of conditions that can mimic STEMI patterns',
         audio: {
           narrationUrl: 'audio/module9/lesson73/stemi-mimics-intro.mp3',
@@ -52,7 +52,7 @@ export const optimizedLesson73: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module9/lesson73/early-repolarization.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule9%2Flesson73%2Fearly-repolarization.jpg?alt=media',
         imageAlt: 'Early repolarization pattern with concave ST elevation'},
       {
         id: 'pericarditis-pattern',
@@ -63,7 +63,7 @@ export const optimizedLesson73: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module9/lesson73/pericarditis-pattern.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule9%2Flesson73%2Fpericarditis-pattern.jpg?alt=media',
         imageAlt: 'Pericarditis showing diffuse ST elevation without reciprocal changes'},
       {
         id: 'brugada-syndrome',
@@ -82,7 +82,7 @@ export const optimizedLesson73: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module9/lesson73/brugada-syndrome.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule9%2Flesson73%2Fbrugada-syndrome.jpg?alt=media',
         imageAlt: 'Brugada Type 1 pattern with coved ST elevation in V1-V3'},
       {
         id: 'lbbb-stemi-criteria',
@@ -93,7 +93,7 @@ export const optimizedLesson73: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/lbbb_70bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237038898_lbbb_70bpm.png?alt=media',
         imageAlt: 'Sgarbossa criteria for STEMI recognition in LBBB'},
       {
         id: 'hyperkalemia-mimic',
@@ -112,7 +112,7 @@ export const optimizedLesson73: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module9/lesson73/hyperkalemia-mimic.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule9%2Flesson73%2Fhyperkalemia-mimic.jpg?alt=media',
         imageAlt: 'Hyperkalemia sine wave pattern mimicking STEMI'},
       {
         id: 'clinical-context',
@@ -123,7 +123,7 @@ export const optimizedLesson73: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module9/lesson73/clinical-context.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule9%2Flesson73%2Fclinical-context.jpg?alt=media',
         imageAlt: 'Clinical integration for accurate STEMI vs mimic differentiation',
         audio: {
           narrationUrl: 'audio/module9/lesson73/clinical-context.mp3',
@@ -139,7 +139,7 @@ export const optimizedLesson73: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module9/lesson73/differential-mastery.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule9%2Flesson73%2Fdifferential-mastery.jpg?alt=media',
         imageAlt: 'STEMI differential diagnosis mastery with accurate recognition',
         audio: {
           narrationUrl: 'audio/module9/lesson73/differential-mastery.mp3',

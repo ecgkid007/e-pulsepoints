@@ -32,7 +32,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/lbbb_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media',
         hint: '🫀 Master LBBB foundations!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson40: Lesson = {
           icon: '🌳',
           question: 'Describe the anatomical structure of the left bundle branch system.',
           answer: 'Main left bundle trunk originates from Bundle of His, divides into LEFT ANTERIOR FASCICLE (thin, vulnerable) and LEFT POSTERIOR FASCICLE (thick, dual blood supply). Extensive Purkinje network throughout LV myocardium creates rapid, synchronized activation.',
-          imageUrl: '/lessonimages/module5/lesson40/left-bundle-anatomy.jpg'
+          imageUrl: '' // REMOVED: Missing image - left-bundle-anatomy.jpg
         },
         hint: '🧠 Flip to learn the complex system!'
       },
@@ -63,7 +63,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/fascicular-blood-supply.jpg',
+        // imageUrl: '' // REMOVED: Missing image - fascicular-blood-supply.jpg,
         hint: '🩸 Dual supply protects posterior fascicle!'
       },
 
@@ -110,7 +110,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/lbbb-disruption.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234831581_lbbb.png?alt=media',
         hint: '⚡ Disrupted electrical sequence!'
       },
 
@@ -161,7 +161,7 @@ export const optimizedLesson40: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! In LBBB, the left bundle system is blocked, so the LV is activated by slow cell-to-cell conduction spreading from the normally activated right ventricle.',
-        imageUrl: '/lessonimages/module5/lesson40/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about alternate pathways!'
       },
 
@@ -177,7 +177,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/pathophysiology-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234703775_afib-pathophysiology-overview.png?alt=media',
         hint: '⚙️ Understand disease mechanisms!'
       },
 
@@ -241,7 +241,7 @@ export const optimizedLesson40: Lesson = {
           icon: '⚡',
           question: 'How do acute and chronic LBBB presentations differ?',
           answer: 'ACUTE LBBB: Sudden onset with chest pain. Often with STEMI equivalent. Requires urgent cath lab. Poor prognostic sign. CHRONIC LBBB: Gradual development. Often asymptomatic initially. Progressive heart failure. Structural heart disease.',
-          imageUrl: '/lessonimages/module5/lesson40/acute-vs-chronic-lbbb.jpg'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234831581_lbbb.png?alt=media'
         },
         hint: '🧠 Flip to understand timing differences!'
       },
@@ -255,7 +255,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/metabolic-consequences.jpg',
+        // imageUrl: '' // REMOVED: Missing image - metabolic-consequences.jpg,
         hint: '🔥 Metabolic burden of LBBB!'
       },
 
@@ -268,7 +268,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/remodeling-process.jpg',
+        // imageUrl: '' // REMOVED: Missing image - remodeling-process.jpg,
         hint: '🔄 Progressive remodeling cycle!'
       },
 
@@ -281,7 +281,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/demographics.jpg',
+        // imageUrl: '' // REMOVED: Missing image - demographics.jpg,
         hint: '👥 Demographics influence etiology!'
       },
 
@@ -303,7 +303,7 @@ export const optimizedLesson40: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Ischemic heart disease is the most common cause of LBBB, often resulting from anterior MI affecting the LAD and its septal branches that supply the left bundle system.',
-        imageUrl: '/lessonimages/module5/lesson40/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about coronary artery disease!'
       },
 
@@ -319,7 +319,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/lbbb_85bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237043317_lbbb_85bpm.png?alt=media',
         hint: '📈 Master advanced LBBB recognition!'
       },
 
@@ -399,7 +399,7 @@ export const optimizedLesson40: Lesson = {
           icon: '🔸',
           question: 'How is incomplete LBBB different from complete LBBB?',
           answer: 'INCOMPLETE LBBB: QRS 100-119ms. Similar morphology to complete LBBB. Some septal activation may remain. Often progresses to complete block. May be rate-dependent.',
-          imageUrl: '/ecg/medical_accurate/lbbb_75bpm_2.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media'
         },
         hint: '🧠 Flip to understand incomplete patterns!'
       },
@@ -447,7 +447,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/concordance.jpg',
+        // imageUrl: '' // REMOVED: Missing image - concordance.jpg,
         hint: '⚖️ Concordance vs discordance!'
       },
 
@@ -469,7 +469,7 @@ export const optimizedLesson40: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! In complete LBBB, lead V6 shows a broad monophasic R wave without the normal septal Q wave, reflecting the altered activation sequence.',
-        imageUrl: '/lessonimages/module5/lesson40/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about lateral lead morphology!'
       },
 
@@ -485,7 +485,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/clinical-implications.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-implications.jpg,
         hint: '👩‍⚕️ Understand clinical significance!'
       },
 
@@ -573,7 +573,7 @@ export const optimizedLesson40: Lesson = {
           icon: '💔',
           question: 'How does LBBB affect heart failure management?',
           answer: 'LBBB causes mechanical dyssynchrony worsening HF symptoms. Patients with LBBB + HF + EF≤35% + QRS≥130ms are Class I candidates for CRT. CRT can improve symptoms, exercise capacity, and survival significantly.',
-          imageUrl: '/lessonimages/module5/lesson40/hf-implications.jpg'
+          imageUrl: '' // REMOVED: Missing image - hf-implications.jpg
         },
         hint: '🧠 Flip for HF management insights!'
       },
@@ -587,7 +587,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/sudden-death-risk.jpg',
+        // imageUrl: '' // REMOVED: Missing image - sudden-death-risk.jpg,
         hint: '⚠️ Arrhythmic risk consideration!'
       },
 
@@ -600,7 +600,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/exercise-capacity.jpg',
+        // imageUrl: '' // REMOVED: Missing image - exercise-capacity.jpg,
         hint: '🏃‍♂️ Variable functional impact!'
       },
 
@@ -622,7 +622,7 @@ export const optimizedLesson40: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! New or presumably new LBBB in the appropriate clinical context (chest pain, age >40) should be considered a STEMI equivalent requiring urgent cardiac catheterization.',
-        imageUrl: '/lessonimages/module5/lesson40/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about acute coronary syndrome!'
       },
 
@@ -638,7 +638,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/management-strategies.jpg',
+        // imageUrl: '' // REMOVED: Missing image - management-strategies.jpg,
         hint: '⚕️ Evidence-based treatment!'
       },
 
@@ -752,7 +752,7 @@ export const optimizedLesson40: Lesson = {
           icon: '⚡',
           question: 'What device therapies are available for LBBB patients?',
           answer: 'CRT-P: Pacing only for dyssynchrony. CRT-D: Includes defibrillator function. HIS BUNDLE PACING: Physiologic alternative. ICD ALONE: If no CRT indication but high SCD risk. LEADLESS: Limited role in LBBB.',
-          imageUrl: '/lessonimages/module5/lesson40/device-options.jpg'
+          imageUrl: '' // REMOVED: Missing image - device-options.jpg
         },
         hint: '🧠 Flip for device options!'
       },
@@ -766,7 +766,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/follow-up.jpg',
+        // imageUrl: '' // REMOVED: Missing image - follow-up.jpg,
         hint: '📊 Systematic monitoring approach!'
       },
 
@@ -788,7 +788,7 @@ export const optimizedLesson40: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The strongest Class I indication for CRT is LBBB with heart failure symptoms, EF ≤35% despite optimal medical therapy, and QRS ≥130ms.',
-        imageUrl: '/lessonimages/module5/lesson40/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Think about CRT criteria!'
       },
 
@@ -804,7 +804,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/expert-mastery.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-mastery.jpg,
         hint: '🏆 Expert-level achievement!'
       },
 
@@ -893,7 +893,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/expert-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-pearls.jpg,
         hint: '💎 Professional wisdom collection!'
       },
 
@@ -910,7 +910,7 @@ export const optimizedLesson40: Lesson = {
           icon: '🔬',
           question: 'What are the current research frontiers in LBBB management?',
           answer: 'AI-guided CRT optimization, multi-point pacing systems, leadless CRT development, conduction system pacing advancement, personalized medicine approaches, stem cell therapy for conduction tissue, advanced imaging for patient selection.',
-          imageUrl: '/lessonimages/module5/lesson40/research-frontiers.jpg'
+          imageUrl: '' // REMOVED: Missing image - research-frontiers.jpg
         },
         hint: '🧠 Flip for research insights!'
       },
@@ -924,7 +924,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/practice-integration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - practice-integration.jpg,
         hint: '🏥 Integrate into practice!'
       },
 
@@ -937,7 +937,7 @@ export const optimizedLesson40: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson40/mastery-summary.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-summary.jpg,
         hint: '🏆 Complete LBBB mastery achieved!'
       },
 
@@ -959,7 +959,7 @@ export const optimizedLesson40: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Excellent! His bundle pacing represents the most promising emerging therapy, providing physiologic activation that may overcome LBBB and avoid the limitations of traditional CRT.',
-        imageUrl: '/lessonimages/module5/lesson40/expert-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-quiz.jpg,
         hint: '🎯 Think about physiologic approaches!'
       }
     ],
@@ -1011,7 +1011,7 @@ export const optimizedLesson40: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'In LBBB, the left bundle system is blocked, so LV activation occurs through slow cell-to-cell conduction spreading from the normally activated right ventricle, causing the characteristic dyssynchrony.',
-            imageUrl: '/lessonimages/module5/lesson40/assessment/activation.jpg'
+            imageUrl: '' // REMOVED: Missing image - activation.jpg
           },
           {
             id: 'lbbb-criteria-expert',
@@ -1025,7 +1025,7 @@ export const optimizedLesson40: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'RSR\' pattern in V1 is characteristic of RBBB, not LBBB. In LBBB, V1 typically shows a QS or rS pattern (predominantly negative deflection).',
-            imageUrl: '/lessonimages/module5/lesson40/assessment/criteria.jpg'
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234876583_nsr-five-criteria.png?alt=media'
           },
           {
             id: 'stemi-equivalent-expert',
@@ -1039,7 +1039,7 @@ export const optimizedLesson40: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'New or presumably new LBBB in patients >40 years presenting with chest pain within 12 hours should be considered STEMI equivalent requiring urgent reperfusion therapy.',
-            imageUrl: '/lessonimages/module5/lesson40/assessment/stemi-equivalent.jpg'
+            imageUrl: '' // REMOVED: Missing image - stemi-equivalent.jpg
           },
           {
             id: 'crt-indication-expert',
@@ -1053,7 +1053,7 @@ export const optimizedLesson40: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Class I CRT indication requires LBBB morphology, heart failure symptoms, EF ≤35% despite ≥3 months optimal medical therapy, QRS ≥130ms, and reasonable life expectancy.',
-            imageUrl: '/lessonimages/module5/lesson40/assessment/crt-criteria.jpg'
+            imageUrl: '' // REMOVED: Missing image - crt-criteria.jpg
           }
         ]
       }

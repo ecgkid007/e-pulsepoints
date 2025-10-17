@@ -104,8 +104,8 @@ export const optimizedLesson70: Lesson = {
         videoDuration: 269, // 4 minutes, 29 seconds
         minimumWatchTime: 240, // 4 minutes minimum - life-saving knowledge
         requireFullWatch: true, // Critical for prevention
-        imageUrl: '/lessonimages/wellens-syndrome-pattern.png',
-        imageAlt: 'ECGkid Wellens syndrome master class - predicting heart attacks',
+        // imageUrl: '' // REMOVED: Missing image - wellens-syndrome-pattern.png,
+        // imageAlt: 'ECGkid Wellens syndrome master class - predicting heart attacks',
         hint: '💡 ECGkid\'s life-saving Wellens syndrome master class!',
         highlights: [
           'Deadly pattern recognition mastery',

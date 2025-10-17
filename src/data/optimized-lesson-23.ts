@@ -37,7 +37,7 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_160bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237066631_supraventricular_tachycardia_160bpm_1.png?alt=media',
         imageAlt: 'Classic SVT ECG showing narrow complex tachycardia',
         videoUrl: '/lessonvideo/module3/lesson23/svt-recognition-intro.mp4',
         highlights: [
@@ -59,7 +59,7 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_180bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'SVT definition with ECG example',
         hint: '⚡ Above ventricles + narrow + fast = SVT family!'
       },
@@ -71,8 +71,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-classification-chart.png',
-        imageAlt: 'Complete SVT classification flowchart',
+        // imageUrl: '' // REMOVED: Missing image - svt-classification-chart.png,
+        // imageAlt: 'Complete SVT classification flowchart',
         videoUrl: '/lessonvideo/module3/lesson23/svt-classification.mp4',
         tabs: [
           {
@@ -102,8 +102,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/narrow-wide-complex-comparison.png',
-        imageAlt: 'Detailed narrow vs wide complex comparison',
+        // imageUrl: '' // REMOVED: Missing image - narrow-wide-complex-comparison.png,
+        // imageAlt: 'Detailed narrow vs wide complex comparison',
         accordionItems: [
           {
             title: '🎯 Narrow Complex (<120ms)',
@@ -132,8 +132,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-recognition-algorithm.png',
-        imageAlt: 'Step-by-step SVT recognition flowchart',
+        // imageUrl: '' // REMOVED: Missing image - svt-recognition-algorithm.png,
+        // imageAlt: 'Step-by-step SVT recognition flowchart',
         videoUrl: '/lessonvideo/module3/lesson23/svt-recognition-algorithm.mp4',
         steps: [
           {
@@ -177,8 +177,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-svt-analysis.png',
-        imageAlt: 'Detailed P wave patterns in different SVTs',
+        // imageUrl: '' // REMOVED: Missing image - p-wave-svt-analysis.png,
+        // imageAlt: 'Detailed P wave patterns in different SVTs',
         videoUrl: '/lessonvideo/module3/lesson23/p-wave-analysis.mp4',
         tabs: [
           {
@@ -210,8 +210,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-vs-sinus-comparison.png',
-        imageAlt: 'Side-by-side comparison of SVT and sinus tachycardia',
+        // imageUrl: '' // REMOVED: Missing image - svt-vs-sinus-comparison.png,
+        // imageAlt: 'Side-by-side comparison of SVT and sinus tachycardia',
         hint: '🔍 Context and P waves are the ultimate differentiators!'
       },
 
@@ -223,8 +223,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/pediatric-svt.png',
-        imageAlt: 'Pediatric SVT ECG examples',
+        // imageUrl: '' // REMOVED: Missing image - pediatric-svt.png,
+        // imageAlt: 'Pediatric SVT ECG examples',
         videoUrl: '/lessonvideo/module3/lesson23/pediatric-svt.mp4',
         highlights: [
           '👶 Higher baseline heart rates in children',
@@ -246,7 +246,7 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_200bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237071165_supraventricular_tachycardia_200bpm_3.png?alt=media',
         imageAlt: 'Complex SVT ECG for advanced recognition quiz',
         videoUrl: '/lessonvideo/module3/lesson23/unit1-quiz-explanation.mp4',
         hint: '🧠 Test your advanced SVT knowledge!',
@@ -271,7 +271,7 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_160bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237066631_supraventricular_tachycardia_160bpm_1.png?alt=media',
         imageAlt: 'SVT with clear narrow complex pattern',
         audioUrl: '/lessonaudio/module3/lesson23/svt-recognition-mastery.mp3',
         hint: '🎧 Master SVT recognition through audio!'
@@ -289,8 +289,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-mechanism-overview.png',
-        imageAlt: 'Comprehensive SVT mechanisms diagram',
+        // imageUrl: '' // REMOVED: Missing image - svt-mechanism-overview.png,
+        // imageAlt: 'Comprehensive SVT mechanisms diagram',
         videoUrl: '/lessonvideo/module3/lesson23/svt-mechanisms-intro.mp4',
         highlights: [
           '🔄 Reentry: The dominant mechanism (90%)',
@@ -309,8 +309,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/reentry-mechanism-detailed.png',
-        imageAlt: 'Detailed reentry circuit mechanism',
+        // imageUrl: '' // REMOVED: Missing image - reentry-mechanism-detailed.png,
+        // imageAlt: 'Detailed reentry circuit mechanism',
         videoUrl: '/lessonvideo/module3/lesson23/reentry-mechanism.mp4',
         steps: [
           {
@@ -354,8 +354,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/av-node-anatomy.png',
-        imageAlt: 'Detailed AV node anatomy and physiology',
+        // imageUrl: '' // REMOVED: Missing image - av-node-anatomy.png,
+        // imageAlt: 'Detailed AV node anatomy and physiology',
         videoUrl: '/lessonvideo/module3/lesson23/av-node-physiology.mp4',
         tabs: [
           {
@@ -385,8 +385,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-mechanism.png',
-        imageAlt: 'Detailed AVNRT dual pathway mechanism',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-mechanism.png,
+        // imageAlt: 'Detailed AVNRT dual pathway mechanism',
         videoUrl: '/lessonvideo/module3/lesson23/avnrt-mechanism.mp4',
         accordionItems: [
           {
@@ -416,8 +416,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/avrt-mechanism.png',
-        imageAlt: 'AVRT accessory pathway mechanism diagram',
+        // imageUrl: '' // REMOVED: Missing image - avrt-mechanism.png,
+        // imageAlt: 'AVRT accessory pathway mechanism diagram',
         videoUrl: '/lessonvideo/module3/lesson23/avrt-mechanism.mp4',
         steps: [
           {
@@ -461,8 +461,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/automaticity-mechanism.png',
-        imageAlt: 'Automaticity and triggered activity mechanisms',
+        // imageUrl: '' // REMOVED: Missing image - automaticity-mechanism.png,
+        // imageAlt: 'Automaticity and triggered activity mechanisms',
         videoUrl: '/lessonvideo/module3/lesson23/automaticity-mechanism.mp4',
         tabs: [
           {
@@ -494,8 +494,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/multifocal-atrial-tachycardia.png',
-        imageAlt: 'MAT ECG showing multiple P wave morphologies',
+        // imageUrl: '' // REMOVED: Missing image - multifocal-atrial-tachycardia.png,
+        // imageAlt: 'MAT ECG showing multiple P wave morphologies',
         hint: '🫁 COPD + irregular tach + weird P waves = MAT!'
       },
 
@@ -507,8 +507,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/conduction-system-svt.png',
-        imageAlt: 'Cardiac conduction system with SVT circuits highlighted',
+        // imageUrl: '' // REMOVED: Missing image - conduction-system-svt.png,
+        // imageAlt: 'Cardiac conduction system with SVT circuits highlighted',
         videoUrl: '/lessonvideo/module3/lesson23/conduction-system.mp4',
         highlights: [
           '⚡ SA node: Natural pacemaker (60-100 bpm)',
@@ -527,8 +527,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-initiation-termination.png',
-        imageAlt: 'SVT initiation and termination mechanisms',
+        // imageUrl: '' // REMOVED: Missing image - svt-initiation-termination.png,
+        // imageAlt: 'SVT initiation and termination mechanisms',
         videoUrl: '/lessonvideo/module3/lesson23/svt-initiation-termination.mp4',
         accordionItems: [
           {
@@ -561,8 +561,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: '/lessonimages/avnrt-vs-avrt-comparison.png',
-        imageAlt: 'AVNRT vs AVRT mechanism comparison',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-vs-avrt-comparison.png,
+        // imageAlt: 'AVNRT vs AVRT mechanism comparison',
         videoUrl: '/lessonvideo/module3/lesson23/unit2-quiz-explanation.mp4',
         hint: '🧠 Mechanism mastery time!',
         question: "In typical AVNRT, what is the most likely reason that P waves are not visible on the surface ECG?",
@@ -586,8 +586,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-mechanism-overview.png',
-        imageAlt: 'Detailed SVT mechanism illustration',
+        // imageUrl: '' // REMOVED: Missing image - svt-mechanism-overview.png,
+        // imageAlt: 'Detailed SVT mechanism illustration',
         audioUrl: '/lessonaudio/module3/lesson23/svt-mechanisms-audio.mp3',
         hint: '🎧 Understand the SVT engine!'
       },
@@ -604,8 +604,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-deep-dive-intro.png',
-        imageAlt: 'AVNRT deep dive comprehensive overview',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-deep-dive-intro.png,
+        // imageAlt: 'AVNRT deep dive comprehensive overview',
         videoUrl: '/lessonvideo/module3/lesson23/avnrt-deep-dive-intro.mp4',
         highlights: [
           '🫀 AVNRT: 60% of all paroxysmal SVTs',
@@ -624,8 +624,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-epidemiology.png',
-        imageAlt: 'AVNRT epidemiology and demographics',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-epidemiology.png,
+        // imageAlt: 'AVNRT epidemiology and demographics',
         videoUrl: '/lessonvideo/module3/lesson23/avnrt-epidemiology.mp4',
         tabs: [
           {
@@ -655,8 +655,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-dual-pathway-anatomy.png',
-        imageAlt: 'Advanced AVNRT dual pathway anatomy',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-dual-pathway-anatomy.png,
+        // imageAlt: 'Advanced AVNRT dual pathway anatomy',
         videoUrl: '/lessonvideo/module3/lesson23/avnrt-dual-pathway.mp4',
         accordionItems: [
           {
@@ -686,8 +686,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-variants-all.png',
-        imageAlt: 'Complete AVNRT variants classification',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-variants-all.png,
+        // imageAlt: 'Complete AVNRT variants classification',
         videoUrl: '/lessonvideo/module3/lesson23/avnrt-variants.mp4',
         steps: [
           {
@@ -731,8 +731,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-ecg-advanced.png',
-        imageAlt: 'Advanced AVNRT ECG recognition features',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-ecg-advanced.png,
+        // imageAlt: 'Advanced AVNRT ECG recognition features',
         videoUrl: '/lessonvideo/module3/lesson23/avnrt-ecg-recognition.mp4',
         tabs: [
           {
@@ -762,8 +762,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-differential.png',
-        imageAlt: 'AVNRT differential diagnosis comparison',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-differential.png,
+        // imageAlt: 'AVNRT differential diagnosis comparison',
         videoUrl: '/lessonvideo/module3/lesson23/avnrt-differential.mp4',
         accordionItems: [
           {
@@ -795,8 +795,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-treatment-response.png',
-        imageAlt: 'AVNRT treatment response patterns',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-treatment-response.png,
+        // imageAlt: 'AVNRT treatment response patterns',
         hint: '💊 AVNRT responds beautifully to AV node blockers!'
       },
 
@@ -808,8 +808,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-ablation.png',
-        imageAlt: 'AVNRT ablation procedure and outcomes',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-ablation.png,
+        // imageAlt: 'AVNRT ablation procedure and outcomes',
         videoUrl: '/lessonvideo/module3/lesson23/avnrt-ablation.mp4',
         highlights: [
           '✨ 98% success rate for AVNRT ablation',
@@ -831,8 +831,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'slide',
-        imageUrl: '/lessonimages/avnrt-quiz-ecg.png',
-        imageAlt: 'Complex AVNRT ECG for mastery quiz',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-quiz-ecg.png,
+        // imageAlt: 'Complex AVNRT ECG for mastery quiz',
         videoUrl: '/lessonvideo/module3/lesson23/unit3-quiz-explanation.mp4',
         hint: '🧠 AVNRT expertise test!',
         question: "A 35-year-old woman has paroxysmal palpitations. During tachycardia, you see pseudo-R waves in V1 and pseudo-S waves in the inferior leads. What is the most likely diagnosis?",
@@ -856,8 +856,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff7ed', 
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-comprehensive.png',
-        imageAlt: 'Complete AVNRT mastery overview',hint: '🎧 Master the most common SVT!'
+        // imageUrl: '' // REMOVED: Missing image - avnrt-comprehensive.png,
+        // imageAlt: 'Complete AVNRT mastery overview',hint: '🎧 Master the most common SVT!'
       },
 
       // ===============================================
@@ -872,8 +872,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-avrt-intro.png',
-        imageAlt: 'WPW syndrome and AVRT comprehensive overview',
+        // imageUrl: '' // REMOVED: Missing image - wpw-avrt-intro.png,
+        // imageAlt: 'WPW syndrome and AVRT comprehensive overview',
         videoUrl: '/lessonvideo/module3/lesson23/wpw-avrt-intro.mp4',
         highlights: [
           '⚡ Accessory pathways: Extra electrical connections',
@@ -892,8 +892,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/accessory-pathway-anatomy.png',
-        imageAlt: 'Detailed accessory pathway anatomy',
+        // imageUrl: '' // REMOVED: Missing image - accessory-pathway-anatomy.png,
+        // imageAlt: 'Detailed accessory pathway anatomy',
         videoUrl: '/lessonvideo/module3/lesson23/accessory-pathway-anatomy.mp4',
         tabs: [
           {
@@ -923,8 +923,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-syndrome-complete.png',
-        imageAlt: 'Complete WPW syndrome clinical picture',
+        // imageUrl: '' // REMOVED: Missing image - wpw-syndrome-complete.png,
+        // imageAlt: 'Complete WPW syndrome clinical picture',
         videoUrl: '/lessonvideo/module3/lesson23/wpw-syndrome.mp4',
         accordionItems: [
           {
@@ -954,8 +954,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/orthodromic-avrt.png',
-        imageAlt: 'Orthodromic AVRT mechanism and ECG',
+        // imageUrl: '' // REMOVED: Missing image - orthodromic-avrt.png,
+        // imageAlt: 'Orthodromic AVRT mechanism and ECG',
         videoUrl: '/lessonvideo/module3/lesson23/orthodromic-avrt.mp4',
         steps: [
           {
@@ -1001,8 +1001,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/antidromic-avrt-danger.png',
-        imageAlt: 'Antidromic AVRT - the VT mimic',
+        // imageUrl: '' // REMOVED: Missing image - antidromic-avrt-danger.png,
+        // imageAlt: 'Antidromic AVRT - the VT mimic',
         hint: '🚨 Wide complex SVT = think antidromic AVRT!'
       },
 
@@ -1014,8 +1014,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-wpw-emergency.png',
-        imageAlt: 'AFib with WPW - emergency presentation',
+        // imageUrl: '' // REMOVED: Missing image - afib-wpw-emergency.png,
+        // imageAlt: 'AFib with WPW - emergency presentation',
         videoUrl: '/lessonvideo/module3/lesson23/afib-wpw-emergency.mp4',
         highlights: [
           '🚨 Extremely rapid ventricular rates (>300 bpm)',
@@ -1034,8 +1034,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-treatment-algorithm.png',
-        imageAlt: 'WPW treatment algorithm by risk',
+        // imageUrl: '' // REMOVED: Missing image - wpw-treatment-algorithm.png,
+        // imageAlt: 'WPW treatment algorithm by risk',
         videoUrl: '/lessonvideo/module3/lesson23/wpw-treatment.mp4',
         tabs: [
           {
@@ -1065,8 +1065,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/concealed-pathways.png',
-        imageAlt: 'Concealed accessory pathways characteristics',
+        // imageUrl: '' // REMOVED: Missing image - concealed-pathways.png,
+        // imageAlt: 'Concealed accessory pathways characteristics',
         videoUrl: '/lessonvideo/module3/lesson23/concealed-pathways.mp4',
         accordionItems: [
           {
@@ -1098,8 +1098,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/pjrt-characteristics.png',
-        imageAlt: 'PJRT ECG characteristics and complications',
+        // imageUrl: '' // REMOVED: Missing image - pjrt-characteristics.png,
+        // imageAlt: 'PJRT ECG characteristics and complications',
         hint: '🔄 Incessant tachycardia = think PJRT!'
       },
 
@@ -1113,8 +1113,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'slide',
-        imageUrl: '/lessonimages/wpw-quiz-ecg.png',
-        imageAlt: 'Complex WPW ECG for mastery quiz',
+        // imageUrl: '' // REMOVED: Missing image - wpw-quiz-ecg.png,
+        // imageAlt: 'Complex WPW ECG for mastery quiz',
         videoUrl: '/lessonvideo/module3/lesson23/unit4-quiz-explanation.mp4',
         hint: '🧠 WPW expertise test!',
         question: "A patient with known WPW syndrome develops irregular wide complex tachycardia at 280 bpm. What is the most appropriate immediate treatment?",
@@ -1138,8 +1138,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fdf4ff', 
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-comprehensive.png',
-        imageAlt: 'Complete WPW and AVRT overview',
+        // imageUrl: '' // REMOVED: Missing image - wpw-comprehensive.png,
+        // imageAlt: 'Complete WPW and AVRT overview',
         audioUrl: '/lessonaudio/module3/lesson23/wpw-avrt-mastery.mp3',
         hint: '🎧 Master the dangerous SVT variant!'
       },
@@ -1156,8 +1156,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-emergency-management.png',
-        imageAlt: 'Comprehensive SVT emergency management',
+        // imageUrl: '' // REMOVED: Missing image - svt-emergency-management.png,
+        // imageAlt: 'Comprehensive SVT emergency management',
         videoUrl: '/lessonvideo/module3/lesson23/svt-emergency-intro.mp4',
         highlights: [
           '🤲 Vagal maneuvers: First-line treatment',
@@ -1176,8 +1176,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/vagal-maneuvers-techniques.png',
-        imageAlt: 'Comprehensive vagal maneuver techniques',
+        // imageUrl: '' // REMOVED: Missing image - vagal-maneuvers-techniques.png,
+        // imageAlt: 'Comprehensive vagal maneuver techniques',
         videoUrl: '/lessonvideo/module3/lesson23/vagal-maneuvers.mp4',
         tabs: [
           {
@@ -1207,8 +1207,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/adenosine-protocol-complete.png',
-        imageAlt: 'Complete adenosine protocol',
+        // imageUrl: '' // REMOVED: Missing image - adenosine-protocol-complete.png,
+        // imageAlt: 'Complete adenosine protocol',
         videoUrl: '/lessonvideo/module3/lesson23/adenosine-protocol.mp4',
         steps: [
           {
@@ -1252,8 +1252,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/adenosine-special-situations.png',
-        imageAlt: 'Adenosine special situations',
+        // imageUrl: '' // REMOVED: Missing image - adenosine-special-situations.png,
+        // imageAlt: 'Adenosine special situations',
         videoUrl: '/lessonvideo/module3/lesson23/adenosine-special.mp4',
         accordionItems: [
           {
@@ -1283,8 +1283,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/alternative-svt-medications.png',
-        imageAlt: 'Alternative SVT medications',
+        // imageUrl: '' // REMOVED: Missing image - alternative-svt-medications.png,
+        // imageAlt: 'Alternative SVT medications',
         videoUrl: '/lessonvideo/module3/lesson23/alternative-medications.mp4',
         tabs: [
           {
@@ -1316,8 +1316,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-cardioversion.png',
-        imageAlt: 'SVT cardioversion procedure',
+        // imageUrl: '' // REMOVED: Missing image - svt-cardioversion.png,
+        // imageAlt: 'SVT cardioversion procedure',
         hint: '⚡ Unstable SVT = immediate electricity!'
       },
 
@@ -1329,8 +1329,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/pediatric-svt-management.png',
-        imageAlt: 'Pediatric SVT management guidelines',
+        // imageUrl: '' // REMOVED: Missing image - pediatric-svt-management.png,
+        // imageAlt: 'Pediatric SVT management guidelines',
         videoUrl: '/lessonvideo/module3/lesson23/pediatric-svt.mp4',
         highlights: [
           '👶 Ice to face most effective vagal maneuver',
@@ -1349,8 +1349,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/long-term-svt-management.png',
-        imageAlt: 'Long-term SVT management approaches',
+        // imageUrl: '' // REMOVED: Missing image - long-term-svt-management.png,
+        // imageAlt: 'Long-term SVT management approaches',
         videoUrl: '/lessonvideo/module3/lesson23/long-term-management.mp4',
         tabs: [
           {
@@ -1380,8 +1380,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-pitfalls.png',
-        imageAlt: 'Common SVT emergency pitfalls',
+        // imageUrl: '' // REMOVED: Missing image - svt-pitfalls.png,
+        // imageAlt: 'Common SVT emergency pitfalls',
         videoUrl: '/lessonvideo/module3/lesson23/svt-pitfalls.mp4',
         accordionItems: [
           {
@@ -1414,8 +1414,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'slide',
-        imageUrl: '/lessonimages/svt-emergency-quiz.png',
-        imageAlt: 'SVT emergency management quiz scenario',
+        // imageUrl: '' // REMOVED: Missing image - svt-emergency-quiz.png,
+        // imageAlt: 'SVT emergency management quiz scenario',
         videoUrl: '/lessonvideo/module3/lesson23/unit5-quiz-explanation.mp4',
         hint: '🧠 Emergency management mastery!',
         question: "A 45-year-old man presents with narrow complex tachycardia at 180 bpm and BP 70/40. What is the most appropriate immediate management?",
@@ -1439,8 +1439,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff7ed', 
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-management-complete.png',
-        imageAlt: 'Complete SVT management overview',hint: '🎧 Master all SVT treatment approaches!'
+        // imageUrl: '' // REMOVED: Missing image - svt-management-complete.png,
+        // imageAlt: 'Complete SVT management overview',hint: '🎧 Master all SVT treatment approaches!'
       },
 
       // ===============================================
@@ -1455,8 +1455,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f8fafc',
         textColor: '#475569',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-advanced-topics.png',
-        imageAlt: 'Advanced SVT topics overview',
+        // imageUrl: '' // REMOVED: Missing image - svt-advanced-topics.png,
+        // imageAlt: 'Advanced SVT topics overview',
         videoUrl: '/lessonvideo/module3/lesson23/svt-advanced-intro.mp4',
         highlights: [
           '🏥 Special populations: Pregnancy, athletes, elderly',
@@ -1475,8 +1475,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/pregnancy-svt.png',
-        imageAlt: 'SVT management in pregnancy',
+        // imageUrl: '' // REMOVED: Missing image - pregnancy-svt.png,
+        // imageAlt: 'SVT management in pregnancy',
         videoUrl: '/lessonvideo/module3/lesson23/pregnancy-svt.mp4',
         tabs: [
           {
@@ -1506,8 +1506,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/athlete-svt.png',
-        imageAlt: 'SVT in athletes management',
+        // imageUrl: '' // REMOVED: Missing image - athlete-svt.png,
+        // imageAlt: 'SVT in athletes management',
         videoUrl: '/lessonvideo/module3/lesson23/athlete-svt.mp4',
         accordionItems: [
           {
@@ -1539,8 +1539,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/elderly-svt.png',
-        imageAlt: 'Elderly SVT management considerations',
+        // imageUrl: '' // REMOVED: Missing image - elderly-svt.png,
+        // imageAlt: 'Elderly SVT management considerations',
         hint: '👴 Age changes everything!'
       },
 
@@ -1551,8 +1551,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/ep-study-insights.png',
-        imageAlt: 'Electrophysiology study findings',
+        // imageUrl: '' // REMOVED: Missing image - ep-study-insights.png,
+        // imageAlt: 'Electrophysiology study findings',
         videoUrl: '/lessonvideo/module3/lesson23/ep-study.mp4',
         steps: [
           {
@@ -1596,8 +1596,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/novel-ablation.png',
-        imageAlt: 'Advanced ablation technologies',
+        // imageUrl: '' // REMOVED: Missing image - novel-ablation.png,
+        // imageAlt: 'Advanced ablation technologies',
         videoUrl: '/lessonvideo/module3/lesson23/novel-ablation.mp4',
         tabs: [
           {
@@ -1627,8 +1627,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/genetic-svt.png',
-        imageAlt: 'Genetic and familial SVT patterns',
+        // imageUrl: '' // REMOVED: Missing image - genetic-svt.png,
+        // imageAlt: 'Genetic and familial SVT patterns',
         videoUrl: '/lessonvideo/module3/lesson23/genetic-svt.mp4',
         accordionItems: [
           {
@@ -1659,8 +1659,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/future-svt-developments.png',
-        imageAlt: 'Future developments in SVT care',
+        // imageUrl: '' // REMOVED: Missing image - future-svt-developments.png,
+        // imageAlt: 'Future developments in SVT care',
         videoUrl: '/lessonvideo/module3/lesson23/future-developments.mp4',
         highlights: [
           '📱 Mobile monitoring & AI diagnosis',
@@ -1681,8 +1681,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-research.png',
-        imageAlt: 'SVT research frontiers',
+        // imageUrl: '' // REMOVED: Missing image - svt-research.png,
+        // imageAlt: 'SVT research frontiers',
         hint: '🔬 Research drives better patient care!'
       },
 
@@ -1696,8 +1696,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f8fafc',
         textColor: '#475569',
         animation: 'slide',
-        imageUrl: '/lessonimages/advanced-svt-quiz.png',
-        imageAlt: 'Advanced SVT concepts quiz',
+        // imageUrl: '' // REMOVED: Missing image - advanced-svt-quiz.png,
+        // imageAlt: 'Advanced SVT concepts quiz',
         videoUrl: '/lessonvideo/module3/lesson23/unit6-quiz-explanation.mp4',
         hint: '🧠 Advanced clinical reasoning test!',
         question: "A 28-year-old pregnant woman at 32 weeks develops SVT at 180 bpm with stable vital signs. What is the most appropriate first-line treatment?",
@@ -1721,8 +1721,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#f8fafc', 
         textColor: '#475569',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-mastery-final.png',
-        imageAlt: 'Complete SVT mastery achievement',hint: '🎧 Complete your SVT mastery journey!'
+        // imageUrl: '' // REMOVED: Missing image - svt-mastery-final.png,
+        // imageAlt: 'Complete SVT mastery achievement',hint: '🎧 Complete your SVT mastery journey!'
       },
 
       // Final completion slide
@@ -1735,8 +1735,8 @@ export const optimizedLesson23: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/svt-comprehensive-mastery.png',
-        imageAlt: 'Comprehensive SVT mastery achievement celebration',
+        // imageUrl: '' // REMOVED: Missing image - svt-comprehensive-mastery.png,
+        // imageAlt: 'Comprehensive SVT mastery achievement celebration',
         highlights: [
           '✅ Advanced SVT recognition & classification mastery',
           '✅ Complete electrophysiology & mechanism expertise',

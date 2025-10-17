@@ -33,7 +33,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/heart-anatomy-overview.png',
+        imageUrl: '/lesson-images/heart_anatomy_overview.png',
         imageAlt: 'Complete heart anatomy overview for foundation learning',
         highlights: [
           '📏 Heart size and location',
@@ -215,7 +215,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/heart-anatomy-overview.png',
+        imageUrl: '/lesson-images/heart_anatomy_overview.png',
         imageAlt: 'Heart anatomy foundation quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What is the heart's main function?",
@@ -239,7 +239,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/heart-chambers-labeled.png',
+        imageUrl: '/lesson-images/heart_chambers_labeled.png',
         imageAlt: 'Heart chambers clearly labeled - four chambers anatomy',
         highlights: [
           '🏠 2 Atria: Receiving rooms for incoming blood',
@@ -426,7 +426,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/heart-chambers-labeled.png',
+        imageUrl: '/lesson-images/heart_chambers_labeled.png',
         imageAlt: 'Heart chambers knowledge quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "Which chamber has the thickest muscular walls?",
@@ -450,7 +450,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/heart-valves-anatomy.png',
+        imageUrl: '/lesson-images/heart_valves_anatomy.png',
         imageAlt: 'Heart valves anatomy - tricuspid, pulmonary, mitral, aortic',
         highlights: [
           '🚪 4 one-way valves ensure blood flows correctly',
@@ -607,7 +607,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/heart-valves-anatomy.png',
+        imageUrl: '/lesson-images/heart_valves_anatomy.png',
         imageAlt: 'Heart valves assessment quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "What creates the 'LUB' sound (S1) of the heartbeat?",
@@ -631,7 +631,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/coronary-arteries-detailed.png',
+        imageUrl: '/lesson-images/coronary_arteries_detailed.png',
         imageAlt: 'Detailed coronary arteries - LAD, LCX, RCA blood supply',
         highlights: [
           '🫀 Heart muscle needs its own blood supply',
@@ -806,7 +806,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/coronary-arteries-detailed.png',
+        imageUrl: '/lesson-images/coronary_arteries_detailed.png',
         imageAlt: 'Coronary system mastery quiz',
         hint: '🧠 Test your Unit 4 knowledge!',
         question: "Which coronary artery is often called the 'widowmaker'?",
@@ -830,7 +830,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/electrical-conduction-system.png',
+        imageUrl: '/lesson-images/electrical_conduction_system.png',
         imageAlt: 'Heart electrical system overview',
         highlights: [
           '⚡ Self-powered electrical network',
@@ -976,7 +976,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/12-lead-ecg-overview.png',
+        imageUrl: '/lesson-images/12_lead_ecg_overview.png',
         imageAlt: 'Basic ECG waveforms showing electrical activity',
         accordionItems: [
           {
@@ -1039,7 +1039,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/electrical-conduction-system.png',
+        imageUrl: '/lesson-images/electrical_conduction_system.png',
         imageAlt: 'Heart electrical system quiz',
         hint: '🧠 Test your Unit 5 knowledge!',
         question: "What is the heart's natural pacemaker?",
@@ -1063,7 +1063,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/heart-valves-anatomy.png',
+        imageUrl: '/lesson-images/heart_valves_anatomy.png',
         imageAlt: 'Heart valves creating sounds - lub-dub mechanism',
         highlights: [
           '🎵 Heart sounds = valve closures (not openings!)',
@@ -1149,7 +1149,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/basic-ecg-waveforms.png',
+        imageUrl: '/lesson-images/basic_ecg_waveforms.png',
         imageAlt: 'ECG waveforms showing heart sound timing relationships',
         steps: [
           {
@@ -1183,7 +1183,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: '/lessonimages/heart-valves-anatomy.png',
+        imageUrl: '/lesson-images/heart_valves_anatomy.png',
         imageAlt: 'Heart valve locations for optimal stethoscope placement',
         accordionItems: [
           {
@@ -1230,7 +1230,7 @@ export const optimizedLesson1: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/heart-valves-anatomy.png',
+        imageUrl: '/lesson-images/heart_valves_anatomy.png',
         imageAlt: 'Heart sounds understanding quiz',
         hint: '🧠 Test your Unit 6 knowledge!',
         question: "When do you hear the S2 'DUB' sound?",
@@ -1291,7 +1291,7 @@ export const optimizedLesson1: Lesson = {
         }
       },
       images: {
-        mainImage: '/lessonimages/heart-anatomy-overview.png',
+        mainImage: '/lesson-images/heart_anatomy_overview.png',
         slideImages: []
       },
       content: {
@@ -1309,7 +1309,7 @@ export const optimizedLesson1: Lesson = {
             ],
             correctAnswer: 0,
             explanation: "Correct! Blood flows: Body → RA → RV → Lungs → LA → LV → Body",
-            imageUrl: "/lessonimages/heart-chambers-labeled.png"
+            imageUrl: "/lesson-images/heart_chambers_labeled.png"
           },
           {
             id: "lv-contraction-valves",
@@ -1323,7 +1323,7 @@ export const optimizedLesson1: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! During LV contraction (systole), mitral valve closes to prevent backflow, aortic valve opens to allow blood ejection.",
-            imageUrl: "/lessonimages/heart-valves-anatomy.png"
+            imageUrl: "/lesson-images/heart_valves_anatomy.png"
           },
           {
             id: "coronary-filling-phase",
@@ -1337,7 +1337,7 @@ export const optimizedLesson1: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Coronary arteries fill primarily during diastole when aortic pressure is high and ventricular pressure is low.",
-            imageUrl: "/lessonimages/coronary-arteries-detailed.png"
+            imageUrl: "/lesson-images/coronary_arteries_detailed.png"
           }
         ]
       }

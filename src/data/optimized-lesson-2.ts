@@ -33,7 +33,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/basic-ecg-waveforms.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbasic_ecg_waveforms.png?alt=media',
         imageAlt: '12-lead ECG system overview - foundation learning',
         highlights: [
           '📷 ECG leads = electrical cameras viewing heart',
@@ -197,7 +197,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/normal-sinus-rhythm-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_sinus_rhythm_overview.png?alt=media',
         imageAlt: 'Normal 12-lead ECG showing proper lead placement results',
         highlights: [
           '💚 Normal sinus rhythm at 75 BPM',
@@ -234,7 +234,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/normal-sinus-rhythm-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_sinus_rhythm_overview.png?alt=media',
         imageAlt: 'ECG system quiz with normal rhythm example',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "How many leads make up the complete ECG system?",
@@ -274,7 +274,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/limb-lead-placement.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flimb_lead_placement.png?alt=media',
         imageAlt: 'Limb leads overview - six leads on arms and legs',
         highlights: [
           '🦵 6 limb leads attached to arms and legs',
@@ -292,7 +292,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/lead-placement.gif',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flead_placement.gif?alt=media',
         imageAlt: 'Step-by-step limb lead placement demonstration',
         audioUrl: '/lessonaudio/ecg-leads/limb-lead-placement.mp3',
         steps: [
@@ -501,7 +501,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/limb-lead-placement.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flimb_lead_placement.png?alt=media',
         imageAlt: 'Limb leads quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "Which leads are the 6 limb leads in the ECG system?",
@@ -522,7 +522,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/normal-sinus-rhythm-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_sinus_rhythm_overview.png?alt=media',
         imageAlt: 'Normal limb lead rhythm interpretation example',
         highlights: [
           '👀 Lead II is the GOLD STANDARD for rhythm analysis',
@@ -543,7 +543,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/precordial-lead-placement.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fprecordial_lead_placement.png?alt=media',
         imageAlt: 'Precordial leads V1-V6 chest placement overview',
         audioUrl: '/lessonaudio/ecg-leads/precordial-positioning.mp3',
         highlights: [
@@ -579,7 +579,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/precordial-lead-placement.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fprecordial_lead_placement.png?alt=media',
         imageAlt: 'V1 and V2 septal lead placement on chest',
         tabs: [
           {
@@ -609,7 +609,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/limb-vs-precordial-leads.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flimb_vs_precordial_leads.png?alt=media',
         imageAlt: 'V3 and V4 anterior lead placement demonstration',
         accordionItems: [
           {
@@ -639,7 +639,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/limb-vs-precordial-leads.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flimb_vs_precordial_leads.png?alt=media',
         imageAlt: 'V5 and V6 lateral lead placement on left chest',
         steps: [
           {
@@ -722,7 +722,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/precordial-lead-placement.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fprecordial_lead_placement.png?alt=media',
         imageAlt: 'Precordial leads knowledge quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "Where is V4 correctly placed?",
@@ -746,7 +746,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/heart-anatomy-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fheart_anatomy_overview.png?alt=media',
         imageAlt: 'Heart wall views - inferior, anterior, lateral, septal territories',highlights: [
           '🗺️ Each lead group views specific heart walls',
           '⬇️ Inferior: II, III, aVF (bottom wall)',
@@ -764,7 +764,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/coronary-arteries-detailed.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fcoronary_arteries_detailed.png?alt=media',
         imageAlt: 'Coronary artery territories and corresponding ECG leads',
         tabs: [
           {
@@ -794,7 +794,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/coronary-arteries-detailed.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fcoronary_arteries_detailed.png?alt=media',
         imageAlt: 'Detailed coronary arteries with ECG lead correlations',
         accordionItems: [
           {
@@ -836,7 +836,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/inferior-mi.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Finferior_mi.png?alt=media',
         imageAlt: 'MI localization using ECG lead patterns',
         steps: [
           {
@@ -926,7 +926,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/heart-anatomy-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fheart_anatomy_overview.png?alt=media',
         imageAlt: 'Heart area views assessment',
         hint: '🧠 Test your Unit 4 knowledge!',
         question: "Which leads view the lateral wall of the heart?",
@@ -950,7 +950,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/basic-ecg-waveforms.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbasic_ecg_waveforms.png?alt=media',
         imageAlt: 'ECG interpretation basics - waveforms and measurements',
         videoUrl: '/lessonvideos/ecg-waveform-analysis.mp4',
         highlights: [
@@ -969,7 +969,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Step-by-step ECG interpretation approach',
         steps: [
           {
@@ -1008,7 +1008,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-qrs-t-wave-sequence.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_qrs_t_wave_sequence.png?alt=media',
         imageAlt: 'Normal ECG waveforms across all 12 leads',
         accordionItems: [
           {
@@ -1038,7 +1038,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/artifact-vs-real-rhythm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fartifact_vs_real_rhythm.png?alt=media',
         imageAlt: 'Common ECG artifacts and troubleshooting',
         tabs: [
           {
@@ -1113,7 +1113,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lesson-media/module-1/lesson-1-1/task-1-primary.png',
+        // imageUrl removed (image not available),
         imageAlt: 'Practical ECG interpretation exercise',
         steps: [
           {
@@ -1150,7 +1150,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'ECG interpretation assessment',
         hint: '🧠 Test your Unit 5 knowledge!',
         question: "What is typically the best lead for rhythm analysis?",
@@ -1174,7 +1174,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
         imageAlt: 'Clinical ECG application in healthcare settings',highlights: [
           '🏥 Real-world ECG scenarios and decision making',
           '🚨 Emergency recognition: STEMI, arrhythmias, blocks',
@@ -1191,7 +1191,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/inferior-mi.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Finferior_mi.png?alt=media',
         imageAlt: 'STEMI ECG examples and recognition patterns',
         tabs: [
           {
@@ -1221,7 +1221,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-rvr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_rvr.png?alt=media',
         imageAlt: 'Common arrhythmia patterns in ECG',
         accordionItems: [
           {
@@ -1300,7 +1300,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/normal-sinus-rhythm-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_sinus_rhythm_overview.png?alt=media',
         imageAlt: 'Clinical ECG examples for comparison',
         tabs: [
           {
@@ -1375,7 +1375,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
         imageAlt: 'Clinical application assessment',
         hint: '🧠 Test your Unit 6 knowledge!',
         question: "What is the time goal for door-to-balloon in STEMI patients?",
@@ -1399,7 +1399,7 @@ export const optimizedLesson2: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lesson-media/module-1/lesson-1-1/task-5-primary.png',
+        // imageUrl removed (image not available),
         imageAlt: 'Comprehensive ECG leads mastery review',
         videoUrl: '/lessonvideos/ecg-measurement-techniques.mp4',highlights: [
           '🎯 You\'ve mastered all 6 units of ECG leads!',
@@ -1487,7 +1487,7 @@ export const optimizedLesson2: Lesson = {
         }
       },
       images: {
-        mainImage: '/lessonimages/12-lead-ecg-overview.png',
+        mainImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F12_lead_ecg_overview.png?alt=media',
         slideImages: []
       },
       content: {
@@ -1505,7 +1505,7 @@ export const optimizedLesson2: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "✅ Correct! V4 is placed at the 5th intercostal space, left midclavicular line - this is the classic anterior lead position.",
-            imageUrl: "/lessonimages/precordial-lead-placement.png"
+            imageUrl: "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fprecordial_lead_placement.png?alt=media"
           },
           {
             id: "lateral-wall-leads",
@@ -1519,7 +1519,7 @@ export const optimizedLesson2: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "✅ Correct! Leads I, aVL, V5, and V6 view the lateral wall, combining both limb leads and precordial leads for complete lateral coverage.",
-            imageUrl: "/lessonimages/heart-anatomy-overview.png"
+            imageUrl: "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fheart_anatomy_overview.png?alt=media"
           },
           {
             id: "rhythm-strip-lead",
@@ -1533,7 +1533,7 @@ export const optimizedLesson2: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "✅ Correct! Lead II is typically best for rhythm analysis because it shows clear P waves and has a favorable axis for most normal hearts.",
-            imageUrl: "/lessonimages/limb-lead-placement.png"
+            imageUrl: "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flimb_lead_placement.png?alt=media"
           }
         ]
       }

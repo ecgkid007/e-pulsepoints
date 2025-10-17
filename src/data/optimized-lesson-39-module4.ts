@@ -29,7 +29,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit1-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit1-intro.jpg?alt=media',
         imageAlt: 'Systematic AV block recognition flowchart with all degrees'
       },
       {
@@ -41,7 +41,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/recognition-algorithm.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Frecognition-algorithm.jpg?alt=media',
         imageAlt: 'Five-step algorithm for systematic AV block recognition'
       },
       {
@@ -53,8 +53,8 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/av_block_first_degree.png',
-        imageAlt: 'First-degree AV block showing prolonged PR interval with 1:1 conduction'
+        // imageUrl: '' // REMOVED: Missing image - av_block_first_degree.png,
+        // imageAlt: 'First-degree AV block showing prolonged PR interval with 1:1 conduction'
       },
       {
         id: 'second-degree-review',
@@ -65,8 +65,8 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/av_block_second_degree.png',
-        imageAlt: 'Second-degree AV block examples showing Mobitz I and II patterns'
+        // imageUrl: '' // REMOVED: Missing image - av_block_second_degree.png,
+        // imageAlt: 'Second-degree AV block examples showing Mobitz I and II patterns'
       },
       {
         id: 'third-degree-review',
@@ -77,8 +77,8 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/av_block_complete.png',
-        imageAlt: 'Complete AV block showing independent P waves and QRS complexes'
+        // imageUrl: '' // REMOVED: Missing image - av_block_complete.png,
+        // imageAlt: 'Complete AV block showing independent P waves and QRS complexes'
       },
       {
         id: 'recognition-quiz',
@@ -97,7 +97,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#ca8a04',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/recognition-challenge.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Frecognition-challenge.jpg?alt=media',
         imageAlt: 'AV block recognition challenge with multiple rhythm strips'
       },
       {
@@ -109,7 +109,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f8fafc',
         textColor: '#334155',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit1-summary.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit1-summary.jpg?alt=media',
         imageAlt: 'Unit 1 systematic recognition mastery summary'
       },
 
@@ -123,7 +123,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit2-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit2-intro.jpg?alt=media',
         imageAlt: 'Advanced differential diagnosis flowchart for complex AV blocks'
       },
       {
@@ -135,7 +135,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/block-mimics.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fblock-mimics.jpg?alt=media',
         imageAlt: 'Common AV block mimics including non-conducted PACs'
       },
       {
@@ -147,7 +147,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/high-grade-blocks.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fhigh-grade-blocks.jpg?alt=media',
         imageAlt: 'High-grade AV blocks showing 3:1 and 4:1 conduction patterns'
       },
       {
@@ -159,7 +159,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/variable-blocks.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fvariable-blocks.jpg?alt=media',
         imageAlt: 'Variable AV blocks showing multiple degrees on same rhythm strip'
       },
       {
@@ -179,7 +179,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/differential-challenge.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fdifferential-challenge.jpg?alt=media',
         imageAlt: 'Differential diagnosis challenge comparing blocked PACs vs AV block'
       },
       {
@@ -191,7 +191,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#ca8a04',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/complex-scenarios.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fcomplex-scenarios.jpg?alt=media',
         imageAlt: 'Complex scenarios showing multiple concurrent rhythm disturbances'
       },
       {
@@ -203,7 +203,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f8fafc',
         textColor: '#334155',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit2-summary.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit2-summary.jpg?alt=media',
         imageAlt: 'Unit 2 advanced differential diagnosis summary'
       },
 
@@ -217,7 +217,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit3-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit3-intro.jpg?alt=media',
         imageAlt: 'Complex clinical scenarios integrating AV blocks with patient care'
       },
       {
@@ -229,7 +229,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/drug-induced-blocks.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fdrug-induced-blocks.jpg?alt=media',
         imageAlt: 'Common medications causing AV blocks with mechanisms'
       },
       {
@@ -241,7 +241,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/ischemic-blocks.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fischemic-blocks.jpg?alt=media',
         imageAlt: 'MI location correlation with AV block patterns and prognosis'
       },
       {
@@ -253,7 +253,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/age-related-blocks.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fage-related-blocks.jpg?alt=media',
         imageAlt: 'Age-related AV block considerations from pediatric to elderly'
       },
       {
@@ -273,7 +273,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/scenario-challenge.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fscenario-challenge.jpg?alt=media',
         imageAlt: 'Clinical scenario challenge with inferior MI and complete heart block'
       },
       {
@@ -285,7 +285,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#ca8a04',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/multisystem-disease.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fmultisystem-disease.jpg?alt=media',
         imageAlt: 'Systemic diseases causing AV blocks requiring multi-system evaluation'
       },
       {
@@ -297,7 +297,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f8fafc',
         textColor: '#334155',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit3-summary.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit3-summary.jpg?alt=media',
         imageAlt: 'Unit 3 complex clinical scenarios summary'
       },
 
@@ -311,7 +311,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit4-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit4-intro.jpg?alt=media',
         imageAlt: 'Emergency management protocols for AV blocks'
       },
       {
@@ -323,7 +323,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/triage-protocols.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Ftriage-protocols.jpg?alt=media',
         imageAlt: 'AV block triage decision tree with urgency levels'
       },
       {
@@ -335,7 +335,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/acute-management.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Facute-management.jpg?alt=media',
         imageAlt: 'Acute management algorithm for symptomatic AV blocks'
       },
       {
@@ -347,7 +347,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/pacing-decisions.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fpacing-decisions.jpg?alt=media',
         imageAlt: 'Pacemaker decision-making flowchart with clinical indications'
       },
       {
@@ -367,7 +367,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/management-challenge.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fmanagement-challenge.jpg?alt=media',
         imageAlt: 'Emergency management challenge for complete heart block'
       },
       {
@@ -379,7 +379,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#ca8a04',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/monitoring-strategies.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fmonitoring-strategies.jpg?alt=media',
         imageAlt: 'Long-term monitoring strategies for AV block patients'
       },
       {
@@ -391,7 +391,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f8fafc',
         textColor: '#334155',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit4-summary.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit4-summary.jpg?alt=media',
         imageAlt: 'Unit 4 emergency management protocols summary'
       },
 
@@ -405,7 +405,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit5-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit5-intro.jpg?alt=media',
         imageAlt: 'Long-term management and outcomes for AV block patients'
       },
       {
@@ -417,7 +417,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/prognostic-factors.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fprognostic-factors.jpg?alt=media',
         imageAlt: 'Key prognostic factors affecting AV block outcomes'
       },
       {
@@ -429,7 +429,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/device-management.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fdevice-management.jpg?alt=media',
         imageAlt: 'Comprehensive pacemaker management and follow-up protocols'
       },
       {
@@ -441,7 +441,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/lifestyle-considerations.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Flifestyle-considerations.jpg?alt=media',
         imageAlt: 'Lifestyle and activity recommendations for AV block patients'
       },
       {
@@ -461,7 +461,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/outcomes-challenge.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Foutcomes-challenge.jpg?alt=media',
         imageAlt: 'Long-term outcomes challenge comparing different AV block scenarios'
       },
       {
@@ -473,7 +473,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#ca8a04',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/quality-of-life.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fquality-of-life.jpg?alt=media',
         imageAlt: 'Quality of life optimization strategies for AV block patients'
       },
       {
@@ -485,7 +485,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f8fafc',
         textColor: '#334155',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit5-summary.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit5-summary.jpg?alt=media',
         imageAlt: 'Unit 5 long-term management summary'
       },
 
@@ -499,7 +499,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/unit6-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Funit6-intro.jpg?alt=media',
         imageAlt: 'Clinical excellence achievement in AV block mastery'
       },
       {
@@ -511,7 +511,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/expert-analysis.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fexpert-analysis.jpg?alt=media',
         imageAlt: 'Expert-level analysis integrating multiple diagnostic modalities'
       },
       {
@@ -523,7 +523,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/advanced-cases.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fadvanced-cases.jpg?alt=media',
         imageAlt: 'Advanced case studies showcasing complex AV block scenarios'
       },
       {
@@ -535,7 +535,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/teaching-excellence.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fteaching-excellence.jpg?alt=media',
         imageAlt: 'Teaching excellence in AV block education and mentoring'
       },
       {
@@ -555,7 +555,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/mastery-assessment.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fmastery-assessment.jpg?alt=media',
         imageAlt: 'AV block mastery assessment with integrated clinical approach'
       },
       {
@@ -567,7 +567,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#ca8a04',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/professional-development.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fprofessional-development.jpg?alt=media',
         imageAlt: 'Professional development pathways for AV block expertise'
       },
       {
@@ -579,7 +579,7 @@ export const optimizedLesson39Module4: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/images/module4/lesson39/module4-mastery.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule4%2Flesson39%2Fmodule4-mastery.jpg?alt=media',
         imageAlt: 'Module 4 mastery achievement badge with AV block expertise'
       }
     ],

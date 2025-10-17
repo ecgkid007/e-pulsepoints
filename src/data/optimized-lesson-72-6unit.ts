@@ -1,8 +1,8 @@
 import { Lesson } from '@/types/learning';
 
 export const optimizedLesson72: Lesson = {
-  id: 'lesson-72-optimized-6unit',
-  moduleId: 'module-4',
+  id: 'module-9-lesson-4',
+  moduleId: 'module-9',
   title: "ECG Evolution in Acute MI",
   description: "Track the temporal evolution of ECG changes from hyperacute to chronic phases",
   order: 72,
@@ -728,7 +728,7 @@ export const optimizedLesson72: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Hyperacute T waves with chest pain = very early MI. This is the optimal time for reperfusion therapy. Immediate cardiology consultation and serial ECGs to monitor evolution to ST elevation.",
-            imageUrl: "/lessonimages/hyperacute-t-waves-example.png"
+            imageUrl: '' // REMOVED: Missing image - hyperacute-t-waves-example.png
           },
           {
             id: "st-morphology-assessment",
@@ -742,7 +742,7 @@ export const optimizedLesson72: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Convex ST elevation with reciprocal changes in opposite territory confirms acute anterior STEMI. Convex morphology distinguishes from pericarditis (concave) and early repolarization.",
-            imageUrl: "/ecg/MI_ecg_database/Anterior_wall_MI/AMI5.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media'
           },
           {
             id: "q-wave-timing-assessment",
@@ -756,7 +756,7 @@ export const optimizedLesson72: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Q waves appearing 6-24 hours post-MI indicate established transmural necrosis. Persistent ST elevation at 18 hours is expected in acute STEMI before gradual resolution.",
-            imageUrl: "/ecg/MI_ecg_database/Anterior_wall_MI/AMI.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media'
           },
           {
             id: "tombstone-pattern-assessment",
@@ -770,7 +770,7 @@ export const optimizedLesson72: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! 'Tombstone' pattern with massive ST elevation and R wave loss indicates large transmural MI, often proximal LAD occlusion. Associated with high mortality and mechanical complications.",
-            imageUrl: "/lessonimages/tombstone-st-elevation-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - tombstone-st-elevation-pattern.png
           },
           {
             id: "wellens-syndrome-assessment",
@@ -784,7 +784,7 @@ export const optimizedLesson72: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Wellens syndrome: Deep T inversions V2-V3 during pain-free periods = critical LAD stenosis (>90%) with very high risk of anterior STEMI without urgent intervention.",
-            imageUrl: "/lessonimages/wellens-syndrome-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - wellens-syndrome-pattern.png
           },
           {
             id: "reperfusion-assessment",
@@ -798,7 +798,7 @@ export const optimizedLesson72: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Rapid ST resolution >50% with transient return of hyperacute T waves indicates successful reperfusion. This is a good prognostic sign showing vessel patency.",
-            imageUrl: "/lessonimages/successful-reperfusion-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - successful-reperfusion-pattern.png
           },
           {
             id: "mi-age-determination-assessment",
@@ -812,7 +812,7 @@ export const optimizedLesson72: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Q waves + deep T inversions without ST elevation = recent/subacute MI (days to weeks old). Deep symmetric T inversions indicate ongoing healing process.",
-            imageUrl: "/ecg/MI_ecg_database/Inferior_wall_MI/imi (3).jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237114657_imi%20(3).jpg?alt=media'
           },
           {
             id: "chronic-complications-assessment",
@@ -826,7 +826,7 @@ export const optimizedLesson72: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Persistent ST elevation >2 weeks post-MI, especially anterior territory, suggests LV aneurysm formation. This is a mechanical complication requiring echocardiographic evaluation.",
-            imageUrl: "/lessonimages/lv-aneurysm-persistent-st-elevation.png"
+            imageUrl: '' // REMOVED: Missing image - lv-aneurysm-persistent-st-elevation.png
           }
         ]
       }

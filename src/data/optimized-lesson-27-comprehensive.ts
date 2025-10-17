@@ -63,8 +63,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-foundation-anatomy.png',
-        imageAlt: 'AVNRT foundation and AV node anatomy',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-foundation-anatomy.png,
+        // imageAlt: 'AVNRT foundation and AV node anatomy',
         videoUrl: '/lessonvideo/module3/lesson27/avnrt-foundation.mp4',
         highlights: [
           '📊 Most common SVT (60% of all SVTs)',
@@ -85,8 +85,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-foundation-anatomy.png',
-        imageAlt: 'AVNRT definition and epidemiology',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-foundation-anatomy.png,
+        // imageAlt: 'AVNRT definition and epidemiology',
         hint: '📊 #1 SVT worldwide!'
       },
 
@@ -97,8 +97,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-foundation-anatomy.png',
-        imageAlt: 'AV node anatomy and dual pathway structure',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-foundation-anatomy.png,
+        // imageAlt: 'AV node anatomy and dual pathway structure',
         videoUrl: '/lessonvideo/module3/lesson27/av-node-anatomy.mp4',
         tabs: [
           {
@@ -128,8 +128,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-foundation-anatomy.png',
-        imageAlt: 'AVNRT reentry circuit mechanism',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-foundation-anatomy.png,
+        // imageAlt: 'AVNRT reentry circuit mechanism',
         videoUrl: '/lessonvideo/module3/lesson27/reentry-circuit.mp4',
         steps: [
           {
@@ -175,8 +175,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/avnrt-foundation-anatomy.png',
-        imageAlt: 'AVNRT foundation quiz illustration',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-foundation-anatomy.png,
+        // imageAlt: 'AVNRT foundation quiz illustration',
         videoUrl: '/lessonvideo/module3/lesson27/unit1-quiz-explanation.mp4',
         hint: '🧠 Master the AV node basics!',
         question: "What percentage of all supraventricular tachycardias does AVNRT represent?",
@@ -202,8 +202,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-dual-pathways.png',
-        imageAlt: 'AVNRT dual pathway physiology',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-dual-pathways.png,
+        // imageAlt: 'AVNRT dual pathway physiology',
         videoUrl: '/lessonvideo/module3/lesson27/dual-pathway-physiology.mp4',
         highlights: [
           '⚡ Fast pathway: quick conduction, long refractory',
@@ -222,8 +222,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-dual-pathways.png',
-        imageAlt: 'Fast vs slow pathway comparison',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-dual-pathways.png,
+        // imageAlt: 'Fast vs slow pathway comparison',
         videoUrl: '/lessonvideo/module3/lesson27/pathway-properties.mp4',
         accordionItems: [
           {
@@ -255,8 +255,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-dual-pathways.png',
-        imageAlt: 'AVNRT initiation mechanism',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-dual-pathways.png,
+        // imageAlt: 'AVNRT initiation mechanism',
         hint: '🚀 PAC hits the refractory sweet spot!'
       },
 
@@ -267,8 +267,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-dual-pathways.png',
-        imageAlt: 'Autonomic modulation of AVNRT pathways',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-dual-pathways.png,
+        // imageAlt: 'Autonomic modulation of AVNRT pathways',
         videoUrl: '/lessonvideo/module3/lesson27/autonomic-effects.mp4',
         tabs: [
           {
@@ -300,8 +300,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: '/lessonimages/avnrt-dual-pathways.png',
-        imageAlt: 'Dual pathway physiology quiz',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-dual-pathways.png,
+        // imageAlt: 'Dual pathway physiology quiz',
         videoUrl: '/lessonvideo/module3/lesson27/unit2-quiz-explanation.mp4',
         hint: '🧠 Master the pathway differences!',
         question: "Why does the slow pathway typically conduct the initiating PAC in typical AVNRT?",
@@ -327,7 +327,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/avnrt_typical_180bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'AVNRT ECG recognition patterns',
         videoUrl: '/lessonvideo/module3/lesson27/ecg-recognition.mp4',
         highlights: [
@@ -349,7 +349,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/avnrt_typical_180bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'Typical AVNRT ECG pattern',
         hint: '📈 P waves hide in the QRS!'
       },
@@ -361,7 +361,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/avnrt_typical_180bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'AVNRT P wave analysis patterns',
         videoUrl: '/lessonvideo/module3/lesson27/p-wave-analysis.mp4',
         tabs: [
@@ -392,7 +392,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/avnrt_typical_180bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'Typical vs atypical AVNRT comparison',
         videoUrl: '/lessonvideo/module3/lesson27/typical-vs-atypical.mp4',
         accordionItems: [
@@ -425,7 +425,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/avnrt_typical_180bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'AVNRT ECG recognition quiz',
         videoUrl: '/lessonvideo/module3/lesson27/unit3-quiz-explanation.mp4',
         hint: '🧠 Master the ECG patterns!',
@@ -452,8 +452,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-differential-diagnosis.png',
-        imageAlt: 'AVNRT differential diagnosis overview',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-differential-diagnosis.png,
+        // imageAlt: 'AVNRT differential diagnosis overview',
         videoUrl: '/lessonvideo/module3/lesson27/differential-diagnosis.mp4',
         highlights: [
           '🆚 AVNRT vs AVRT: P wave timing',
@@ -472,8 +472,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-differential-diagnosis.png',
-        imageAlt: 'AVNRT vs AVRT comparison',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-differential-diagnosis.png,
+        // imageAlt: 'AVNRT vs AVRT comparison',
         videoUrl: '/lessonvideo/module3/lesson27/avnrt-vs-avrt.mp4',
         tabs: [
           {
@@ -503,8 +503,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-differential-diagnosis.png',
-        imageAlt: 'Systematic narrow QRS tachycardia differentiation',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-differential-diagnosis.png,
+        // imageAlt: 'Systematic narrow QRS tachycardia differentiation',
         videoUrl: '/lessonvideo/module3/lesson27/narrow-qrs-differential.mp4',
         steps: [
           {
@@ -550,8 +550,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-differential-diagnosis.png',
-        imageAlt: 'AVNRT diagnostic maneuvers',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-differential-diagnosis.png,
+        // imageAlt: 'AVNRT diagnostic maneuvers',
         hint: '💊 All-or-nothing response!'
       },
 
@@ -564,8 +564,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'slide',
-        imageUrl: '/lessonimages/avnrt-differential-diagnosis.png',
-        imageAlt: 'AVNRT differential diagnosis quiz',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-differential-diagnosis.png,
+        // imageAlt: 'AVNRT differential diagnosis quiz',
         videoUrl: '/lessonvideo/module3/lesson27/unit4-quiz-explanation.mp4',
         hint: '🧠 Master the distinctions!',
         question: "What is the most reliable ECG feature to distinguish typical AVNRT from orthodromic AVRT?",
@@ -591,8 +591,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-clinical-management.png',
-        imageAlt: 'AVNRT clinical management strategies',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-clinical-management.png,
+        // imageAlt: 'AVNRT clinical management strategies',
         videoUrl: '/lessonvideo/module3/lesson27/clinical-management.mp4',
         highlights: [
           '🧘 Vagal maneuvers: first-line acute therapy',
@@ -611,8 +611,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-clinical-management.png',
-        imageAlt: 'AVNRT acute management decision tree',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-clinical-management.png,
+        // imageAlt: 'AVNRT acute management decision tree',
         videoUrl: '/lessonvideo/module3/lesson27/acute-management.mp4',
         steps: [
           {
@@ -656,8 +656,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-clinical-management.png',
-        imageAlt: 'Vagal maneuver techniques for AVNRT',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-clinical-management.png,
+        // imageAlt: 'Vagal maneuver techniques for AVNRT',
         videoUrl: '/lessonvideo/module3/lesson27/vagal-maneuvers.mp4',
         accordionItems: [
           {
@@ -687,8 +687,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-clinical-management.png',
-        imageAlt: 'Chronic AVNRT management strategies',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-clinical-management.png,
+        // imageAlt: 'Chronic AVNRT management strategies',
         videoUrl: '/lessonvideo/module3/lesson27/chronic-management.mp4',
         tabs: [
           {
@@ -720,8 +720,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/lessonimages/avnrt-clinical-management.png',
-        imageAlt: 'AVNRT clinical management quiz',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-clinical-management.png,
+        // imageAlt: 'AVNRT clinical management quiz',
         videoUrl: '/lessonvideo/module3/lesson27/unit5-quiz-explanation.mp4',
         hint: '🧠 Master the treatment approach!',
         question: "What is the first-line acute treatment for hemodynamically stable AVNRT?",
@@ -747,8 +747,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-special-considerations.png',
-        imageAlt: 'AVNRT special considerations and populations',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-special-considerations.png,
+        // imageAlt: 'AVNRT special considerations and populations',
         videoUrl: '/lessonvideo/module3/lesson27/special-considerations.mp4',
         highlights: [
           '👶 Pediatric AVNRT recognition and treatment',
@@ -767,8 +767,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-special-considerations.png',
-        imageAlt: 'Pediatric AVNRT management strategies',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-special-considerations.png,
+        // imageAlt: 'Pediatric AVNRT management strategies',
         videoUrl: '/lessonvideo/module3/lesson27/pediatric-avnrt.mp4',
         accordionItems: [
           {
@@ -800,8 +800,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-special-considerations.png',
-        imageAlt: 'AVNRT management during pregnancy',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-special-considerations.png,
+        // imageAlt: 'AVNRT management during pregnancy',
         hint: '🤰 Vagal maneuvers and adenosine are safe!'
       },
 
@@ -812,8 +812,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-special-considerations.png',
-        imageAlt: 'Emergency department AVNRT protocol',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-special-considerations.png,
+        // imageAlt: 'Emergency department AVNRT protocol',
         videoUrl: '/lessonvideo/module3/lesson27/emergency-protocols.mp4',
         steps: [
           {
@@ -857,8 +857,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-special-considerations.png',
-        imageAlt: 'AVNRT long-term prognosis and outcomes',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-special-considerations.png,
+        // imageAlt: 'AVNRT long-term prognosis and outcomes',
         videoUrl: '/lessonvideo/module3/lesson27/long-term-prognosis.mp4',
         tabs: [
           {
@@ -890,8 +890,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'slide',
-        imageUrl: '/lessonimages/avnrt-special-considerations.png',
-        imageAlt: 'AVNRT special considerations quiz',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-special-considerations.png,
+        // imageAlt: 'AVNRT special considerations quiz',
         videoUrl: '/lessonvideo/module3/lesson27/unit6-quiz-explanation.mp4',
         hint: '🧠 Master special population care!',
         question: "What is the most appropriate first-line treatment for AVNRT in a pregnant patient?",

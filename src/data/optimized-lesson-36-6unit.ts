@@ -32,7 +32,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/ecg_dataset_clean/CRBBB_complete_right_bundle_branch_block/clean_00172_complete right bundle branch block.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media',
         hint: '⚡ Electrical highway system!'
       },
 
@@ -50,7 +50,7 @@ export const optimizedLesson36: Lesson = {
         videoDuration: 160, // 2 minutes, 40 seconds
         minimumWatchTime: 120, // 2 minutes minimum
         requireFullWatch: false, // Technical skill building
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         imageAlt: 'ECGkid misplaced leads identification guide',
         hint: '📡 Essential technical skill - identify recording errors before interpretation!',
         highlights: [
@@ -74,7 +74,7 @@ export const optimizedLesson36: Lesson = {
           icon: '🗺️',
           question: 'What are the main components of the bundle branch system?',
           answer: 'Bundle of His → Right Bundle Branch + Left Bundle Branch. Left branch splits into: Anterior Fascicle + Posterior Fascicle. This creates the "trifascicular" system with three main pathways.',
-          imageUrl: '/ecg/ecg_dataset_clean/NORM_normal_ECG/clean_00002_normal ECG.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media'
         },
         hint: '🧠 Flip to learn the anatomy!'
       },
@@ -88,7 +88,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/rbbb_70bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237022733_rbbb_70bpm_1.png?alt=media',
         hint: '➡️ Right side electrical pathway!'
       },
 
@@ -164,7 +164,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/blood-supply.jpg',
+        // imageUrl: '' // REMOVED: Missing image - blood-supply.jpg,
         hint: '🩸 Blood supply determines vulnerability!'
       },
 
@@ -186,7 +186,7 @@ export const optimizedLesson36: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The trifascicular system consists of the right bundle branch, left anterior fascicle, and left posterior fascicle - three separate pathways that can be blocked.',
-        imageUrl: '/lessonimages/module4/lesson36/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about the three main pathways!'
       },
 
@@ -202,7 +202,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/mechanisms-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mechanisms-overview.jpg,
         hint: '⚙️ Understand block formation!'
       },
 
@@ -261,7 +261,7 @@ export const optimizedLesson36: Lesson = {
           icon: '⏰',
           question: 'What are the main degenerative causes of bundle branch block?',
           answer: 'Lev disease (calcific sclerosis), Lenegre disease (primary sclerosis), age-related fibrosis, hypertensive heart disease. These cause progressive conduction system degeneration.',
-          imageUrl: '/lessonimages/module4/lesson36/degenerative-causes.jpg'
+          imageUrl: '' // REMOVED: Missing image - degenerative-causes.jpg
         },
         hint: '🧠 Flip to learn degenerative causes!'
       },
@@ -275,7 +275,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/acute-vs-chronic.jpg',
+        // imageUrl: '' // REMOVED: Missing image - acute-vs-chronic.jpg,
         hint: '⏱️ Timing affects reversibility!'
       },
 
@@ -288,7 +288,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/conduction-consequences.jpg',
+        // imageUrl: '' // REMOVED: Missing image - conduction-consequences.jpg,
         hint: '🔄 Altered electrical sequence!'
       },
 
@@ -310,7 +310,7 @@ export const optimizedLesson36: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! New bundle branch block in acute MI indicates significant septal involvement and usually represents a large infarct with worse prognosis.',
-        imageUrl: '/lessonimages/module4/lesson36/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about infarct size!'
       },
 
@@ -326,7 +326,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/lbbb_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media',
         hint: '📈 Read bundle block patterns!'
       },
 
@@ -469,7 +469,7 @@ export const optimizedLesson36: Lesson = {
           icon: '🎭',
           question: 'What can mimic bundle branch block patterns?',
           answer: 'Ventricular pacing, hyperkalemia, drug effects (class IC antiarrhythmics), ventricular preexcitation (WPW), ventricular tachycardia. Look for specific morphology criteria to distinguish.',
-          imageUrl: '/ecg/ecg_dataset_clean/CLBBB_complete_left_bundle_branch_block/clean_00180_complete left bundle branch block.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media'
         },
         hint: '🧠 Flip to learn about mimics!'
       },
@@ -492,7 +492,7 @@ export const optimizedLesson36: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The RSR\' pattern (bunny ears or M pattern) in lead V1 is the classic finding in RBBB, along with wide S waves in lateral leads.',
-        imageUrl: '/lessonimages/module4/lesson36/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about the V1 pattern!'
       },
 
@@ -508,7 +508,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/differential-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - differential-overview.jpg,
         hint: '🔍 Distinguish wide QRS causes!'
       },
 
@@ -601,7 +601,7 @@ export const optimizedLesson36: Lesson = {
           icon: '⚖️',
           question: 'How do you distinguish VT from bundle branch block?',
           answer: 'VT: AV dissociation, capture/fusion beats, very wide QRS (>140ms), atypical morphology. BBB: Sinus rhythm, typical morphology patterns, QRS usually 120-140ms. Hemodynamics help too.',
-          imageUrl: '/ecg/medical_accurate/ventricular_tachycardia_180bpm_3.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236997578_ventricular_tachycardia_180bpm_3.png?alt=media'
         },
         hint: '🧠 Flip for critical distinction!'
       },
@@ -615,7 +615,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/age-considerations.jpg',
+        // imageUrl: '' // REMOVED: Missing image - age-considerations.jpg,
         hint: '👥 Age affects differential!'
       },
 
@@ -637,7 +637,7 @@ export const optimizedLesson36: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! AV dissociation with capture beats in a wide QRS rhythm strongly suggests ventricular tachycardia rather than bundle branch block.',
-        imageUrl: '/lessonimages/module4/lesson36/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about rhythm characteristics!'
       },
 
@@ -653,7 +653,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/clinical-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-overview.jpg,
         hint: '👩‍⚕️ Clinical significance matters!'
       },
 
@@ -729,7 +729,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/monitoring-requirements.jpg',
+        // imageUrl: '' // REMOVED: Missing image - monitoring-requirements.jpg,
         hint: '📊 Different blocks need different monitoring!'
       },
 
@@ -746,7 +746,7 @@ export const optimizedLesson36: Lesson = {
           icon: '⚡',
           question: 'When is pacing indicated in bundle branch block?',
           answer: 'DEFINITE: Alternating LBBB/RBBB, bifascicular block + syncope, trifascicular block with symptoms. POSSIBLE: Bifascicular block + long HV interval. NOT INDICATED: Asymptomatic isolated BBB.',
-          imageUrl: '/ecg/ecg_dataset_clean/LAFB_left_anterior_fascicular_block/clean_00041_left anterior fascicular block.png'
+          // imageUrl removed (image not available),
         },
         hint: '🧠 Flip for pacing criteria!'
       },
@@ -769,7 +769,7 @@ export const optimizedLesson36: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! New LBBB in acute chest pain is considered a STEMI equivalent and suggests large anterior wall MI requiring immediate reperfusion therapy.',
-        imageUrl: '/lessonimages/module4/lesson36/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Think about acute MI implications!'
       },
 
@@ -785,7 +785,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/mastery-celebration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-celebration.jpg,
         hint: '🏆 You have reached mastery level!'
       },
 
@@ -873,7 +873,7 @@ export const optimizedLesson36: Lesson = {
           icon: '🛠️',
           question: 'How do you approach an unclear wide QRS pattern?',
           answer: 'Check QRS duration first. Assess morphology in V1 and V6. Look for AV relationship. Consider patient age and clinical context. Use systematic criteria. When in doubt, treat as more serious diagnosis.',
-          imageUrl: '/lessonimages/module4/lesson36/troubleshooting.jpg'
+          imageUrl: '' // REMOVED: Missing image - troubleshooting.jpg
         },
         hint: '🧠 Flip for troubleshooting approach!'
       },
@@ -887,7 +887,7 @@ export const optimizedLesson36: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson36/clinical-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-pearls.jpg,
         hint: '💎 Precious clinical wisdom!'
       },
 
@@ -909,7 +909,7 @@ export const optimizedLesson36: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Perfect! Alternating LBBB and RBBB indicates severe conduction system disease with very high risk of complete heart block requiring urgent intervention.',
-        imageUrl: '/lessonimages/module4/lesson36/mastery-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-quiz.jpg,
         hint: '🎯 Think about highest risk pattern!'
       }
     ],
@@ -961,7 +961,7 @@ export const optimizedLesson36: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'This represents right bundle branch block. The key features are: wide QRS (≥120ms), RSR\' pattern in V1 (bunny ears), and wide S waves in lateral leads I and V6.',
-            imageUrl: '/lessonimages/module4/lesson36/assessment/rbbb-recognition.jpg'
+            imageUrl: '' // REMOVED: Missing image - rbbb-recognition.jpg
           },
           {
             id: 'lbbb-clinical-significance-mastery',
@@ -975,7 +975,7 @@ export const optimizedLesson36: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'New LBBB in heart failure with QRS >150ms suggests possible benefit from cardiac resynchronization therapy (CRT). LBBB causes ventricular dyssynchrony that can worsen heart failure.',
-            imageUrl: '/lessonimages/module4/lesson36/assessment/lbbb-clinical.jpg'
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234831581_lbbb.png?alt=media'
           },
           {
             id: 'differential-diagnosis-mastery',
@@ -989,7 +989,7 @@ export const optimizedLesson36: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'AV dissociation with capture beats in a wide QRS rhythm strongly suggests ventricular tachycardia rather than bundle branch block, which would maintain normal AV conduction.',
-            imageUrl: '/lessonimages/module4/lesson36/assessment/differential.jpg'
+            imageUrl: '' // REMOVED: Missing image - differential.jpg
           },
           {
             id: 'bifascicular-block-management-mastery',
@@ -1003,7 +1003,7 @@ export const optimizedLesson36: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'Bifascicular block with syncope requires electrophysiology study to assess for high-grade AV block and possible prophylactic pacemaker implantation due to high risk of complete heart block.',
-            imageUrl: '/lessonimages/module4/lesson36/assessment/bifascicular-management.jpg'
+            imageUrl: '' // REMOVED: Missing image - bifascicular-management.jpg
           }
         ]
       }

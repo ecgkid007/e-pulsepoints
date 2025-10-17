@@ -33,7 +33,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-rvr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_rvr.png?alt=media',
         imageAlt: 'AFib with rapid ventricular response comprehensive overview',
         videoUrl: '/lessonvideo/module3/lesson24/afib-rvr-intro.mp4',
         highlights: [
@@ -87,7 +87,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_150bpm_8.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media',
         imageAlt: 'AFib with RVR showing rapid irregular rhythm',
         hint: '⚡ Speed kills in AFib!'
       },
@@ -99,7 +99,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-rvr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_rvr.png?alt=media',
         imageAlt: 'AFib rate classification chart showing danger levels',
         videoUrl: '/lessonvideo/module3/lesson24/rate-classification.mp4',
         steps: [
@@ -144,7 +144,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_140bpm_7.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236988556_atrial_fibrillation_140bpm_7.png?alt=media',
         imageAlt: 'ECG showing clear AFib RVR pattern',
         videoUrl: '/lessonvideo/module3/lesson24/instant-recognition.mp4',
         tabs: [
@@ -175,7 +175,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_85bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236977377_atrial_fibrillation_85bpm_2.png?alt=media',
         imageAlt: 'Comparison of controlled AFib vs RVR',
         videoUrl: '/lessonvideo/module3/lesson24/controlled-vs-rvr.mp4',
         accordionItems: [
@@ -208,7 +208,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_150bpm_8.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media',
         imageAlt: 'AFib RVR with aberrant conduction vs VT comparison',
         hint: '🚨 Irregular = AFib, Regular = VT!'
       },
@@ -220,7 +220,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/hemodynamic-impact.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fhemodynamic_impact.png?alt=media',
         imageAlt: 'Hemodynamic consequences of AFib RVR',
         videoUrl: '/lessonvideo/module3/lesson24/hemodynamic-impact.mp4',
         accordionItems: [
@@ -254,7 +254,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_140bpm_7.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236988556_atrial_fibrillation_140bpm_7.png?alt=media',
         imageAlt: 'AFib RVR quiz ECG example',
         videoUrl: '/lessonvideo/module3/lesson24/unit1-quiz-explanation.mp4',
         hint: '🧠 Test your RVR recognition mastery!',
@@ -281,7 +281,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-pathophysiology-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_pathophysiology_overview.png?alt=media',
         imageAlt: 'RVR pathophysiology and trigger mechanisms',
         videoUrl: '/lessonvideo/module3/lesson24/pathophysiology-triggers.mp4',
         highlights: [
@@ -301,7 +301,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/av-node-filtering.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fav_node_filtering.png?alt=media',
         imageAlt: 'AV node filtering mechanism in AFib',
         videoUrl: '/lessonvideo/module3/lesson24/av-node-overwhelm.mp4',
         tabs: [
@@ -332,7 +332,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/triggers-substrate.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ftriggers_substrate.png?alt=media',
         imageAlt: 'Comprehensive RVR trigger mechanisms',
         videoUrl: '/lessonvideo/module3/lesson24/rvr-triggers.mp4',
         accordionItems: [
@@ -369,7 +369,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/lessonimages/afib-pathophysiology-quiz.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_pathophysiology_quiz.png?alt=media',
         imageAlt: 'RVR pathophysiology quiz illustration',
         videoUrl: '/lessonvideo/module3/lesson24/unit2-quiz-explanation.mp4',
         hint: '🧠 Test your RVR science knowledge!',
@@ -396,7 +396,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-rvr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_rvr.png?alt=media',
         imageAlt: 'Rate control strategy overview for AFib RVR',
         videoUrl: '/lessonvideo/module3/lesson24/rate-control-strategies.mp4',
         highlights: [
@@ -416,7 +416,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-rvr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_rvr.png?alt=media',
         imageAlt: 'Rate control medication comparison chart',
         videoUrl: '/lessonvideo/module3/lesson24/rate-control-meds.mp4',
         tabs: [
@@ -449,7 +449,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_120bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236984077_atrial_fibrillation_120bpm_5.png?alt=media',
         imageAlt: 'AFib with moderate RVR for rate control quiz',
         videoUrl: '/lessonvideo/module3/lesson24/unit3-quiz-explanation.mp4',
         hint: '🧠 Master the rate control arsenal!',
@@ -476,7 +476,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-rvr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_rvr.png?alt=media',
         imageAlt: 'Emergency RVR management protocols',
         videoUrl: '/lessonvideo/module3/lesson24/emergency-management.mp4',
         highlights: [
@@ -496,7 +496,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_150bpm_8.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media',
         imageAlt: 'Unstable AFib RVR with hemodynamic compromise',
         videoUrl: '/lessonvideo/module3/lesson24/unstable-rvr.mp4',
         accordionItems: [
@@ -527,7 +527,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-rvr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_rvr.png?alt=media',
         imageAlt: 'Step-by-step cardioversion protocol',
         videoUrl: '/lessonvideo/module3/lesson24/cardioversion-protocol.mp4',
         steps: [
@@ -574,7 +574,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_150bpm_8.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media',
         imageAlt: 'Emergency RVR scenario for quiz',
         videoUrl: '/lessonvideo/module3/lesson24/unit4-quiz-explanation.mp4',
         hint: '🧠 Master emergency decision-making!',
@@ -601,7 +601,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-consequences.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_consequences.png?alt=media',
         imageAlt: 'AFib RVR complications and prevention strategies',
         videoUrl: '/lessonvideo/module3/lesson24/complications-prevention.mp4',
         highlights: [
@@ -623,7 +623,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-consequences.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_consequences.png?alt=media',
         imageAlt: 'Tachycardia-induced cardiomyopathy progression',
         hint: '💔 Fast rates can break hearts - but it\'s reversible!'
       },
@@ -635,7 +635,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/stroke-prevention-priority.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fstroke_prevention_priority.png?alt=media',
         imageAlt: 'AFib stroke prevention strategies',
         videoUrl: '/lessonvideo/module3/lesson24/stroke-prevention.mp4',
         tabs: [
@@ -668,7 +668,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/stroke-prevention-priority.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fstroke_prevention_priority.png?alt=media',
         imageAlt: 'RVR complications quiz illustration',
         videoUrl: '/lessonvideo/module3/lesson24/unit5-quiz-explanation.mp4',
         hint: '🧠 Master complication prevention!',
@@ -695,7 +695,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-comprehensive-case.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_comprehensive_case.png?alt=media',
         imageAlt: 'Advanced RVR clinical scenarios',
         videoUrl: '/lessonvideo/module3/lesson24/advanced-scenarios.mp4',
         highlights: [
@@ -715,7 +715,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-comprehensive-case.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_comprehensive_case.png?alt=media',
         imageAlt: 'Special population RVR management strategies',
         videoUrl: '/lessonvideo/module3/lesson24/special-populations.mp4',
         accordionItems: [
@@ -746,7 +746,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-comprehensive-case.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_comprehensive_case.png?alt=media',
         imageAlt: 'Refractory RVR management algorithm',
         videoUrl: '/lessonvideo/module3/lesson24/refractory-rvr.mp4',
         steps: [
@@ -794,7 +794,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'slide',
-        imageUrl: '/lessonimages/afib-comprehensive-case.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_comprehensive_case.png?alt=media',
         imageAlt: 'Advanced RVR clinical scenario quiz',
         videoUrl: '/lessonvideo/module3/lesson24/unit6-quiz-explanation.mp4',
         hint: '🧠 Master the most complex scenarios!',
@@ -819,7 +819,7 @@ export const optimizedLesson24: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-mastery-complete.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_mastery_complete.png?alt=media',
         imageAlt: 'Completion celebration - AFib RVR mastery achieved',
         highlights: [
           '✅ RVR recognition mastery',

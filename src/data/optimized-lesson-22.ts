@@ -33,7 +33,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_flutter_150bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237062115_atrial_flutter_150bpm_3.png?alt=media',
         imageAlt: 'Classic atrial flutter ECG showing sawtooth pattern',
         highlights: [
           '🌊 Continuous sawtooth waves',
@@ -79,7 +79,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/flutter-vs-afib-comparison.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fflutter_vs_afib_comparison.png?alt=media',
         imageAlt: 'Side-by-side comparison of flutter vs fibrillation patterns',
         tabs: [
           {
@@ -180,7 +180,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/atrial_flutter_100bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237059969_atrial_flutter_100bpm_2.png?alt=media',
         imageAlt: 'Atrial flutter ECG for recognition quiz',
         hint: '🧠 Test your sawtooth skills!',
         question: "What is the hallmark ECG feature that distinguishes atrial flutter from atrial fibrillation?",
@@ -204,7 +204,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_flutter_150bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237062115_atrial_flutter_150bpm_3.png?alt=media',
         imageAlt: 'Atrial flutter with prominent sawtooth pattern',
         audioUrl: '/lessonaudio/module3/lesson22/flutter-recognition-mastery.mp3',
         hint: '🎧 Master flutter recognition through audio!'
@@ -222,7 +222,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/typical-atypical-flutter-circuits.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ftypical_atypical_flutter_circuits.png?alt=media',
         imageAlt: 'Anatomical diagram showing flutter reentry circuits',
         highlights: [
           '🔄 Single macro-reentry circuit',
@@ -339,7 +339,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/lessonimages/typical-atypical-flutter-circuits.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ftypical_atypical_flutter_circuits.png?alt=media',
         imageAlt: 'Flutter circuit diagram for quiz',
         hint: '🧠 Test your mechanism knowledge!',
         question: "What anatomical structure does the typical atrial flutter reentry circuit revolve around?",
@@ -363,7 +363,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/typical-atypical-flutter-circuits.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ftypical_atypical_flutter_circuits.png?alt=media',
         imageAlt: 'Detailed flutter circuit mechanisms',
         audioUrl: '/lessonaudio/module3/lesson22/flutter-mechanisms-audio.mp3',
         hint: '🎧 Understand the engine behind flutter!'
@@ -381,7 +381,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_flutter_75bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237056861_atrial_flutter_75bpm_1.png?alt=media',
         imageAlt: 'Atrial flutter showing clear conduction pattern',
         highlights: [
           '🚦 AV node filtering protection',
@@ -474,7 +474,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/atrial_flutter_100bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237059969_atrial_flutter_100bpm_2.png?alt=media',
         imageAlt: 'Atrial flutter for conduction analysis',
         hint: '🧠 Calculate those ratios!',
         question: "If atrial flutter has an atrial rate of 300 bpm with 3:1 AV conduction, what is the ventricular rate?",
@@ -498,7 +498,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_flutter_75bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237056861_atrial_flutter_75bpm_1.png?alt=media',
         imageAlt: 'Clear conduction pattern demonstration',
         audioUrl: '/lessonaudio/module3/lesson22/conduction-patterns-mastery.mp3',
         hint: '🎧 Master the math and patterns!'
@@ -514,7 +514,7 @@ export const optimizedLesson22: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/atrial-flutter-mastery-complete.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fatrial_flutter_mastery_complete.png?alt=media',
         imageAlt: 'Completion celebration - Flutter mastery achieved',
         highlights: [
           '✅ Instant sawtooth recognition',

@@ -45,7 +45,6 @@ import {
   Timer,
   Gauge,
   Check,
-  Home,
   ChevronLeft,
   Navigation,
   Compass,
@@ -61,7 +60,9 @@ import {
   Globe,
   Library,
   School,
-  Bookmark
+  Bookmark,
+  AlertTriangle,
+  Eye
 } from 'lucide-react';
 
 // Import Duolingo components
@@ -77,6 +78,33 @@ import { LazyLessonLoader } from '@/services/LazyLessonLoader';
 import { sampleLearningModules } from '@/data/sampleModules';
 import { LearningModule, Lesson, ModuleProgress } from '@/types/learning';
 import { GameState } from '@/types/game';
+
+// Module icons mapping (using already imported icons from lucide-react)
+const MODULE_ICONS = [
+  Heart,        // Module 1: ECG Fundamentals
+  Activity,     // Module 2: Sinus Rhythms
+  Zap,          // Module 3: Atrial Arrhythmias
+  Target,       // Module 4: STEMI & NSTEMI
+  AlertTriangle,// Module 5: Ventricular Rhythms
+  Brain,        // Module 6: AV Blocks
+  TrendingUp,   // Module 7: Emergency Arrhythmias
+  Stethoscope,  // Module 8: Electrolytes
+  Eye,          // Module 9: Junctional Rhythms
+  Sparkles      // Module 10: Special Patterns
+];
+
+const MODULE_COLORS = [
+  "from-rose-400 to-pink-500",      // Module 1
+  "from-blue-400 to-indigo-500",    // Module 2
+  "from-amber-400 to-orange-500",   // Module 3
+  "from-emerald-400 to-green-500",  // Module 4
+  "from-red-400 to-rose-500",       // Module 5
+  "from-purple-400 to-violet-500",  // Module 6
+  "from-red-500 to-red-600",        // Module 7
+  "from-teal-400 to-cyan-500",      // Module 8
+  "from-orange-400 to-red-400",     // Module 9
+  "from-indigo-400 to-purple-500"   // Module 10
+];
 
 // Lazy-loaded lesson component
 const LazyEnhancedDuolingoLesson = React.lazy(() => 
@@ -129,16 +157,34 @@ const convertToLightweightModules = (): LearningModule[] => {
 };
 
 interface ECGMasterHubProps {
-  // Add any props you need here
+  onLessonComplete?: (moduleId: string, lessonId: string, score: number, timeSpent: number, perfect?: boolean) => Promise<void> | void;
+  onHeartLost?: () => Promise<void> | void;
+  onBack?: () => void;
+  onLessonViewChange?: (isInLesson: boolean) => void;
+  onNavigateToProgress?: () => void;
+  onNavigateToSimulator?: () => void;
+  onNavigateToEvents?: () => void;
+  onNavigateToStore?: () => void;
+  onNavigateToCommunity?: () => void;
 }
 
-const ECGMasterHub: React.FC<ECGMasterHubProps> = () => {
-  // State management
-  const [currentView, setCurrentView] = useState<'home' | 'roadmap' | 'path' | 'lesson' | 'settings' | 'stats'>('home');
+const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
+  onLessonComplete,
+  onHeartLost,
+  onBack,
+  onLessonViewChange,
+  onNavigateToProgress,
+  onNavigateToSimulator,
+  onNavigateToEvents,
+  onNavigateToStore,
+  onNavigateToCommunity
+}) => {
+  // State management - Set roadmap as default
+  const [currentView, setCurrentView] = useState<'roadmap' | 'path' | 'lesson' | 'settings'>('roadmap');
   const [selectedModule, setSelectedModule] = useState<LearningModule | null>(null);
   const [currentLesson, setCurrentLesson] = useState<Lesson | null>(null);
   const [isFullScreen, setIsFullScreen] = useState(false);
-  
+
   // Lazy lesson loading
   const { lesson: lazyLesson, isLoading: lessonLoading, error: lessonError, loadLesson, clearLesson } = useLazyLesson();
   
@@ -275,66 +321,124 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = () => {
   // (home view, roadmap view, path view, etc.)
   
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-indigo-100">
-      {/* Navigation and other UI components remain the same */}
-      
-      {currentView === 'lesson' && renderLessonView()}
-      
-      {/* Other views remain the same */}
-      {currentView === 'home' && (
-        <div className="container mx-auto px-4 py-8">
-          <div className="text-center space-y-6">
-            <h1 className="text-4xl font-bold text-blue-900">ECG KID</h1>
-            <p className="text-lg text-gray-600">Master ECG interpretation through interactive learning</p>
-            
-            <div className="grid grid-cols-2 gap-4 max-w-md mx-auto">
-              <Button 
-                onClick={() => setCurrentView('roadmap')}
-                className="h-24 flex flex-col items-center justify-center space-y-2"
-              >
-                <Map className="h-8 w-8" />
-                <span>Learning Path</span>
-              </Button>
-              
-              <Button 
-                variant="outline"
-                onClick={() => setCurrentView('stats')}
-                className="h-24 flex flex-col items-center justify-center space-y-2"
-              >
-                <BarChart3 className="h-8 w-8" />
-                <span>My Progress</span>
-              </Button>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+      {/* Top Navigation Header for Learning Modules (Home Page) */}
+      {currentView === 'roadmap' && (
+        <div className="bg-white shadow-md border-b sticky top-0 z-50">
+          <div className="container mx-auto px-4 py-4 max-w-7xl">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-2 rounded-lg">
+                  <Activity className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-xl font-bold text-gray-800">Learning Modules</h1>
+                  <p className="text-xs text-gray-500">E-Pulsepoints</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Button
+                  variant="ghost"
+                  onClick={() => onNavigateToProgress?.()}
+                  className="flex items-center space-x-2 hover:bg-green-50 text-green-600"
+                >
+                  <BarChart3 className="h-4 w-4" />
+                  <span className="font-semibold">Progress</span>
+                </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => onNavigateToSimulator?.()}
+                  className="flex items-center space-x-2 hover:bg-purple-50 text-purple-600"
+                >
+                  <Brain className="h-4 w-4" />
+                  <span className="font-semibold">Practice</span>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
       )}
+
+      {/* Modern Navigation Header - Show on path and lesson views */}
+      {(currentView === 'path' || currentView === 'lesson') && (
+        <div className="bg-white shadow-md border-b sticky top-0 z-50">
+          <div className="container mx-auto px-4 py-4 max-w-7xl">
+            <div className="flex items-center justify-between">
+              <Button
+                variant="ghost"
+                onClick={() => setCurrentView('roadmap')}
+                className="flex items-center space-x-2 hover:bg-blue-50 text-blue-600"
+              >
+                <ArrowLeft className="h-5 w-5" />
+                <span className="font-semibold">Learning Modules</span>
+              </Button>
+              <div className="flex items-center space-x-3">
+                <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-2 rounded-lg">
+                  <Activity className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-xl font-bold text-gray-800">
+                    {currentView === 'path' && 'Learning Path'}
+                  </h1>
+                  <p className="text-xs text-gray-500">E-Pulsepoints</p>
+                </div>
+              </div>
+              <div className="w-24"></div> {/* Spacer for centering */}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {currentView === 'lesson' && renderLessonView()}
       
+      {/* Learning Modules View (Main Page) */}
       {currentView === 'roadmap' && (
-        <ECGLearningRoadmap
-          onModuleClick={(moduleIndex) => {
-            const selectedMod = modules[moduleIndex - 1];
-            if (selectedMod) {
-              setSelectedModule(selectedMod);
-              setCurrentView('path');
-            }
-          }}
-          userProgress={{}}
-        />
+        <div className="container mx-auto px-4 py-6 max-w-7xl">
+          <ECGLearningRoadmap
+            onModuleClick={(moduleIndex) => {
+              const selectedMod = modules[moduleIndex - 1];
+              if (selectedMod) {
+                setSelectedModule(selectedMod);
+                setCurrentView('path');
+              }
+            }}
+            userProgress={{}}
+            hideHeader={true}
+            modules={modules.map((module, index) => ({
+              id: index + 1,
+              title: module.title,
+              category: module.category,
+              difficulty: module.difficulty,
+              progress: 0,
+              isUnlocked: index === 0 || true, // First module unlocked, adjust logic as needed
+              lessons: module.lessons.length,
+              estimatedTime: `${Math.floor(module.estimatedTime / 60)}h`,
+              icon: MODULE_ICONS[index],
+              color: MODULE_COLORS[index],
+              description: module.description
+            }))}
+          />
+        </div>
       )}
       
       {currentView === 'path' && selectedModule && (
-        <ECGLearningPath
-          modules={[selectedModule]}
-          moduleProgress={{}}
-          currentModule={selectedModule.id}
-          onLessonSelect={handleLessonSelectForPath}
-          onModuleSelect={(moduleId) => {
-            // Handle module selection if needed
-          }}
-          userStreak={0}
-          userXP={gameState.user?.xp || 0}
-          userLevel={1}
-        />
+        <div className="container mx-auto px-4 py-6 max-w-7xl">
+          <ECGLearningPath
+            modules={modules}
+            moduleProgress={{}}
+            currentModule={selectedModule.id}
+            onLessonSelect={handleLessonSelectForPath}
+            onModuleSelect={(moduleId) => {
+              const selectedMod = modules.find(m => m.id === moduleId);
+              if (selectedMod) {
+                setSelectedModule(selectedMod);
+              }
+            }}
+            userStreak={0}
+            userXP={gameState.user?.xp || 0}
+            userLevel={1}
+          />
+        </div>
       )}
     </div>
   );

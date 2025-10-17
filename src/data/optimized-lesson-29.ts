@@ -31,7 +31,7 @@ export const optimizedLesson29: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'VT >200 bpm is usually hemodynamically compromising (note low BP). Immediate synchronized cardioversion is indicated for unstable VT.',
-        imageUrl: '/placeholder/vt-emergency-management.png',
+        // imageUrl removed (image not available),
         hint: '🎯 Speed saves lives!'
       },
 
@@ -49,7 +49,7 @@ export const optimizedLesson29: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/placeholder/vt-differential-algorithm.png',
+        // imageUrl removed (image not available),
         hint: '🔥 Accurate diagnosis saves lives!'
       },
 
@@ -166,7 +166,7 @@ export const optimizedLesson29: Lesson = {
           icon: '🧠',
           question: 'What is the "VT assumption rule" in wide complex tachycardia?',
           answer: 'Always assume VT until proven otherwise. VT is more common (80%) and more dangerous. Treat as VT if uncertain - safer approach.',
-          imageUrl: '/placeholder/vt-assumption-rule.png'
+          // imageUrl removed (image not available),
         },
         hint: '🧠 When in doubt, assume VT!'
       },
@@ -203,7 +203,7 @@ export const optimizedLesson29: Lesson = {
         ],
         correctAnswer: 3,
         explanation: 'Response to vagal maneuvers (carotid massage, adenosine) suggests SVT. VT typically does not respond to these interventions.',
-        imageUrl: '/placeholder/svt-response-vagal.png',
+        // imageUrl removed (image not available),
         hint: '🎯 VT does not respond to vagal maneuvers!'
       },
 
@@ -221,7 +221,7 @@ export const optimizedLesson29: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/placeholder/vt-clinical-context.png',
+        // imageUrl removed (image not available),
         hint: '🔥 Context drives treatment!'
       },
 
@@ -343,7 +343,7 @@ export const optimizedLesson29: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Ischemic heart disease with prior MI accounts for ~70% of sustained VT. Scar tissue from healed infarcts creates reentrant circuits.',
-        imageUrl: '/placeholder/vt-ischemic-statistics.png',
+        // imageUrl removed (image not available),
         hint: '🎯 Scars create circuits!'
       },
 
@@ -361,7 +361,7 @@ export const optimizedLesson29: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/placeholder/vt-emergency-management.png',
+        // imageUrl removed (image not available),
         hint: '🔥 Management saves lives!'
       },
 
@@ -478,7 +478,7 @@ export const optimizedLesson29: Lesson = {
           icon: '🧠',
           question: 'VT with pulse: Synchronized cardioversion or unsynchronized defibrillation?',
           answer: 'SYNCHRONIZED CARDIOVERSION. Synchronization prevents delivery during T wave (which could cause VF). Start with 100J, escalate to 150J, then 200J.',
-          imageUrl: '/placeholder/cardioversion-vs-defibrillation.png'
+          // imageUrl removed (image not available),
         },
         hint: '🧠 Synchronization matters!'
       },
@@ -516,7 +516,7 @@ export const optimizedLesson29: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Unstable VT (hypotension, chest pain) requires immediate synchronized cardioversion. The patient is unstable despite being conscious.',
-        imageUrl: '/placeholder/unstable-vt-treatment.png',
+        // imageUrl removed (image not available),
         hint: '🎯 Unstable = electricity first!'
       }
     ],
@@ -616,7 +616,7 @@ export const optimizedLesson29: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "LBBB morphology VT (positive V1) originates from the right ventricle or septum, commonly RVOT tachycardia.",
-            imageUrl: "/ecg/medical_accurate/ventricular_tachycardia_150bpm_1.png"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236993023_ventricular_tachycardia_150bpm_1.png?alt=media'
           },
           {
             id: "vt-longterm-prevention",

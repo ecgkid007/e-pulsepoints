@@ -24,8 +24,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-foundation-anatomy.png',
-        imageAlt: 'WPW syndrome foundation and anatomical overview',
+        // imageUrl: '' // REMOVED: Missing image - wpw-foundation-anatomy.png,
+        // imageAlt: 'WPW syndrome foundation and anatomical overview',
         videoUrl: '/lessonvideo/module3/lesson26/wpw-foundation.mp4',
         highlights: [
           '🧬 Bundle of Kent anatomy and location',
@@ -46,8 +46,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-foundation-anatomy.png',
-        imageAlt: 'Bundle of Kent anatomical diagram',
+        // imageUrl: '' // REMOVED: Missing image - wpw-foundation-anatomy.png,
+        // imageAlt: 'Bundle of Kent anatomical diagram',
         hint: '🧬 Kent bundles bypass the AV node!'
       },
 
@@ -58,8 +58,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-foundation-anatomy.png',
-        imageAlt: 'Normal vs preexcitation conduction comparison',
+        // imageUrl: '' // REMOVED: Missing image - wpw-foundation-anatomy.png,
+        // imageAlt: 'Normal vs preexcitation conduction comparison',
         videoUrl: '/lessonvideo/module3/lesson26/preexcitation-physiology.mp4',
         tabs: [
           {
@@ -89,8 +89,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-foundation-anatomy.png',
-        imageAlt: 'WPW classification and risk stratification system',
+        // imageUrl: '' // REMOVED: Missing image - wpw-foundation-anatomy.png,
+        // imageAlt: 'WPW classification and risk stratification system',
         videoUrl: '/lessonvideo/module3/lesson26/wpw-classification.mp4',
         accordionItems: [
           {
@@ -122,8 +122,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/wpw-foundation-anatomy.png',
-        imageAlt: 'WPW foundation quiz illustration',
+        // imageUrl: '' // REMOVED: Missing image - wpw-foundation-anatomy.png,
+        // imageAlt: 'WPW foundation quiz illustration',
         videoUrl: '/lessonvideo/module3/lesson26/unit1-quiz-explanation.mp4',
         hint: '🧠 Master the fundamentals first!',
         question: "What is the key distinguishing feature of accessory pathways (Bundle of Kent) compared to the AV node?",
@@ -149,7 +149,7 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/wpw_syndrome_pattern_1.png',
+        // imageUrl removed (image not available),
         imageAlt: 'WPW ECG analysis and delta wave recognition',
         videoUrl: '/lessonvideo/module3/lesson26/ecg-analysis.mp4',
         highlights: [
@@ -171,7 +171,7 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/wpw_syndrome_pattern_1.png',
+        // imageUrl removed (image not available),
         imageAlt: 'Delta wave detailed analysis',
         hint: '📈 The slurred upstroke is key!'
       },
@@ -183,7 +183,7 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/wpw_syndrome_pattern_1.png',
+        // imageUrl removed (image not available),
         imageAlt: 'PR and QRS interval analysis in WPW',
         videoUrl: '/lessonvideo/module3/lesson26/pr-qrs-analysis.mp4',
         tabs: [
@@ -214,7 +214,7 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/wpw_syndrome_pattern_1.png',
+        // imageUrl removed (image not available),
         imageAlt: 'Step-by-step pathway localization guide',
         videoUrl: '/lessonvideo/module3/lesson26/pathway-localization.mp4',
         steps: [
@@ -261,7 +261,7 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/wpw_syndrome_pattern_1.png',
+        // imageUrl removed (image not available),
         imageAlt: 'WPW ECG analysis quiz',
         videoUrl: '/lessonvideo/module3/lesson26/unit2-quiz-explanation.mp4',
         hint: '🧠 Master the ECG patterns!',
@@ -288,8 +288,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-arrhythmia-mechanisms.png',
-        imageAlt: 'WPW arrhythmia mechanisms and circuits',
+        // imageUrl: '' // REMOVED: Missing image - wpw-arrhythmia-mechanisms.png,
+        // imageAlt: 'WPW arrhythmia mechanisms and circuits',
         videoUrl: '/lessonvideo/module3/lesson26/arrhythmia-mechanisms.mp4',
         highlights: [
           '🔄 AVRT: orthodromic and antidromic circuits',
@@ -308,8 +308,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-arrhythmia-mechanisms.png',
-        imageAlt: 'AVRT circuit mechanisms in WPW',
+        // imageUrl: '' // REMOVED: Missing image - wpw-arrhythmia-mechanisms.png,
+        // imageAlt: 'AVRT circuit mechanisms in WPW',
         videoUrl: '/lessonvideo/module3/lesson26/avrt-mechanisms.mp4',
         accordionItems: [
           {
@@ -341,8 +341,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-arrhythmia-mechanisms.png',
-        imageAlt: 'Dangerous AFib-WPW combination',
+        // imageUrl: '' // REMOVED: Missing image - wpw-arrhythmia-mechanisms.png,
+        // imageAlt: 'Dangerous AFib-WPW combination',
         hint: '💀 AFib + WPW = extreme emergency!'
       },
 
@@ -353,8 +353,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-arrhythmia-mechanisms.png',
-        imageAlt: 'VF risk assessment in WPW syndrome',
+        // imageUrl: '' // REMOVED: Missing image - wpw-arrhythmia-mechanisms.png,
+        // imageAlt: 'VF risk assessment in WPW syndrome',
         videoUrl: '/lessonvideo/module3/lesson26/vf-risk.mp4',
         tabs: [
           {
@@ -386,8 +386,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/lessonimages/wpw-arrhythmia-mechanisms.png',
-        imageAlt: 'WPW arrhythmia mechanisms quiz',
+        // imageUrl: '' // REMOVED: Missing image - wpw-arrhythmia-mechanisms.png,
+        // imageAlt: 'WPW arrhythmia mechanisms quiz',
         videoUrl: '/lessonvideo/module3/lesson26/unit3-quiz-explanation.mp4',
         hint: '🧠 Master the dangerous combinations!',
         question: "What is the most dangerous arrhythmia in WPW syndrome and why?",
@@ -413,8 +413,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-differential-diagnosis.png',
-        imageAlt: 'WPW differential diagnosis and mimics',
+        // imageUrl: '' // REMOVED: Missing image - wpw-differential-diagnosis.png,
+        // imageAlt: 'WPW differential diagnosis and mimics',
         videoUrl: '/lessonvideo/module3/lesson26/differential-diagnosis.mp4',
         highlights: [
           '🆚 WPW vs Bundle Branch Blocks',
@@ -433,8 +433,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-differential-diagnosis.png',
-        imageAlt: 'WPW vs bundle branch block comparison',
+        // imageUrl: '' // REMOVED: Missing image - wpw-differential-diagnosis.png,
+        // imageAlt: 'WPW vs bundle branch block comparison',
         videoUrl: '/lessonvideo/module3/lesson26/wpw-vs-bbb.mp4',
         tabs: [
           {
@@ -464,8 +464,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-differential-diagnosis.png',
-        imageAlt: 'Comparison of preexcitation syndromes',
+        // imageUrl: '' // REMOVED: Missing image - wpw-differential-diagnosis.png,
+        // imageAlt: 'Comparison of preexcitation syndromes',
         videoUrl: '/lessonvideo/module3/lesson26/preexcitation-syndromes.mp4',
         accordionItems: [
           {
@@ -497,8 +497,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-differential-diagnosis.png',
-        imageAlt: 'WPW pseudo-infarct patterns',
+        // imageUrl: '' // REMOVED: Missing image - wpw-differential-diagnosis.png,
+        // imageAlt: 'WPW pseudo-infarct patterns',
         hint: '💔 Q waves + delta waves = pseudo-MI!'
       },
 
@@ -511,8 +511,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'slide',
-        imageUrl: '/lessonimages/wpw-differential-diagnosis.png',
-        imageAlt: 'WPW differential diagnosis quiz',
+        // imageUrl: '' // REMOVED: Missing image - wpw-differential-diagnosis.png,
+        // imageAlt: 'WPW differential diagnosis quiz',
         videoUrl: '/lessonvideo/module3/lesson26/unit4-quiz-explanation.mp4',
         hint: '🧠 Master the mimics!',
         question: "What is the key ECG feature that distinguishes WPW from Lown-Ganong-Levine syndrome?",
@@ -538,8 +538,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-emergency-management.png',
-        imageAlt: 'WPW acute management and treatment strategies',
+        // imageUrl: '' // REMOVED: Missing image - wpw-emergency-management.png,
+        // imageAlt: 'WPW acute management and treatment strategies',
         videoUrl: '/lessonvideo/module3/lesson26/emergency-management.mp4',
         highlights: [
           '🚨 Emergency recognition and triage',
@@ -558,8 +558,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-emergency-management.png',
-        imageAlt: 'WPW emergency treatment decision tree',
+        // imageUrl: '' // REMOVED: Missing image - wpw-emergency-management.png,
+        // imageAlt: 'WPW emergency treatment decision tree',
         videoUrl: '/lessonvideo/module3/lesson26/treatment-algorithm.mp4',
         steps: [
           {
@@ -603,8 +603,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-emergency-management.png',
-        imageAlt: 'WPW medication safety guide',
+        // imageUrl: '' // REMOVED: Missing image - wpw-emergency-management.png,
+        // imageAlt: 'WPW medication safety guide',
         videoUrl: '/lessonvideo/module3/lesson26/medication-safety.mp4',
         tabs: [
           {
@@ -636,8 +636,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-emergency-management.png',
-        imageAlt: 'Cardioversion indications in WPW',
+        // imageUrl: '' // REMOVED: Missing image - wpw-emergency-management.png,
+        // imageAlt: 'Cardioversion indications in WPW',
         hint: '⚡ When in doubt, shock it out!'
       },
 
@@ -650,8 +650,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/lessonimages/wpw-emergency-management.png',
-        imageAlt: 'WPW emergency management quiz',
+        // imageUrl: '' // REMOVED: Missing image - wpw-emergency-management.png,
+        // imageAlt: 'WPW emergency management quiz',
         videoUrl: '/lessonvideo/module3/lesson26/unit5-quiz-explanation.mp4',
         hint: '🧠 Master life-saving decisions!',
         question: "A patient with WPW presents with irregular wide complex tachycardia at 280 bpm. What is the most appropriate treatment?",
@@ -677,8 +677,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-special-considerations.png',
-        imageAlt: 'WPW special considerations and long-term care',
+        // imageUrl: '' // REMOVED: Missing image - wpw-special-considerations.png,
+        // imageAlt: 'WPW special considerations and long-term care',
         videoUrl: '/lessonvideo/module3/lesson26/special-considerations.mp4',
         highlights: [
           '👶 Pediatric WPW management',
@@ -697,8 +697,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-special-considerations.png',
-        imageAlt: 'Pediatric WPW management strategies',
+        // imageUrl: '' // REMOVED: Missing image - wpw-special-considerations.png,
+        // imageAlt: 'Pediatric WPW management strategies',
         videoUrl: '/lessonvideo/module3/lesson26/pediatric-wpw.mp4',
         accordionItems: [
           {
@@ -728,8 +728,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-special-considerations.png',
-        imageAlt: 'WPW management during pregnancy',
+        // imageUrl: '' // REMOVED: Missing image - wpw-special-considerations.png,
+        // imageAlt: 'WPW management during pregnancy',
         videoUrl: '/lessonvideo/module3/lesson26/pregnancy-wpw.mp4',
         tabs: [
           {
@@ -759,8 +759,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-special-considerations.png',
-        imageAlt: 'Athletic participation guidelines for WPW',
+        // imageUrl: '' // REMOVED: Missing image - wpw-special-considerations.png,
+        // imageAlt: 'Athletic participation guidelines for WPW',
         videoUrl: '/lessonvideo/module3/lesson26/athletic-wpw.mp4',
         steps: [
           {
@@ -806,8 +806,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/wpw-special-considerations.png',
-        imageAlt: 'WPW catheter ablation considerations',
+        // imageUrl: '' // REMOVED: Missing image - wpw-special-considerations.png,
+        // imageAlt: 'WPW catheter ablation considerations',
         hint: '🎯 Ablation is often curative!'
       },
 
@@ -820,8 +820,8 @@ export const optimizedLesson26Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'slide',
-        imageUrl: '/lessonimages/wpw-special-considerations.png',
-        imageAlt: 'WPW special considerations quiz',
+        // imageUrl: '' // REMOVED: Missing image - wpw-special-considerations.png,
+        // imageAlt: 'WPW special considerations quiz',
         videoUrl: '/lessonvideo/module3/lesson26/unit6-quiz-explanation.mp4',
         hint: '🧠 Master special population care!',
         question: "What is the most important factor determining athletic participation in asymptomatic WPW patients?",

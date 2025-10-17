@@ -29,7 +29,7 @@ export const optimizedLesson5: Lesson = {
         title: '🎯 Unit 1: Rate Fundamentals',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Heart rate fundamentals overview',
         highlights: [
           '💓 Learn what heart rate means and why it matters',
@@ -76,7 +76,7 @@ export const optimizedLesson5: Lesson = {
         title: 'Normal Heart Rate Ranges',
         type: 'accordion',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Normal heart rate ranges chart',
         accordionItems: [
           {
@@ -100,7 +100,7 @@ export const optimizedLesson5: Lesson = {
         title: 'Clinical Significance of Rate',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Clinical symptoms of rate abnormalities',
         audioUrl: '/lessonaudio/heart-rate-calculations/clinical-significance.mp3',
         steps: [
@@ -133,7 +133,7 @@ export const optimizedLesson5: Lesson = {
         title: 'Regular vs Irregular Rhythms',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Regular vs irregular rhythm patterns',
         tabs: [
           {
@@ -157,7 +157,7 @@ export const optimizedLesson5: Lesson = {
         title: 'Accuracy Considerations',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Accuracy comparison of different methods',
         highlights: [
           '🎯 Different methods have different accuracy levels',
@@ -191,7 +191,7 @@ export const optimizedLesson5: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Heart rate fundamentals quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What defines bradycardia?",
@@ -213,7 +213,7 @@ export const optimizedLesson5: Lesson = {
         title: '🎯 Unit 2: 300 Rule Method',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/300-rule-demonstration.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F300_rule_demonstration.png?alt=media',
         imageAlt: '300 rule method overview',
         highlights: [
           '🏃‍♂️ Fastest method for regular rhythms',
@@ -229,7 +229,7 @@ export const optimizedLesson5: Lesson = {
         title: '300 Rule: How It Works',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/300-rule-demonstration.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F300_rule_demonstration.png?alt=media',
         imageAlt: '300 rule calculation explanation',
         audioUrl: '/lessonaudio/heart-rate-calculations/300-rule-basics.mp3',
         steps: [
@@ -277,7 +277,7 @@ export const optimizedLesson5: Lesson = {
         title: '300 Rule Technique',
         type: 'accordion',
         animation: 'fade',
-        imageUrl: '/lessonimages/300-rule-demonstration.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F300_rule_demonstration.png?alt=media',
         imageAlt: '300 rule measurement technique',
         accordionItems: [
           {
@@ -301,7 +301,7 @@ export const optimizedLesson5: Lesson = {
         title: '300 Rule Limitations',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/300-rule-demonstration.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F300_rule_demonstration.png?alt=media',
         imageAlt: '300 rule limitations and best uses',
         highlights: [
           '✅ BEST FOR: Regular rhythms, quick estimates',
@@ -317,7 +317,7 @@ export const optimizedLesson5: Lesson = {
         title: '300 Rule Memory Aids',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/300-rule-demonstration.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F300_rule_demonstration.png?alt=media',
         imageAlt: '300 rule memory techniques',
         tabs: [
           {
@@ -341,7 +341,7 @@ export const optimizedLesson5: Lesson = {
         title: '300 Rule Practice Tips',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/300-rule-demonstration.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F300_rule_demonstration.png?alt=media',
         imageAlt: '300 rule practice recommendations',
         audioUrl: '/lessonaudio/heart-rate-calculations/300-rule-practice.mp3',
         steps: [
@@ -376,7 +376,7 @@ export const optimizedLesson5: Lesson = {
         type: 'audio',
         animation: 'fade',
         audioUrl: '/lessonaudio/heart-rate-calculations/300-rule-walkthrough.mp3',
-        imageUrl: '/lessonimages/300-rule-demonstration.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F300_rule_demonstration.png?alt=media',
         imageAlt: '300 rule audio lesson',
         audio: {
           transcript: 'Detailed explanation of the 300 rule method with step-by-step examples and common pitfalls to avoid. Learn professional techniques for accurate heart rate calculations.'
@@ -392,7 +392,7 @@ export const optimizedLesson5: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/300-rule-demonstration.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F300_rule_demonstration.png?alt=media',
         imageAlt: '300 rule quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "If there are 4 large squares between R waves, what is the heart rate using the 300 rule?",
@@ -414,7 +414,7 @@ export const optimizedLesson5: Lesson = {
         title: '🎯 Unit 3: 1500 Rule Method',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: '1500 rule method overview',
         highlights: [
           '🔍 More precise than the 300 rule',
@@ -437,7 +437,7 @@ export const optimizedLesson5: Lesson = {
           category: 'clinical',
           difficulty: 'intermediate'
         },
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: '1500 rule calculation explanation',
         hint: '🔢 1500 ÷ small squares = precise rate!'
       },
@@ -473,7 +473,7 @@ export const optimizedLesson5: Lesson = {
         title: '1500 Rule Technique',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: '1500 rule measurement technique',
         audioUrl: '/lessonaudio/heart-rate-calculations/1500-rule-technique.mp3',
         steps: [
@@ -521,7 +521,7 @@ export const optimizedLesson5: Lesson = {
         title: '1500 vs 300 Rule Comparison',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: '1500 vs 300 rule comparison chart',
         tabs: [
           {
@@ -545,7 +545,7 @@ export const optimizedLesson5: Lesson = {
         title: '1500 Rule Clinical Applications',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: '1500 rule clinical applications',
         highlights: [
           '🎯 Use for borderline rates (58-62 bpm or 98-102 bpm)',
@@ -564,7 +564,7 @@ export const optimizedLesson5: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/heart-rate/1500-rule-precise.mp3',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: '1500 rule audio lesson',
         hint: '🔊 Master precise calculations!'
       },
@@ -577,7 +577,7 @@ export const optimizedLesson5: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: '1500 rule quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "When is the 1500 rule preferred over the 300 rule?",
@@ -599,7 +599,7 @@ export const optimizedLesson5: Lesson = {
         title: '🎯 Unit 4: 6-Second Method',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: '6-second method overview',
         highlights: [
           '⏱️ Perfect for irregular rhythms',
@@ -615,7 +615,7 @@ export const optimizedLesson5: Lesson = {
         title: '6-Second Method: How It Works',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: '6-second method calculation steps',
         audioUrl: '/lessonaudio/heart-rate-calculations/6-second-method-basics.mp3',
         steps: [
@@ -648,7 +648,7 @@ export const optimizedLesson5: Lesson = {
         title: '6-Second Counting Technique',
         type: 'accordion',
         animation: 'fade',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: '6-second counting technique details',
         accordionItems: [
           {
@@ -677,7 +677,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: '6-second method examples',
         hint: '🔢 Simple multiplication!'
       },
@@ -692,7 +692,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: '6-second method for irregular rhythms',
         hint: '📈 Average rate for irregular rhythms!'
       },
@@ -707,7 +707,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: '6-second method accuracy considerations',
         hint: '📊 Multiple counts improve accuracy!'
       },
@@ -721,7 +721,7 @@ export const optimizedLesson5: Lesson = {
         layout: 'centered',
         animation: 'fade',
         videoUrl: '/lessonvideos/heart-rate-calculation-methods.mp4',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: 'Heart rate calculation video',
         hint: '🎬 See all methods in action!'
       },
@@ -734,7 +734,7 @@ export const optimizedLesson5: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: '6-second method quiz',
         hint: '🧠 Test your Unit 4 knowledge!',
         question: "The 6-second method is best used for which type of rhythm?",
@@ -759,7 +759,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Method selection overview',
         hint: '🎯 Right method for right situation!'
       },
@@ -795,7 +795,7 @@ export const optimizedLesson5: Lesson = {
         title: 'Regular Rhythm Method Choice',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Regular rhythm calculation method selection',
         tabs: [
           {
@@ -824,7 +824,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: 'Irregular rhythm calculation approach',
         hint: '📊 Average rate for irregular rhythms!'
       },
@@ -839,7 +839,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Clinical scenarios for method selection',
         hint: '🏥 Clinical need guides method choice!'
       },
@@ -854,7 +854,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Accuracy vs speed comparison',
         hint: '⚖️ Balance accuracy and speed!'
       },
@@ -869,7 +869,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/nsr-rate-physiology.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnsr_rate_physiology.png?alt=media',
         imageAlt: 'Common method selection mistakes',
         hint: '⚠️ Avoid these common errors!'
       },
@@ -883,7 +883,7 @@ export const optimizedLesson5: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/heart-rate/rate-calculation-intro.mp3',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: 'Method selection audio guide',
         hint: '🔊 Learn expert selection strategies!'
       },
@@ -896,7 +896,7 @@ export const optimizedLesson5: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Method selection quiz',
         hint: '🧠 Test your Unit 5 knowledge!',
         question: "In an emergency situation requiring a quick heart rate estimate for a regular rhythm, which method is best?",
@@ -921,7 +921,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/nsr-clinical-significance.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnsr_clinical_significance.png?alt=media',
         imageAlt: 'Clinical application overview',
         hint: '🏥 Real-world application time!'
       },
@@ -936,7 +936,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Quality assurance for rate calculations',
         hint: '✅ Always double-check your work!'
       },
@@ -951,7 +951,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/normal-sinus-rhythm-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_sinus_rhythm_overview.png?alt=media',
         imageAlt: 'Documentation standards for rate',
         hint: '📝 Good documentation saves lives!'
       },
@@ -966,7 +966,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/nsr-clinical-significance.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnsr_clinical_significance.png?alt=media',
         imageAlt: 'Treatment implications of rate findings',
         hint: '💊 Rate guides treatment decisions!'
       },
@@ -981,7 +981,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Heart rate monitoring strategies',
         hint: '📈 Different situations need different monitoring!'
       },
@@ -996,7 +996,7 @@ export const optimizedLesson5: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Technology integration in rate calculation',
         hint: '🤖 Machines help, but verify!'
       },
@@ -1010,7 +1010,7 @@ export const optimizedLesson5: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/heart-rate/rate-mastery-celebration.mp3',
-        imageUrl: '/lessonimages/nsr-clinical-significance.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnsr_clinical_significance.png?alt=media',
         imageAlt: 'Rate calculation mastery celebration',
         hint: '🎉 You\'ve mastered rate calculations!'
       },
@@ -1023,7 +1023,7 @@ export const optimizedLesson5: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/nsr-clinical-significance.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnsr_clinical_significance.png?alt=media',
         imageAlt: 'Clinical application quiz',
         hint: '🧠 Test your Unit 6 knowledge!',
         question: "When should you verify your heart rate calculation with a second method?",
@@ -1084,7 +1084,7 @@ export const optimizedLesson5: Lesson = {
         }
       },
       images: {
-        mainImage: '/lessonimages/rate-calculation-methods.png',
+        mainImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         slideImages: []
       },
       content: {
@@ -1102,7 +1102,7 @@ export const optimizedLesson5: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! The 6-second method provides the most accurate rate for irregular rhythms by averaging the rate over time rather than assuming regularity.",
-            imageUrl: "/lessonimages/6-second-method.png"
+            imageUrl: '' // REMOVED: Missing image - 6-second-method.png
           },
           {
             id: "precision-calculation-example",
@@ -1116,7 +1116,7 @@ export const optimizedLesson5: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! 1500 ÷ 25 = 60 bpm. The 1500 rule provides precise calculations using small square measurements.",
-            imageUrl: "/lessonimages/1500-rule-calculation.png"
+            imageUrl: '' // REMOVED: Missing image - 1500-rule-calculation.png
           },
           {
             id: "clinical-rate-application",
@@ -1130,7 +1130,7 @@ export const optimizedLesson5: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! In emergencies with regular rhythms, the 300 rule provides fast, accurate estimates when speed is critical for immediate decisions.",
-            imageUrl: "/lessonimages/300-rule-calculation.png"
+            imageUrl: '' // REMOVED: Missing image - 300-rule-calculation.png
           }
         ]
       }

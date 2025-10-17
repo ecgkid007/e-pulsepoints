@@ -766,7 +766,7 @@ export const optimizedLesson76: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Multiple severe ECG findings (complete RBBB, severe RAD, extensive T inversions) indicate massive PE with hemodynamic compromise and high mortality risk requiring urgent intervention.",
-            imageUrl: "/lessonimages/massive-pe-ecg-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - massive-pe-ecg-pattern.png
           },
           {
             id: "pe-vs-mi-differentiation",
@@ -780,7 +780,7 @@ export const optimizedLesson76: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Right heart strain patterns (S1Q3T3, RAD) are characteristic of PE, while anterior MI shows territorial ST elevation with reciprocal changes and lacks right heart strain.",
-            imageUrl: "/lessonimages/pe-vs-mi-differentiation.png"
+            imageUrl: '' // REMOVED: Missing image - pe-vs-mi-differentiation.png
           },
           {
             id: "subtle-pe-signs-assessment",
@@ -794,7 +794,7 @@ export const optimizedLesson76: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Sinus tachycardia is the most common ECG finding in PE (70% of cases). Normal ECG occurs in 30% of PE cases, so clinical correlation and further testing are essential.",
-            imageUrl: "/lessonimages/subtle-pe-tachycardia.png"
+            imageUrl: '' // REMOVED: Missing image - subtle-pe-tachycardia.png
           },
           {
             id: "right-heart-strain-assessment",
@@ -808,7 +808,7 @@ export const optimizedLesson76: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! RAD + precordial T inversions + prominent R in V1 = classic acute right heart strain pattern. This combination is highly suggestive of PE in appropriate clinical context.",
-            imageUrl: "/lessonimages/right-heart-strain-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - right-heart-strain-pattern.png
           },
           {
             id: "pe-treatment-monitoring-assessment",
@@ -822,7 +822,7 @@ export const optimizedLesson76: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Successful PE treatment leads to resolution of right heart strain: normalization of axis, resolution of RBBB, improvement in T waves. This indicates reduced pulmonary vascular resistance.",
-            imageUrl: "/lessonimages/pe-treatment-response.png"
+            imageUrl: '' // REMOVED: Missing image - pe-treatment-response.png
           },
           {
             id: "pe-risk-stratification-assessment",
@@ -836,7 +836,7 @@ export const optimizedLesson76: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Complete RBBB in PE indicates severe right heart strain and, combined with hemodynamic instability, defines massive PE requiring urgent thrombolysis or embolectomy.",
-            imageUrl: "/lessonimages/high-risk-pe-markers.png"
+            imageUrl: '' // REMOVED: Missing image - high-risk-pe-markers.png
           },
           {
             id: "wells-score-integration-assessment",
@@ -850,7 +850,7 @@ export const optimizedLesson76: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! High clinical probability (Wells score) plus ECG changes indicating right heart strain warrant immediate CT-PA. D-dimer not needed with high pre-test probability.",
-            imageUrl: "/lessonimages/pe-diagnostic-algorithm.png"
+            imageUrl: '' // REMOVED: Missing image - pe-diagnostic-algorithm.png
           }
         ]
       }

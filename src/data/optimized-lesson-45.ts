@@ -61,7 +61,7 @@ export const optimizedLesson45: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/first_degree_av_block_60bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media',
         imageAlt: 'AV conduction system showing normal pathway and potential block locations',
         audio: {
           narrationUrl: 'audio/module6/lesson45/av-block-intro.mp3',
@@ -77,7 +77,7 @@ export const optimizedLesson45: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson45/conduction-anatomy.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson45%2Fconduction-anatomy.jpg?alt=media',
         imageAlt: 'Detailed anatomy of AV conduction system with potential block sites'},
       {
         id: 'block-classification',
@@ -96,7 +96,7 @@ export const optimizedLesson45: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson45/block-classification.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson45%2Fblock-classification.jpg?alt=media',
         imageAlt: 'Classification system showing 1st, 2nd, and 3rd degree AV blocks'},
       {
         id: 'pr-interval-basics',
@@ -107,7 +107,7 @@ export const optimizedLesson45: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson45/pr-interval-basics.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson45%2Fpr-interval-basics.jpg?alt=media',
         imageAlt: 'PR interval measurement examples from normal to prolonged',
         audio: {
           narrationUrl: 'audio/module6/lesson45/pr-interval-basics.mp3',
@@ -131,7 +131,7 @@ export const optimizedLesson45: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson45/block-locations.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson45%2Fblock-locations.jpg?alt=media',
         imageAlt: 'Block location diagram showing nodal vs infranodal with escape rhythm characteristics'},
       {
         id: 'clinical-significance',
@@ -142,7 +142,7 @@ export const optimizedLesson45: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson45/clinical-significance.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson45%2Fclinical-significance.jpg?alt=media',
         imageAlt: 'Clinical spectrum from benign first degree to emergency complete block'},
       {
         id: 'assessment-approach',
@@ -161,7 +161,7 @@ export const optimizedLesson45: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson45/assessment-approach.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson45%2Fassessment-approach.jpg?alt=media',
         imageAlt: 'Systematic approach flowchart for AV block evaluation',
         audio: {
           narrationUrl: 'audio/module6/lesson45/assessment-approach.mp3',
@@ -177,7 +177,7 @@ export const optimizedLesson45: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson45/foundation-complete.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson45%2Ffoundation-complete.jpg?alt=media',
         imageAlt: 'AV block foundation complete with pathway to detailed block analysis'}
     ],
     summary: "AV blocks are classified by degree of conduction impairment. Understanding the anatomy and classification system is essential for proper recognition and management.",

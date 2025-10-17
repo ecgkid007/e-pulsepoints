@@ -32,7 +32,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/dissociation-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - dissociation-overview.jpg,
         hint: '🥁 Two drummers, different rhythms!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson33: Lesson = {
           icon: '💫',
           question: 'What is AV dissociation?',
           answer: 'Independent beating of atria and ventricles controlled by separate pacemakers. Key: It is a SIGN, not a specific rhythm diagnosis!',
-          imageUrl: '/lessonimages/module4/lesson33/independence-definition.jpg'
+          imageUrl: '' // REMOVED: Missing image - independence-definition.jpg
         },
         hint: '🧠 Flip to learn the definition!'
       },
@@ -63,7 +63,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/normal-vs-dissociated.jpg',
+        // imageUrl: '' // REMOVED: Missing image - normal-vs-dissociated.jpg,
         hint: '🔄 Connected vs independent!'
       },
 
@@ -134,7 +134,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/recognition-clues.jpg',
+        // imageUrl: '' // REMOVED: Missing image - recognition-clues.jpg,
         hint: '🔍 Look for these key signs!'
       },
 
@@ -156,7 +156,7 @@ export const optimizedLesson33: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! AV dissociation describes independent atrial and ventricular beating - it is a sign, not a specific rhythm diagnosis.',
-        imageUrl: '/lessonimages/module4/lesson33/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about the fundamental concept!'
       },
 
@@ -172,7 +172,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/mechanisms-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mechanisms-overview.jpg,
         hint: '⚙️ Understand the machinery!'
       },
 
@@ -198,7 +198,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/interference-mechanism.jpg',
+        // imageUrl: '' // REMOVED: Missing image - interference-mechanism.jpg,
         hint: '🏃 Fastest pacemaker wins!'
       },
 
@@ -215,7 +215,7 @@ export const optimizedLesson33: Lesson = {
           icon: '🐌',
           question: 'What causes default AV dissociation?',
           answer: 'Sinus node slows below normal escape rate. Example: Sinus bradycardia at 45 bpm allows junctional escape at 50 bpm. Result: Junction takes over by default!',
-          imageUrl: '/lessonimages/module4/lesson33/default-mechanism.jpg'
+          imageUrl: '' // REMOVED: Missing image - default-mechanism.jpg
         },
         hint: '🧠 Flip to understand default mechanism!'
       },
@@ -258,7 +258,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/combination-mechanisms.jpg',
+        // imageUrl: '' // REMOVED: Missing image - combination-mechanisms.jpg,
         hint: '🎭 Multiple actors on stage!'
       },
 
@@ -271,7 +271,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/isorhythmic-dissociation.jpg',
+        // imageUrl: '' // REMOVED: Missing image - isorhythmic-dissociation.jpg,
         hint: '⚖️ Same rate, different drummers!'
       },
 
@@ -293,7 +293,7 @@ export const optimizedLesson33: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! Interference dissociation occurs when the junctional pacemaker fires faster than the sinus node, taking control of the ventricles.',
-        imageUrl: '/lessonimages/module4/lesson33/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about competing pacemakers!'
       },
 
@@ -309,7 +309,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/ecg-recognition-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234769995_ecg-recognition-overview.png?alt=media',
         hint: '📈 Read the rhythm like a detective!'
       },
 
@@ -360,7 +360,7 @@ export const optimizedLesson33: Lesson = {
           icon: '📊',
           question: 'Why do PR intervals vary in AV dissociation?',
           answer: 'P waves and QRS complexes are independent! The apparent PR interval is just coincidental timing. True PR interval does not exist - no actual conduction relationship.',
-          imageUrl: '/lessonimages/module4/lesson33/variable-pr-intervals.jpg'
+          imageUrl: '' // REMOVED: Missing image - variable-pr-intervals.jpg
         },
         hint: '🧠 Flip to understand PR variation!'
       },
@@ -432,7 +432,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/morphology-clues.jpg',
+        // imageUrl: '' // REMOVED: Missing image - morphology-clues.jpg,
         hint: '🔬 QRS shape tells the story!'
       },
 
@@ -454,7 +454,7 @@ export const optimizedLesson33: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! P waves marching independently of QRS complexes is the hallmark ECG finding of AV dissociation.',
-        imageUrl: '/lessonimages/module4/lesson33/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about the fundamental ECG sign!'
       },
 
@@ -470,7 +470,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/capture-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - capture-overview.jpg,
         hint: '🎣 Catch the capture beats!'
       },
 
@@ -500,7 +500,7 @@ export const optimizedLesson33: Lesson = {
           icon: '🎣',
           question: 'What is a capture beat?',
           answer: 'A sinus P wave that finds the ventricles NOT refractory and conducts normally. Key: Temporarily interrupts the dissociation! Proves some conduction ability remains.',
-          imageUrl: '/lessonimages/module4/lesson33/capture-beat-definition.jpg'
+          imageUrl: '' // REMOVED: Missing image - capture-beat-definition.jpg
         },
         hint: '🧠 Flip to learn capture beats!'
       },
@@ -572,7 +572,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/diagnostic-significance.jpg',
+        // imageUrl: '' // REMOVED: Missing image - diagnostic-significance.jpg,
         hint: '💡 Critical diagnostic information!'
       },
 
@@ -594,7 +594,7 @@ export const optimizedLesson33: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! Capture beats prove that some AV conduction ability remains, making the dissociation potentially reversible.',
-        imageUrl: '/lessonimages/module4/lesson33/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about what capture proves!'
       },
 
@@ -610,7 +610,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/clinical-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-overview.jpg,
         hint: '👩‍⚕️ From ECG to bedside!'
       },
 
@@ -686,7 +686,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/management-strategies.jpg',
+        // imageUrl: '' // REMOVED: Missing image - management-strategies.jpg,
         hint: '🎯 Systematic approach to management!'
       },
 
@@ -703,7 +703,7 @@ export const optimizedLesson33: Lesson = {
           icon: '🔮',
           question: 'What determines prognosis in AV dissociation?',
           answer: 'UNDERLYING CAUSE: Reversible vs permanent. CAPTURE BEATS: Present = better prognosis. HEMODYNAMICS: Stable = better outcome. AGE: Younger patients recover better',
-          imageUrl: '/lessonimages/module4/lesson33/prognostic-factors.jpg'
+          imageUrl: '' // REMOVED: Missing image - prognostic-factors.jpg
         },
         hint: '🧠 Flip to learn prognostic factors!'
       },
@@ -726,7 +726,7 @@ export const optimizedLesson33: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! Capture beats indicate preserved AV conduction, suggesting the dissociation may be reversible with appropriate treatment.',
-        imageUrl: '/lessonimages/module4/lesson33/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Consider the prognostic significance!'
       },
 
@@ -742,7 +742,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/mastery-celebration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-celebration.jpg,
         hint: '🏆 You have reached mastery level!'
       },
 
@@ -830,7 +830,7 @@ export const optimizedLesson33: Lesson = {
           icon: '🎭',
           question: 'A patient has junctional rhythm at 65 bpm with occasional normal-looking QRS complexes at irregular intervals. What is happening?',
           answer: 'Junctional rhythm with AV dissociation and capture beats! The normal QRS = sinus captures. Irregular timing = independent sinus P waves. This proves dissociation with preserved conduction.',
-          imageUrl: '/lessonimages/module4/lesson33/advanced-case.jpg'
+          imageUrl: '' // REMOVED: Missing image - advanced-case.jpg
         },
         hint: '🧠 Flip to analyze this complex case!'
       },
@@ -844,7 +844,7 @@ export const optimizedLesson33: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson33/clinical-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-pearls.jpg,
         hint: '💎 Precious clinical wisdom!'
       },
 
@@ -866,7 +866,7 @@ export const optimizedLesson33: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Perfect! AV dissociation is a SIGN that describes the relationship between atria and ventricles - always identify the underlying rhythm causing it.',
-        imageUrl: '/lessonimages/module4/lesson33/mastery-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-quiz.jpg,
         hint: '🎯 Think about the fundamental concept!'
       }
     ],
@@ -918,7 +918,7 @@ export const optimizedLesson33: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'This represents AV dissociation due to default mechanism. The sinus rate (85) is faster than the ventricular rate (55), but since the QRS complexes are regular and independent, the sinus impulses are not conducting. The slow ventricular rate suggests an escape rhythm has taken over by default.',
-            imageUrl: '/lessonimages/module4/lesson33/assessment/definition-mastery.jpg'
+            imageUrl: '' // REMOVED: Missing image - definition-mastery.jpg
           },
           {
             id: 'capture-beat-recognition-mastery',
@@ -932,7 +932,7 @@ export const optimizedLesson33: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'This represents a capture beat, which actually confirms AV dissociation while proving that some AV conduction remains intact. Capture beats occur when a sinus P wave finds the ventricles not refractory and conducts normally, temporarily interrupting the dissociation. This finding suggests potentially reversible dissociation.',
-            imageUrl: '/lessonimages/module4/lesson33/assessment/capture-recognition.jpg'
+            imageUrl: '' // REMOVED: Missing image - capture-recognition.jpg
           },
           {
             id: 'clinical-management-mastery',
@@ -946,7 +946,7 @@ export const optimizedLesson33: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'The presence of capture beats indicates potentially reversible AV dissociation, and hemodynamic stability allows time for systematic evaluation. The priority is identifying and treating underlying causes (drugs, electrolytes, ischemia) rather than immediate invasive interventions. The capture beats suggest preserved conduction that may improve with appropriate treatment.',
-            imageUrl: '/lessonimages/module4/lesson33/assessment/clinical-management.jpg'
+            imageUrl: '' // REMOVED: Missing image - clinical-management.jpg
           },
           {
             id: 'differential-diagnosis-mastery',
@@ -960,7 +960,7 @@ export const optimizedLesson33: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'Capture beats are the key distinguishing feature. In complete AV block, NO conduction occurs from atria to ventricles, so capture beats cannot happen. The presence of capture beats in AV dissociation proves that some conduction pathway remains, making the condition potentially reversible. This is a crucial prognostic and therapeutic distinction.',
-            imageUrl: '/lessonimages/module4/lesson33/assessment/differential-diagnosis.jpg'
+            imageUrl: '' // REMOVED: Missing image - differential-diagnosis.jpg
           }
         ]
       }

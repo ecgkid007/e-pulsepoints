@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Home, Trophy, Star, Calendar, Clock } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
+import { useTaskProgress } from '../../hooks/useTaskProgress';
 import { simpleEventsService } from '../../services/simpleEventsService';
 import { SimpleEvent } from '../../types/simpleEventTypes';
 import EventsHub from './EventsHub';
@@ -27,6 +28,7 @@ export const EventsMain: React.FC<EventsMainProps> = ({
   onBack: onMainBack 
 }) => {
   const { user } = useAuth();
+  const { trackEventParticipation } = useTaskProgress();
   const [state, setState] = useState<EventsMainState>({
     view: 'hub'
   });
@@ -79,6 +81,17 @@ export const EventsMain: React.FC<EventsMainProps> = ({
         taskId,
         score
       );
+
+      // Track event participation for daily tasks
+      try {
+        // For now, we track participation without placement
+        // Placement tracking would require leaderboard integration
+        await trackEventParticipation(state.selectedEventId);
+        console.log('✅ Daily task updated for event participation:', state.selectedEventId);
+      } catch (taskError) {
+        console.error('❌ Failed to update daily task for event:', taskError);
+        // Don't fail the whole completion if task tracking fails
+      }
 
       // Refresh events data to update progress
       const updatedEvents = await simpleEventsService.getEvents();

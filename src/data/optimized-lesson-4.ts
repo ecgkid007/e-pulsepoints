@@ -29,7 +29,7 @@ export const optimizedLesson4: Lesson = {
         title: '🎯 Unit 1: Waveform Fundamentals',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/basic-ecg-waveforms.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbasic_ecg_waveforms.png?alt=media',
         imageAlt: 'ECG waveform fundamentals overview',
         highlights: [
           '📊 Learn the electrical foundation of waveforms',
@@ -76,7 +76,7 @@ export const optimizedLesson4: Lesson = {
         title: 'Depolarization vs Repolarization',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-qrs-t-wave-sequence.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_qrs_t_wave_sequence.png?alt=media',
         imageAlt: 'Depolarization and repolarization waveforms',
         tabs: [
           {
@@ -100,7 +100,7 @@ export const optimizedLesson4: Lesson = {
         title: 'The Three Main Waveforms',
         type: 'accordion',
         animation: 'fade',
-        imageUrl: '/lessonimages/basic-ecg-waveforms.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbasic_ecg_waveforms.png?alt=media',
         imageAlt: 'P wave, QRS complex, and T wave',
         accordionItems: [
           {
@@ -124,7 +124,7 @@ export const optimizedLesson4: Lesson = {
         title: 'Waveform Timing & Sequence',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-qrs-t-wave-sequence.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_qrs_t_wave_sequence.png?alt=media',
         imageAlt: 'ECG waveform timing and sequence',
         audioUrl: '/lessonaudio/ecg-waveforms/waveform-sequence.mp3',
         steps: [
@@ -157,7 +157,7 @@ export const optimizedLesson4: Lesson = {
         title: 'Waveform Morphology Basics',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/ecg-waves-anatomy-correlation.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fecg_waves_anatomy_correlation.png?alt=media',
         imageAlt: 'ECG waveform morphology characteristics',
         highlights: [
           '🎨 Morphology = shape and appearance',
@@ -174,7 +174,7 @@ export const optimizedLesson4: Lesson = {
         type: 'audio',
         animation: 'fade',
         audioUrl: '/lessonaudio/ecg-waveforms/waveforms-intro.mp3',
-        imageUrl: '/lessonimages/basic-ecg-waveforms.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbasic_ecg_waveforms.png?alt=media',
         imageAlt: 'ECG waveforms introduction audio',
         audio: {
           transcript: 'Comprehensive introduction to ECG waveforms. Learn how electrical activity creates the patterns you see and understand the foundation for waveform analysis.'
@@ -190,7 +190,7 @@ export const optimizedLesson4: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/p-qrs-t-wave-sequence.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_qrs_t_wave_sequence.png?alt=media',
         imageAlt: 'Waveform fundamentals quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What creates the waveforms we see on an ECG?",
@@ -212,7 +212,7 @@ export const optimizedLesson4: Lesson = {
         title: '🎯 Unit 2: P Wave Mastery',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-analysis-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_wave_analysis_overview.png?alt=media',
         imageAlt: 'P wave mastery overview',
         highlights: [
           '🔵 Master P wave identification',
@@ -243,7 +243,7 @@ export const optimizedLesson4: Lesson = {
         title: 'Normal P Wave Characteristics',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-characteristics-nsr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_wave_characteristics_nsr.png?alt=media',
         imageAlt: 'Normal P wave characteristics and measurements',
         tabs: [
           {
@@ -267,7 +267,7 @@ export const optimizedLesson4: Lesson = {
         title: 'P Wave Measurement Technique',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-analysis-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_wave_analysis_overview.png?alt=media',
         imageAlt: 'P wave measurement technique demonstration',
         audioUrl: '/lessonaudio/ecg-waveforms/p-wave-measurement.mp3',
         steps: [
@@ -305,7 +305,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-analysis-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_wave_analysis_overview.png?alt=media',
         imageAlt: 'Abnormal P wave patterns and meanings',
         hint: '🚨 Abnormal P waves = atrial problems!'
       },
@@ -320,7 +320,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-analysis-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_wave_analysis_overview.png?alt=media',
         imageAlt: 'P wave appearance in different leads',
         hint: '📊 Different leads = different P wave views!'
       },
@@ -335,7 +335,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-systematic-analysis.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_wave_systematic_analysis.png?alt=media',
         imageAlt: 'Clinical significance of P wave changes',
         hint: '🏥 P waves = atrial health indicators!'
       },
@@ -347,7 +347,7 @@ export const optimizedLesson4: Lesson = {
         type: 'audio',
         layout: 'centered',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-characteristics-nsr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_wave_characteristics_nsr.png?alt=media',
         imageAlt: 'P wave analysis audio guide',
         hint: '🔊 Master P wave analysis!'
       },
@@ -360,7 +360,7 @@ export const optimizedLesson4: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/normal-p-wave-detailed.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_p_wave_detailed.png?alt=media',
         imageAlt: 'P wave mastery quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "What is the maximum normal duration for a P wave?",
@@ -385,7 +385,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-complex-components.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
         imageAlt: 'QRS complex mastery overview',
         hint: '💪 QRS = ventricular power!'
       },
@@ -400,7 +400,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-complex-components.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
         imageAlt: 'QRS complex components Q, R, S waves',
         hint: '⚡ Q-R-S = ventricular activation sequence!'
       },
@@ -441,7 +441,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-duration-comparison.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_duration_comparison.png?alt=media',
         imageAlt: 'Normal QRS complex characteristics',
         hint: '📏 <0.12s = normal ventricular conduction!'
       },
@@ -456,7 +456,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-duration-comparison.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_duration_comparison.png?alt=media',
         imageAlt: 'Wide QRS complexes and causes',
         hint: '🚨 Wide QRS = conduction problem!'
       },
@@ -486,7 +486,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-duration-comparison.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_duration_comparison.png?alt=media',
         imageAlt: 'QRS axis and deviations',
         hint: '🧭 Axis = electrical direction!'
       },
@@ -499,7 +499,7 @@ export const optimizedLesson4: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/ecg-waveforms/qrs-complex-analysis.mp3',
-        imageUrl: '/lessonimages/qrs-complex-components.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
         imageAlt: 'QRS complex analysis audio',
         hint: '🔊 Master QRS interpretation!'
       },
@@ -512,7 +512,7 @@ export const optimizedLesson4: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/qrs-complex-components.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
         imageAlt: 'QRS complex quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "What does a QRS duration ≥0.12 seconds indicate?",
@@ -537,7 +537,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/t-wave-normal-vs-abnormal.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ft_wave_normal_vs_abnormal.png?alt=media',
         imageAlt: 'T wave analysis overview',
         hint: '🔄 T wave = repolarization mastery!'
       },
@@ -551,7 +551,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/t-wave-normal-vs-abnormal.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ft_wave_normal_vs_abnormal.png?alt=media',
         imageAlt: 'T wave representing ventricular repolarization',
         hint: '🔄 T = reTurning to baseline!'
       },
@@ -566,7 +566,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/t-wave-normal-vs-abnormal.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ft_wave_normal_vs_abnormal.png?alt=media',
         imageAlt: 'Normal T wave characteristics',
         hint: '📈 Asymmetric, upright, concordant!'
       },
@@ -607,7 +607,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/t-wave-normal-vs-abnormal.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ft_wave_normal_vs_abnormal.png?alt=media',
         imageAlt: 'T wave inversions and causes',
         hint: '🔻 Inverted T waves = cardiac pathology!'
       },
@@ -622,7 +622,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'QT interval and T wave relationship',
         hint: '⏱️ QT interval includes T wave!'
       },
@@ -637,7 +637,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/hyperkalemia.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fhyperkalemia.png?alt=media',
         imageAlt: 'Electrolyte effects on T waves',
         hint: '🧪 Electrolytes change T wave shape!'
       },
@@ -650,7 +650,7 @@ export const optimizedLesson4: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/ecg-waveforms/t-wave-clinical.mp3',
-        imageUrl: '/lessonimages/t-wave-normal-vs-abnormal.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ft_wave_normal_vs_abnormal.png?alt=media',
         imageAlt: 'T wave clinical analysis audio',
         hint: '🔊 Clinical T wave expertise!'
       },
@@ -663,7 +663,7 @@ export const optimizedLesson4: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/t-wave-normal-vs-abnormal.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ft_wave_normal_vs_abnormal.png?alt=media',
         imageAlt: 'T wave analysis quiz',
         hint: '🧠 Test your Unit 4 knowledge!',
         question: "What do tall, peaked, symmetric T waves typically indicate?",
@@ -688,7 +688,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/basic-ecg-waveforms.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbasic_ecg_waveforms.png?alt=media',
         imageAlt: 'Complete waveform integration overview',
         hint: '🔗 Integration = complete analysis!'
       },
@@ -743,7 +743,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-qrs-t-wave-sequence.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_qrs_t_wave_sequence.png?alt=media',
         imageAlt: 'PR interval measurement and significance',
         hint: '⏱️ PR = AV conduction time!'
       },
@@ -758,7 +758,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'QT interval measurement and correction',
         hint: '📏 QTc = rate-corrected repolarization time!'
       },
@@ -773,7 +773,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/t-wave-normal-vs-abnormal.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ft_wave_normal_vs_abnormal.png?alt=media',
         imageAlt: 'ST segment analysis and measurement',
         hint: '📊 ST segment = ischemia indicator!'
       },
@@ -788,7 +788,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-qrs-t-wave-sequence.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_qrs_t_wave_sequence.png?alt=media',
         imageAlt: 'ECG waveform relationships and patterns',
         hint: '🔗 Relationships reveal rhythm secrets!'
       },
@@ -803,7 +803,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-patterns-examples.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_patterns_examples.png?alt=media',
         imageAlt: 'Rhythm versus morphology analysis',
         hint: '🎵 Rhythm + morphology = complete picture!'
       },
@@ -816,7 +816,7 @@ export const optimizedLesson4: Lesson = {
         layout: 'centered',
         animation: 'fade',
         videoUrl: '/lessonvideos/ecg-waveform-analysis.mp4',
-        imageUrl: '/lessonimages/p-qrs-t-wave-sequence.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_qrs_t_wave_sequence.png?alt=media',
         imageAlt: 'Complete waveform analysis video',
         hint: '🎬 See integration in practice!'
       },
@@ -829,7 +829,7 @@ export const optimizedLesson4: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/p-qrs-t-wave-sequence.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_qrs_t_wave_sequence.png?alt=media',
         imageAlt: 'Waveform integration quiz',
         hint: '🧠 Test your Unit 5 knowledge!',
         question: "What is the normal range for the PR interval?",
@@ -854,7 +854,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
         imageAlt: 'Clinical ECG interpretation overview',
         hint: '🏥 Clinical application mastery!'
       },
@@ -869,7 +869,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/basic-ecg-waveforms.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbasic_ecg_waveforms.png?alt=media',
         imageAlt: 'Common pathological ECG patterns',
         hint: '🚨 Patterns = rapid diagnosis!'
       },
@@ -883,7 +883,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/inferior-mi.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Finferior_mi.png?alt=media',
         imageAlt: 'Acute MI waveform evolution stages',
         hint: '⏰ Evolution = MI timing!'
       },
@@ -900,7 +900,7 @@ export const optimizedLesson4: Lesson = {
         ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/inferior-mi.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Finferior_mi.png?alt=media',
         imageAlt: 'Ischemic ECG waveform patterns',
         hint: '💔 Ischemia = specific patterns!'
       },
@@ -915,7 +915,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/hyperkalemia.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fhyperkalemia.png?alt=media',
         imageAlt: 'Drug and electrolyte effects on ECG',
         hint: '💊 Drugs/electrolytes = ECG mimics!'
       },
@@ -930,7 +930,7 @@ export const optimizedLesson4: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
         imageAlt: 'Clinical correlation with ECG findings',
         hint: '🩺 Clinical context = accurate diagnosis!'
       },
@@ -942,7 +942,7 @@ export const optimizedLesson4: Lesson = {
         type: 'audio',
         layout: 'centered',
         animation: 'fade',
-        imageUrl: '/lessonimages/basic-ecg-waveforms.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbasic_ecg_waveforms.png?alt=media',
         imageAlt: 'ECG waveforms mastery celebration',
         hint: '🏆 You\'re a waveform expert!'
       },
@@ -955,7 +955,7 @@ export const optimizedLesson4: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
         imageAlt: 'Clinical interpretation quiz',
         hint: '🧠 Test your Unit 6 knowledge!',
         question: "ST elevation in leads II, III, and aVF indicates which coronary territory?",
@@ -1016,7 +1016,7 @@ export const optimizedLesson4: Lesson = {
         }
       },
       images: {
-        mainImage: '/lessonimages/basic-ecg-waveforms.png',
+        mainImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbasic_ecg_waveforms.png?alt=media',
         slideImages: []
       },
       content: {
@@ -1034,7 +1034,7 @@ export const optimizedLesson4: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "✅ Correct! Normal sequence is P wave (atrial depolarization) → QRS complex (ventricular depolarization) → T wave (ventricular repolarization).",
-            imageUrl: "/lessonimages/ecg-waveform-overview.png"
+            imageUrl: '' // REMOVED: Missing image - ecg-waveform-overview.png
           },
           {
             id: "qrs-duration-significance",
@@ -1048,7 +1048,7 @@ export const optimizedLesson4: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "✅ Correct! QRS duration ≥0.12 seconds indicates delayed ventricular conduction, such as bundle branch blocks or ventricular rhythms.",
-            imageUrl: "/lessonimages/qrs-complex-components.png"
+            imageUrl: "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media"
           },
           {
             id: "t-wave-clinical-significance",
@@ -1062,7 +1062,7 @@ export const optimizedLesson4: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "✅ Correct! Symmetric, peaked T waves are characteristic of hyperkalemia and require immediate attention as this can be life-threatening.",
-            imageUrl: "/ecg/medical_accurate/normal_sinus_60bpm_1.png"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media'
           }
         ]
       }

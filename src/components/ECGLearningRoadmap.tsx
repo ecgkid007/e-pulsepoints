@@ -37,16 +37,21 @@ interface Module {
 interface ECGLearningRoadmapProps {
   onModuleClick: (moduleId: number) => void;
   userProgress?: Record<number, number>;
+  modules?: Module[];
+  hideHeader?: boolean;
 }
 
 const ECGLearningRoadmap: React.FC<ECGLearningRoadmapProps> = ({ 
   onModuleClick, 
-  userProgress = {} 
+  userProgress = {},
+  modules: propModules,
+  hideHeader = false
 }) => {
   const [animationDelay, setAnimationDelay] = useState(0);
 
   // Module data based on our sampleModules analysis
-  const modules: Module[] = [
+  // Use prop modules if provided, otherwise fallback to hardcoded
+  const defaultModules: Module[] = [
     {
       id: 1,
       title: "ECG Fundamentals",
@@ -179,6 +184,9 @@ const ECGLearningRoadmap: React.FC<ECGLearningRoadmapProps> = ({
     }
   ];
 
+  // Use prop modules if provided, otherwise use defaults
+  const modules = propModules || defaultModules;
+
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
       case 'beginner': return 'bg-green-100 text-green-700';
@@ -200,12 +208,14 @@ const ECGLearningRoadmap: React.FC<ECGLearningRoadmapProps> = ({
 
   return (
     <div className="w-full space-y-8">
-      {/* Section Header */}
-      <div className="text-center space-y-4 animate-fade-in mb-8">
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">
-          ECG Learning Journey
-        </h2>
-      </div>
+      {/* Section Header - Conditionally render */}
+      {!hideHeader && (
+        <div className="text-center space-y-4 animate-fade-in mb-8">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">
+            ECG Learning Journey
+          </h2>
+        </div>
+      )}
 
       {/* Learning Path Progress Overview */}
       <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200 mb-8">

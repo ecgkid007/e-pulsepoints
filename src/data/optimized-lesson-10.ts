@@ -35,7 +35,7 @@ export const optimizedLesson10: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/module-1-completion.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fmodule_1_completion.png?alt=media',
         imageAlt: 'Module 1 completion celebration',
         highlights: [
           '🏆 5 lessons completed successfully',
@@ -190,7 +190,7 @@ export const optimizedLesson10: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module-1-completion.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fmodule_1_completion.png?alt=media',
         imageAlt: 'Video summary review introduction',
         highlights: [
           '🎬 4 comprehensive review videos',
@@ -313,7 +313,7 @@ export const optimizedLesson10: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/module-1-completion.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fmodule_1_completion.png?alt=media',
         imageAlt: 'Confidence boost for final assessment',
         highlights: [
           '🧠 You\'ve absorbed 180+ comprehensive slides',
@@ -468,7 +468,7 @@ export const optimizedLesson10: Lesson = {
         correctAnswer: 0,
         explanation: 'Perfect! Standard ECG paper runs at 25 mm/sec with 10 mm/mV calibration. This allows accurate measurement of intervals and voltages.',
         hint: 'Remember the standard settings for all clinical ECGs',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         completionMessage: 'Excellent! ECG basics mastered! +15 XP! 📜',
         retryMessage: 'Review the ECG paper fundamentals and try again.'
       }
@@ -491,7 +491,7 @@ export const optimizedLesson10: Lesson = {
         correctAnswer: 1,
         explanation: 'Excellent! The systematic approach is: Rate → Rhythm → Axis → Intervals → Morphology. This sequence ensures nothing is missed.',
         hint: 'Remember the logical sequence that builds from basic to complex',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         completionMessage: 'Outstanding! Systematic approach mastered! +15 XP! 🔄',
         retryMessage: 'Review the systematic interpretation method and try again.'
       }
@@ -514,7 +514,7 @@ export const optimizedLesson10: Lesson = {
         correctAnswer: 2,
         explanation: 'Perfect! Patient movement and muscle artifact are the most common causes of irregular baseline that can mimic dangerous arrhythmias like VT.',
         hint: 'Think about what causes the most frequent false alarms',
-        imageUrl: '/lessonimages/artifact-vs-real-rhythm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fartifact_vs_real_rhythm.png?alt=media',
         completionMessage: 'Excellent! Artifact recognition mastered! +15 XP! 🔍',
         retryMessage: 'Review artifact types and their appearances.'
       }
@@ -537,7 +537,7 @@ export const optimizedLesson10: Lesson = {
         correctAnswer: 2,
         explanation: 'Excellent! Lead I negative + aVF positive = Right axis deviation (+90° to +180°). This is the classic quadrant method application.',
         hint: 'Use the two-lead quadrant method systematically',
-        imageUrl: '/lessonimages/qrs-complex-components.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
         completionMessage: 'Outstanding! Axis mastery achieved! +15 XP! 🧭',
         retryMessage: 'Review the quadrant method for axis determination.'
       }
@@ -567,7 +567,7 @@ export const optimizedLesson10: Lesson = {
         correctAnswer: 1,
         explanation: 'Excellent systematic analysis! Rate 85 (normal), regular rhythm (normal), axis normal (I+ aVF+), PR 0.16 (normal), QRS 0.09 (normal). This is a normal ECG despite the patient\'s symptoms.',
         hint: 'Apply the systematic approach step by step',
-        imageUrl: '/ecg/medical_accurate/normal_100bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236913057_normal_100bpm.png?alt=media',
         completionMessage: 'Outstanding clinical reasoning! +20 XP! 🩺',
         retryMessage: 'Apply the systematic interpretation method to each parameter.'
       }
@@ -596,7 +596,7 @@ export const optimizedLesson10: Lesson = {
         correctAnswer: 2,
         explanation: 'Perfect clinical judgment! Patient comfort and movement suggest artifact. Always correlate ECG findings with clinical presentation. Movement artifact commonly mimics dangerous rhythms.',
         hint: 'Consider clinical context and patient appearance',
-        imageUrl: '/lessonimages/artifact-vs-real-rhythm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fartifact_vs_real_rhythm.png?alt=media',
         completionMessage: 'Excellent clinical correlation! +20 XP! 👩‍⚕️',
         retryMessage: 'Remember to always correlate ECG with clinical presentation.'
       }
@@ -624,7 +624,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Correct! Each large box (5 mm) represents 0.20 seconds at standard 25 mm/sec paper speed.',
             hint: 'Large box = 5 small boxes × 0.04 seconds each',
-            imageUrl: '/lessonimages/rate-calculation-methods.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
             imageAlt: 'ECG paper timing diagram'
           },
           
@@ -636,7 +636,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! Lead II provides the best view of the inferior wall and is commonly used for rhythm monitoring.',
             hint: 'Think about anatomical positioning of leads',
-            imageUrl: '/lessonimages/limb-vs-precordial-leads.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flimb_vs_precordial_leads.png?alt=media',
             imageAlt: 'Lead anatomical correlation diagram'
           },
 
@@ -648,7 +648,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Perfect! Normal QRS duration is less than 0.12 seconds (3 small boxes). Wider QRS suggests conduction delays.',
             hint: 'Remember the upper limit of normal conduction',
-            imageUrl: '/ecg/medical_accurate/normal_60bpm.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236903840_normal_60bpm.png?alt=media',
             imageAlt: 'Normal QRS duration measurement'
           },
 
@@ -660,7 +660,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Correct! The P wave represents atrial depolarization, the electrical activation of the atria.',
             hint: 'Think about the first electrical event in each heartbeat',
-            imageUrl: '/lessonimages/p-wave-characteristics-nsr.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_wave_characteristics_nsr.png?alt=media',
             imageAlt: 'P wave physiological correlation'
           },
 
@@ -672,7 +672,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! Normal adult heart rate is 60-100 bpm. Below 60 is bradycardia, above 100 is tachycardia.',
             hint: 'Standard definition used in all clinical settings',
-            imageUrl: '/ecg/medical_accurate/normal_70bpm.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236906074_normal_70bpm.png?alt=media',
             imageAlt: 'Normal heart rate ranges by age'
           },
 
@@ -685,7 +685,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 0,
             explanation: 'Perfect! Rate is always first in systematic interpretation. It determines patient stability and guides subsequent analysis.',
             hint: 'Think about what determines immediate patient status',
-            imageUrl: '/lessonimages/rate-calculation-methods.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
             imageAlt: 'Systematic approach step 1 - rate assessment'
           },
 
@@ -697,7 +697,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! Normal PR interval is 0.12-0.20 seconds, representing normal AV node conduction time.',
             hint: 'Time from atrial activation to ventricular activation',
-            imageUrl: '/ecg/medical_accurate/normal_75bpm.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
             imageAlt: 'Normal PR interval measurement'
           },
 
@@ -709,7 +709,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Correct! Rhythm regularity is assessed by measuring R-R intervals. Equal intervals = regular rhythm.',
             hint: 'Consistent spacing between similar waveforms',
-            imageUrl: '/lessonimages/regular-rhythm-intervals.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fregular_rhythm_intervals.png?alt=media',
             imageAlt: 'Rhythm regularity assessment technique'
           },
 
@@ -721,7 +721,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 2,
             explanation: 'Perfect! QT interval represents total ventricular depolarization and repolarization time.',
             hint: 'From start of ventricular activation to end of recovery',
-            imageUrl: '/lessonimages/qt-measurement-technique.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
             imageAlt: 'QT interval physiological significance'
           },
 
@@ -733,7 +733,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 2,
             explanation: 'Excellent! ST segment analysis comes after rate, rhythm, axis, and intervals as part of morphology assessment.',
             hint: 'Follow the systematic sequence completely',
-            imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
             imageAlt: 'Complete systematic interpretation sequence'
           },
 
@@ -746,7 +746,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 2,
             explanation: 'Perfect! Patient movement creates irregular baseline activity that closely mimics ventricular tachycardia patterns.',
             hint: 'Think about what creates irregular, rapid-appearing complexes',
-            imageUrl: '/lessonimages/artifact-vs-real-rhythm.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fartifact_vs_real_rhythm.png?alt=media',
             imageAlt: 'Movement artifact mimicking VT'
           },
 
@@ -758,7 +758,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! Clinical correlation is key. Patients with true dangerous arrhythmias look sick; artifact patients appear well.',
             hint: 'The patient\'s appearance tells the story',
-            imageUrl: '/lessonimages/clinical-applications-overview.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
             imageAlt: 'Clinical correlation in artifact detection'
           },
 
@@ -770,7 +770,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 2,
             explanation: 'Correct! 60 Hz interference comes from nearby electrical devices like monitors, pumps, or poor electrical grounding.',
             hint: 'Think about the frequency of household electricity',
-            imageUrl: '/lessonimages/artifact-causes-overview.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fartifact_causes_overview.png?alt=media',
             imageAlt: '60 Hz electrical interference sources'
           },
 
@@ -782,7 +782,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Perfect! Always check the patient first, then electrode placement. This quickly differentiates artifact from real emergency.',
             hint: 'Patient assessment comes before technical intervention',
-            imageUrl: '/lessonimages/artifact-causes-overview.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fartifact_causes_overview.png?alt=media',
             imageAlt: 'Artifact response protocol flowchart'
           },
 
@@ -794,7 +794,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! Right arm-left arm reversal dramatically changes the ECG appearance and can mimic pathology.',
             hint: 'Limb lead reversals have the biggest impact',
-            imageUrl: '/lessonimages/limb-vs-precordial-leads.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flimb_vs_precordial_leads.png?alt=media',
             imageAlt: 'Effects of limb lead reversal'
           },
 
@@ -807,7 +807,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 0,
             explanation: 'Perfect! Normal cardiac axis is -30° to +90°. This represents normal left ventricular dominance.',
             hint: 'Most widely accepted normal range in cardiology',
-            imageUrl: '/ecg/medical_accurate/normal_80bpm.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236908290_normal_80bpm.png?alt=media',
             imageAlt: 'Normal cardiac axis range on hexaxial system'
           },
 
@@ -819,7 +819,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 2,
             explanation: 'Excellent! Lead I positive + aVF negative = Left axis deviation (-30° to -90°).',
             hint: 'Use the two-lead quadrant method systematically',
-            imageUrl: '/lessonimages/qrs-complex-components.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
             imageAlt: 'Quadrant method showing left axis deviation'
           },
 
@@ -831,7 +831,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Perfect! Left anterior fascicular block (LAFB) is the most common cause of left axis deviation.',
             hint: 'Think about conduction system abnormalities',
-            imageUrl: '/lessonimages/lbbb.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flbbb.png?alt=media',
             imageAlt: 'LAFB as common cause of LAD'
           },
 
@@ -843,7 +843,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! In adults, right axis deviation often indicates right ventricular hypertrophy from pulmonary disease.',
             hint: 'RAD in adults is usually pathological',
-            imageUrl: '/lessonimages/qrs-complex-components.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
             imageAlt: 'Right axis deviation and RVH correlation'
           },
 
@@ -855,7 +855,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 3,
             explanation: 'Outstanding! Extreme axis deviation requires immediate consideration of both lead misplacement and ventricular tachycardia.',
             hint: 'Always consider both technical and pathological causes',
-            imageUrl: '/lessonimages/qrs-complex-components.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
             imageAlt: 'Extreme axis deviation differential diagnosis'
           },
 
@@ -880,7 +880,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 2,
             explanation: 'Excellent clinical correlation! Lead I negative + aVF positive = RAD, consistent with RVH from COPD/pulmonary hypertension.',
             hint: 'Connect axis findings with patient\'s underlying disease',
-            imageUrl: '/lessonimages/qrs-complex-components.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
             imageAlt: 'COPD patient with right axis deviation'
           },
 
@@ -904,7 +904,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 2,
             explanation: 'Perfect clinical judgment! Comfortable, talking patient with "VT" suggests artifact. Always check patient first.',
             hint: 'Clinical appearance doesn\'t match ECG severity',
-            imageUrl: '/lessonimages/artifact-vs-real-rhythm.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fartifact_vs_real_rhythm.png?alt=media',
             imageAlt: 'Artifact mimicking VT in comfortable patient'
           },
 
@@ -921,7 +921,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 2,
             explanation: 'Excellent! Complete systematic interpretation requires: Rate → Rhythm → Axis → Intervals → Morphology. Never skip steps.',
             hint: 'All five components prevent missed findings',
-            imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
             imageAlt: 'Complete systematic ECG interpretation approach'
           },
 
@@ -938,7 +938,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 2,
             explanation: 'Perfect! When ECG and clinical presentation don\'t match, suspect artifact and obtain repeat ECG with careful electrode placement.',
             hint: 'Clinical correlation is always essential',
-            imageUrl: '/lessonimages/clinical-applications-overview.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
             imageAlt: 'Importance of ECG-clinical correlation'
           },
 
@@ -955,7 +955,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 1,
             explanation: 'Outstanding! Systematic interpretation ensures consistent, complete analysis and prevents missed findings through standardized approach.',
             hint: 'Consistency and completeness prevent errors',
-            imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
             imageAlt: 'Goals of systematic ECG interpretation'
           }
         ],
@@ -997,7 +997,7 @@ export const optimizedLesson10: Lesson = {
             correctAnswer: 0,
             explanation: '🎉 CONGRATULATIONS! You have mastered ECG fundamentals! Your certificate and comprehensive study materials are now available for download. You\'re ready for advanced ECG interpretation!',
             hint: 'Celebrate your achievement and get your materials!',
-            imageUrl: '/lessonimages/module-1-completion.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fmodule_1_completion.png?alt=media',
             imageAlt: 'Module 1 completion certificate'
           }
         ],

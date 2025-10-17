@@ -522,7 +522,7 @@ export const optimizedLesson75: Lesson = {
         videoDuration: 153, // 2 minutes, 33 seconds
         minimumWatchTime: 120, // 2 minutes minimum
         requireFullWatch: false, // Educational content
-        imageUrl: '/ecg/medical_accurate/low_voltage_effusion.png',
+        // imageUrl removed (image not available),
         imageAlt: 'ECGkid pericardial effusion and electrical alternans masterclass',
         hint: '💧 Master pericardial effusion ECG patterns with ECGkid!',
         highlights: [
@@ -777,8 +777,8 @@ export const optimizedLesson75: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Stage 1 pericarditis: diffuse concave ST elevation, PR depression in most leads, PR elevation in aVR. This classic pattern differentiates from STEMI.",
-            imageUrl: "/ecg/ecg_dataset_clean/pericarditis/clean_00123_pericarditis.png"
-          },
+            // imageUrl removed (image not available),
+        },
           {
             id: "pericarditis-stemi-differentiation",
             type: "multiple-choice",
@@ -791,7 +791,7 @@ export const optimizedLesson75: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! ECG morphology is key: pericarditis shows concave ST elevation with PR depression and no reciprocal changes, while STEMI shows convex ST elevation with reciprocal depression.",
-            imageUrl: "/lessonimages/pericarditis-stemi-comparison.png"
+            imageUrl: '' // REMOVED: Missing image - pericarditis-stemi-comparison.png
           },
           {
             id: "electrical-alternans-assessment",
@@ -805,7 +805,7 @@ export const optimizedLesson75: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Electrical alternans (beat-to-beat QRS amplitude variation) is pathognomonic of cardiac tamponade, indicating heart swinging in fluid-filled pericardium.",
-            imageUrl: "/lessonimages/electrical-alternans-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - electrical-alternans-pattern.png
           },
           {
             id: "spodick-sign-assessment",
@@ -819,7 +819,7 @@ export const optimizedLesson75: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Spodick's sign is the downsloping TP segment often seen in pericarditis. This finding helps differentiate from STEMI and early repolarization.",
-            imageUrl: "/lessonimages/spodick-sign-demonstration.png"
+            imageUrl: '' // REMOVED: Missing image - spodick-sign-demonstration.png
           },
           {
             id: "four-stage-evolution-assessment",
@@ -833,7 +833,7 @@ export const optimizedLesson75: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Stage 3 shows widespread T wave inversion developing weeks after onset. This follows ST normalization in Stage 2 and precedes final resolution in Stage 4.",
-            imageUrl: "/lessonimages/pericarditis-stage-3-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - pericarditis-stage-3-pattern.png
           },
           {
             id: "pr-depression-significance",
@@ -847,7 +847,7 @@ export const optimizedLesson75: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! PR depression reflects atrial epicardial inflammation causing atrial current of injury. This is highly specific for pericarditis among cardiac conditions.",
-            imageUrl: "/lessonimages/pr-depression-mechanism.png"
+            imageUrl: '' // REMOVED: Missing image - pr-depression-mechanism.png
           },
           {
             id: "low-voltage-causes-assessment",
@@ -861,7 +861,7 @@ export const optimizedLesson75: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Pericardial effusion causes low voltage by fluid insulation effect around the heart. Other causes include obesity, COPD, but effusion is the most likely cardiac cause.",
-            imageUrl: "/lessonimages/low-voltage-pericardial-effusion.png"
+            imageUrl: '' // REMOVED: Missing image - low-voltage-pericardial-effusion.png
           },
           {
             id: "post-cardiac-injury-assessment",
@@ -875,7 +875,7 @@ export const optimizedLesson75: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Dressler syndrome is post-MI pericarditis developing weeks to months after infarction, thought to be autoimmune in mechanism. Higher risk of tamponade and recurrence.",
-            imageUrl: "/lessonimages/dressler-syndrome-timeline.png"
+            imageUrl: '' // REMOVED: Missing image - dressler-syndrome-timeline.png
           }
         ]
       }

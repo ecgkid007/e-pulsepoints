@@ -32,8 +32,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/rate-analysis-overview.jpg',
-        imageAlt: 'Junctional escape mechanism overview',
+        // imageUrl: '' // REMOVED: Missing image - rate-analysis-overview.jpg,
+        // imageAlt: 'Junctional escape mechanism overview',
         audio: {
           narrationUrl: 'audio/module4/lesson30/unit1/escape-mechanism-overview.mp3',
           autoPlay: false
@@ -50,7 +50,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/bradycardia_45bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbradycardia_45bpm.png?alt=media',
         imageAlt: 'ECG showing slow rhythm suggesting escape mechanism',hint: '📊 Built-in backup system!'
       },
 
@@ -63,7 +63,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/bradycardia_40bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbradycardia_40bpm.png?alt=media',
         imageAlt: 'ECG showing bradycardia that could trigger escape rhythm',hint: '🚨 When the primary system fails!'
       },
 
@@ -76,8 +76,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/abnormal-p-waves.png',
-        imageAlt: 'Anatomical diagram of AV junction location and structure',hint: '🫀 The backup headquarters!'
+        // imageUrl: '' // REMOVED: Missing image - abnormal-p-waves.png,
+        // imageAlt: 'Anatomical diagram of AV junction location and structure',hint: '🫀 The backup headquarters!'
       },
 
       {
@@ -89,8 +89,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/antiarrhythmic-drugs.jpg',
-        imageAlt: 'Diagram showing automaticity and overdrive suppression',hint: '⚡ Hidden power waiting to activate!'
+        // imageUrl: '' // REMOVED: Missing image - antiarrhythmic-drugs.jpg,
+        // imageAlt: 'Diagram showing automaticity and overdrive suppression',hint: '⚡ Hidden power waiting to activate!'
       },
 
       {
@@ -102,7 +102,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson30/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         imageAlt: 'Escape mechanism quiz',
         hint: '🧠 Test your escape knowledge!',
         question: "What is the primary protective function of junctional escape rhythm?",
@@ -132,8 +132,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/rate-analysis-overview.jpg',
-        imageAlt: 'ECG recognition overview for junctional escape',
+        // imageUrl: '' // REMOVED: Missing image - rate-analysis-overview.jpg,
+        // imageAlt: 'ECG recognition overview for junctional escape',
         audio: {
           narrationUrl: 'audio/module4/lesson30/unit2/ecg-recognition-overview.mp3',
           autoPlay: false
@@ -150,7 +150,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/bradycardia_50bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbradycardia_50bpm.png?alt=media',
         imageAlt: 'ECG showing narrow QRS complexes in escape rhythm',hint: '📏 Narrow and regular!'
       },
 
@@ -163,7 +163,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/bradycardia_48bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbradycardia_48bpm_3.png?alt=media',
         imageAlt: 'ECG demonstrating regular rhythm measurement',hint: '📐 Perfectly predictable timing!'
       },
 
@@ -176,7 +176,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/bradycardia_52bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbradycardia_52bpm_4.png?alt=media',
         imageAlt: 'ECG showing typical junctional escape rate',hint: '🎯 The 40-60 zone!'
       },
 
@@ -189,8 +189,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/abnormal-p-waves.png',
-        imageAlt: 'Comparison of different escape rhythms',hint: '🔍 Spot the differences!'
+        // imageUrl: '' // REMOVED: Missing image - abnormal-p-waves.png,
+        // imageAlt: 'Comparison of different escape rhythms',hint: '🔍 Spot the differences!'
       },
 
       {
@@ -202,7 +202,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson30/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         imageAlt: 'ECG recognition quiz',
         hint: '👁️ What do you see?',
         question: "What is the typical QRS width in junctional escape rhythm?",
@@ -227,8 +227,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/rate-analysis-overview.jpg',
-        imageAlt: 'Rate analysis overview for junctional escape',hint: '📊 Precision in measurement!'
+        // imageUrl: '' // REMOVED: Missing image - rate-analysis-overview.jpg,
+        // imageAlt: 'Rate analysis overview for junctional escape',hint: '📊 Precision in measurement!'
       },
 
       {
@@ -240,7 +240,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/bradycardia_55bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbradycardia_55bpm.png?alt=media',
         imageAlt: 'ECG with rate measurement demonstration',hint: '🧮 Multiple methods, same answer!'
       },
 
@@ -253,7 +253,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/bradycardia_42bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbradycardia_42bpm_2.png?alt=media',
         imageAlt: 'ECG showing slower junctional escape rate',hint: '💗 The junction\'s natural tempo!'
       },
 
@@ -266,8 +266,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/rate-variability.jpg',
-        imageAlt: 'Factors affecting junctional escape rate',hint: '🎛️ Many factors influence rate!'
+        // imageUrl: '' // REMOVED: Missing image - rate-variability.jpg,
+        // imageAlt: 'Factors affecting junctional escape rate',hint: '🎛️ Many factors influence rate!'
       },
 
       {
@@ -279,7 +279,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/bradycardia_35bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbradycardia_35bpm.png?alt=media',
         imageAlt: 'ECG showing very slow escape rhythm',hint: '⚖️ Rate affects patient comfort!'
       },
 
@@ -292,7 +292,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson30/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         imageAlt: 'Rate analysis quiz',
         hint: '📏 Measure precisely!',
         question: "A junctional escape rhythm at 35 bpm is most likely to cause:",
@@ -317,8 +317,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/abnormal-p-waves.png',
-        imageAlt: 'P wave patterns overview',hint: '👀 P waves tell the story!'
+        // imageUrl: '' // REMOVED: Missing image - abnormal-p-waves.png,
+        // imageAlt: 'P wave patterns overview',hint: '👀 P waves tell the story!'
       },
 
       {
@@ -330,8 +330,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/abnormal-p-waves.png',
-        imageAlt: 'ECG showing absent P waves in junctional escape',hint: '🫥 Hidden but not gone!'
+        // imageUrl: '' // REMOVED: Missing image - abnormal-p-waves.png,
+        // imageAlt: 'ECG showing absent P waves in junctional escape',hint: '🫥 Hidden but not gone!'
       },
 
       {
@@ -343,8 +343,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/abnormal-p-waves.png',
-        imageAlt: 'ECG showing inverted P waves after QRS',hint: '🔄 Backwards atrial activation!'
+        // imageUrl: '' // REMOVED: Missing image - abnormal-p-waves.png,
+        // imageAlt: 'ECG showing inverted P waves after QRS',hint: '🔄 Backwards atrial activation!'
       },
 
       {
@@ -356,8 +356,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit4/preceding-p-waves.jpg',
-        imageAlt: 'ECG showing P waves before QRS with short PR',hint: '⚡ Fast track to the atria!'
+        // imageUrl: '' // REMOVED: Missing image - preceding-p-waves.jpg,
+        // imageAlt: 'ECG showing P waves before QRS with short PR',hint: '⚡ Fast track to the atria!'
       },
 
       {
@@ -369,8 +369,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit4/av-dissociation.jpg',
-        imageAlt: 'ECG showing AV dissociation concepts',hint: '🚂 Sometimes trains run separately!'
+        // imageUrl: '' // REMOVED: Missing image - av-dissociation.jpg,
+        // imageAlt: 'ECG showing AV dissociation concepts',hint: '🚂 Sometimes trains run separately!'
       },
 
       {
@@ -382,7 +382,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson30/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         imageAlt: 'P wave patterns quiz',
         hint: '🔍 Where are the P waves?',
         question: "In junctional escape rhythm, P waves are most commonly:",
@@ -407,8 +407,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit5/clinical-significance-overview.jpg',
-        imageAlt: 'Clinical significance overview',hint: '🏥 When escape becomes important!'
+        // imageUrl: '' // REMOVED: Missing image - clinical-significance-overview.jpg,
+        // imageAlt: 'Clinical significance overview',hint: '🏥 When escape becomes important!'
       },
 
       {
@@ -420,8 +420,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit5/protective-mechanism.jpg',
-        imageAlt: 'Diagram showing protective function of escape rhythm',hint: '🛡️ Nature\'s safety net!'
+        // imageUrl: '' // REMOVED: Missing image - protective-mechanism.jpg,
+        // imageAlt: 'Diagram showing protective function of escape rhythm',hint: '🛡️ Nature\'s safety net!'
       },
 
       {
@@ -433,8 +433,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit5/underlying-causes.jpg',
-        imageAlt: 'Common causes of junctional escape rhythm',hint: '🔍 Find the root cause!'
+        // imageUrl: '' // REMOVED: Missing image - underlying-causes.jpg,
+        // imageAlt: 'Common causes of junctional escape rhythm',hint: '🔍 Find the root cause!'
       },
 
       {
@@ -446,8 +446,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit5/symptomatic-presentation.jpg',
-        imageAlt: 'Patient symptoms in junctional escape rhythm',hint: '😴 How patients feel matters!'
+        // imageUrl: '' // REMOVED: Missing image - symptomatic-presentation.jpg,
+        // imageAlt: 'Patient symptoms in junctional escape rhythm',hint: '😴 How patients feel matters!'
       },
 
       {
@@ -459,8 +459,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit5/prognosis-outcomes.jpg',
-        imageAlt: 'Prognosis and outcomes flowchart',hint: '📈 Generally favorable outlook!'
+        // imageUrl: '' // REMOVED: Missing image - prognosis-outcomes.jpg,
+        // imageAlt: 'Prognosis and outcomes flowchart',hint: '📈 Generally favorable outlook!'
       },
 
       {
@@ -472,7 +472,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson30/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         imageAlt: 'Clinical significance quiz',
         hint: '🏥 Clinical thinking time!',
         question: "A junctional escape rhythm in a patient with complete heart block should be considered:",
@@ -497,8 +497,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/management-overview.jpg',
-        imageAlt: 'Management strategies overview',hint: '⚕️ When and how to treat!'
+        // imageUrl: '' // REMOVED: Missing image - management-overview.jpg,
+        // imageAlt: 'Management strategies overview',hint: '⚕️ When and how to treat!'
       },
 
       {
@@ -510,8 +510,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit6/assessment-approach.jpg',
-        imageAlt: 'Clinical assessment flowchart',hint: '🔍 Assess before you act!'
+        // imageUrl: '' // REMOVED: Missing image - assessment-approach.jpg,
+        // imageAlt: 'Clinical assessment flowchart',hint: '🔍 Assess before you act!'
       },
 
       {
@@ -523,8 +523,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit6/conservative-management.jpg',
-        imageAlt: 'Conservative management strategies',hint: '⏳ Sometimes watching is best!'
+        // imageUrl: '' // REMOVED: Missing image - conservative-management.jpg,
+        // imageAlt: 'Conservative management strategies',hint: '⏳ Sometimes watching is best!'
       },
 
       {
@@ -536,8 +536,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit6/pharmacological-intervention.jpg',
-        imageAlt: 'Pharmacological treatment options',hint: '💊 Medications have limits!'
+        // imageUrl: '' // REMOVED: Missing image - pharmacological-intervention.jpg,
+        // imageAlt: 'Pharmacological treatment options',hint: '💊 Medications have limits!'
       },
 
       {
@@ -549,8 +549,8 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson30/unit6/pacing-indications.jpg',
-        imageAlt: 'Pacemaker indication criteria',hint: '⚡ When electricity is the answer!'
+        // imageUrl: '' // REMOVED: Missing image - pacing-indications.jpg,
+        // imageAlt: 'Pacemaker indication criteria',hint: '⚡ When electricity is the answer!'
       },
 
       {
@@ -562,7 +562,7 @@ export const optimizedLesson30: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson30/unit6-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234751676_atrial-flutter-unit6-quiz.png?alt=media',
         imageAlt: 'Management strategies quiz',
         hint: '⚕️ What\'s the best approach?',
         question: "An asymptomatic patient with junctional escape rhythm at 55 bpm should be managed with:",

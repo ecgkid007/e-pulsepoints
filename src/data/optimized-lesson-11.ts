@@ -87,7 +87,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_60bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
         imageAlt: 'Real NSR example: Perfect normal sinus rhythm at 60 BPM',
         highlights: [
           '🫀 SA node anatomy and location',
@@ -112,7 +112,7 @@ export const optimizedLesson11: Lesson = {
         videoDuration: 218, // 3 minutes, 38 seconds
         minimumWatchTime: 180, // 3 minutes minimum - foundational method
         requireFullWatch: true, // Essential systematic approach
-        imageUrl: '/ecg/medical_accurate/normal_sinus_60bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
         imageAlt: 'ECGkid systematic ECG interpretation approach',
         hint: '🎯 Learn the professional 7-step method used by experts!',
         highlights: [
@@ -278,7 +278,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'SA node function quiz - perfect NSR at 75 BPM',
         hint: '🧠 Test your Unit 1 SA node knowledge!',
         question: "What is the normal heart rate range for healthy adults at rest?",
@@ -302,7 +302,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
         imageAlt: 'Perfect NSR example demonstrating all five criteria at 85 BPM',
         highlights: [
           '📊 Rate: 60-100 beats per minute',
@@ -434,7 +434,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_95bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
         imageAlt: 'Perfect NSR example showing all five criteria at 95 BPM',
         highlights: [
           '✅ RATE: 60-100 BPM achieved',
@@ -468,7 +468,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
         imageAlt: 'NSR criteria quiz - perfect example at 85 BPM',
         hint: '🧠 Test your Unit 2 NSR criteria knowledge!',
         question: "What is the normal PR interval range for NSR?",
@@ -492,7 +492,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Rate analysis mastery - perfect 75 BPM NSR for learning calculation methods',
         highlights: [
           '📦 Large Box Method: 300 ÷ boxes = rate',
@@ -510,7 +510,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_60bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
         imageAlt: 'Perfect 60 BPM example for large box method demonstration',
         steps: [
           {
@@ -612,7 +612,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
         imageAlt: 'Method comparison using 85 BPM NSR - perfect for demonstrating different calculation approaches',
         accordionItems: [
           {
@@ -649,7 +649,7 @@ export const optimizedLesson11: Lesson = {
         videoDuration: 267, // 4 minutes, 27 seconds
         minimumWatchTime: 200, // 3:20 minimum - essential rate skills
         requireFullWatch: false,
-        imageUrl: '/ecg/medical_accurate/normal_sinus_95bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
         imageAlt: 'ECGkid rate calculation mastery techniques',
         hint: '🎯 Master professional rate calculation techniques!',
         highlights: [
@@ -667,7 +667,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_100bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236901176_normal_sinus_100bpm_5.png?alt=media',
         imageAlt: 'Practice rate calculation on perfect 100 BPM NSR example',
         steps: [
           {
@@ -704,7 +704,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Rate analysis quiz - calculate this NSR example',
         hint: '🧠 Test your Unit 3 rate calculation skills!',
         question: "Using the Large Box Method, if there are 4 large boxes between R waves, what is the heart rate?",
@@ -728,7 +728,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_95bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
         imageAlt: 'Rhythm regularity mastery - perfect regular NSR at 95 BPM',
         highlights: [
           '📐 R-R interval measurement techniques',
@@ -921,7 +921,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_95bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
         imageAlt: 'Rhythm regularity quiz - assess this NSR example',
         hint: '🧠 Test your Unit 4 regularity knowledge!',
         question: "What is the maximum acceptable variation in R-R intervals for a rhythm to be considered 'regular'?",
@@ -945,7 +945,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_100bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236901176_normal_sinus_100bpm_5.png?alt=media',
         imageAlt: 'P wave assessment mastery - clear P waves in perfect NSR at 100 BPM',
         highlights: [
           '👁️ P wave visibility in different leads',
@@ -1082,7 +1082,7 @@ export const optimizedLesson11: Lesson = {
         videoDuration: 312, // 5 minutes, 12 seconds
         minimumWatchTime: 240, // 4 minutes minimum - comprehensive P wave analysis
         requireFullWatch: false,
-        imageUrl: '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
         imageAlt: 'ECGkid P wave analysis mastery techniques',
         hint: '🎯 Master professional P wave analysis!',
         highlights: [
@@ -1100,7 +1100,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
         imageAlt: 'Practice P wave assessment on this perfect NSR example',
         steps: [
           {
@@ -1137,7 +1137,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_100bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236901176_normal_sinus_100bpm_5.png?alt=media',
         imageAlt: 'P wave assessment quiz - analyze these perfect P waves',
         hint: '🧠 Test your Unit 5 P wave knowledge!',
         question: "Which lead typically provides the best visualization of P waves for rhythm analysis?",
@@ -1161,7 +1161,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#a21caf',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Clinical applications mastery - NSR in real patient care scenarios',
         highlights: [
           '🏥 When NSR is normal vs concerning',
@@ -1342,7 +1342,7 @@ export const optimizedLesson11: Lesson = {
         videoDuration: 387, // 6 minutes, 27 seconds
         minimumWatchTime: 300, // 5 minutes minimum - comprehensive clinical integration
         requireFullWatch: false,
-        imageUrl: '/ecg/medical_accurate/normal_sinus_60bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
         imageAlt: 'ECGkid clinical integration and patient care',
         hint: '🎯 Master clinical application of NSR knowledge!',
         highlights: [
@@ -1363,7 +1363,7 @@ export const optimizedLesson11: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Clinical applications quiz - apply NSR knowledge to patient care',
         hint: '🧠 Test your Unit 6 clinical knowledge!',
         question: "A patient on metoprolol (beta-blocker) presents with NSR at 58 BPM and no symptoms. What is the most appropriate action?",
@@ -1401,7 +1401,7 @@ export const optimizedLesson11: Lesson = {
             ],
             correctAnswer: 0,
             explanation: "Correct! NSR requires: Rate 60-100 BPM, Regular rhythm, P waves present before each QRS, PR interval 0.12-0.20 seconds, and QRS <0.12 seconds with 1:1 AV relationship.",
-            imageUrl: "/ecg/medical_accurate/normal_sinus_75bpm_2.png"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media'
           },
           {
             id: "rate-calculation-precision",
@@ -1415,7 +1415,7 @@ export const optimizedLesson11: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Small Box Method: 1500 ÷ 30 small boxes = 50 BPM. This method provides maximum precision for rate calculation.",
-            imageUrl: "/ecg/medical_accurate/normal_sinus_60bpm_1.png"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media'
           },
           {
             id: "p-wave-morphology-leads",
@@ -1429,7 +1429,7 @@ export const optimizedLesson11: Lesson = {
             ],
             correctAnswer: 3,
             explanation: "Correct! P waves should always be inverted in lead aVR for Normal Sinus Rhythm, while being upright in leads I, II, and aVF.",
-            imageUrl: "/ecg/medical_accurate/normal_sinus_85bpm_3.png"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media'
           }
         ]
       }

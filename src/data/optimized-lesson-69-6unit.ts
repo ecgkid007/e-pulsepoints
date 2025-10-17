@@ -2,8 +2,8 @@ import { Lesson } from '@/types/learning';
 
 // ENHANCED LESSON 69: STEMI Recognition Fundamentals - 6-Unit Comprehensive Structure
 export const optimizedLesson69: Lesson = {
-  id: 'module-4-lesson-1',
-  moduleId: 'module-4',
+  id: 'module-9-lesson-1',
+  moduleId: 'module-9',
   title: "STEMI Recognition Fundamentals",
   description: "Master STEMI recognition through 6 focused learning units: STEMI Basics, ST Elevation Criteria, Territory Recognition, Time-Critical Recognition, Differential Diagnosis, and Emergency Management - each with medical-accurate ECGs and interactive assessments",
   order: 1,
@@ -33,7 +33,7 @@ export const optimizedLesson69: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Anterior_wall_MI/AMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
         imageAlt: 'Classic anterior STEMI pattern showing ST elevation in precordial leads',
         highlights: [
           '⚡ Life-threatening emergency',
@@ -54,7 +54,7 @@ export const optimizedLesson69: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Anterior_wall_MI/AMI3.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
         imageAlt: 'Anterior STEMI showing classic ST elevation pattern'
       },
 
@@ -109,7 +109,7 @@ export const optimizedLesson69: Lesson = {
         videoDuration: 306, // 5 minutes, 6 seconds
         minimumWatchTime: 270, // 4.5 minutes minimum
         requireFullWatch: true, // Critical for sports medicine
-        imageUrl: '/ecg/medical_accurate/normal_sinus_60bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236903840_normal_60bpm.png?alt=media',
         imageAlt: 'ECGkid deadly ECG patterns in athletes masterclass',
         hint: '⚡ Critical patterns that can mimic STEMI in athletes!',
         highlights: [
@@ -152,7 +152,7 @@ export const optimizedLesson69: Lesson = {
         textColor: '#c2410c',
         animation: 'fade',
         content: 'Every minute counts in STEMI! Myocardial cell death begins within 20-30 minutes of complete occlusion. Peak salvage occurs within the first 2-3 hours.',
-        imageUrl: '/ecg/MI_ecg_database/Inferior_wall_MI/IMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
         imageAlt: 'Inferior STEMI showing time-critical ST elevation',
         highlights: [
           '⏰ 0-20 min: Reversible ischemia',
@@ -221,7 +221,7 @@ export const optimizedLesson69: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Anterior_wall_MI/AMI5.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media',
         imageAlt: 'ECG showing ST elevation meeting STEMI criteria',
         highlights: [
           '📏 Precise millimeter criteria',
@@ -307,7 +307,7 @@ export const optimizedLesson69: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Anterior_wall_MI/AMI6.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237096075_AMI6.jpg?alt=media',
         imageAlt: 'ECG showing contiguous ST elevation in multiple leads'
       },
 
@@ -343,7 +343,7 @@ export const optimizedLesson69: Lesson = {
         textColor: '#166534', 
         animation: 'fade',
         content: 'Practice measuring ST elevation on this anterior STEMI example. Identify the J-point, establish baseline, and measure elevation height.',
-        imageUrl: '/ecg/MI_ecg_database/Anterior_wall_MI/AMI8.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237098944_AMI8.jpg?alt=media',
         imageAlt: 'Practice ECG for ST elevation measurement',
         highlights: [
           '📍 Locate J-point precisely',
@@ -384,7 +384,7 @@ export const optimizedLesson69: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Inferior_wall_MI/imi (2).jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media',
         imageAlt: 'Inferior STEMI showing territory-specific ST elevation',
         highlights: [
           '🗺️ Anatomical correlation',
@@ -493,7 +493,7 @@ export const optimizedLesson69: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Inferior_wall_MI/imi (3).jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237114657_imi%20(3).jpg?alt=media',
         imageAlt: 'Inferior STEMI with characteristic complications'
       },
 
@@ -505,7 +505,7 @@ export const optimizedLesson69: Lesson = {
         textColor: '#c2410c',
         animation: 'fade',
         content: 'Reciprocal changes (ST depression) in leads opposite to ST elevation strongly support STEMI diagnosis and help localize the culprit vessel.',
-        imageUrl: '/ecg/MI_ecg_database/Lateral_wall_MI/LMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
         imageAlt: 'ECG showing reciprocal changes with inferior STEMI',
         highlights: [
           '🔄 Electrical opposite of injury',
@@ -546,7 +546,7 @@ export const optimizedLesson69: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#166534',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Inferior_wall_MI/imi (4).jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237117208_imi%20(4).jpg?alt=media',
         imageAlt: 'Time-critical STEMI requiring immediate recognition',
         highlights: [
           '⏱️ Systematic 10-second approach',
@@ -1035,8 +1035,8 @@ export const optimizedLesson69: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/stemi-mastery-complete.png',
-        imageAlt: 'Completion celebration - STEMI recognition mastery achieved',
+        // imageUrl: '' // REMOVED: Missing image - stemi-mastery-complete.png,
+        // imageAlt: 'Completion celebration - STEMI recognition mastery achieved',
         highlights: [
           '✅ STEMI fundamentals mastery',
           '✅ ST elevation criteria expertise',
@@ -1095,7 +1095,7 @@ export const optimizedLesson69: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! For men >40 years, STEMI criteria require ≥2.0mm in V2-V3 (this patient has 2.8mm) and ≥1.0mm in V4-V6 (has 1.3mm). This is anterior STEMI requiring immediate catheterization.",
-            imageUrl: "/ecg/MI_ecg_database/Anterior_wall_MI/AMI3.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media'
           },
           {
             id: "territory-recognition-assessment",
@@ -1109,7 +1109,7 @@ export const optimizedLesson69: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! ST elevation in II, III, aVF with reciprocal depression in I, aVL indicates inferior STEMI. The RCA supplies the inferior wall in 90% of patients, making it the most likely culprit vessel.",
-            imageUrl: "/ecg/MI_ecg_database/Inferior_wall_MI/IMI.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media'
           },
           {
             id: "time-critical-assessment",
@@ -1123,7 +1123,7 @@ export const optimizedLesson69: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! The guideline-recommended door-to-balloon time is ≤90 minutes for STEMI patients at PCI-capable hospitals. Every 30-minute delay increases mortality by 7.5%.",
-            imageUrl: "/ecg/MI_ecg_database/Anterior_wall_MI/AMI5.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media'
           },
           {
             id: "stemi-mimic-assessment",
@@ -1137,7 +1137,7 @@ export const optimizedLesson69: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Young athlete with concave ST elevation, J-point notching, and no symptoms is classic benign early repolarization. No acute treatment needed, but document as baseline pattern.",
-            imageUrl: "/lessonimages/early-repolarization-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - early-repolarization-pattern.png
           },
           {
             id: "wellens-pattern-assessment",
@@ -1151,7 +1151,7 @@ export const optimizedLesson69: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Biphasic T waves in V2-V3 during pain-free periods = Wellens Type A syndrome (75% of cases), indicating critical LAD stenosis >90% and very high risk for anterior STEMI without intervention.",
-            imageUrl: "/lessonimages/wellens-syndrome-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - wellens-syndrome-pattern.png
           },
           {
             id: "emergency-management-assessment",
@@ -1165,7 +1165,7 @@ export const optimizedLesson69: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Echocardiogram should NOT delay catheterization in STEMI. Priority is immediate DAPT, cath lab activation, and primary PCI. Echo can be done post-procedure if needed.",
-            imageUrl: "/lessonimages/stemi-emergency-protocol.png"
+            imageUrl: '' // REMOVED: Missing image - stemi-emergency-protocol.png
           },
           {
             id: "complications-assessment",
@@ -1179,7 +1179,7 @@ export const optimizedLesson69: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Inferior STEMI (RCA territory) commonly causes bradycardia and AV blocks because the RCA typically supplies the SA and AV nodes. Anterior STEMI more commonly causes pump failure and VF.",
-            imageUrl: "/ecg/MI_ecg_database/Inferior_wall_MI/imi (2).jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media'
           },
           {
             id: "post-stemi-therapy-assessment",
@@ -1193,7 +1193,7 @@ export const optimizedLesson69: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! After primary PCI for STEMI, DAPT (aspirin + P2Y12 inhibitor) should continue for at least 12 months unless contraindicated by bleeding risk or other factors.",
-            imageUrl: "/lessonimages/post-stemi-treatment-timeline.png"
+            imageUrl: '' // REMOVED: Missing image - post-stemi-treatment-timeline.png
           }
         ]
       }

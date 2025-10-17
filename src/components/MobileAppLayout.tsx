@@ -8,12 +8,11 @@ import {
 } from 'lucide-react';
 import { useGameState } from '@/hooks/useGameState';
 import LoginForm from './LoginForm';
-import DashboardContent from './DashboardContent';
-import AdvancedOnboardingAssessment from './AdvancedOnboardingAssessment';
+import { DailyTasksScreen } from './daily-tasks/DailyTasksScreen';
 import ResourcesPage from './ResourcesPage';
 import Profile from './Profile';
 import LockedProfile from './LockedProfile';
-import ECGMasterHub from './ECGMasterHub';
+import ECGMasterHub from './OptimizedECGMasterHub';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -23,8 +22,6 @@ import { toast } from '@/components/ui/use-toast';
 import { unifiedNotificationService } from '@/services/unifiedNotificationService';
 import { useUnifiedNotifications } from '@/hooks/useUnifiedNotifications';
 import EcgRoadmapWidget from './EcgRoadmapWidget';
-import PulsepointStore from './PulsepointStore';
-import DownloadsManager from './DownloadsManager';
 import AdminOrderDashboard from './AdminOrderDashboard';
 
 const MobileAppLayout: React.FC = () => {
@@ -48,9 +45,8 @@ const MobileAppLayout: React.FC = () => {
   });
   const [showOnboardingAssessment, setShowOnboardingAssessment] = useState(false);
   const [showSaveProgressPrompt, setShowSaveProgressPrompt] = useState(false); // New state for progress prompt
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'learn' | 'resources' | 'profile' | 'store'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'learn' | 'resources' | 'profile'>('dashboard');
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-  const [showDownloads, setShowDownloads] = useState(false);
   const [showOrderDashboard, setShowOrderDashboard] = useState(false);
   const [showDebugPanel, setShowDebugPanel] = useState(false);
   const { unreadCount: unreadNotifications } = useUnifiedNotifications();
@@ -63,11 +59,10 @@ const MobileAppLayout: React.FC = () => {
 
   // Removed learning navigation handlers - now handled by ECGMasterHub
 
-  // Mobile navigation items (only 3 tabs now - Resources moved to menu)
+  // Mobile navigation items
   const navItems = [
     { id: 'dashboard', label: 'Home', icon: Home },
     { id: 'learn', label: 'ECG Master', icon: BookOpen },
-    { id: 'store', label: 'Store', icon: CreditCard },
   ];
 
   // Function to close mobile menu and reset submenu state
@@ -318,31 +313,6 @@ const MobileAppLayout: React.FC = () => {
       ]
     },
     {
-      title: 'DIGITAL CONTENT',
-      items: [
-        { 
-          label: '🛒 PulsePoints Store', 
-          icon: ShoppingCart, 
-          action: () => {
-            setActiveTab('store');
-            setShowDownloads(false);
-            closeMobileMenu();
-          },
-          badge: 'Shop'
-        },
-        { 
-          label: '📥 My Downloads', 
-          icon: Download, 
-          action: () => {
-            setActiveTab('store');
-            setShowDownloads(true);
-            closeMobileMenu();
-          },
-          badge: 'Library'
-        },
-      ]
-    },
-    {
       title: 'SETTINGS & ACCOUNT',
       items: [
         ...(isAdmin ? [
@@ -510,12 +480,8 @@ const MobileAppLayout: React.FC = () => {
   if (!gameState.isAuthenticated) {
     return (
       <div className="min-h-screen w-full">
-        {!onboardingDone ? (
-          <AdvancedOnboardingAssessment 
-            userId="guest-user"
-            onComplete={handleOnboardingFinish} 
-          />
-        ) : (
+        {/* Removed AdvancedOnboarding component - skip onboarding */}
+        {(
           // Guest user has completed onboarding - show main app interface
           <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
             {/* Header with guest user indicator */}
@@ -552,11 +518,14 @@ const MobileAppLayout: React.FC = () => {
             {/* Main content area */}
             <main className="pb-20">
               {activeTab === 'dashboard' && (
-                <DashboardContent 
-                  gameState={gameState}
-                  onCompleteTask={handleCompleteTask}
-                  onRefreshTasks={refreshDailyTasks}
-                />
+                <div className="p-4">
+                  <DailyTasksScreen onNavigate={(target) => {
+                    // Map navigation targets to mobile tabs
+                    if (target === 'learn' || target === 'ecg-simulator' || target === 'algorithms' || target === 'events') {
+                      setActiveTab('learn');
+                    }
+                  }} />
+                </div>
               )}
               {activeTab === 'learn' && (
                 <ECGMasterHub 
@@ -564,9 +533,6 @@ const MobileAppLayout: React.FC = () => {
                   onHeartLost={loseHeart}
                   onBack={() => setActiveTab('dashboard')}
                 />
-              )}
-              {activeTab === 'store' && (
-                <PulsepointStore />
               )}
             </main>
 
@@ -649,15 +615,9 @@ const MobileAppLayout: React.FC = () => {
     );
   }
 
-  // Show assessment if user is authenticated but hasn't completed onboarding
+  // Removed AdvancedOnboarding assessment - skip for authenticated users
   if (gameState.isAuthenticated && showOnboardingAssessment && gameState.user?.id) {
-    return (
-      <AdvancedOnboardingAssessment 
-        onComplete={handleAssessmentComplete}
-        onBack={() => setShowOnboardingAssessment(false)}
-        userId={gameState.user.id}
-      />
-    );
+    setShowOnboardingAssessment(false);
   }
 
   // Main authenticated layout
@@ -939,11 +899,12 @@ const MobileAppLayout: React.FC = () => {
               </div>
 
               {/* Dashboard Content */}
-              <DashboardContent
-                gameState={gameState}
-                onCompleteTask={handleCompleteTask}
-                onRefreshTasks={refreshDailyTasks}
-              />
+              <DailyTasksScreen onNavigate={(target) => {
+                // Map navigation targets to mobile tabs
+                if (target === 'learn' || target === 'ecg-simulator' || target === 'algorithms' || target === 'events') {
+                  setActiveTab('learn');
+                }
+              }} />
             </div>
           )}
 
@@ -983,21 +944,6 @@ const MobileAppLayout: React.FC = () => {
                 completedTasks={gameState.completedTasks}
               />
             )
-          )}
-
-          {activeTab === 'store' && (
-            <div className="py-4">
-              {showDownloads ? (
-                <DownloadsManager 
-                  onBack={() => {
-                    setShowDownloads(false);
-                    setActiveTab('store');
-                  }}
-                />
-              ) : (
-                <PulsepointStore />
-              )}
-            </div>
           )}
 
           {/* Admin Order Dashboard Modal */}

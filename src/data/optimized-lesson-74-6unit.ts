@@ -766,7 +766,7 @@ export const optimizedLesson74: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Brugada syndrome shows autosomal dominant inheritance with incomplete penetrance (30-35%). This means 50% inheritance risk, but only 30-35% of mutation carriers show ECG pattern.",
-            imageUrl: "/lessonimages/brugada-inheritance-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - brugada-inheritance-pattern.png
           },
           {
             id: "risk-stratification-assessment",
@@ -780,7 +780,7 @@ export const optimizedLesson74: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Highest risk: male gender + spontaneous Type 1 pattern + syncope history. This combination warrants strong ICD consideration due to very high sudden death risk.",
-            imageUrl: "/lessonimages/brugada-risk-stratification.png"
+            imageUrl: '' // REMOVED: Missing image - brugada-risk-stratification.png
           },
           {
             id: "icd-indications-assessment",
@@ -794,7 +794,7 @@ export const optimizedLesson74: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Class I ICD indication: survivors of VF/VT or hemodynamically significant sustained VT. These patients have proven high risk and definite survival benefit from ICD.",
-            imageUrl: "/lessonimages/brugada-icd-indications.png"
+            imageUrl: '' // REMOVED: Missing image - brugada-icd-indications.png
           },
           {
             id: "drug-avoidance-assessment",
@@ -808,7 +808,7 @@ export const optimizedLesson74: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Flecainide (Class IC) is contraindicated in Brugada syndrome as it blocks sodium channels and can worsen the pattern or trigger VF. Quinidine may actually be protective.",
-            imageUrl: "/lessonimages/brugada-drug-avoidance.png"
+            imageUrl: '' // REMOVED: Missing image - brugada-drug-avoidance.png
           },
           {
             id: "provocative-testing-assessment",
@@ -822,7 +822,7 @@ export const optimizedLesson74: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Provocative testing is used for family screening when baseline ECG is normal or shows Type 2-3 patterns. It's contraindicated in known Type 1 patterns or structural heart disease.",
-            imageUrl: "/lessonimages/provocative-testing-protocol.png"
+            imageUrl: '' // REMOVED: Missing image - provocative-testing-protocol.png
           },
           {
             id: "fever-management-assessment",
@@ -836,7 +836,7 @@ export const optimizedLesson74: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Fever unmasks Brugada patterns by reducing sodium channel function and can trigger VF episodes. Aggressive fever management with antipyretics is essential for all Brugada patients.",
-            imageUrl: "/lessonimages/fever-brugada-trigger.png"
+            imageUrl: '' // REMOVED: Missing image - fever-brugada-trigger.png
           },
           {
             id: "pediatric-brugada-assessment",
@@ -850,7 +850,7 @@ export const optimizedLesson74: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Pediatric Brugada syndrome most commonly presents with fever-induced VF episodes. The ECG pattern may not manifest until adulthood due to age-dependent penetrance.",
-            imageUrl: "/lessonimages/pediatric-brugada-presentation.png"
+            imageUrl: '' // REMOVED: Missing image - pediatric-brugada-presentation.png
           }
         ]
       }

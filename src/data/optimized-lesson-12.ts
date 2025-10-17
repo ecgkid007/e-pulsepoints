@@ -39,7 +39,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_45bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
         imageAlt: 'Perfect sinus bradycardia example at 45 BPM',
         highlights: [
           '📊 Heart rate <60 BPM definition',
@@ -64,7 +64,7 @@ export const optimizedLesson12: Lesson = {
         videoDuration: 114, // 1 minute, 54 seconds
         minimumWatchTime: 90, // 1.5 minutes minimum
         requireFullWatch: true, // Technical fundamentals
-        imageUrl: '/ecg/medical_accurate/bradycardia_45bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
         imageAlt: 'ECGkid 12-lead ECG placement guide',
         hint: '🎯 Proper lead placement ensures accurate rhythm analysis!',
         highlights: [
@@ -248,7 +248,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_52bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236933038_bradycardia_52bpm_4.png?alt=media',
         imageAlt: 'Unit 1 complete: Sinus bradycardia at 52 BPM',
         highlights: [
           '✅ Bradycardia definition mastered',
@@ -272,7 +272,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#c2410c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_40bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236921135_bradycardia_40bpm.png?alt=media',
         imageAlt: 'Sinus bradycardia recognition example at 40 BPM',
         highlights: [
           '🔍 Systematic assessment approach',
@@ -456,7 +456,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#c2410c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_35bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236918491_bradycardia_35bpm_1.png?alt=media',
         imageAlt: 'Unit 2 recognition mastery: Severe bradycardia at 35 BPM',
         highlights: [
           '✅ Systematic approach mastered',
@@ -492,7 +492,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#166534',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_48bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236928326_bradycardia_48bpm_3.png?alt=media',
         imageAlt: 'Bradycardia pathophysiology example at 48 BPM',
         highlights: [
           '🏃 Physiologic causes (athletes, sleep)',
@@ -667,7 +667,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#166534',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_55bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236937622_bradycardia_55bpm_5.png?alt=media',
         imageAlt: 'Unit 3 pathophysiology mastery: Bradycardia at 55 BPM',
         highlights: [
           '✅ Physiologic causes understood',
@@ -691,7 +691,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_42bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236923591_bradycardia_42bpm_2.png?alt=media',
         imageAlt: 'Clinical assessment example: Symptomatic bradycardia at 42 BPM',
         highlights: [
           '🩺 Systematic patient evaluation',
@@ -810,7 +810,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_50bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media',
         imageAlt: 'Unit 4 clinical assessment complete: Bradycardia at 50 BPM',
         highlights: [
           '✅ Symptom assessment mastered',
@@ -834,7 +834,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#fef5e7',
         textColor: '#a16207',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_35bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
         imageAlt: 'Treatment-requiring bradycardia at 35 BPM',
         highlights: [
           '🚨 Acute management protocols',
@@ -985,7 +985,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#fef5e7',
         textColor: '#a16207',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_55bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236935314_bradycardia_55bpm.png?alt=media',
         imageAlt: 'Unit 5 treatment mastery: Managed bradycardia at 55 BPM',
         highlights: [
           '✅ Acute management protocols mastered',
@@ -1009,7 +1009,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#166534',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_42bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236923591_bradycardia_42bpm_2.png?alt=media',
         imageAlt: 'Real-world bradycardia case at 42 BPM',
         highlights: [
           '📚 Clinical case scenarios',
@@ -1200,7 +1200,7 @@ export const optimizedLesson12: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#166534',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_60bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
         imageAlt: 'Perfect sinus rhythm: Goal of successful bradycardia treatment',
         highlights: [
           '✅ Real-world cases mastered',

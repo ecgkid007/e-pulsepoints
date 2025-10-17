@@ -32,7 +32,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/ecg_dataset_clean/NORM_normal_ECG/clean_00004_normal ECG.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         hint: '🗺️ Map the electrical highway!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson39: Lesson = {
           icon: '🌿',
           question: 'What are the main components of the bundle branch system?',
           answer: 'Bundle of His → Right Bundle Branch + Left Bundle Branch. The left bundle splits into anterior and posterior fascicles, creating the "trifascicular" system with three main conduction pathways.',
-          imageUrl: '/lessonimages/module5/lesson39/bundle-anatomy.jpg'
+          imageUrl: '' // REMOVED: Missing image - bundle-anatomy.jpg
         },
         hint: '🧠 Flip to learn the system!'
       },
@@ -63,7 +63,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/right-bundle.jpg',
+        // imageUrl: '' // REMOVED: Missing image - right-bundle.jpg,
         hint: '➡️ Right-sided conduction pathway!'
       },
 
@@ -177,7 +177,7 @@ export const optimizedLesson39: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The trifascicular system consists of the right bundle branch, left anterior fascicle, and left posterior fascicle - three pathways that can be individually blocked.',
-        imageUrl: '/lessonimages/module5/lesson39/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about the three main fascicles!'
       },
 
@@ -193,7 +193,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/mechanisms-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mechanisms-overview.jpg,
         hint: '⚙️ Understand block formation!'
       },
 
@@ -252,7 +252,7 @@ export const optimizedLesson39: Lesson = {
           icon: '⏱️',
           question: 'How do acute and chronic bundle branch blocks differ?',
           answer: 'ACUTE: Sudden onset with MI/drugs. Often symptomatic. May be reversible. CHRONIC: Gradual development over months/years. Often asymptomatic initially. Usually permanent structural changes.',
-          imageUrl: '/lessonimages/module5/lesson39/acute-vs-chronic.jpg'
+          imageUrl: '' // REMOVED: Missing image - acute-vs-chronic.jpg
         },
         hint: '🧠 Flip to understand timing!'
       },
@@ -266,7 +266,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/conduction-consequences.jpg',
+        // imageUrl: '' // REMOVED: Missing image - conduction-consequences.jpg,
         hint: '⚡ Electrical disruption consequences!'
       },
 
@@ -279,7 +279,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/compensation.jpg',
+        // imageUrl: '' // REMOVED: Missing image - compensation.jpg,
         hint: '🔄 Body\'s adaptation attempts!'
       },
 
@@ -330,7 +330,7 @@ export const optimizedLesson39: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! New bundle branch block in acute MI indicates significant septal involvement, usually representing extensive myocardial damage with worse prognosis.',
-        imageUrl: '/lessonimages/module5/lesson39/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about extent of damage!'
       },
 
@@ -346,7 +346,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/ecg_dataset_clean/CRBBB_complete_right_bundle_branch_block/clean_00172_complete right bundle branch block.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media',
         hint: '📈 Master ECG fundamentals!'
       },
 
@@ -359,7 +359,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/qrs-duration.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234920502_qrs-duration-comparison.png?alt=media',
         hint: '📏 Duration determines completeness!'
       },
 
@@ -394,7 +394,7 @@ export const optimizedLesson39: Lesson = {
             description: 'Usually normal axis unless concurrent fascicular block'
           }
         ],
-        imageUrl: '/ecg/medical_accurate/rbbb_90bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237029332_rbbb_90bpm.png?alt=media',
         hint: '👣 Systematic RBBB recognition!'
       },
 
@@ -508,7 +508,7 @@ export const optimizedLesson39: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! A QRS duration of 120 milliseconds (3 small boxes) or greater is required for the diagnosis of complete bundle branch block.',
-        imageUrl: '/lessonimages/module5/lesson39/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about the duration threshold!'
       },
 
@@ -524,7 +524,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/clinical-significance.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234874116_nsr-clinical-significance.png?alt=media',
         hint: '👩‍⚕️ Understand clinical impact!'
       },
 
@@ -612,7 +612,7 @@ export const optimizedLesson39: Lesson = {
           icon: '📊',
           question: 'What monitoring is needed for bundle branch blocks?',
           answer: 'NEW BBB: Investigate cause, monitor for progression to CHB. BIFASCICULAR: Regular cardiology follow-up. CHRONIC STABLE: Routine monitoring unless symptoms develop. ACUTE MI + BBB: Intensive monitoring.',
-          imageUrl: '/lessonimages/module5/lesson39/monitoring.jpg'
+          imageUrl: '' // REMOVED: Missing image - monitoring.jpg
         },
         hint: '🧠 Flip for monitoring guidelines!'
       },
@@ -626,7 +626,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/exercise-capacity.jpg',
+        // imageUrl: '' // REMOVED: Missing image - exercise-capacity.jpg,
         hint: '🏃‍♂️ Usually well tolerated!'
       },
 
@@ -639,7 +639,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/special-populations.jpg',
+        // imageUrl: '' // REMOVED: Missing image - special-populations.jpg,
         hint: '👥 Context matters!'
       },
 
@@ -661,7 +661,7 @@ export const optimizedLesson39: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! LBBB in heart failure patients with appropriate criteria (EF ≤35%, QRS ≥130ms, symptoms) is a Class I indication for cardiac resynchronization therapy.',
-        imageUrl: '/lessonimages/module5/lesson39/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about dyssynchrony!'
       },
 
@@ -677,7 +677,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/diagnostic-approach.jpg',
+        // imageUrl: '' // REMOVED: Missing image - diagnostic-approach.jpg,
         hint: '🔍 Systematic evaluation!'
       },
 
@@ -724,7 +724,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/echocardiography.jpg',
+        // imageUrl: '' // REMOVED: Missing image - echocardiography.jpg,
         hint: '🫀 Structural correlation!'
       },
 
@@ -770,7 +770,7 @@ export const optimizedLesson39: Lesson = {
           icon: '⚠️',
           question: 'Which BBB patients are high-risk for progression to CHB?',
           answer: 'Bifascicular block (RBBB + fascicular block), alternating bundle blocks, new BBB in acute MI, progressive PR prolongation with BBB, syncope with BBB.',
-          imageUrl: '/lessonimages/module5/lesson39/risk-stratification.jpg'
+          imageUrl: '' // REMOVED: Missing image - risk-stratification.jpg
         },
         hint: '🧠 Flip for high-risk features!'
       },
@@ -793,7 +793,7 @@ export const optimizedLesson39: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Determining if the bundle branch block is new or old by comparing with prior ECGs is the most important first step, as new blocks require urgent evaluation.',
-        imageUrl: '/lessonimages/module5/lesson39/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Think about acuity assessment!'
       },
 
@@ -809,7 +809,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/mastery-celebration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-celebration.jpg,
         hint: '🏆 You have reached mastery level!'
       },
 
@@ -902,7 +902,7 @@ export const optimizedLesson39: Lesson = {
           icon: '🔮',
           question: 'What are emerging therapies for bundle branch blocks?',
           answer: 'His bundle pacing (physiologic), cardiac contractility modulation, gene therapy for conduction tissue, improved CRT algorithms, AI-guided therapy selection.',
-          imageUrl: '/lessonimages/module5/lesson39/future-directions.jpg'
+          imageUrl: '' // REMOVED: Missing image - future-directions.jpg
         },
         hint: '🧠 Flip for future therapies!'
       },
@@ -916,7 +916,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/clinical-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-pearls.jpg,
         hint: '💎 Essential clinical wisdom!'
       },
 
@@ -929,7 +929,7 @@ export const optimizedLesson39: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson39/knowledge-integration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - knowledge-integration.jpg,
         hint: '🧠 Comprehensive understanding!'
       },
 
@@ -951,7 +951,7 @@ export const optimizedLesson39: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Perfect! Alternating LBBB and RBBB indicates severe conduction system disease with very high risk of progression to complete heart block.',
-        imageUrl: '/lessonimages/module5/lesson39/mastery-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-quiz.jpg,
         hint: '🎯 Think about highest risk scenario!'
       }
     ],
@@ -1003,7 +1003,7 @@ export const optimizedLesson39: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'The trifascicular system consists of the right bundle branch, left anterior fascicle, and left posterior fascicle - three pathways that can be individually blocked.',
-            imageUrl: '/lessonimages/module5/lesson39/assessment/trifascicular.jpg'
+            imageUrl: '' // REMOVED: Missing image - trifascicular.jpg
           },
           {
             id: 'qrs-duration-criteria-mastery',
@@ -1017,7 +1017,7 @@ export const optimizedLesson39: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'Complete bundle branch block requires QRS duration ≥120 milliseconds (3 small boxes). This represents significant conduction delay requiring alternate pathways.',
-            imageUrl: '/lessonimages/module5/lesson39/assessment/qrs-duration.jpg'
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234920502_qrs-duration-comparison.png?alt=media'
           },
           {
             id: 'clinical-significance-mastery',
@@ -1031,7 +1031,7 @@ export const optimizedLesson39: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'LBBB in heart failure with reduced EF (≤35%) and appropriate QRS width (≥130ms) is a Class I indication for cardiac resynchronization therapy to improve dyssynchrony.',
-            imageUrl: '/lessonimages/module5/lesson39/assessment/crt-indication.jpg'
+            imageUrl: '' // REMOVED: Missing image - crt-indication.jpg
           },
           {
             id: 'high-risk-pattern-mastery',
@@ -1045,7 +1045,7 @@ export const optimizedLesson39: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'Bifascicular block (RBBB + fascicular block) represents block in two of three fascicles, leaving only one pathway intact and creating high risk for complete heart block.',
-            imageUrl: '/lessonimages/module5/lesson39/assessment/bifascicular-risk.jpg'
+            imageUrl: '' // REMOVED: Missing image - bifascicular-risk.jpg
           }
         ]
       }

@@ -29,7 +29,7 @@ export const optimizedLesson3: Lesson = {
         title: '🎯 Unit 1: Paper Fundamentals',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'ECG paper grid system overview',
         videoUrl: '/lessonvideos/ecg-measurement-techniques.mp4',
         highlights: [
@@ -77,7 +77,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Small vs Large Squares',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Comparison of small and large squares on ECG paper',
         audioUrl: '/lessonaudio/ecg-measurements/paper-grid-intro.mp3',
         steps: [
@@ -105,7 +105,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Paper Speed Standard',
         type: 'accordion',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'ECG paper speed demonstration',
         accordionItems: [
           {
@@ -129,7 +129,7 @@ export const optimizedLesson3: Lesson = {
         title: 'ECG Coordinate System',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'ECG coordinate system showing time and voltage axes',
         tabs: [
           {
@@ -153,7 +153,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Measurement Precision',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Precise ECG measurement tools',
         highlights: [
           '⚠️ ECG measurements must be precise!',
@@ -170,7 +170,7 @@ export const optimizedLesson3: Lesson = {
         type: 'audio',
         animation: 'fade',
         audioUrl: '/lessonaudio/ecg-measurements/paper-grid-intro.mp3',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'ECG paper fundamentals audio lesson',
         audio: {
           transcript: 'Comprehensive overview of ECG paper fundamentals. Learn how the standardized grid system enables precise medical measurements and forms the foundation of all ECG analysis.'
@@ -186,7 +186,7 @@ export const optimizedLesson3: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'ECG paper fundamentals quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What is the standard paper speed for ECG recordings?",
@@ -208,7 +208,7 @@ export const optimizedLesson3: Lesson = {
         title: '🎯 Unit 2: Time Measurements',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'ECG time measurements overview',
         highlights: [
           '⏱️ Master the horizontal time axis',
@@ -239,7 +239,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Square Time Values',
         type: 'accordion',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'Square time value demonstration',
         accordionItems: [
           {
@@ -263,7 +263,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Heart Rate Calculation',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Heart rate calculation methods',
         audioUrl: '/lessonaudio/ecg-measurements/heart-rate-calculation.mp3',
         steps: [
@@ -296,7 +296,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Key Interval Measurements',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/pr-interval-measurement-nsr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpr_interval_measurement_nsr.png?alt=media',
         imageAlt: 'ECG interval measurements with normal ranges',
         tabs: [
           {
@@ -320,7 +320,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Time Measurement Techniques',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'ECG time measurement techniques',
         highlights: [
           '🔧 Use calipers for maximum precision',
@@ -337,7 +337,7 @@ export const optimizedLesson3: Lesson = {
         type: 'audio',
         animation: 'fade',
         audioUrl: '/lessonaudio/ecg-measurements/time-calculations.mp3',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Time measurements audio lesson',
         audio: {
           transcript: 'Detailed time calculation methods. Learn heart rate formulas, interval measurements, and practical tips for accurate time analysis in clinical practice.'
@@ -353,7 +353,7 @@ export const optimizedLesson3: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Time measurements quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "If there are 4 large squares between R waves, what is the heart rate?",
@@ -375,7 +375,7 @@ export const optimizedLesson3: Lesson = {
         title: '🎯 Unit 3: Voltage Measurements',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-duration-comparison.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_duration_comparison.png?alt=media',
         imageAlt: 'ECG voltage measurements overview',
         highlights: [
           '⚡ Master the vertical voltage axis',
@@ -406,7 +406,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Standard Voltage Calibration',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-duration-comparison.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_duration_comparison.png?alt=media',
         imageAlt: 'ECG voltage calibration standard',
         tabs: [
           {
@@ -430,7 +430,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Measuring Wave Amplitudes',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-complex-components.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
         imageAlt: 'ECG wave amplitude measurements',
         audioUrl: '/lessonaudio/ecg-measurements/voltage-measurement.mp3',
         steps: [
@@ -463,7 +463,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Normal Voltage Ranges',
         type: 'accordion',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-analysis-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fp_wave_analysis_overview.png?alt=media',
         imageAlt: 'Normal ECG voltage ranges',
         accordionItems: [
           {
@@ -487,7 +487,7 @@ export const optimizedLesson3: Lesson = {
         title: 'ST Segment Measurement',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'ST segment measurement technique',
         highlights: [
           '🚨 Measure 80ms (2 small squares) after J-point',
@@ -504,7 +504,7 @@ export const optimizedLesson3: Lesson = {
         type: 'audio',
         animation: 'fade',
         audioUrl: '/lessonaudio/ecg-measurements/voltage-measurements.mp3',
-        imageUrl: '/lessonimages/qrs-complex-components.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
         imageAlt: 'Voltage measurements audio lesson',
         audio: {
           transcript: 'Comprehensive voltage measurement techniques. Learn calibration verification, amplitude calculations, and clinical significance of voltage changes in cardiac diagnosis.'
@@ -520,7 +520,7 @@ export const optimizedLesson3: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/qrs-complex-components.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_complex_components.png?alt=media',
         imageAlt: 'Voltage measurements quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "If a QRS complex is 20mm tall, what is its voltage amplitude?",
@@ -542,7 +542,7 @@ export const optimizedLesson3: Lesson = {
         title: '🎯 Unit 4: Calibration & Standards',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'ECG calibration and standards overview',
         highlights: [
           '🎯 Master calibration pulse verification',
@@ -573,7 +573,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Standard Calibration Settings',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Standard ECG calibration settings',
         tabs: [
           {
@@ -597,7 +597,7 @@ export const optimizedLesson3: Lesson = {
         title: 'Gain Setting Variations',
         type: 'accordion',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'ECG gain setting variations',
         accordionItems: [
           {
@@ -628,7 +628,7 @@ export const optimizedLesson3: Lesson = {
         ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'ECG paper speed variations',
         hint: '🏃‍♂️ Speed changes wave appearance!'
       },
@@ -646,7 +646,7 @@ export const optimizedLesson3: Lesson = {
         type: 'highlight',
         layout: 'centered',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'ECG calibration troubleshooting guide',
         hint: '🔧 Fix calibration, fix diagnosis!'
       },
@@ -661,7 +661,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Clinical importance of ECG calibration',
         hint: '💔 Wrong calibration = missed diagnosis!'
       },
@@ -674,7 +674,7 @@ export const optimizedLesson3: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/ecg-measurements/calibration-mastery.mp3',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Calibration mastery audio lesson',
         hint: '🔊 Master calibration expertise!'
       },
@@ -687,7 +687,7 @@ export const optimizedLesson3: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/bazett-formula-calculation.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbazett_formula_calculation.png?alt=media',
         imageAlt: 'Calibration and standards quiz',
         hint: '🧠 Test your Unit 4 knowledge!',
         question: "If the calibration pulse is 5mm tall instead of 10mm, what does this indicate?",
@@ -712,7 +712,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/pr-interval-measurement-nsr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpr_interval_measurement_nsr.png?alt=media',
         imageAlt: 'ECG measurement techniques overview',
         hint: '🔧 Professional measurement skills!'
       },
@@ -727,7 +727,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'ECG measurement tools and techniques',
         hint: '🔧 Right tool = accurate measurement!'
       },
@@ -742,7 +742,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'ECG interval measurement landmarks',
         hint: '📍 Consistent landmarks = accurate intervals!'
       },
@@ -757,7 +757,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'Irregular rhythm measurement techniques',
         hint: '📊 Average multiple measurements!'
       },
@@ -772,7 +772,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-duration-comparison.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_duration_comparison.png?alt=media',
         imageAlt: 'ECG amplitude measurement techniques',
         hint: '📏 Baseline to peak = amplitude!'
       },
@@ -787,7 +787,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/six-second-method.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsix_second_method.png?alt=media',
         imageAlt: 'ECG measurement accuracy tips',
         hint: '💡 Environment affects accuracy!'
       },
@@ -802,7 +802,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/300-rule-demonstration.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F300_rule_demonstration.png?alt=media',
         imageAlt: 'Digital vs manual ECG measurement',
         hint: '🖥️ Learn both digital and manual!'
       },
@@ -815,7 +815,7 @@ export const optimizedLesson3: Lesson = {
         layout: 'centered',
         animation: 'fade',
         videoUrl: '/lessonvideos/ecg-measurement-techniques.mp4',
-        imageUrl: '/lessonimages/pr-interval-measurement-nsr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpr_interval_measurement_nsr.png?alt=media',
         imageAlt: 'ECG measurement techniques video',
         hint: '🎬 Watch professional techniques!'
       },
@@ -828,7 +828,7 @@ export const optimizedLesson3: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Measurement techniques quiz',
         hint: '🧠 Test your Unit 5 knowledge!',
         question: "What is the most accurate tool for measuring ECG intervals?",
@@ -853,7 +853,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-duration-comparison.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_duration_comparison.png?alt=media',
         imageAlt: 'Clinical ECG applications overview',
         hint: '🏥 Real-world measurement skills!'
       },
@@ -868,7 +868,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qrs-duration-comparison.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqrs_duration_comparison.png?alt=media',
         imageAlt: 'ECG diagnostic thresholds',
         hint: '🚨 Critical thresholds = life/death!'
       },
@@ -883,7 +883,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Emergency ECG measurements',
         hint: '⚡ Emergency = fast + accurate!'
       },
@@ -898,7 +898,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/sinus-tachycardia-assessment-strategy.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsinus_tachycardia_assessment_strategy.png?alt=media',
         imageAlt: 'Serial ECG comparison techniques',
         hint: '📈 Trends reveal the diagnosis!'
       },
@@ -913,7 +913,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/bazett-formula-calculation.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fbazett_formula_calculation.png?alt=media',
         imageAlt: 'ECG monitoring for medications',
         hint: '💊 Measurements guide medication safety!'
       },
@@ -928,7 +928,7 @@ export const optimizedLesson3: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/qt-measurement-technique.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fqt_measurement_technique.png?alt=media',
         imageAlt: 'ECG measurement quality control',
         hint: '✅ Double-check = patient safety!'
       },
@@ -941,7 +941,7 @@ export const optimizedLesson3: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/ecg-measurements/measurements-mastery-celebration.mp3',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'ECG measurements mastery celebration',
         hint: '🏆 You\'re a measurement expert!'
       },
@@ -954,7 +954,7 @@ export const optimizedLesson3: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Clinical applications quiz',
         hint: '🧠 Test your Unit 6 knowledge!',
         question: "What ST elevation measurement indicates STEMI?",
@@ -1015,7 +1015,7 @@ export const optimizedLesson3: Lesson = {
         }
       },
       images: {
-        mainImage: '/lessonimages/rate-calculation-methods.png',
+        mainImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         slideImages: []
       },
       content: {
@@ -1033,7 +1033,7 @@ export const optimizedLesson3: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "✅ Correct! Heart rate = 300 ÷ 6 large squares = 50 beats per minute. The 300 method is perfect for regular rhythms.",
-            imageUrl: "/lessonimages/ecg-time-measurements.png"
+            imageUrl: '' // REMOVED: Missing image - ecg-time-measurements.png
           },
           {
             id: "voltage-amplitude-mastery",
@@ -1047,7 +1047,7 @@ export const optimizedLesson3: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "✅ Correct! 25mm ÷ 10mm/mV = 2.5mV. With standard calibration (1mV = 10mm), this QRS has normal amplitude.",
-            imageUrl: "/lessonimages/ecg-voltage-measurements.png"
+            imageUrl: '' // REMOVED: Missing image - ecg-voltage-measurements.png
           },
           {
             id: "calibration-identification-mastery",
@@ -1061,7 +1061,7 @@ export const optimizedLesson3: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "✅ Correct! A 20mm calibration pulse indicates double gain (20mm/mV). All voltage measurements appear twice normal size.",
-            imageUrl: "/lessonimages/ecg-calibration-pulse.png"
+            imageUrl: '' // REMOVED: Missing image - ecg-calibration-pulse.png
           }
         ]
       }

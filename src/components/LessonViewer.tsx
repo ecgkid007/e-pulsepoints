@@ -20,6 +20,7 @@ import {
 import { Lesson, LearningModule } from '@/types/learning';
 import { toast } from '@/components/ui/use-toast';
 import { useGameState } from '@/hooks/useGameState';
+import { useTaskProgress } from '@/hooks/useTaskProgress';
 import SlideViewer from './SlideViewer';
 import LessonRatingPopup from './LessonRatingPopup';
 import styles from './LessonViewer.module.css';
@@ -61,6 +62,7 @@ export default function LessonViewer({
   totalLessons
 }: LessonViewerProps) {
   const { completeLesson, checkAndUnlockNextLesson, refreshModuleProgress } = useGameState();
+  const { trackLessonCompletion } = useTaskProgress();
   const [currentSection, setCurrentSection] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
@@ -195,6 +197,16 @@ export default function LessonViewer({
       await completeLesson(lesson.id, module.id, finalScore, timeSpent, isFirstAttempt);
       
       console.log('✅ Lesson completion finished, showing rating popup');
+      
+      // Track lesson completion for daily tasks
+      try {
+        const difficulty = module.difficulty || 'intermediate';
+        await trackLessonCompletion(lesson.id, difficulty as 'beginner' | 'intermediate' | 'advanced');
+        console.log('✅ Daily task updated for lesson completion:', lesson.id, difficulty);
+      } catch (taskError) {
+        console.error('❌ Failed to update daily task for lesson:', taskError);
+        // Don't fail the whole completion if task tracking fails
+      }
       
       // Store completion data for the rating popup
       setLessonScore(finalScore);

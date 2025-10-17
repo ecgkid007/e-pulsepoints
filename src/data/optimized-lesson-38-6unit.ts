@@ -32,7 +32,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/ecg_dataset_clean/3AVB_third_degree_AV_block/clean_07688_third degree AV block.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media',
         hint: '🚫 Complete AV conduction failure!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson38: Lesson = {
           icon: '🚫',
           question: 'What defines complete (third-degree) heart block?',
           answer: 'Complete absence of AV conduction. No impulses from atria reach ventricles. Atria and ventricles beat independently with separate pacemakers. P waves and QRS complexes have no relationship.',
-          imageUrl: '/ecg/ecg_dataset_clean/3AVB_third_degree_AV_block/clean_08210_third degree AV block.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media'
         },
         hint: '🧠 Flip to understand complete block!'
       },
@@ -63,7 +63,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/anatomical-levels.jpg',
+        // imageUrl: '' // REMOVED: Missing image - anatomical-levels.jpg,
         hint: '📍 Location determines prognosis!'
       },
 
@@ -177,7 +177,7 @@ export const optimizedLesson38: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Wide QRS escape rhythm indicates infranodal (His-Purkinje) block with unreliable ventricular escape, requiring urgent pacing due to poor prognosis.',
-        imageUrl: '/lessonimages/module4/lesson38/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about escape rhythm location!'
       },
 
@@ -193,7 +193,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/clinical-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-overview.jpg,
         hint: '👩‍⚕️ Recognize clinical patterns!'
       },
 
@@ -252,7 +252,7 @@ export const optimizedLesson38: Lesson = {
           icon: '🚨',
           question: 'What are Stokes-Adams attacks in CHB?',
           answer: 'Sudden syncopal episodes due to ventricular standstill or very slow escape rhythms. Caused by failure of escape pacemaker. Can be life-threatening. Indication for urgent pacing.',
-          imageUrl: '/lessonimages/module4/lesson38/stokes-adams.jpg'
+          imageUrl: '' // REMOVED: Missing image - stokes-adams.jpg
         },
         hint: '🧠 Flip to understand syncope!'
       },
@@ -266,7 +266,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/physical-exam.jpg',
+        // imageUrl: '' // REMOVED: Missing image - physical-exam.jpg,
         hint: '👩‍⚕️ Classic physical findings!'
       },
 
@@ -279,7 +279,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/cannon-waves.jpg',
+        // imageUrl: '' // REMOVED: Missing image - cannon-waves.jpg,
         hint: '🌊 Diagnostic physical finding!'
       },
 
@@ -330,7 +330,7 @@ export const optimizedLesson38: Lesson = {
         ],
         correctAnswer: 0,
         explanation: 'Correct! Cannon A waves occur when the atrium contracts against closed AV valves during AV dissociation, creating large jugular venous waves.',
-        imageUrl: '/lessonimages/module4/lesson38/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about AV dissociation!'
       },
 
@@ -346,7 +346,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/ecg_dataset_clean/3AVB_third_degree_AV_block/clean_10505_third degree AV block.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media',
         hint: '📈 Recognize CHB patterns!'
       },
 
@@ -455,7 +455,7 @@ export const optimizedLesson38: Lesson = {
           icon: '🔍',
           question: 'How do you differentiate CHB from severe second-degree AV block?',
           answer: 'CHB: No P waves conduct, complete AV dissociation. Severe 2nd degree: Some P waves still conduct occasionally, not complete dissociation. CHB has constant P-QRS independence.',
-          imageUrl: '/ecg/ecg_dataset_clean/3AVB_third_degree_AV_block/clean_16271_third degree AV block.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media'
         },
         hint: '🧠 Flip for differential diagnosis!'
       },
@@ -469,7 +469,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/paced-chb.jpg',
+        // imageUrl: '' // REMOVED: Missing image - paced-chb.jpg,
         hint: '⚡ Paced rhythm patterns!'
       },
 
@@ -491,7 +491,7 @@ export const optimizedLesson38: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! Complete heart block shows complete independence between P waves and QRS complexes with no consistent relationship or conduction.',
-        imageUrl: '/lessonimages/module4/lesson38/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about complete dissociation!'
       },
 
@@ -507,7 +507,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/hemodynamic-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - hemodynamic-overview.jpg,
         hint: '💓 Understand circulatory impact!'
       },
 
@@ -533,7 +533,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/cardiac-output.jpg',
+        // imageUrl: '' // REMOVED: Missing image - cardiac-output.jpg,
         hint: '📊 CO = HR × SV relationship!'
       },
 
@@ -608,7 +608,7 @@ export const optimizedLesson38: Lesson = {
           icon: '💔',
           question: 'How does CHB lead to heart failure?',
           answer: 'Chronic bradycardia → Increased stroke volume → Volume overload → Ventricular dilation → Reduced ejection fraction → Heart failure. Pacing can reverse this process if done early.',
-          imageUrl: '/lessonimages/module4/lesson38/heart-failure.jpg'
+          imageUrl: '' // REMOVED: Missing image - heart-failure.jpg
         },
         hint: '🧠 Flip to understand HF development!'
       },
@@ -631,7 +631,7 @@ export const optimizedLesson38: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The Frank-Starling mechanism increases stroke volume through enhanced ventricular filling, partially compensating for the slow heart rate in CHB.',
-        imageUrl: '/lessonimages/module4/lesson38/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about stroke volume compensation!'
       },
 
@@ -647,7 +647,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/management-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - management-overview.jpg,
         hint: '👩‍⚕️ Evidence-based management!'
       },
 
@@ -718,7 +718,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/temporary-pacing.jpg',
+        // imageUrl: '' // REMOVED: Missing image - temporary-pacing.jpg,
         hint: '⚡ Temporary pacing options!'
       },
 
@@ -735,7 +735,7 @@ export const optimizedLesson38: Lesson = {
           icon: '⚡',
           question: 'What pacing mode is preferred for CHB with normal atrial function?',
           answer: 'DDD (dual chamber) pacing is preferred. Maintains AV synchrony, improves cardiac output, prevents pacemaker syndrome. VVI acceptable if contraindications to atrial lead.',
-          imageUrl: '/lessonimages/module4/lesson38/permanent-pacing.jpg'
+          imageUrl: '' // REMOVED: Missing image - permanent-pacing.jpg
         },
         hint: '🧠 Flip for pacing mode selection!'
       },
@@ -758,7 +758,7 @@ export const optimizedLesson38: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! Temporary pacing is the most appropriate initial treatment for symptomatic CHB, providing immediate hemodynamic support while arranging permanent pacing.',
-        imageUrl: '/lessonimages/module4/lesson38/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Think about immediate needs!'
       },
 
@@ -774,7 +774,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/mastery-celebration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-celebration.jpg,
         hint: '🏆 You have reached mastery level!'
       },
 
@@ -862,7 +862,7 @@ export const optimizedLesson38: Lesson = {
           icon: '💊',
           question: 'How do you manage drug-induced CHB?',
           answer: 'Identify and discontinue offending drug. Check drug levels (digitalis). Consider antidotes (digibind). Temporary pacing if symptomatic. Monitor for resolution. May be reversible.',
-          imageUrl: '/lessonimages/module4/lesson38/drug-induced.jpg'
+          imageUrl: '' // REMOVED: Missing image - drug-induced.jpg
         },
         hint: '🧠 Flip for drug management!'
       },
@@ -876,7 +876,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/long-term-outcomes.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234789791_flutter-long-term-outcomes.png?alt=media',
         hint: '📈 Pacing transforms prognosis!'
       },
 
@@ -889,7 +889,7 @@ export const optimizedLesson38: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson38/clinical-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-pearls.jpg,
         hint: '💎 Essential clinical wisdom!'
       },
 
@@ -911,7 +911,7 @@ export const optimizedLesson38: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Perfect! QRS width of escape rhythm is most important - wide QRS indicates infranodal block with unreliable escape, requiring urgent pacing.',
-        imageUrl: '/lessonimages/module4/lesson38/mastery-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-quiz.jpg,
         hint: '🎯 Think about escape rhythm reliability!'
       }
     ],
@@ -963,7 +963,7 @@ export const optimizedLesson38: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Complete AV dissociation with independent P waves and QRS complexes is the hallmark of complete heart block, showing no electrical connection between atria and ventricles.',
-            imageUrl: '/lessonimages/module4/lesson38/assessment/chb-recognition.jpg'
+            imageUrl: '' // REMOVED: Missing image - chb-recognition.jpg
           },
           {
             id: 'escape-rhythm-significance-mastery',
@@ -977,7 +977,7 @@ export const optimizedLesson38: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Wide QRS escape rhythm indicates infranodal (His-Purkinje) block with unreliable ventricular escape pacemaker, requiring urgent pacing due to risk of sudden death.',
-            imageUrl: '/lessonimages/module4/lesson38/assessment/escape-rhythm.jpg'
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232608442_junctional-escape-rhythm.jpg?alt=media'
           },
           {
             id: 'stokes-adams-management-mastery',
@@ -991,7 +991,7 @@ export const optimizedLesson38: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Stokes-Adams attacks indicate dangerous ventricular pauses or standstill requiring urgent permanent pacemaker implantation to prevent sudden death.',
-            imageUrl: '/lessonimages/module4/lesson38/assessment/stokes-adams.jpg'
+            imageUrl: '' // REMOVED: Missing image - stokes-adams.jpg
           },
           {
             id: 'pacing-mode-selection-mastery',
@@ -1005,7 +1005,7 @@ export const optimizedLesson38: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'DDD (dual chamber) pacing is preferred for CHB with normal atrial function as it maintains AV synchrony, optimizes cardiac output, and prevents pacemaker syndrome.',
-            imageUrl: '/lessonimages/module4/lesson38/assessment/pacing-mode.jpg'
+            imageUrl: '' // REMOVED: Missing image - pacing-mode.jpg
           }
         ]
       }

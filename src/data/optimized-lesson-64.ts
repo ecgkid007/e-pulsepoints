@@ -28,7 +28,7 @@ export const optimizedLesson64: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module8/lesson64/digitalis-mechanism.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule8%2Flesson64%2Fdigitalis-mechanism.jpg?alt=media',
         imageAlt: 'Digitalis mechanism affecting Na-K ATPase and calcium',
         audio: {
           narrationUrl: 'audio/module8/lesson64/digitalis-mechanism.mp3',
@@ -52,7 +52,7 @@ export const optimizedLesson64: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module8/lesson64/therapeutic-effects.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule8%2Flesson64%2Ftherapeutic-effects.jpg?alt=media',
         imageAlt: 'Therapeutic digitalis showing ST scooping pattern',
         audio: {
           narrationUrl: 'audio/module8/lesson64/therapeutic-effects.mp3',
@@ -68,7 +68,7 @@ export const optimizedLesson64: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module8/lesson64/early-toxicity-signs.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule8%2Flesson64%2Fearly-toxicity-signs.jpg?alt=media',
         imageAlt: 'Early digitalis toxicity with increased PVCs and PR prolongation'},
       {
         id: 'av-block-progression',
@@ -87,7 +87,7 @@ export const optimizedLesson64: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/first_degree_av_block_80bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237077735_first_degree_av_block_80bpm_3.png?alt=media',
         imageAlt: 'Progressive AV block development in digitalis toxicity'},
       {
         id: 'bidirectional-vt',
@@ -98,7 +98,7 @@ export const optimizedLesson64: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module8/lesson64/bidirectional-vt.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule8%2Flesson64%2Fbidirectional-vt.jpg?alt=media',
         imageAlt: 'Bidirectional VT showing alternating QRS morphology'},
       {
         id: 'hypokalemia-interaction',
@@ -117,7 +117,7 @@ export const optimizedLesson64: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module8/lesson64/hypokalemia-interaction.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule8%2Flesson64%2Fhypokalemia-interaction.jpg?alt=media',
         imageAlt: 'Hypokalemia enhancing digitalis toxicity susceptibility'},
       {
         id: 'fab-fragment-antidote',
@@ -128,7 +128,7 @@ export const optimizedLesson64: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module8/lesson64/fab-fragment-antidote.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule8%2Flesson64%2Ffab-fragment-antidote.jpg?alt=media',
         imageAlt: 'Digitalis Fab fragment antidote mechanism and indications'},
       {
         id: 'digitalis-mastery',
@@ -139,7 +139,7 @@ export const optimizedLesson64: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module8/lesson64/digitalis-mastery.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule8%2Flesson64%2Fdigitalis-mastery.jpg?alt=media',
         imageAlt: 'Digitalis toxicity recognition and management summary',
         audio: {
           narrationUrl: 'audio/module8/lesson64/digitalis-mastery.mp3',

@@ -8,14 +8,11 @@ import { toast } from '@/components/ui/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import SimpleImageViewer from '@/components/SimpleImageViewer';
 import { useUISounds } from '@/hooks/useUISounds';
-import { usePulseStore } from '@/components/usePulseStore';
 import MedicalAnimation from '@/components/MedicalAnimation';
+import { useTaskProgress } from '@/hooks/useTaskProgress';
 
-// Import quiz data
-import quizBatch1 from '@/data/ecg-quizzes-25';
-import quizBatch2 from '@/data/ecg-quizzes-26-50';
-import quizBatch3 from '@/data/ecg-quizzes-MI-50';
-import flashModeQuizzes from '@/data/ecg-flash-mode-quizzes';
+// Import Firebase quiz service
+import firebaseQuizService from '@/services/firebaseQuizService';
 // Import video-quiz modules
 import VIDEO_QUIZ_MODULES, { VideoQuizModule } from '@/data/videoQuizModules';
 
@@ -86,97 +83,8 @@ const GAME_MODES = {
   }
 };
 
-// Comprehensive Quiz Database - Load and combine all quiz batches
-const loadQuizDatabase = (): ECGQuestion[] => {
-  const allQuizzes: ECGQuestion[] = [];
-  
-  try {
-    console.log('📚 Loading Quiz Batches:', {
-      batch1Available: !!quizBatch1,
-      batch1HasQuizzes: !!(quizBatch1 as any)?.quizzes,
-      batch2Available: !!quizBatch2,
-      batch2HasQuizzes: !!(quizBatch2 as any)?.quizzes,
-      batch3Available: !!quizBatch3,
-      batch3HasQuizzes: !!(quizBatch3 as any)?.quizzes
-    });
-    
-    // Load quiz batch 1 (quizzes 1-25)
-    if ((quizBatch1 as any)?.quizzes) {
-      (quizBatch1 as any).quizzes.forEach((quiz: any) => {
-        allQuizzes.push({
-          id: quiz.id,
-          question: quiz.question,
-          imageUrl: quiz.imageUrl,
-          correctAnswer: quiz.correctAnswer,
-          options: quiz.options,
-          explanation: quiz.explanation,
-          difficulty: quiz.difficulty as 'easy' | 'medium' | 'hard',
-          category: quiz.category,
-          tags: quiz.tags,
-          heartRate: quiz.heartRate,
-          medicalContext: quiz.medicalContext
-        });
-      });
-      console.log('✅ Loaded Batch 1:', (quizBatch1 as any).quizzes.length, 'quizzes');
-    }
-    
-    // Load quiz batch 2 (quizzes 26-50)
-    if ((quizBatch2 as any)?.quizzes) {
-      (quizBatch2 as any).quizzes.forEach((quiz: any) => {
-        allQuizzes.push({
-          id: quiz.id,
-          question: quiz.question,
-          imageUrl: quiz.imageUrl,
-          correctAnswer: quiz.correctAnswer,
-          options: quiz.options,
-          explanation: quiz.explanation,
-          difficulty: quiz.difficulty as 'easy' | 'medium' | 'hard',
-          category: quiz.category,
-          tags: quiz.tags,
-          heartRate: quiz.heartRate,
-          medicalContext: quiz.medicalContext
-        });
-      });
-      console.log('✅ Loaded Batch 2:', (quizBatch2 as any).quizzes.length, 'quizzes');
-    }
-    
-    // Load quiz batch 3 (MI-focused quizzes)
-    if ((quizBatch3 as any)?.quizzes) {
-      (quizBatch3 as any).quizzes.forEach((quiz: any) => {
-        allQuizzes.push({
-          id: quiz.id,
-          question: quiz.question,
-          imageUrl: quiz.imageUrl,
-          correctAnswer: quiz.correctAnswer,
-          options: quiz.options,
-          explanation: quiz.explanation,
-          difficulty: quiz.difficulty as 'easy' | 'medium' | 'hard',
-          category: quiz.category,
-          tags: quiz.tags,
-          heartRate: quiz.heartRate,
-          medicalContext: quiz.medicalContext
-        });
-      });
-      console.log('✅ Loaded Batch 3:', (quizBatch3 as any).quizzes.length, 'MI-focused quizzes');
-    }
-    
-    console.log('🎯 Total Quizzes Loaded:', allQuizzes.length);
-  } catch (error) {
-    console.error('❌ Error loading quiz database:', error);
-  }
-  
-  return allQuizzes;
-};
-
-// Initialize comprehensive quiz database
-const COMPREHENSIVE_QUIZ_DATABASE = loadQuizDatabase();
-
-// Debug: Log quiz database loading (only show summary)
-if (COMPREHENSIVE_QUIZ_DATABASE.length > 0) {
-  console.log('✅ ECG Quiz Database Loaded:', COMPREHENSIVE_QUIZ_DATABASE.length, 'quizzes');
-} else {
-  console.error('❌ ECG Quiz Database is empty!');
-}
+// Firebase quiz cache - will be populated on component mount
+let COMPREHENSIVE_QUIZ_DATABASE: ECGQuestion[] = [];
 
 // ECG Categories
 // Category interface for better typing
@@ -212,149 +120,149 @@ const hasVideo = (category: any): category is ECGCategory & { video: NonNullable
 const ECG_IMAGE_LIBRARY = {
   // Removed PTB-XL references to prevent path issues and placeholder images
   normal_sinus: [
-    '/ecg/medical_accurate/normal_75bpm.png',
-    '/ecg/medical_accurate/normal_sinus_60bpm_1.png',
-    '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
-    '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
-    '/ecg/medical_accurate/normal_sinus_95bpm_4.png',
-    '/ecg/medical_accurate/normal_sinus_100bpm_5.png',
-    '/ecg/medical_accurate/normal_60bpm.png',
-    '/ecg/medical_accurate/normal_70bpm.png',
-    '/ecg/medical_accurate/normal_80bpm.png',
-    '/ecg/medical_accurate/normal_90bpm.png',
-    '/ecg/medical_accurate/normal_100bpm.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236901176_normal_sinus_100bpm_5.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236903840_normal_60bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236906074_normal_70bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236908290_normal_80bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236910557_normal_90bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236913057_normal_100bpm.png?alt=media'
   ],
   bradycardia: [
-    '/ecg/medical_accurate/bradycardia_35bpm.png',
-    '/ecg/medical_accurate/bradycardia_35bpm_1.png',
-    '/ecg/medical_accurate/bradycardia_40bpm.png',
-    '/ecg/medical_accurate/bradycardia_42bpm_2.png',
-    '/ecg/medical_accurate/bradycardia_45bpm.png',
-    '/ecg/medical_accurate/bradycardia_48bpm_3.png',
-    '/ecg/medical_accurate/bradycardia_50bpm.png',
-    '/ecg/medical_accurate/bradycardia_52bpm_4.png',
-    '/ecg/medical_accurate/bradycardia_55bpm.png',
-    '/ecg/medical_accurate/bradycardia_55bpm_5.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236918491_bradycardia_35bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236921135_bradycardia_40bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236923591_bradycardia_42bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236928326_bradycardia_48bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236933038_bradycardia_52bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236935314_bradycardia_55bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236937622_bradycardia_55bpm_5.png?alt=media'
   ],
   tachycardia: [
-    '/ecg/medical_accurate/tachycardia_105bpm.png',
-    '/ecg/medical_accurate/tachycardia_105bpm_1.png',
-    '/ecg/medical_accurate/tachycardia_110bpm.png',
-    '/ecg/medical_accurate/tachycardia_115bpm.png',
-    '/ecg/medical_accurate/tachycardia_115bpm_2.png',
-    '/ecg/medical_accurate/tachycardia_125bpm.png',
-    '/ecg/medical_accurate/tachycardia_125bpm_3.png',
-    '/ecg/medical_accurate/tachycardia_130bpm.png',
-    '/ecg/medical_accurate/tachycardia_135bpm_4.png',
-    '/ecg/medical_accurate/tachycardia_140bpm.png',
-    '/ecg/medical_accurate/tachycardia_145bpm_5.png',
-    '/ecg/medical_accurate/tachycardia_150bpm.png',
-    '/ecg/medical_accurate/tachycardia_155bpm.png',
-    '/ecg/medical_accurate/tachycardia_155bpm_6.png',
-    '/ecg/medical_accurate/tachycardia_165bpm_7.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236939858_tachycardia_105bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236942060_tachycardia_105bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236944641_tachycardia_110bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236946793_tachycardia_115bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236949626_tachycardia_115bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236951842_tachycardia_125bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236954061_tachycardia_125bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236956325_tachycardia_130bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236958594_tachycardia_135bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236960860_tachycardia_140bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236965364_tachycardia_150bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236967646_tachycardia_155bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236969924_tachycardia_155bpm_6.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media'
   ],
   atrial_fibrillation: [
-    '/ecg/medical_accurate/atrial_fibrillation_70bpm_1.png',
-    '/ecg/medical_accurate/atrial_fibrillation_85bpm_2.png',
-    '/ecg/medical_accurate/atrial_fibrillation_95bpm_3.png',
-    '/ecg/medical_accurate/atrial_fibrillation_110bpm_4.png',
-    '/ecg/medical_accurate/atrial_fibrillation_120bpm_5.png',
-    '/ecg/medical_accurate/atrial_fibrillation_130bpm_6.png',
-    '/ecg/medical_accurate/atrial_fibrillation_140bpm_7.png',
-    '/ecg/medical_accurate/atrial_fibrillation_150bpm_8.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236975116_atrial_fibrillation_70bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236977377_atrial_fibrillation_85bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236979575_atrial_fibrillation_95bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236984077_atrial_fibrillation_120bpm_5.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236986251_atrial_fibrillation_130bpm_6.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236988556_atrial_fibrillation_140bpm_7.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media'
   ],
   ventricular_tachycardia: [
-    '/ecg/medical_accurate/ventricular_tachycardia_150bpm_1.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_165bpm_2.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_180bpm_3.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_195bpm_4.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_210bpm_5.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_225bpm_6.png',
-    '/ecg/medical_accurate/vtach_150bpm.png',
-    '/ecg/medical_accurate/vtach_160bpm.png',
-    '/ecg/medical_accurate/vtach_170bpm.png',
-    '/ecg/medical_accurate/vtach_180bpm.png',
-    '/ecg/medical_accurate/vtach_190bpm.png',
-    '/ecg/medical_accurate/vtach_200bpm.png',
-    '/ecg/medical_accurate/vtach_210bpm.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236993023_ventricular_tachycardia_150bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236995263_ventricular_tachycardia_165bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236997578_ventricular_tachycardia_180bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236999812_ventricular_tachycardia_195bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237002031_ventricular_tachycardia_210bpm_5.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237004279_ventricular_tachycardia_225bpm_6.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237006522_vtach_150bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237008765_vtach_160bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237010968_vtach_170bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237013763_vtach_180bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237016030_vtach_190bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237018237_vtach_200bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237020511_vtach_210bpm.png?alt=media'
   ],
   bundle_branch_blocks: [
-    '/ecg/medical_accurate/rbbb_70bpm_1.png',
-    '/ecg/medical_accurate/rbbb_75bpm.png',
-    '/ecg/medical_accurate/rbbb_80bpm_2.png',
-    '/ecg/medical_accurate/rbbb_90bpm.png',
-    '/ecg/medical_accurate/rbbb_90bpm_3.png',
-    '/ecg/medical_accurate/rbbb_95bpm_4.png',
-    '/ecg/medical_accurate/lbbb_65bpm_1.png',
-    '/ecg/medical_accurate/lbbb_70bpm.png',
-    '/ecg/medical_accurate/lbbb_75bpm_2.png',
-    '/ecg/medical_accurate/lbbb_85bpm.png',
-    '/ecg/medical_accurate/lbbb_85bpm_3.png',
-    '/ecg/medical_accurate/lbbb_90bpm_4.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237022733_rbbb_70bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237027146_rbbb_80bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237029332_rbbb_90bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237032216_rbbb_90bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237034435_rbbb_95bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237036614_lbbb_65bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237038898_lbbb_70bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237043317_lbbb_85bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237045561_lbbb_85bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237047865_lbbb_90bpm_4.png?alt=media'
   ],
   other_rhythms: [
-    '/ecg/medical_accurate/pvc_70bpm_1.png',
-    '/ecg/medical_accurate/pvc_78bpm_2.png',
-    '/ecg/medical_accurate/pvc_85bpm_3.png',
-    '/ecg/medical_accurate/atrial_flutter_75bpm_1.png',
-    '/ecg/medical_accurate/atrial_flutter_100bpm_2.png',
-    '/ecg/medical_accurate/atrial_flutter_150bpm_3.png',
-    '/ecg/medical_accurate/atrial_flutter_2to1.png',
-    '/ecg/medical_accurate/supraventricular_tachycardia_160bpm_1.png',
-    '/ecg/medical_accurate/supraventricular_tachycardia_180bpm_2.png',
-    '/ecg/medical_accurate/supraventricular_tachycardia_200bpm_3.png',
-    '/ecg/medical_accurate/first_degree_av_block_60bpm_1.png',
-    '/ecg/medical_accurate/first_degree_av_block_70bpm_2.png',
-    '/ecg/medical_accurate/first_degree_av_block_80bpm_3.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237050116_pvc_70bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237052427_pvc_78bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237054651_pvc_85bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237056861_atrial_flutter_75bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237059969_atrial_flutter_100bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237062115_atrial_flutter_150bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237064405_atrial_flutter_2to1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237066631_supraventricular_tachycardia_160bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237071165_supraventricular_tachycardia_200bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237075551_first_degree_av_block_70bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237077735_first_degree_av_block_80bpm_3.png?alt=media'
   ],
   
   // MI ECG Database - Comprehensive Myocardial Infarction patterns
   mi_anterior: [
-    '/ecg/MI_ecg_database/Anterior_wall_MI/ami (2).jpg',
-    '/ecg/MI_ecg_database/Anterior_wall_MI/ami (3).jpg',
-    '/ecg/MI_ecg_database/Anterior_wall_MI/AMI(7).jpg',
-    '/ecg/MI_ecg_database/Anterior_wall_MI/AMI.jpg',
-    '/ecg/MI_ecg_database/Anterior_wall_MI/AMI3.jpg',
-    '/ecg/MI_ecg_database/Anterior_wall_MI/AMI5.jpg',
-    '/ecg/MI_ecg_database/Anterior_wall_MI/AMI6.jpg',
-    '/ecg/MI_ecg_database/Anterior_wall_MI/AMI8.jpg',
-    '/ecg/MI_ecg_database/Anterior_wall_MI/AMI9 (2).jpg',
-    '/ecg/MI_ecg_database/Anterior_wall_MI/AMI9.jpg'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237079998_ami%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237082396_ami%20(3).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237084726_AMI(7).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237096075_AMI6.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237098944_AMI8.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237101306_AMI9%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237104442_AMI9.jpg?alt=media'
   ],
   mi_anterolateral: [
-    '/ecg/MI_ecg_database/Anterolateral_MI/anerolateral.jpg',
-    '/ecg/MI_ecg_database/Anterolateral_MI/ANTEROLATERAL.jpg'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237106940_anerolateral.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media'
   ],
   mi_inferior: [
-    '/ecg/MI_ecg_database/Inferior_wall_MI/imi (2).jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/imi (3).jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/imi (4).jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/imi (5).jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/imi (6).jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/IMI(2).jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/IMI.jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/IMI4.jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/imi5.jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/imi6.jpg',
-    '/ecg/MI_ecg_database/Inferior_wall_MI/imi8.jpg'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237114657_imi%20(3).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237117208_imi%20(4).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237119705_imi%20(5).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237122187_imi%20(6).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237124753_IMI(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237132006_imi5.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237134358_imi6.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237136757_imi8.jpg?alt=media'
   ],
   mi_lateral: [
-    '/ecg/MI_ecg_database/Lateral_wall_MI/lmi (2).jpg',
-    '/ecg/MI_ecg_database/Lateral_wall_MI/lmi (3).jpg',
-    '/ecg/MI_ecg_database/Lateral_wall_MI/LMI.jpg',
-    '/ecg/MI_ecg_database/Lateral_wall_MI/lmi.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237141339_lmi%20(3).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237146458_lmi.png?alt=media'
   ],
   mi_posterior: [
-    '/ecg/MI_ecg_database/Posterior_wall_MI/PMI.jpg',
-    '/ecg/MI_ecg_database/Posterior_wall_MI/PMI2.jpg',
-    '/ecg/MI_ecg_database/Posterior_wall_MI/pmi3.jpg'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237151059_PMI2.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237154127_pmi3.jpg?alt=media'
   ],
   mi_evolved: [
-    '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI (2).jpg',
-    '/ecg/MI_ecg_database/Post_MI_evolved_MI/post_awmi (3).jpg',
-    '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI.jpg',
-    '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_IWMI.jpg',
-    '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_LWMI.jpg'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237156620_Post_AWMI%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237159459_post_awmi%20(3).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237164510_Post_IWMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237167440_Post_LWMI.jpg?alt=media'
   ]
 };
 
@@ -435,30 +343,27 @@ const preloadImage = (src: string): Promise<void> => {
   });
 };
 
-// Enhanced Flash Mode question generator - Uses ALL databases for maximum variety
+// Enhanced Flash Mode question generator - Uses Firebase quiz database
 const generateFlashModeQuestion = (id: string): ECGQuestion => {
-  // Use Flash Mode quiz database for rapid pattern recognition
-  const flashQuizzes = (flashModeQuizzes as any)?.quizzes || [];
+  // Use Flash Mode quizzes from Firebase (filter by flash tag)
+  const flashQuizzes = COMPREHENSIVE_QUIZ_DATABASE.filter(quiz => 
+    quiz.tags?.includes('flash_mode') || quiz.category === 'flash_mode'
+  );
   
   if (flashQuizzes.length > 0) {
-    // 70% use Flash Mode quizzes, 30% use combined image databases for variety
-    const useFlashDatabase = Math.random() < 0.7;
-    
-    if (useFlashDatabase) {
-      const randomQuiz = flashQuizzes[Math.floor(Math.random() * flashQuizzes.length)];
-      return {
-        id: id || randomQuiz.id,
-        question: randomQuiz.question,
-        imageUrl: randomQuiz.imageUrl,
-        correctAnswer: randomQuiz.correctAnswer,
-        options: randomQuiz.options,
-        explanation: randomQuiz.explanation,
-        difficulty: randomQuiz.difficulty,
-        category: randomQuiz.category,
-        tags: randomQuiz.tags,
-        medicalContext: randomQuiz.medicalContext
-      };
-    }
+    const randomQuiz = flashQuizzes[Math.floor(Math.random() * flashQuizzes.length)];
+    return {
+      id: id || randomQuiz.id,
+      question: randomQuiz.question,
+      imageUrl: randomQuiz.imageUrl,
+      correctAnswer: randomQuiz.correctAnswer,
+      options: randomQuiz.options,
+      explanation: randomQuiz.explanation,
+      difficulty: randomQuiz.difficulty,
+      category: randomQuiz.category,
+      tags: randomQuiz.tags,
+      medicalContext: randomQuiz.medicalContext
+    };
   }
   
   // Use only MI ECG database and medical_accurate folder (exclude PTB-XL)
@@ -716,15 +621,15 @@ const ECG_CATEGORIES = {
         'Regular cardiac health maintenance'
       ],
       images: [
-        '/ecg/medical_accurate/normal_75bpm.png',
-        '/ecg/medical_accurate/normal_sinus_60bpm_1.png',
-        '/ecg/medical_accurate/normal_sinus_75bpm_2.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media'
       ]
     },
     questions: [
       {
         id: '1',
-        imageUrl: '/ecg/medical_accurate/normal_75bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         correctAnswer: 'Normal Sinus Rhythm',
         options: ['Normal Sinus Rhythm', 'Sinus Bradycardia', 'Sinus Tachycardia', 'Atrial Fibrillation'],
         explanation: 'This shows normal sinus rhythm with regular P waves, normal PR interval, and regular QRS complexes.',
@@ -757,16 +662,16 @@ const ECG_CATEGORIES = {
         'Emergency cardiac catheterization and revascularization'
       ],
       images: [
-        '/ecg/MI_ecg_database/Anterior_wall_MI/AMI.jpg',
-        '/ecg/MI_ecg_database/Anterior_wall_MI/AMI3.jpg',
-        '/ecg/MI_ecg_database/Anterior_wall_MI/AMI5.jpg',
-        '/ecg/MI_ecg_database/Anterior_wall_MI/AMI6.jpg',
-        '/ecg/MI_ecg_database/Anterior_wall_MI/AMI8.jpg',
-        '/ecg/MI_ecg_database/Anterior_wall_MI/AMI9.jpg',
-        '/ecg/MI_ecg_database/Anterior_wall_MI/ami (2).jpg',
-        '/ecg/MI_ecg_database/Anterior_wall_MI/ami (3).jpg',
-        '/ecg/MI_ecg_database/Anterior_wall_MI/AMI(7).jpg',
-        '/ecg/MI_ecg_database/Anterior_wall_MI/AMI9 (2).jpg',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237096075_AMI6.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237098944_AMI8.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237104442_AMI9.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237079998_ami%20(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237082396_ami%20(3).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237084726_AMI(7).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237101306_AMI9%20(2).jpg?alt=media',
         '/ecg/teaching/massive-anterior-mi.jpg',
         '/ecg/teaching/anteroseptal-mi-with-reciprocal-changes.jpg'
       ]
@@ -775,7 +680,7 @@ const ECG_CATEGORIES = {
       {
         id: 'ami_q1',
         question: 'Which leads typically show ST elevation in anterior wall MI?',
-        imageUrl: '/ecg/MI_ecg_database/Anterior_wall_MI/AMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
         correctAnswer: 'V1-V6 (anterior/precordial leads)',
         options: ['II, III, aVF', 'V1-V6 (anterior/precordial leads)', 'I, aVL, V5-V6', 'V7-V9'],
         explanation: 'Anterior wall MI typically shows ST elevation in the precordial leads V1-V6, representing the anterior and septal walls of the left ventricle supplied by the LAD.',
@@ -785,7 +690,7 @@ const ECG_CATEGORIES = {
       {
         id: 'ami_q2',
         question: 'What artery is typically occluded in anterior wall MI?',
-        imageUrl: '/ecg/MI_ecg_database/Anterior_wall_MI/AMI3.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
         correctAnswer: 'Left Anterior Descending (LAD)',
         options: ['Right Coronary Artery (RCA)', 'Left Anterior Descending (LAD)', 'Left Circumflex (LCX)', 'Posterior Descending Artery (PDA)'],
         explanation: 'The LAD supplies the anterior wall and septum of the left ventricle. Its occlusion causes anterior wall MI with characteristic changes in V1-V6.',
@@ -818,17 +723,17 @@ const ECG_CATEGORIES = {
         'Avoid nitroglycerin if RV infarction present'
       ],
       images: [
-        '/ecg/MI_ecg_database/Inferior_wall_MI/IMI.jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/IMI4.jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/imi5.jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/imi6.jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/imi8.jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/imi (2).jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/imi (3).jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/imi (4).jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/imi (5).jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/imi (6).jpg',
-        '/ecg/MI_ecg_database/Inferior_wall_MI/IMI(2).jpg',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237132006_imi5.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237134358_imi6.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237136757_imi8.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237114657_imi%20(3).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237117208_imi%20(4).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237119705_imi%20(5).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237122187_imi%20(6).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237124753_IMI(2).jpg?alt=media',
         '/ecg/teaching/acute-inferior-mi.jpg',
         '/ecg/teaching/inferior-mi-reciprocal-changes.jpg',
         '/ecg/teaching/inferior-wall-mi.jpg'
@@ -838,7 +743,7 @@ const ECG_CATEGORIES = {
       {
         id: 'imi_q1',
         question: 'Which leads show ST elevation in inferior wall MI?',
-        imageUrl: '/ecg/MI_ecg_database/Inferior_wall_MI/IMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
         correctAnswer: 'II, III, aVF',
         options: ['V1-V4', 'II, III, aVF', 'I, aVL, V5-V6', 'V7-V9'],
         explanation: 'Inferior wall MI shows ST elevation in the inferior leads II, III, and aVF, which look at the inferior (diaphragmatic) surface of the left ventricle.',
@@ -848,7 +753,7 @@ const ECG_CATEGORIES = {
       {
         id: 'imi_q2',
         question: 'What reciprocal changes are seen in inferior MI?',
-        imageUrl: '/ecg/MI_ecg_database/Inferior_wall_MI/IMI4.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media',
         correctAnswer: 'ST depression in leads I and aVL',
         options: ['ST elevation in V1-V4', 'ST depression in leads I and aVL', 'Q waves in lateral leads', 'T wave inversion in V5-V6'],
         explanation: 'Reciprocal changes in inferior MI include ST depression in the high lateral leads I and aVL, which are electrically opposite to the inferior leads.',
@@ -880,17 +785,17 @@ const ECG_CATEGORIES = {
         'Monitor for extension to posterior territory'
       ],
       images: [
-        '/ecg/MI_ecg_database/Lateral_wall_MI/LMI.jpg',
-        '/ecg/MI_ecg_database/Lateral_wall_MI/lmi.png',
-        '/ecg/MI_ecg_database/Lateral_wall_MI/lmi (2).jpg',
-        '/ecg/MI_ecg_database/Lateral_wall_MI/lmi (3).jpg'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237146458_lmi.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237141339_lmi%20(3).jpg?alt=media'
       ]
     },
     questions: [
       {
         id: 'lmi_q1',
         question: 'Which leads show ST elevation in lateral wall MI?',
-        imageUrl: '/ecg/MI_ecg_database/Lateral_wall_MI/LMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
         correctAnswer: 'I, aVL, V5, V6',
         options: ['II, III, aVF', 'V1-V4', 'I, aVL, V5, V6', 'V7-V9'],
         explanation: 'Lateral wall MI shows ST elevation in the high lateral leads (I, aVL) and lateral precordial leads (V5, V6).',
@@ -922,16 +827,16 @@ const ECG_CATEGORIES = {
         'Echocardiogram to assess posterior wall motion'
       ],
       images: [
-        '/ecg/MI_ecg_database/Posterior_wall_MI/PMI.jpg',
-        '/ecg/MI_ecg_database/Posterior_wall_MI/PMI2.jpg',
-        '/ecg/MI_ecg_database/Posterior_wall_MI/pmi3.jpg'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237151059_PMI2.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237154127_pmi3.jpg?alt=media'
       ]
     },
     questions: [
       {
         id: 'pmi_q1',
         question: 'What are the typical reciprocal changes seen in posterior MI?',
-        imageUrl: '/ecg/MI_ecg_database/Posterior_wall_MI/PMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media',
         correctAnswer: 'Tall R waves and ST depression in V1-V3',
         options: ['ST elevation in II, III, aVF', 'Tall R waves and ST depression in V1-V3', 'Q waves in V4-V6', 'ST elevation in I, aVL'],
         explanation: 'Posterior MI shows reciprocal changes in the anterior leads V1-V3, including tall R waves (mirror image of Q waves) and ST depression (reciprocal to posterior ST elevation).',
@@ -963,15 +868,15 @@ const ECG_CATEGORIES = {
         'Aggressive post-MI medical therapy'
       ],
       images: [
-        '/ecg/MI_ecg_database/Anterolateral_MI/ANTEROLATERAL.jpg',
-        '/ecg/MI_ecg_database/Anterolateral_MI/anerolateral.jpg'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237106940_anerolateral.jpg?alt=media'
       ]
     },
     questions: [
       {
         id: 'almi_q1',
         question: 'Which leads show ST elevation in anterolateral MI?',
-        imageUrl: '/ecg/MI_ecg_database/Anterolateral_MI/ANTEROLATERAL.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media',
         correctAnswer: 'V1-V6, I, aVL',
         options: ['II, III, aVF only', 'V1-V6, I, aVL', 'V7-V9 only', 'I, aVL, V5-V6 only'],
         explanation: 'Anterolateral MI shows extensive ST elevation involving both anterior leads (V1-V6) and lateral leads (I, aVL), representing a large territory infarction.',
@@ -1003,18 +908,18 @@ const ECG_CATEGORIES = {
         'Cardiac rehabilitation and lifestyle modifications'
       ],
       images: [
-        '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI.jpg',
-        '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_IWMI.jpg', 
-        '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_LWMI.jpg',
-        '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI (2).jpg',
-        '/ecg/MI_ecg_database/Post_MI_evolved_MI/post_awmi (3).jpg'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237164510_Post_IWMI.jpg?alt=media', 
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237167440_Post_LWMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237156620_Post_AWMI%20(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237159459_post_awmi%20(3).jpg?alt=media'
       ]
     },
     questions: [
       {
         id: 'post_mi_q1',
         question: 'What is the most persistent ECG finding after MI?',
-        imageUrl: '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
         correctAnswer: 'Pathological Q waves',
         options: ['ST elevation', 'T wave inversion', 'Pathological Q waves', 'ST depression'],
         explanation: 'Pathological Q waves are the most persistent finding after MI, representing areas of myocardial scar tissue that cannot conduct electrical impulses normally.',
@@ -1046,9 +951,9 @@ const ECG_CATEGORIES = {
         'Treat underlying conditions (hypertension, CAD)'
       ],
       images: [
-        '/ecg/medical_accurate/lbbb_65bpm_1.png',
-        '/ecg/medical_accurate/lbbb_70bpm.png',
-        '/ecg/medical_accurate/lbbb_75bpm_2.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237036614_lbbb_65bpm_1.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237038898_lbbb_70bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media'
       ]
     },
     questions: []
@@ -1076,9 +981,9 @@ const ECG_CATEGORIES = {
         'Generally no specific treatment required for isolated RBBB'
       ],
       images: [
-        '/ecg/medical_accurate/rbbb_70bpm_1.png',
-        '/ecg/medical_accurate/rbbb_75bpm.png',
-        '/ecg/medical_accurate/rbbb_80bpm_2.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237022733_rbbb_70bpm_1.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237027146_rbbb_80bpm_2.png?alt=media'
       ]
     },
     questions: []
@@ -1106,9 +1011,9 @@ const ECG_CATEGORIES = {
         'Consider pacemaker only if symptomatic bradycardia develops'
       ],
       images: [
-        '/ecg/medical_accurate/first_degree_av_block_60bpm_1.png',
-        '/ecg/medical_accurate/first_degree_av_block_70bpm_2.png',
-        '/ecg/medical_accurate/first_degree_av_block_80bpm_3.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237075551_first_degree_av_block_70bpm_2.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237077735_first_degree_av_block_80bpm_3.png?alt=media'
       ]
     },
     questions: []
@@ -1136,9 +1041,9 @@ const ECG_CATEGORIES = {
         'Evaluate for reversible causes (medications, ischemia)'
       ],
       images: [
-        '/ecg/medical_accurate/bradycardia_35bpm.png',
-        '/ecg/medical_accurate/bradycardia_40bpm.png',
-        '/ecg/medical_accurate/bradycardia_45bpm.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236921135_bradycardia_40bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media'
       ]
     },
     questions: []
@@ -1166,9 +1071,9 @@ const ECG_CATEGORIES = {
         'Treat underlying causes when possible'
       ],
       images: [
-        '/ecg/medical_accurate/bradycardia_35bpm.png',
-        '/ecg/medical_accurate/bradycardia_42bpm_2.png',
-        '/ecg/medical_accurate/bradycardia_50bpm.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236923591_bradycardia_42bpm_2.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media'
       ]
     },
     questions: []
@@ -1196,9 +1101,9 @@ const ECG_CATEGORIES = {
         'Lifestyle modifications (weight loss, exercise, sodium restriction)'
       ],
       images: [
-        '/ecg/medical_accurate/tachycardia_125bpm.png',
-        '/ecg/medical_accurate/tachycardia_135bpm_4.png',
-        '/ecg/medical_accurate/tachycardia_145bpm_5.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236951842_tachycardia_125bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236958594_tachycardia_135bpm_4.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media'
       ]
     },
     questions: []
@@ -1226,9 +1131,9 @@ const ECG_CATEGORIES = {
         'Surgical correction of congenital lesions when appropriate'
       ],
       images: [
-        '/ecg/medical_accurate/tachycardia_155bpm.png',
-        '/ecg/medical_accurate/tachycardia_165bpm_7.png',
-        '/ecg/medical_accurate/vtach_150bpm.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236967646_tachycardia_155bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237006522_vtach_150bpm.png?alt=media'
       ]
     },
     questions: []
@@ -1353,9 +1258,9 @@ const ECG_CATEGORIES = {
         'Lifestyle modifications and comorbidity management'
       ],
       images: [
-        '/ecg/medical_accurate/atrial_fibrillation_110bpm_4.png',
-        '/ecg/medical_accurate/atrial_fibrillation_130bpm_6.png',
-        '/ecg/medical_accurate/atrial_fibrillation_150bpm_8.png',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236986251_atrial_fibrillation_130bpm_6.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media',
         '/ecg/teaching/atrial-fibrillation.jpg'
       ]
     },
@@ -1390,9 +1295,9 @@ const ECG_CATEGORIES = {
         'Treat underlying coronary disease and heart failure'
       ],
       images: [
-        '/ecg/medical_accurate/ventricular_tachycardia_180bpm_3.png',
-        '/ecg/medical_accurate/vtach_180bpm.png',
-        '/ecg/medical_accurate/ventricular_tachycardia_210bpm_5.png',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236997578_ventricular_tachycardia_180bpm_3.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237013763_vtach_180bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237002031_ventricular_tachycardia_210bpm_5.png?alt=media',
         '/ecg/teaching/premature-ventricular-contractions.jpg',
         '/ecg/teaching/single-pvcs.jpg'
       ]
@@ -1665,9 +1570,9 @@ const ECG_CATEGORIES = {
         'Address reversible causes (medications, electrolytes)'
       ],
       images: [
-        '/ecg/medical_accurate/bradycardia_45bpm.png',
-        '/ecg/medical_accurate/bradycardia_35bpm.png',
-        '/ecg/medical_accurate/bradycardia_52bpm_4.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236933038_bradycardia_52bpm_4.png?alt=media'
       ]
     },
     questions: VIDEO_QUIZ_MODULES.find(m => m.category === 'bradycardia')?.questions || []
@@ -1701,9 +1606,9 @@ const ECG_CATEGORIES = {
         'Catheter ablation for recurrent SVT'
       ],
       images: [
-        '/ecg/medical_accurate/supraventricular_tachycardia_180bpm_2.png',
-        '/ecg/medical_accurate/tachycardia_145bpm_5.png',
-        '/ecg/medical_accurate/tachycardia_125bpm_3.png'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236954061_tachycardia_125bpm_3.png?alt=media'
       ]
     },
     questions: VIDEO_QUIZ_MODULES.find(m => m.category === 'tachycardia')?.questions || []
@@ -1711,9 +1616,11 @@ const ECG_CATEGORIES = {
 };
 
 const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
-  // Sound effects and XP system hooks
+  // Sound effects hooks
   const { playCorrectSound, playErrorSound, playRewardSound, playPageTurnSound } = useUISounds() || {};
-  const { awardXP } = usePulseStore() || {};
+  
+  // Daily task tracking
+  const { trackQuizCompletion } = useTaskProgress();
 
   // Safe function wrappers to prevent errors
   const safePlayPageTurnSound = () => {
@@ -1725,21 +1632,6 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       }
     } catch (error) {
       console.warn('Error playing page turn sound:', error);
-    }
-  };
-
-  const safeAwardXP = async (points: number) => {
-    try {
-      if (typeof awardXP === 'function') {
-        await awardXP(points);
-        return points;
-      } else {
-        console.warn('awardXP not available');
-        return 0;
-      }
-    } catch (error) {
-      console.warn('Error awarding XP:', error);
-      return 0;
     }
   };
 
@@ -1825,6 +1717,46 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
   const [animationProgress, setAnimationProgress] = useState(0);
   const [imageLoading, setImageLoading] = useState(false);
   const [imageError, setImageError] = useState(false);
+  
+  // Firebase loading state
+  const [quizzesLoading, setQuizzesLoading] = useState(true);
+  const [quizzesError, setQuizzesError] = useState<string | null>(null);
+
+  // Load quizzes from Firebase on component mount
+  useEffect(() => {
+    const loadFirebaseQuizzes = async () => {
+      try {
+        setQuizzesLoading(true);
+        setQuizzesError(null);
+        console.log('🔥 Loading quizzes from Firebase...');
+        
+        const quizzes = await firebaseQuizService.getAllQuizzes();
+        COMPREHENSIVE_QUIZ_DATABASE = quizzes;
+        
+        console.log('✅ Firebase quizzes loaded:', quizzes.length);
+        setQuizzesLoading(false);
+        
+        toast({
+          title: '✅ Quizzes Loaded',
+          description: `${quizzes.length} ECG quizzes loaded from cloud`,
+          duration: 2000,
+        });
+      } catch (error) {
+        console.error('❌ Failed to load Firebase quizzes:', error);
+        setQuizzesError(error instanceof Error ? error.message : 'Failed to load quizzes');
+        setQuizzesLoading(false);
+        
+        toast({
+          title: '❌ Loading Failed',
+          description: 'Could not load quizzes from Firebase. Please check your connection.',
+          variant: 'destructive',
+          duration: 4000,
+        });
+      }
+    };
+
+    loadFirebaseQuizzes();
+  }, []);
 
   // Generate static questions using verified image library (no more placeholder issues)
   const generateRandomQuestion = (): ECGQuestion => {
@@ -1839,7 +1771,7 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       return {
         id: 'verified_fallback',
         question: 'What rhythm is shown in this ECG?',
-        imageUrl: '/ecg/medical_accurate/normal_75bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         correctAnswer: 'Normal Sinus Rhythm',
         options: ['Normal Sinus Rhythm', 'Sinus Bradycardia', 'Sinus Tachycardia', 'Atrial Fibrillation'],
         explanation: 'This is a normal sinus rhythm showing regular P waves followed by QRS complexes at a normal rate.',
@@ -2101,16 +2033,11 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       
       // Award 15 XP for correct answers in boost/challenge modes
       if (selectedMode === 'boost' || selectedMode === 'challenge') {
-        try {
-          const pointsAwarded = await safeAwardXP(15);
-          setXpAwarded(pointsAwarded);
-          // Play reward sound for XP
-          if (typeof playRewardSound === 'function') {
-            playRewardSound();
-          }
-        } catch (error) {
-          console.error('Failed to award XP:', error);
-          setXpAwarded(0);
+        // XP system removed - just show visual feedback
+        setXpAwarded(15);
+        // Play reward sound for achievement
+        if (typeof playRewardSound === 'function') {
+          playRewardSound();
         }
       } else {
         setXpAwarded(0);
@@ -2131,6 +2058,25 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
     
     // Show answer feedback popup instead of inline answer
     setShowAnswerFeedback(true);
+    
+    // Track quiz completion for daily tasks
+    try {
+      const modeMapping: Record<string, string> = {
+        'flash': 'flash-mode',
+        'practice': 'practice-mode',
+        'challenge': 'challenge-mode',
+        'boost': 'timed-mode',
+        'learn': 'learning-mode'
+      };
+      
+      const scorePercentage = isCorrect ? 100 : 0;
+      const mode = selectedMode ? modeMapping[selectedMode] || 'practice-mode' : 'practice-mode';
+      
+      await trackQuizCompletion(mode, scorePercentage);
+      console.log('✅ Daily task tracking updated:', mode, scorePercentage);
+    } catch (error) {
+      console.error('❌ Failed to track quiz for daily tasks:', error);
+    }
   };
 
   // Continue to next question from feedback popup - Enhanced with loading optimization
@@ -2352,6 +2298,39 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       goBackToMenu();
     }
   };
+
+  // Show loading screen while quizzes are being loaded from Firebase
+  if (quizzesLoading) {
+    return (
+      <div className="w-full min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900 flex items-center justify-center">
+        <Card className="max-w-md w-full mx-4 bg-white/10 backdrop-blur-lg border-white/20">
+          <CardContent className="p-8 text-center space-y-4">
+            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-white mx-auto"></div>
+            <h2 className="text-2xl font-bold text-white">Loading ECG Quizzes</h2>
+            <p className="text-white/80">Fetching {COMPREHENSIVE_QUIZ_DATABASE.length || '183'} quizzes from Firebase...</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  // Show error screen if Firebase loading failed
+  if (quizzesError) {
+    return (
+      <div className="w-full min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900 flex items-center justify-center">
+        <Card className="max-w-md w-full mx-4 bg-white/10 backdrop-blur-lg border-white/20">
+          <CardContent className="p-8 text-center space-y-4">
+            <AlertTriangle className="h-16 w-16 text-red-500 mx-auto" />
+            <h2 className="text-2xl font-bold text-white">Loading Failed</h2>
+            <p className="text-white/80">{quizzesError}</p>
+            <Button onClick={() => window.location.reload()} className="w-full">
+              Retry Loading
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   // Mode selection screen - Compact Android-style
   if (currentView === 'menu') {

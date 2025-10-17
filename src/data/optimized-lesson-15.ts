@@ -32,7 +32,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_35bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
         imageAlt: 'Sinus arrest learning journey overview',
         hint: '🚀 Your first step to understanding sinus node failure!',
         highlights: [
@@ -60,7 +60,7 @@ export const optimizedLesson15: Lesson = {
         videoDuration: 424, // 7 minutes, 4 seconds
         minimumWatchTime: 360, // 6 minutes minimum - critical content
         requireFullWatch: true, // Essential master class content
-        imageUrl: '/ecg/medical_accurate/sinus_arrest_ecg.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
         imageAlt: 'ECGkid master class on sinus node failure',
         hint: '🫀 Essential ECGkid master class - when the heart\'s pacemaker stops!',
         highlights: [
@@ -80,7 +80,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_40bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236921135_bradycardia_40bpm.png?alt=media',
         imageAlt: 'ECG showing sinus arrest with missing beats and pauses',
         hint: '💔 When the heart\'s pacemaker fails!',
         flashcardFront: 'What is Sinus Arrest?',
@@ -95,7 +95,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_45bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
         imageAlt: 'Comparison of normal pause vs pathologic sinus arrest',
         hint: '⏰ Duration matters - longer = more concerning!',
         tabs: [
@@ -122,7 +122,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Anatomical diagram of sinus node location and function',
         hint: '🎼 The heart\'s conductor can sometimes miss a beat!',
         accordionItems: [
@@ -149,7 +149,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_48bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236928326_bradycardia_48bpm_3.png?alt=media',
         imageAlt: 'Heart conduction system showing backup pacemaker hierarchy',
         hint: '🆘 Built-in safety systems protect you!',
         steps: [
@@ -188,7 +188,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/terminology.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fterminology.jpg?alt=media',
         imageAlt: 'Medical terminology chart for sinus node disorders',
         hint: '📚 Different names, same basic problem!'},
 
@@ -202,7 +202,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson15/foundation-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Ffoundation-quiz.jpg?alt=media',
         imageAlt: 'Sinus arrest foundation quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What happens during sinus arrest?",
@@ -232,7 +232,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/mechanisms-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmechanisms-overview.jpg?alt=media',
         imageAlt: 'Mechanisms and causes overview',
         hint: '🧠 Time to understand the science behind the silence!'},
 
@@ -245,7 +245,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/electrical-failure.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Felectrical-failure.jpg?alt=media',
         imageAlt: 'Cellular mechanism of sinus node electrical failure',
         hint: '⚡ When the spark doesn\'t happen!'},
 
@@ -258,7 +258,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/common-causes.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fcommon-causes.jpg?alt=media',
         imageAlt: 'Medical chart showing various causes of sinus arrest and pauses',
         hint: '💊 Medications are often the culprit!'},
 
@@ -271,7 +271,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/vagal-influence.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fvagal-influence.jpg?alt=media',
         imageAlt: 'Vagal stimulation effects on sinus node function',
         hint: '🧘‍♂️ Sometimes relaxation goes too far!'},
 
@@ -284,7 +284,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/medication-effects.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmedication-effects.jpg?alt=media',
         imageAlt: 'Chart of medications that can cause sinus arrest',
         hint: '💊 The cure can sometimes cause the problem!'},
 
@@ -297,7 +297,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/sick-sinus-syndrome.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fsick-sinus-syndrome.jpg?alt=media',
         imageAlt: 'ECG examples of sick sinus syndrome manifestations',
         hint: '🤒 When the sinus node gets chronically sick!'},
 
@@ -310,7 +310,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/reversible-causes.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Freversible-causes.jpg?alt=media',
         imageAlt: 'Flow chart of reversible vs irreversible causes',
         hint: '🔄 Some causes can be fixed, others need permanent solutions!'},
 
@@ -324,7 +324,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson15/mechanisms-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmechanisms-quiz.jpg?alt=media',
         imageAlt: 'Sinus arrest mechanisms quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "Which is the most common reversible cause of sinus arrest?",
@@ -349,7 +349,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/recognition-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Frecognition-overview.jpg?alt=media',
         imageAlt: 'ECG recognition skills overview',
         hint: '👁️ Train your eye to spot the silence!',
         highlights: ['expert', 'spotting', 'measure', 'identify', 'differentiate']},
@@ -363,7 +363,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/bradycardia_35bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fbradycardia_35bpm.png?alt=media',
         imageAlt: 'ECG showing sinus arrest pattern',
         hint: '🔍 Systematic analysis prevents missed diagnoses!',
         steps: [
@@ -383,7 +383,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#047857',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/bradycardia_48bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fbradycardia_48bpm_3.png?alt=media',
         imageAlt: 'ECG with measurement markers for pause duration',
         hint: '📏 Precision matters in pause measurement!',
         tabs: [
@@ -418,7 +418,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/visual-pattern.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fvisual-pattern.jpg?alt=media',
         imageAlt: 'Visual pattern of sinus arrest on ECG strip',
         hint: '🔇 Look for the sudden silence!'},
 
@@ -431,7 +431,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/measurement-technique.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmeasurement-technique.jpg?alt=media',
         imageAlt: 'Technique for measuring sinus arrest pause duration',
         hint: '📏 Accurate measurement is key to diagnosis!'},
 
@@ -444,7 +444,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/rhythm-context.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Frhythm-context.jpg?alt=media',
         imageAlt: 'ECG showing rhythm context before and after sinus arrest',
         hint: '📖 Read the whole story, not just the pause!'},
 
@@ -457,7 +457,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/escape-beats.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fescape-beats.jpg?alt=media',
         imageAlt: 'Examples of junctional and ventricular escape beats during sinus arrest',
         hint: '🆘 Escape beats are the heart\'s safety net!'},
 
@@ -470,7 +470,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/artifact-vs-real.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fartifact-vs-real.jpg?alt=media',
         imageAlt: 'Comparison of real sinus arrest vs ECG artifacts',
         hint: '🔍 Don\'t be fooled by technical problems!'},
 
@@ -483,7 +483,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/multi-lead-analysis.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmulti-lead-analysis.jpg?alt=media',
         imageAlt: '12-lead ECG showing sinus arrest in multiple leads',
         hint: '📊 More leads = more confidence in diagnosis!'},
 
@@ -497,7 +497,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson15/recognition-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Frecognition-quiz.jpg?alt=media',
         imageAlt: 'ECG recognition quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "What is the key visual feature of sinus arrest on ECG?",
@@ -522,7 +522,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/classification-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fclassification-overview.jpg?alt=media',
         imageAlt: 'Classification and measurements overview',
         hint: '📏 Size matters in sinus arrests!'},
 
@@ -535,7 +535,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/pause-vs-arrest.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fpause-vs-arrest.jpg?alt=media',
         imageAlt: 'Comparison chart showing differences between sinus pause and sinus arrest',
         hint: '⏱️ 3 seconds is the magic number!'},
 
@@ -548,7 +548,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/duration-measurement.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fduration-measurement.jpg?alt=media',
         imageAlt: 'Step-by-step measurement technique with calipers',
         hint: '🧮 Math makes the diagnosis!'},
 
@@ -561,7 +561,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/severity-grading.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fseverity-grading.jpg?alt=media',
         imageAlt: 'Severity grading chart for sinus arrest duration',
         hint: '🚨 Longer pauses = higher priority!'},
 
@@ -574,7 +574,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/frequency-assessment.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Ffrequency-assessment.jpg?alt=media',
         imageAlt: 'Chart showing frequency patterns of sinus arrest episodes',
         hint: '📊 Count the pauses, not just their length!'},
 
@@ -587,7 +587,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/documentation-standards.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fdocumentation-standards.jpg?alt=media',
         imageAlt: 'Examples of proper sinus arrest documentation',
         hint: '📝 Good documentation saves lives!'},
 
@@ -601,7 +601,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson15/classification-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fclassification-quiz.jpg?alt=media',
         imageAlt: 'Classification quiz',
         hint: '🧠 Test your Unit 4 knowledge!',
         question: "A pause lasting 4.5 seconds is classified as:",
@@ -626,7 +626,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/clinical-impact-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fclinical-impact-overview.jpg?alt=media',
         imageAlt: 'Clinical impact and symptoms overview',
         hint: '🏥 Patient impact guides treatment urgency!',
         highlights: ['symptoms', 'hemodynamic effects', 'clinical significance', 'urgency']},
@@ -640,7 +640,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/bradycardia_35bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fbradycardia_35bpm_1.png?alt=media',
         imageAlt: 'ECG showing various pause durations',
         hint: '🔍 Symptoms correlate with pause duration!',
         accordionItems: [
@@ -671,7 +671,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fee2e2', 
         textColor: '#dc2626',
         animation: 'zoom',
-        imageUrl: 'images/ecg/medical_accurate/bradycardia_38bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fbradycardia_38bpm_1.png?alt=media',
         imageAlt: 'ECG demonstrating hemodynamic compromise',
         hint: '💗 Blood flow stops during pause!',
         flashcardFront: '🫀 What happens to circulation during a 6-second sinus arrest?',
@@ -686,7 +686,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/hemodynamic-effects.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fhemodynamic-effects.jpg?alt=media',
         imageAlt: 'Blood pressure and cardiac output during sinus arrest',
         hint: '💔 No beats = no blood flow!'},
 
@@ -699,7 +699,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/symptom-spectrum.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fsymptom-spectrum.jpg?alt=media',
         imageAlt: 'Spectrum of symptoms from mild to severe',
         hint: '😵 Symptoms tell you how urgent this is!'},
 
@@ -712,7 +712,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/syncope-mechanism.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fsyncope-mechanism.jpg?alt=media',
         imageAlt: 'Mechanism of syncope during sinus arrest',
         hint: '🧠 Brain needs blood every second!'},
 
@@ -725,7 +725,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/risk-factors.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Frisk-factors.jpg?alt=media',
         imageAlt: 'High-risk situations and patient factors',
         hint: '⚠️ Some patients and situations are riskier!'},
 
@@ -738,7 +738,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/quality-of-life.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fquality-of-life.jpg?alt=media',
         imageAlt: 'Quality of life impacts of sinus arrest symptoms',
         hint: '😔 Symptoms affect more than just the heart!'},
 
@@ -751,7 +751,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/symptom-correlation.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fsymptom-correlation.jpg?alt=media',
         imageAlt: 'Event monitor showing symptoms correlating with sinus arrest',
         hint: '🔗 Prove the connection between symptoms and pauses!'},
 
@@ -765,7 +765,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson15/clinical-impact-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fclinical-impact-quiz.jpg?alt=media',
         imageAlt: 'Clinical impact quiz',
         hint: '🧠 Test your Unit 5 knowledge!',
         question: "What is the most serious symptom associated with sinus arrest?",
@@ -790,7 +790,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/management-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmanagement-overview.jpg?alt=media',
         imageAlt: 'Management and treatment overview',
         hint: '⚕️ Time to learn how to help patients!',
         highlights: ['manage', 'when to treat', 'treatment options', 'clinical decision-making']},
@@ -804,7 +804,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/bradycardia_35bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fbradycardia_35bpm.png?alt=media',
         imageAlt: 'Treatment decision algorithm for sinus arrest',
         hint: '🎯 Systematic approach prevents missed opportunities!',
         steps: [
@@ -824,7 +824,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/bradycardia_42bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fbradycardia_42bpm_2.png?alt=media',
         imageAlt: 'ECG showing paced rhythm after treatment',
         hint: '🔋 Technology saves lives!',
         tabs: [
@@ -854,7 +854,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/medication-management.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmedication-management.jpg?alt=media',
         imageAlt: 'Medication review process and alternatives',
         hint: '💊 Sometimes less medicine is more!'},
 
@@ -867,7 +867,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/monitoring-strategies.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmonitoring-strategies.jpg?alt=media',
         imageAlt: 'Various cardiac monitoring devices and their uses',
         hint: '📱 Match monitor to symptom frequency!'},
 
@@ -880,7 +880,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/emergency-management.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Femergency-management.jpg?alt=media',
         imageAlt: 'Emergency treatment algorithms for sinus arrest',
         hint: '🚨 Know what to do in emergencies!'},
 
@@ -894,7 +894,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson15/management-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmanagement-quiz.jpg?alt=media',
         imageAlt: 'Management quiz',
         hint: '🧠 Test your Unit 6 knowledge!',
         question: "What is the primary treatment for symptomatic sinus arrest?",
@@ -917,7 +917,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/bradycardia_35bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fbradycardia_35bpm_1.png?alt=media',
         imageAlt: 'Comprehensive assessment quiz',
         hint: '🧠 Demonstrate your complete mastery!',
         question: "A 72-year-old patient has a 6-second pause on ECG during dizziness. What is the most appropriate next step?",
@@ -939,7 +939,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/bradycardia_48bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fbradycardia_48bpm_3.png?alt=media',
         imageAlt: 'Clinical integration challenge',
         hint: '🏥 Real-world application skills!',
         question: "Which combination of findings MOST strongly indicates need for pacemaker therapy?",
@@ -962,7 +962,7 @@ export const optimizedLesson15: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson15/mastery-complete.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fmastery-complete.jpg?alt=media',
         imageAlt: 'Completion celebration - sinus arrest mastery achieved',
         hint: '🎉 You\'re now a sinus arrest expert!'}
     ],
@@ -1006,7 +1006,7 @@ export const optimizedLesson15: Lesson = {
         slideImages: [
           {
             slideId: 'final-assessment',
-            imageUrl: 'images/module2/lesson15/comprehensive-ecg-strip.jpg',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson15%2Fcomprehensive-ecg-strip.jpg?alt=media',
             imageAlt: 'Comprehensive ECG showing sinus arrest with escape rhythm',
             caption: 'Apply all your knowledge to this final assessment'
           }

@@ -32,7 +32,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Sinus arrhythmia learning journey overview',
         hint: '🚀 Your first step to understanding this normal rhythm!',
         highlights: [
@@ -55,7 +55,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_60bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236903840_normal_60bpm.png?alt=media',
         imageAlt: 'ECG showing cyclical rate variation of sinus arrhythmia with respiratory correlation',
         hint: '🌬️ It\'s all about breathing!',
         flashcardFront: 'What is Sinus Arrhythmia?',
@@ -70,7 +70,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_70bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236906074_normal_70bpm.png?alt=media',
         imageAlt: 'Healthy heart showing normal sinus arrhythmia pattern',
         hint: '✅ Normal = Good!',
         tabs: [
@@ -97,7 +97,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
         imageAlt: 'Demographics showing sinus arrhythmia prevalence by age',
         hint: '👶 Youth and fitness favor it!',
         accordionItems: [
@@ -124,7 +124,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_75bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         imageAlt: 'Diagram showing relationship between breathing phases and heart rate',
         hint: '💨 In = fast, Out = slow!',
         steps: [
@@ -163,7 +163,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_80bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236908290_normal_80bpm.png?alt=media',
         imageAlt: 'Comparison of terminology: normal arrhythmia vs pathologic arrhythmia',
         hint: '📚 Words matter - this is good "arrhythmia"!',
         highlights: [
@@ -182,7 +182,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson14/foundation-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Ffoundation-quiz.jpg?alt=media',
         imageAlt: 'Sinus arrhythmia foundation quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What is sinus arrhythmia?",
@@ -212,7 +212,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_60bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
         imageAlt: 'Physiology mechanisms overview',
         hint: '🧠 Time to understand the science!',
         highlights: [
@@ -230,7 +230,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_90bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236910557_normal_90bpm.png?alt=media',
         imageAlt: 'Autonomic nervous system control of heart rate',
         hint: '⚖️ Balance of two systems!',
         tabs: [
@@ -257,7 +257,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_95bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
         imageAlt: 'Physiological changes during inspiration affecting heart rate',
         hint: '📈 Breathe in = speed up!',
         steps: [
@@ -296,7 +296,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Physiological changes during expiration affecting heart rate',
         hint: '📉 Breathe out = slow down!',
         steps: [
@@ -335,7 +335,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/vagal-tone.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fvagal-tone.jpg?alt=media',
         imageAlt: 'Vagal tone effects on sinus arrhythmia prominence',
         hint: '💪 Strong vagal tone = strong sinus arrhythmia!'},
 
@@ -348,7 +348,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/respiratory-cardiac-interaction.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Frespiratory-cardiac-interaction.jpg?alt=media',
         imageAlt: 'Interaction between respiratory and cardiac systems',
         hint: '🤝 Teamwork makes the heart work!'},
 
@@ -361,7 +361,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/age-related-changes.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fage-related-changes.jpg?alt=media',
         imageAlt: 'Changes in sinus arrhythmia with aging',
         hint: '⏰ Time changes everything, including this!'},
 
@@ -375,7 +375,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson14/physiology-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fphysiology-quiz.jpg?alt=media',
         imageAlt: 'Sinus arrhythmia physiology quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "During inspiration, what happens to heart rate?",
@@ -400,7 +400,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
         imageAlt: 'ECG recognition patterns overview',
         hint: '👁️ Train your eye to see the pattern!',
         highlights: [
@@ -418,7 +418,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_95bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
         imageAlt: 'Visual pattern of sinus arrhythmia on ECG strip',
         hint: '🌊 Think waves, not choppy seas!',
         accordionItems: [
@@ -449,7 +449,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/measurement-technique.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fmeasurement-technique.jpg?alt=media',
         imageAlt: 'Technique for measuring R-R interval variation',
         hint: '📏 Measure to confirm what you see!'},
 
@@ -462,7 +462,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/p-wave-consistency.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fp-wave-consistency.jpg?alt=media',
         imageAlt: 'Consistent P wave morphology in sinus arrhythmia',
         hint: '🔍 Same P waves = sinus origin!'},
 
@@ -475,7 +475,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/pr-interval-stability.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fpr-interval-stability.jpg?alt=media',
         imageAlt: 'Stable PR intervals in sinus arrhythmia',
         hint: '⚖️ PR stays steady while R-R varies!'},
 
@@ -488,7 +488,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/qrs-morphology.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fqrs-morphology.jpg?alt=media',
         imageAlt: 'Consistent QRS morphology in sinus arrhythmia',
         hint: '🔄 Same shape, different timing!'},
 
@@ -501,7 +501,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/pattern-prediction.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fpattern-prediction.jpg?alt=media',
         imageAlt: 'Predictable pattern of sinus arrhythmia',
         hint: '🔮 Predictable = sinus arrhythmia!'},
 
@@ -515,7 +515,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson14/recognition-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Frecognition-quiz.jpg?alt=media',
         imageAlt: 'ECG recognition quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "What is the key visual pattern of sinus arrhythmia?",
@@ -540,7 +540,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/characteristics-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fcharacteristics-overview.jpg?alt=media',
         imageAlt: 'Key characteristics overview',
         hint: '📋 Know the criteria cold!'},
 
@@ -553,7 +553,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/rate-characteristics.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Frate-characteristics.jpg?alt=media',
         imageAlt: 'Heart rate characteristics of sinus arrhythmia',
         hint: '📊 Normal range with normal variation!'},
 
@@ -566,7 +566,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/rhythm-characteristics.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Frhythm-characteristics.jpg?alt=media',
         imageAlt: 'Rhythm characteristics showing cyclical pattern',
         hint: '🔄 Regularly irregular - key phrase!'},
 
@@ -579,7 +579,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/breath-holding-test.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fbreath-holding-test.jpg?alt=media',
         imageAlt: 'ECG comparison showing sinus arrhythmia before and during breath holding',
         hint: '🫁 Hold breath = rhythm regularizes!'},
 
@@ -592,7 +592,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/age-features.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fage-features.jpg?alt=media',
         imageAlt: 'Age-related differences in sinus arrhythmia presentation',
         hint: '👶➡️👴 Young = prominent, Old = subtle!'},
 
@@ -605,7 +605,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/exercise-response.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fexercise-response.jpg?alt=media',
         imageAlt: 'Exercise effects on sinus arrhythmia',
         hint: '🏃‍♂️ Exercise = regular rhythm!'},
 
@@ -619,7 +619,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson14/characteristics-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fcharacteristics-quiz.jpg?alt=media',
         imageAlt: 'Characteristics quiz',
         hint: '🧠 Test your Unit 4 knowledge!',
         question: "What happens to sinus arrhythmia when a patient holds their breath?",
@@ -644,7 +644,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/differential-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fdifferential-overview.jpg?alt=media',
         imageAlt: 'Differential diagnosis overview',
         hint: '🔍 Know what it\'s NOT!'},
 
@@ -657,7 +657,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/vs-atrial-fib.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fvs-atrial-fib.jpg?alt=media',
         imageAlt: 'Comparison between sinus arrhythmia and atrial fibrillation',
         hint: '👀 P waves = sinus arrhythmia!'},
 
@@ -670,7 +670,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/vs-wandering-pacemaker.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fvs-wandering-pacemaker.jpg?alt=media',
         imageAlt: 'Comparison with wandering atrial pacemaker',
         hint: '📐 Same P wave shape = sinus!'},
 
@@ -683,7 +683,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/vs-sinus-pause.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fvs-sinus-pause.jpg?alt=media',
         imageAlt: 'Comparison with sinus pause/arrest',
         hint: '⏸️ No missing beats in sinus arrhythmia!'},
 
@@ -696,7 +696,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/first_degree_av_block_70bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237075551_first_degree_av_block_70bpm_2.png?alt=media',
         imageAlt: 'Comparison with second-degree AV block',
         hint: '🔗 All P waves conducted in sinus arrhythmia!'},
 
@@ -709,7 +709,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/vs-pacs.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fvs-pacs.jpg?alt=media',
         imageAlt: 'Comparison with premature atrial contractions',
         hint: '⚡ No early beats in sinus arrhythmia!'},
 
@@ -722,7 +722,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/diagnostic-algorithm.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fdiagnostic-algorithm.jpg?alt=media',
         imageAlt: 'Step-by-step diagnostic algorithm',
         hint: '✅ Four yes answers = diagnosis confirmed!'},
 
@@ -736,7 +736,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson14/differential-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fdifferential-quiz.jpg?alt=media',
         imageAlt: 'Differential diagnosis quiz',
         hint: '🧠 Test your Unit 5 knowledge!',
         question: "How do you differentiate sinus arrhythmia from atrial fibrillation?",
@@ -761,7 +761,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/clinical-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fclinical-overview.jpg?alt=media',
         imageAlt: 'Clinical significance overview',
         hint: '🏥 Know what it means clinically!'},
 
@@ -774,7 +774,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_75bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         imageAlt: 'Clinical documentation of normal finding',
         hint: '✅ Normal = reassure patient!'},
 
@@ -787,7 +787,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/patient-education.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fpatient-education.jpg?alt=media',
         imageAlt: 'Patient education materials',
         hint: '💬 Reassure and educate!'},
 
@@ -800,7 +800,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/investigate-further.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Finvestigate-further.jpg?alt=media',
         imageAlt: 'Red flags requiring investigation',
         hint: '🚩 Symptoms change everything!'},
 
@@ -813,7 +813,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/documentation.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fdocumentation.jpg?alt=media',
         imageAlt: 'Proper documentation examples',
         hint: '📝 Clear documentation protects everyone!'},
 
@@ -826,7 +826,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/prognosis.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fprognosis.jpg?alt=media',
         imageAlt: 'Prognostic significance of sinus arrhythmia',
         hint: '🔮 Good prognosis = good news!'},
 
@@ -840,7 +840,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson14/clinical-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fclinical-quiz.jpg?alt=media',
         imageAlt: 'Clinical significance quiz',
         hint: '🧠 Test your Unit 6 knowledge!',
         question: "What is the clinical significance of respiratory sinus arrhythmia?",
@@ -863,7 +863,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/normal_sinus_95bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fnormal_sinus_95bpm_4.png?alt=media',
         imageAlt: 'Comprehensive assessment quiz',
         hint: '🧠 Demonstrate your complete mastery!',
         question: "A 19-year-old college athlete shows an ECG with heart rate varying from 50-80 bpm in a regular pattern. P waves are identical, PR constant. During exercise stress test, the variation disappears and rate increases normally. What is your complete assessment?",
@@ -885,7 +885,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fnormal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Clinical integration challenge',
         hint: '🏥 Real-world differential diagnosis skills!',
         question: "How do you BEST differentiate sinus arrhythmia from early atrial fibrillation in a young patient?",
@@ -908,7 +908,7 @@ export const optimizedLesson14: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson14/mastery-complete.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fmastery-complete.jpg?alt=media',
         imageAlt: 'Completion celebration - sinus arrhythmia mastery achieved',
         hint: '🎉 You\'re now a sinus arrhythmia expert!',
         audio: {
@@ -957,7 +957,7 @@ export const optimizedLesson14: Lesson = {
         slideImages: [
           {
             slideId: 'final-assessment',
-            imageUrl: 'images/module2/lesson14/comprehensive-ecg-strip.jpg',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson14%2Fcomprehensive-ecg-strip.jpg?alt=media',
             imageAlt: 'Comprehensive ECG showing various aspects of sinus arrhythmia',
             caption: 'Apply all your knowledge to this final assessment'
           }

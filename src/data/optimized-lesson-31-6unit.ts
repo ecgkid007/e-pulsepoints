@@ -32,8 +32,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit1/enhanced-automaticity-overview.jpg',
-        imageAlt: 'Enhanced automaticity concept overview',
+        // imageUrl: '' // REMOVED: Missing image - enhanced-automaticity-overview.jpg,
+        // imageAlt: 'Enhanced automaticity concept overview',
         audio: {
           narrationUrl: 'audio/module4/lesson31/unit1/enhanced-automaticity-overview.mp3',
           autoPlay: false
@@ -50,8 +50,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit1/automaticity-basics.jpg',
-        imageAlt: 'Automaticity fundamentals diagram',hint: '📈 Faster depolarization!'
+        // imageUrl: '' // REMOVED: Missing image - automaticity-basics.jpg,
+        // imageAlt: 'Automaticity fundamentals diagram',hint: '📈 Faster depolarization!'
       },
 
       {
@@ -63,8 +63,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit1/cellular-mechanisms.jpg',
-        imageAlt: 'Cellular action potential mechanisms',hint: '🔬 At the cellular level!'
+        // imageUrl: '' // REMOVED: Missing image - cellular-mechanisms.jpg,
+        // imageAlt: 'Cellular action potential mechanisms',hint: '🔬 At the cellular level!'
       },
 
       {
@@ -76,8 +76,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit1/enhanced-triggers.jpg',
-        imageAlt: 'Triggers for enhanced automaticity',hint: '🎯 What makes it speed up!'
+        // imageUrl: '' // REMOVED: Missing image - enhanced-triggers.jpg,
+        // imageAlt: 'Triggers for enhanced automaticity',hint: '🎯 What makes it speed up!'
       },
 
       {
@@ -89,8 +89,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit1/suppression-override.jpg',
-        imageAlt: 'Overdrive suppression override concept',hint: '🥊 Junction fights back!'
+        // imageUrl: '' // REMOVED: Missing image - suppression-override.jpg,
+        // imageAlt: 'Overdrive suppression override concept',hint: '🥊 Junction fights back!'
       },
 
       {
@@ -102,7 +102,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson31/unit1/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         imageAlt: 'Enhanced automaticity quiz',
         hint: '🧠 Test your automaticity knowledge!',
         question: "What causes enhanced automaticity in the AV junction?",
@@ -132,8 +132,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit2/rate-criteria-overview.jpg',
-        imageAlt: 'Rate criteria overview for junctional rhythms',
+        // imageUrl: '' // REMOVED: Missing image - rate-criteria-overview.jpg,
+        // imageAlt: 'Rate criteria overview for junctional rhythms',
         audio: {
           narrationUrl: 'audio/module4/lesson31/unit2/rate-criteria-overview.mp3',
           autoPlay: false
@@ -150,7 +150,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/normal_75bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_75bpm.png?alt=media',
         imageAlt: 'ECG showing accelerated junctional rhythm at 75 bpm',hint: '🎯 Four distinct categories!'
       },
 
@@ -163,8 +163,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/normal_85bpm_2.png',
-        imageAlt: 'ECG showing accelerated junctional rhythm in optimal range',hint: '📏 The 60-100 sweet spot!'
+        // imageUrl: '' // REMOVED: Missing image - normal_85bpm_2.png,
+        // imageAlt: 'ECG showing accelerated junctional rhythm in optimal range',hint: '📏 The 60-100 sweet spot!'
       },
 
       {
@@ -176,8 +176,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit2/rate-variability.jpg',
-        imageAlt: 'Factors affecting accelerated junctional rate',hint: '🎛️ Many factors influence rate!'
+        // imageUrl: '' // REMOVED: Missing image - rate-variability.jpg,
+        // imageAlt: 'Factors affecting accelerated junctional rate',hint: '🎛️ Many factors influence rate!'
       },
 
       {
@@ -189,8 +189,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/normal_95bpm.png',
-        imageAlt: 'ECG demonstrating precise rate measurement technique',hint: '🎯 Precision matters at borders!'
+        // imageUrl: '' // REMOVED: Missing image - normal_95bpm.png,
+        // imageAlt: 'ECG demonstrating precise rate measurement technique',hint: '🎯 Precision matters at borders!'
       },
 
       {
@@ -202,7 +202,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson31/unit2/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         imageAlt: 'Rate criteria quiz',
         hint: '📊 Classify the rate!',
         question: "A junctional rhythm at 85 bpm should be classified as:",
@@ -227,7 +227,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit3/ecg-recognition-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234769995_ecg-recognition-overview.png?alt=media',
         imageAlt: 'ECG recognition overview for accelerated junctional',hint: '👁️ Visual recognition mastery!'
       },
 
@@ -240,8 +240,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/normal_80bpm_3.png',
-        imageAlt: 'ECG showing narrow QRS complexes in accelerated junctional',hint: '📏 Narrow and consistent!'
+        // imageUrl: '' // REMOVED: Missing image - normal_80bpm_3.png,
+        // imageAlt: 'ECG showing narrow QRS complexes in accelerated junctional',hint: '📏 Narrow and consistent!'
       },
 
       {
@@ -253,8 +253,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/normal_70bpm_2.png',
-        imageAlt: 'ECG demonstrating regular rhythm pattern',hint: '📐 Clockwork precision!'
+        // imageUrl: '' // REMOVED: Missing image - normal_70bpm_2.png,
+        // imageAlt: 'ECG demonstrating regular rhythm pattern',hint: '📐 Clockwork precision!'
       },
 
       {
@@ -266,7 +266,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit3/p-wave-analysis.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232600711_p-wave-analysis-overview.png?alt=media',
         imageAlt: 'P wave patterns in accelerated junctional rhythm',hint: '🔍 P waves tell the story!'
       },
 
@@ -279,8 +279,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit3/competition-patterns.jpg',
-        imageAlt: 'ECG showing competition between sinus and junctional',hint: '🥊 Battle of the pacemakers!'
+        // imageUrl: '' // REMOVED: Missing image - competition-patterns.jpg,
+        // imageAlt: 'ECG showing competition between sinus and junctional',hint: '🥊 Battle of the pacemakers!'
       },
 
       {
@@ -292,7 +292,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson31/unit3/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         imageAlt: 'ECG recognition quiz',
         hint: '👁️ What do you recognize?',
         question: "In accelerated junctional rhythm, QRS complexes are typically:",
@@ -317,8 +317,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit4/comparison-overview.jpg',
-        imageAlt: 'Comparison analysis overview',hint: '🔍 Spot the differences!'
+        // imageUrl: '' // REMOVED: Missing image - comparison-overview.jpg,
+        // imageAlt: 'Comparison analysis overview',hint: '🔍 Spot the differences!'
       },
 
       {
@@ -330,8 +330,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit4/vs-escape-rhythm.jpg',
-        imageAlt: 'Comparison between accelerated and escape junctional',hint: '📊 Rate is the key difference!'
+        // imageUrl: '' // REMOVED: Missing image - vs-escape-rhythm.jpg,
+        // imageAlt: 'Comparison between accelerated and escape junctional',hint: '📊 Rate is the key difference!'
       },
 
       {
@@ -343,7 +343,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/normal_100bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_100bpm.png?alt=media',
         imageAlt: 'ECG comparison showing P wave differences',hint: '👀 Look for P waves!'
       },
 
@@ -356,8 +356,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit4/vs-junctional-tachycardia.jpg',
-        imageAlt: 'Rate comparison between accelerated and tachycardia',hint: '⚡ Speed matters clinically!'
+        // imageUrl: '' // REMOVED: Missing image - vs-junctional-tachycardia.jpg,
+        // imageAlt: 'Rate comparison between accelerated and tachycardia',hint: '⚡ Speed matters clinically!'
       },
 
       {
@@ -369,8 +369,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit4/vs-atrial-flutter.jpg',
-        imageAlt: 'Comparison with atrial flutter patterns',hint: '🌊 Look for flutter waves!'
+        // imageUrl: '' // REMOVED: Missing image - vs-atrial-flutter.jpg,
+        // imageAlt: 'Comparison with atrial flutter patterns',hint: '🌊 Look for flutter waves!'
       },
 
       {
@@ -382,7 +382,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson31/unit4/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         imageAlt: 'Comparison analysis quiz',
         hint: '🔍 What\'s the difference?',
         question: "The main difference between accelerated junctional rhythm and junctional escape rhythm is:",
@@ -407,8 +407,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit5/clinical-causes-overview.jpg',
-        imageAlt: 'Clinical causes overview',hint: '🔍 Find the root cause!'
+        // imageUrl: '' // REMOVED: Missing image - clinical-causes-overview.jpg,
+        // imageAlt: 'Clinical causes overview',hint: '🔍 Find the root cause!'
       },
 
       {
@@ -420,8 +420,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit5/digitalis-toxicity.jpg',
-        imageAlt: 'Digitalis toxicity effects on cardiac conduction',hint: '💊 Classic cardiology case!'
+        // imageUrl: '' // REMOVED: Missing image - digitalis-toxicity.jpg,
+        // imageAlt: 'Digitalis toxicity effects on cardiac conduction',hint: '💊 Classic cardiology case!'
       },
 
       {
@@ -433,8 +433,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit5/ischemic-causes.jpg',
-        imageAlt: 'Ischemic causes of enhanced automaticity',hint: '💔 When blood flow matters!'
+        // imageUrl: '' // REMOVED: Missing image - ischemic-causes.jpg,
+        // imageAlt: 'Ischemic causes of enhanced automaticity',hint: '💔 When blood flow matters!'
       },
 
       {
@@ -446,8 +446,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit5/electrolyte-imbalances.jpg',
-        imageAlt: 'Electrolyte effects on cardiac automaticity',hint: '⚖️ Balance is everything!'
+        // imageUrl: '' // REMOVED: Missing image - electrolyte-imbalances.jpg,
+        // imageAlt: 'Electrolyte effects on cardiac automaticity',hint: '⚖️ Balance is everything!'
       },
 
       {
@@ -459,8 +459,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit5/other-causes.jpg',
-        imageAlt: 'Other causes of accelerated junctional rhythm',hint: '🎭 Many actors in this drama!'
+        // imageUrl: '' // REMOVED: Missing image - other-causes.jpg,
+        // imageAlt: 'Other causes of accelerated junctional rhythm',hint: '🎭 Many actors in this drama!'
       },
 
       {
@@ -472,7 +472,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson31/unit5/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         imageAlt: 'Clinical causes quiz',
         hint: '🏥 What caused this rhythm?',
         question: "Which is the most classic cause of accelerated junctional rhythm?",
@@ -497,8 +497,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit6/management-overview.jpg',
-        imageAlt: 'Management approaches overview',hint: '⚕️ Treatment strategies!'
+        // imageUrl: '' // REMOVED: Missing image - management-overview.jpg,
+        // imageAlt: 'Management approaches overview',hint: '⚕️ Treatment strategies!'
       },
 
       {
@@ -510,8 +510,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit6/initial-assessment.jpg',
-        imageAlt: 'Initial assessment protocol flowchart',hint: '🔍 Systematic evaluation first!'
+        // imageUrl: '' // REMOVED: Missing image - initial-assessment.jpg,
+        // imageAlt: 'Initial assessment protocol flowchart',hint: '🔍 Systematic evaluation first!'
       },
 
       {
@@ -523,8 +523,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit6/cause-specific-treatment.jpg',
-        imageAlt: 'Cause-specific treatment algorithms',hint: '🎯 Target the root cause!'
+        // imageUrl: '' // REMOVED: Missing image - cause-specific-treatment.jpg,
+        // imageAlt: 'Cause-specific treatment algorithms',hint: '🎯 Target the root cause!'
       },
 
       {
@@ -536,8 +536,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit6/symptomatic-management.jpg',
-        imageAlt: 'Symptomatic management strategies',hint: '😌 Usually well-tolerated!'
+        // imageUrl: '' // REMOVED: Missing image - symptomatic-management.jpg,
+        // imageAlt: 'Symptomatic management strategies',hint: '😌 Usually well-tolerated!'
       },
 
       {
@@ -549,8 +549,8 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson31/unit6/monitoring-followup.jpg',
-        imageAlt: 'Monitoring and follow-up protocols',hint: '📊 Keep watching!'
+        // imageUrl: '' // REMOVED: Missing image - monitoring-followup.jpg,
+        // imageAlt: 'Monitoring and follow-up protocols',hint: '📊 Keep watching!'
       },
 
       {
@@ -562,7 +562,7 @@ export const optimizedLesson31: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson31/unit6/unit6-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234751676_atrial-flutter-unit6-quiz.png?alt=media',
         imageAlt: 'Management approaches quiz',
         hint: '⚕️ What\'s the best approach?',
         question: "An asymptomatic patient with accelerated junctional rhythm at 75 bpm should be:",

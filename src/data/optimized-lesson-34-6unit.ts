@@ -32,7 +32,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/pjc-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - pjc-overview.jpg,
         hint: '⚡ Junction jumping the gun!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson34: Lesson = {
           icon: '⚡',
           question: 'What is a premature junctional contraction (PJC)?',
           answer: 'An early heartbeat originating from the AV junction before the next expected sinus beat. Key: Narrow QRS with inverted or absent P waves, often followed by compensatory pause.',
-          imageUrl: '/lessonimages/module4/lesson34/pjc-definition.jpg'
+          imageUrl: '' // REMOVED: Missing image - pjc-definition.jpg
         },
         hint: '🧠 Flip to learn PJC fundamentals!'
       },
@@ -63,7 +63,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/junction-anatomy.jpg',
+        // imageUrl: '' // REMOVED: Missing image - junction-anatomy.jpg,
         hint: '🏗️ The heart\'s relay station!'
       },
 
@@ -139,7 +139,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/normal-vs-pjc.jpg',
+        // imageUrl: '' // REMOVED: Missing image - normal-vs-pjc.jpg,
         hint: '⚖️ Compare and contrast!'
       },
 
@@ -161,7 +161,7 @@ export const optimizedLesson34: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! PJCs are characterized by early timing (premature) and narrow QRS complexes since they originate above the ventricles in the AV junction.',
-        imageUrl: '/lessonimages/module4/lesson34/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about the key defining features!'
       },
 
@@ -177,7 +177,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/mechanisms-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mechanisms-overview.jpg,
         hint: '⚙️ Understand the cellular machinery!'
       },
 
@@ -203,7 +203,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/automaticity-mechanism.jpg',
+        // imageUrl: '' // REMOVED: Missing image - automaticity-mechanism.jpg,
         hint: '🔋 Cellular pacemaker overdrive!'
       },
 
@@ -220,7 +220,7 @@ export const optimizedLesson34: Lesson = {
           icon: '🌪️',
           question: 'How does reentry cause PJCs?',
           answer: 'Circuit within AV junction allows impulse to loop back. Requires slow conduction in one pathway and block in another. Creates premature activation when circuit completes.',
-          imageUrl: '/lessonimages/module4/lesson34/reentry-mechanism.jpg'
+          imageUrl: '' // REMOVED: Missing image - reentry-mechanism.jpg
         },
         hint: '🧠 Flip to understand reentry circuits!'
       },
@@ -263,7 +263,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/conduction-patterns.jpg',
+        // imageUrl: '' // REMOVED: Missing image - conduction-patterns.jpg,
         hint: '🗺️ Mapping electrical pathways!'
       },
 
@@ -276,7 +276,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/metabolic-factors.jpg',
+        // imageUrl: '' // REMOVED: Missing image - metabolic-factors.jpg,
         hint: '🧪 Chemical triggers for PJCs!'
       },
 
@@ -298,7 +298,7 @@ export const optimizedLesson34: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Enhanced automaticity is the most common mechanism for PJCs, often triggered by stress, caffeine, or other stimulants that increase junctional cell firing rate.',
-        imageUrl: '/lessonimages/module4/lesson34/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about the most frequent cause!'
       },
 
@@ -314,7 +314,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/ecg-recognition-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234769995_ecg-recognition-overview.png?alt=media',
         hint: '📈 Become a PJC detective!'
       },
 
@@ -365,7 +365,7 @@ export const optimizedLesson34: Lesson = {
           icon: '🔍',
           question: 'What P wave changes suggest a PJC?',
           answer: 'INVERTED P in II, III, aVF (retrograde conduction). ABSENT P (buried in QRS). RETROGRADE P after QRS. PR interval <120ms if P visible before QRS.',
-          imageUrl: '/lessonimages/module4/lesson34/p-wave-analysis.jpg'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232600711_p-wave-analysis-overview.png?alt=media'
         },
         hint: '🧠 Flip to analyze P wave patterns!'
       },
@@ -437,7 +437,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/common-patterns.jpg',
+        // imageUrl: '' // REMOVED: Missing image - common-patterns.jpg,
         hint: '🎼 PJC rhythm patterns!'
       },
 
@@ -459,7 +459,7 @@ export const optimizedLesson34: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The combination of early timing, narrow QRS, and inverted P wave in lead II (retrograde atrial activation) is classic for PJCs.',
-        imageUrl: '/lessonimages/module4/lesson34/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about P wave direction!'
       },
 
@@ -475,7 +475,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/timing-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - timing-overview.jpg,
         hint: '⏱️ Precision timing analysis!'
       },
 
@@ -505,7 +505,7 @@ export const optimizedLesson34: Lesson = {
           icon: '🔗',
           question: 'What does a fixed coupling interval indicate?',
           answer: 'Same ectopic focus producing PJCs. Consistent timing suggests stable underlying mechanism. Variable coupling may indicate multiple foci or changing substrate.',
-          imageUrl: '/lessonimages/module4/lesson34/coupling-intervals.jpg'
+          imageUrl: '' // REMOVED: Missing image - coupling-intervals.jpg
         },
         hint: '🧠 Flip to learn coupling significance!'
       },
@@ -582,7 +582,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/mathematical-analysis.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mathematical-analysis.jpg,
         hint: '🧮 Quantifying PJC patterns!'
       },
 
@@ -604,7 +604,7 @@ export const optimizedLesson34: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! A complete compensatory pause indicates that the PJC did not conduct retrogradely to reset the sinus node, so the next sinus beat comes exactly on time.',
-        imageUrl: '/lessonimages/module4/lesson34/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about sinus node timing!'
       },
 
@@ -620,7 +620,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/clinical-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-overview.jpg,
         hint: '👩‍⚕️ From ECG to patient care!'
       },
 
@@ -691,7 +691,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/prognostic-implications.jpg',
+        // imageUrl: '' // REMOVED: Missing image - prognostic-implications.jpg,
         hint: '🔮 Long-term outlook assessment!'
       },
 
@@ -708,7 +708,7 @@ export const optimizedLesson34: Lesson = {
           icon: '🎯',
           question: 'How do you stratify PJC risk?',
           answer: 'LOW RISK: Infrequent, normal heart, no symptoms. MODERATE RISK: Frequent, symptomatic, normal heart. HIGH RISK: Any PJCs with heart disease or drug toxicity.',
-          imageUrl: '/lessonimages/module4/lesson34/risk-stratification.jpg'
+          imageUrl: '' // REMOVED: Missing image - risk-stratification.jpg
         },
         hint: '🧠 Flip to learn risk assessment!'
       },
@@ -731,7 +731,7 @@ export const optimizedLesson34: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! PJCs are a classic early sign of digitalis toxicity. The increased automaticity of junctional tissue is one of the first manifestations of excess digitalis.',
-        imageUrl: '/lessonimages/module4/lesson34/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Think about drug effects!'
       },
 
@@ -747,7 +747,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/management-mastery.jpg',
+        // imageUrl: '' // REMOVED: Missing image - management-mastery.jpg,
         hint: '🏆 You have reached management mastery!'
       },
 
@@ -835,7 +835,7 @@ export const optimizedLesson34: Lesson = {
           icon: '📊',
           question: 'How should you monitor PJCs long-term?',
           answer: 'Holter monitoring for frequency assessment. Event monitors for symptoms. Serial ECGs to track changes. Patient symptom diaries helpful.',
-          imageUrl: '/lessonimages/module4/lesson34/monitoring-strategies.jpg'
+          imageUrl: '' // REMOVED: Missing image - monitoring-strategies.jpg
         },
         hint: '🧠 Flip to learn monitoring approaches!'
       },
@@ -849,7 +849,7 @@ export const optimizedLesson34: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson34/prevention-strategies.jpg',
+        // imageUrl: '' // REMOVED: Missing image - prevention-strategies.jpg,
         hint: '🛡️ Prevention is key!'
       },
 
@@ -871,7 +871,7 @@ export const optimizedLesson34: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Perfect! The most effective approach is identifying and eliminating triggers combined with beta-blockers for symptom control in structurally normal hearts.',
-        imageUrl: '/lessonimages/module4/lesson34/mastery-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-quiz.jpg,
         hint: '🎯 Think about first-line therapy!'
       }
     ],
@@ -923,7 +923,7 @@ export const optimizedLesson34: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'This is classic for PJCs: early timing, narrow QRS (supraventricular origin), and inverted P waves in inferior leads (retrograde atrial activation from the AV junction).',
-            imageUrl: '/lessonimages/module4/lesson34/assessment/recognition-mastery.jpg'
+            imageUrl: '' // REMOVED: Missing image - recognition-mastery.jpg
           },
           {
             id: 'timing-analysis-mastery',
@@ -937,7 +937,7 @@ export const optimizedLesson34: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'A complete compensatory pause indicates that the PJC did not conduct retrogradely to reset the sinus node, so the next sinus beat arrives exactly on schedule, creating a pause that compensates for the early beat.',
-            imageUrl: '/lessonimages/module4/lesson34/assessment/timing-analysis.jpg'
+            imageUrl: '' // REMOVED: Missing image - timing-analysis.jpg
           },
           {
             id: 'clinical-significance-mastery',
@@ -951,7 +951,7 @@ export const optimizedLesson34: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'PJCs are a classic early sign of digitalis toxicity. Enhanced automaticity in junctional tissue is one of the first manifestations of excess digitalis, often appearing before more serious arrhythmias.',
-            imageUrl: '/lessonimages/module4/lesson34/assessment/clinical-significance.jpg'
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234874116_nsr-clinical-significance.png?alt=media'
           },
           {
             id: 'management-mastery',
@@ -965,7 +965,7 @@ export const optimizedLesson34: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'The most effective approach is identifying and eliminating triggers (caffeine, stress, etc.) combined with beta-blockers for symptom control. This conservative approach is appropriate for structurally normal hearts.',
-            imageUrl: '/lessonimages/module4/lesson34/assessment/management-mastery.jpg'
+            imageUrl: '' // REMOVED: Missing image - management-mastery.jpg
           }
         ]
       }

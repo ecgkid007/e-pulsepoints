@@ -39,7 +39,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_125bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236954061_tachycardia_125bpm_3.png?alt=media',
         imageAlt: 'Sinus tachycardia overview',
         hint: '🚀 Understanding fast heart rates!',
         highlights: [
@@ -58,7 +58,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_130bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236956325_tachycardia_130bpm.png?alt=media',
         imageAlt: 'Sinus tachycardia definition and characteristics',
         hint: '📝 Rate >100 bpm with sinus rhythm!',
         accordionItems: [
@@ -91,7 +91,7 @@ export const optimizedLesson13: Lesson = {
         videoDuration: 303, // 5 minutes, 3 seconds
         minimumWatchTime: 240, // 4 minutes minimum - essential mapping skill
         requireFullWatch: true, // Foundation knowledge
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         imageAlt: 'ECGkid Module 2: Heart wall mapping with leads',
         hint: '🗺️ Master the ECG road map of the heart!',
         highlights: [
@@ -111,7 +111,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_135bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236958594_tachycardia_135bpm_4.png?alt=media',
         imageAlt: 'Diagnostic criteria for sinus tachycardia',
         hint: '✅ NSR criteria + rate >100!',
         tabs: [
@@ -139,7 +139,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_140bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236960860_tachycardia_140bpm.png?alt=media',
         imageAlt: 'Sinus tachycardia rate classifications',
         hint: '📈 Severity based on rate ranges!',
         steps: [
@@ -179,7 +179,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_145bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media',
         imageAlt: 'Age-specific tachycardia criteria',
         hint: '👥 Age affects tachycardia definition!',
         flashcardFront: 'Age-Specific Tachycardia Criteria',
@@ -195,7 +195,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#86198f',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_150bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236965364_tachycardia_150bpm.png?alt=media',
         imageAlt: 'Physiologic versus pathologic tachycardia',
         hint: '⚖️ Context determines significance!',
         tabs: [
@@ -223,7 +223,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_155bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236967646_tachycardia_155bpm.png?alt=media',
         imageAlt: 'Normal chronotropic response patterns',
         hint: '💓 Heart responds to body\'s needs!',
         accordionItems: [
@@ -255,7 +255,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_155bpm_6.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236969924_tachycardia_155bpm_6.png?alt=media',
         imageAlt: 'Precise heart rate measurement techniques',
         hint: '📏 Accuracy is crucial!',
         steps: [
@@ -295,7 +295,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_165bpm_7.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media',
         imageAlt: 'Unit 1 definition and criteria completed',
         hint: '🎉 Tachycardia definition mastery achieved!',
         highlights: [
@@ -320,7 +320,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#c2410c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_105bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236939858_tachycardia_105bpm.png?alt=media',
         imageAlt: 'Recognition and measurement overview',
         hint: '📊 Advanced recognition skills!',
         highlights: [
@@ -339,7 +339,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_105bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236942060_tachycardia_105bpm_1.png?alt=media',
         imageAlt: 'Systematic approach to tachycardia recognition',
         hint: '📋 Seven-step systematic method!',
         steps: [
@@ -397,7 +397,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_110bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236944641_tachycardia_110bpm.png?alt=media',
         imageAlt: 'Advanced rate calculation methods',
         hint: '🧮 Multiple calculation approaches!',
         tabs: [
@@ -429,7 +429,7 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_115bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236946793_tachycardia_115bpm.png?alt=media',
         imageAlt: 'ECG characteristics of sinus tachycardia',
         hint: '📈 Normal sinus pattern, fast rate!',
         accordionItems: [
@@ -461,8 +461,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/p-wave-identification.png',
-        imageAlt: 'P wave identification at high heart rates',
+        // imageUrl: '' // REMOVED: Missing image - p-wave-identification.png,
+        // imageAlt: 'P wave identification at high heart rates',
         hint: '🔍 P waves can hide at high rates!'
       },
 
@@ -475,8 +475,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#86198f',
         animation: 'fade',
-        imageUrl: '/lessonimages/differential-diagnosis-tachy.png',
-        imageAlt: 'Differential diagnosis of fast rhythms',
+        // imageUrl: '' // REMOVED: Missing image - differential-diagnosis-tachy.png,
+        // imageAlt: 'Differential diagnosis of fast rhythms',
         hint: '🔄 Rule out other fast rhythms!'
       },
 
@@ -489,8 +489,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/technology-monitoring.png',
-        imageAlt: 'Technology applications in tachycardia monitoring',
+        // imageUrl: '' // REMOVED: Missing image - technology-monitoring.png,
+        // imageAlt: 'Technology applications in tachycardia monitoring',
         hint: '💻 Technology enhances recognition!'
       },
 
@@ -503,8 +503,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/common-pitfalls-tachy.png',
-        imageAlt: 'Common pitfalls in tachycardia recognition',
+        // imageUrl: '' // REMOVED: Missing image - common-pitfalls-tachy.png,
+        // imageAlt: 'Common pitfalls in tachycardia recognition',
         hint: '⚠️ Avoid these common mistakes!'
       },
 
@@ -517,8 +517,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#c2410c',
         animation: 'fade',
-        imageUrl: '/lessonimages/unit2-complete-tachy.png',
-        imageAlt: 'Unit 2 recognition and measurement completed',
+        // imageUrl: '' // REMOVED: Missing image - unit2-complete-tachy.png,
+        // imageAlt: 'Unit 2 recognition and measurement completed',
         hint: '🎉 Recognition mastery achieved!'
       },
 
@@ -534,8 +534,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/causes-triggers-overview.png',
-        imageAlt: 'Causes and triggers overview',
+        // imageUrl: '' // REMOVED: Missing image - causes-triggers-overview.png,
+        // imageAlt: 'Causes and triggers overview',
         hint: '🔥 Understanding the why behind tachycardia!'
       },
 
@@ -548,8 +548,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/physiologic-causes.png',
-        imageAlt: 'Normal physiologic causes of tachycardia',
+        // imageUrl: '' // REMOVED: Missing image - physiologic-causes.png,
+        // imageAlt: 'Normal physiologic causes of tachycardia',
         hint: '✅ Normal body responses!'
       },
 
@@ -562,8 +562,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/pathologic-causes.png',
-        imageAlt: 'Disease-related causes of tachycardia',
+        // imageUrl: '' // REMOVED: Missing image - pathologic-causes.png,
+        // imageAlt: 'Disease-related causes of tachycardia',
         hint: '⚠️ Disease processes requiring treatment!'
       },
 
@@ -576,8 +576,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#86198f',
         animation: 'fade',
-        imageUrl: '/lessonimages/medication-causes.png',
-        imageAlt: 'Medication-induced tachycardia causes',
+        // imageUrl: '' // REMOVED: Missing image - medication-causes.png,
+        // imageAlt: 'Medication-induced tachycardia causes',
         hint: '💊 Drug-related tachycardia!'
       },
 
@@ -590,8 +590,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/substance-triggers.png',
-        imageAlt: 'Substance and lifestyle triggers',
+        // imageUrl: '' // REMOVED: Missing image - substance-triggers.png,
+        // imageAlt: 'Substance and lifestyle triggers',
         hint: '🥤 Lifestyle factors matter!'
       },
 
@@ -604,8 +604,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/environmental-factors.png',
-        imageAlt: 'Environmental and situational factors',
+        // imageUrl: '' // REMOVED: Missing image - environmental-factors.png,
+        // imageAlt: 'Environmental and situational factors',
         hint: '🌡️ Environment affects heart rate!'
       },
 
@@ -618,8 +618,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/hormonal-causes.png',
-        imageAlt: 'Hormonal and metabolic causes',
+        // imageUrl: '' // REMOVED: Missing image - hormonal-causes.png,
+        // imageAlt: 'Hormonal and metabolic causes',
         hint: '⚗️ Hormones control heart rate!'
       },
 
@@ -632,8 +632,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#c2410c',
         animation: 'fade',
-        imageUrl: '/lessonimages/age-considerations.png',
-        imageAlt: 'Age-related tachycardia considerations',
+        // imageUrl: '' // REMOVED: Missing image - age-considerations.png,
+        // imageAlt: 'Age-related tachycardia considerations',
         hint: '👥 Age influences causes and significance!'
       },
 
@@ -646,8 +646,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/unit3-complete-tachy.png',
-        imageAlt: 'Unit 3 causes and triggers completed',
+        // imageUrl: '' // REMOVED: Missing image - unit3-complete-tachy.png,
+        // imageAlt: 'Unit 3 causes and triggers completed',
         hint: '🎉 Causes mastery achieved!'
       },
 
@@ -663,8 +663,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/clinical-assessment-overview.png',
-        imageAlt: 'Clinical assessment overview',
+        // imageUrl: '' // REMOVED: Missing image - clinical-assessment-overview.png,
+        // imageAlt: 'Clinical assessment overview',
         hint: '🩺 Comprehensive patient evaluation!'
       },
 
@@ -677,8 +677,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/symptom-assessment.png',
-        imageAlt: 'Tachycardia symptom assessment',
+        // imageUrl: '' // REMOVED: Missing image - symptom-assessment.png,
+        // imageAlt: 'Tachycardia symptom assessment',
         hint: '💭 What patients experience!'
       },
 
@@ -691,8 +691,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/hemodynamic-evaluation.png',
-        imageAlt: 'Hemodynamic status evaluation',
+        // imageUrl: '' // REMOVED: Missing image - hemodynamic-evaluation.png,
+        // imageAlt: 'Hemodynamic status evaluation',
         hint: '🩸 How well is the body perfused?'
       },
 
@@ -705,8 +705,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/severity-classification.png',
-        imageAlt: 'Tachycardia severity classification',
+        // imageUrl: '' // REMOVED: Missing image - severity-classification.png,
+        // imageAlt: 'Tachycardia severity classification',
         hint: '⚖️ Stable versus unstable!'
       },
 
@@ -719,8 +719,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/vital-signs-patterns.png',
-        imageAlt: 'Vital signs patterns in tachycardia',
+        // imageUrl: '' // REMOVED: Missing image - vital-signs-patterns.png,
+        // imageAlt: 'Vital signs patterns in tachycardia',
         hint: '📊 Patterns tell the story!'
       },
 
@@ -733,8 +733,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#86198f',
         animation: 'fade',
-        imageUrl: '/lessonimages/physical-examination.png',
-        imageAlt: 'Physical examination in tachycardia',
+        // imageUrl: '' // REMOVED: Missing image - physical-examination.png,
+        // imageAlt: 'Physical examination in tachycardia',
         hint: '👁️ What you see and hear matters!'
       },
 
@@ -747,8 +747,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/diagnostic-workup.png',
-        imageAlt: 'Diagnostic workup for tachycardia',
+        // imageUrl: '' // REMOVED: Missing image - diagnostic-workup.png,
+        // imageAlt: 'Diagnostic workup for tachycardia',
         hint: '🔬 Tests guide treatment!'
       },
 
@@ -761,8 +761,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#c2410c',
         animation: 'fade',
-        imageUrl: '/lessonimages/risk-stratification.png',
-        imageAlt: 'Risk stratification in tachycardia',
+        // imageUrl: '' // REMOVED: Missing image - risk-stratification.png,
+        // imageAlt: 'Risk stratification in tachycardia',
         hint: '⚠️ Risk determines urgency!'
       },
 
@@ -775,8 +775,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/unit4-complete-tachy.png',
-        imageAlt: 'Unit 4 clinical assessment completed',
+        // imageUrl: '' // REMOVED: Missing image - unit4-complete-tachy.png,
+        // imageAlt: 'Unit 4 clinical assessment completed',
         hint: '🎉 Clinical assessment mastery achieved!'
       },
 
@@ -792,8 +792,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/management-overview.png',
-        imageAlt: 'Management strategies overview',
+        // imageUrl: '' // REMOVED: Missing image - management-overview.png,
+        // imageAlt: 'Management strategies overview',
         hint: '💊 Effective treatment approaches!'
       },
 
@@ -806,8 +806,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/treatment-priorities.png',
-        imageAlt: 'Treatment priority framework',
+        // imageUrl: '' // REMOVED: Missing image - treatment-priorities.png,
+        // imageAlt: 'Treatment priority framework',
         hint: '🎯 ABC approach - stability first!'
       },
 
@@ -820,8 +820,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/cause-specific-treatment.png',
-        imageAlt: 'Cause-specific treatment approaches',
+        // imageUrl: '' // REMOVED: Missing image - cause-specific-treatment.png,
+        // imageAlt: 'Cause-specific treatment approaches',
         hint: '🎯 Treat the root cause!'
       },
 
@@ -834,8 +834,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-control-meds.png',
-        imageAlt: 'Rate control medications',
+        // imageUrl: '' // REMOVED: Missing image - rate-control-meds.png,
+        // imageAlt: 'Rate control medications',
         hint: '💊 Medications to slow heart rate!'
       },
 
@@ -848,8 +848,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/non-pharmacologic.png',
-        imageAlt: 'Non-pharmacologic management approaches',
+        // imageUrl: '' // REMOVED: Missing image - non-pharmacologic.png,
+        // imageAlt: 'Non-pharmacologic management approaches',
         hint: '🧘 Natural approaches to management!'
       },
 
@@ -862,8 +862,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#86198f',
         animation: 'fade',
-        imageUrl: '/lessonimages/emergency-interventions.png',
-        imageAlt: 'Emergency intervention strategies',
+        // imageUrl: '' // REMOVED: Missing image - emergency-interventions.png,
+        // imageAlt: 'Emergency intervention strategies',
         hint: '🚨 When immediate action is needed!'
       },
 
@@ -876,8 +876,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#c2410c',
         animation: 'fade',
-        imageUrl: '/lessonimages/monitoring-response.png',
-        imageAlt: 'Monitoring treatment response',
+        // imageUrl: '' // REMOVED: Missing image - monitoring-response.png,
+        // imageAlt: 'Monitoring treatment response',
         hint: '📈 Track improvement over time!'
       },
 
@@ -890,8 +890,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/disposition-decisions.png',
-        imageAlt: 'Patient disposition decisions',
+        // imageUrl: '' // REMOVED: Missing image - disposition-decisions.png,
+        // imageAlt: 'Patient disposition decisions',
         hint: '🏥 Where should the patient go?'
       },
 
@@ -904,8 +904,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/unit5-complete-tachy.png',
-        imageAlt: 'Unit 5 management strategies completed',
+        // imageUrl: '' // REMOVED: Missing image - unit5-complete-tachy.png,
+        // imageAlt: 'Unit 5 management strategies completed',
         hint: '🎉 Management mastery achieved!'
       },
 
@@ -921,8 +921,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#86198f',
         animation: 'fade',
-        imageUrl: '/lessonimages/advanced-applications-overview.png',
-        imageAlt: 'Advanced applications overview',
+        // imageUrl: '' // REMOVED: Missing image - advanced-applications-overview.png,
+        // imageAlt: 'Advanced applications overview',
         hint: '🏆 Expert-level knowledge!'
       },
 
@@ -935,8 +935,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/special-populations.png',
-        imageAlt: 'Special population considerations',
+        // imageUrl: '' // REMOVED: Missing image - special-populations.png,
+        // imageAlt: 'Special population considerations',
         hint: '👥 Special groups need special care!'
       },
 
@@ -949,8 +949,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/complex-scenarios.png',
-        imageAlt: 'Complex clinical scenarios',
+        // imageUrl: '' // REMOVED: Missing image - complex-scenarios.png,
+        // imageAlt: 'Complex clinical scenarios',
         hint: '🧩 Real world is complicated!'
       },
 
@@ -963,8 +963,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#047857',
         animation: 'fade',
-        imageUrl: '/lessonimages/technology-integration.png',
-        imageAlt: 'Technology integration in care',
+        // imageUrl: '' // REMOVED: Missing image - technology-integration.png,
+        // imageAlt: 'Technology integration in care',
         hint: '📱 Technology enhances care!'
       },
 
@@ -977,8 +977,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/prevention-strategies.png',
-        imageAlt: 'Prevention strategy approaches',
+        // imageUrl: '' // REMOVED: Missing image - prevention-strategies.png,
+        // imageAlt: 'Prevention strategy approaches',
         hint: '🛡️ Prevention is better than cure!'
       },
 
@@ -991,8 +991,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/quality-metrics.png',
-        imageAlt: 'Quality metrics and outcomes',
+        // imageUrl: '' // REMOVED: Missing image - quality-metrics.png,
+        // imageAlt: 'Quality metrics and outcomes',
         hint: '📊 Measure what matters!'
       },
 
@@ -1005,8 +1005,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#86198f',
         animation: 'fade',
-        imageUrl: '/lessonimages/research-advances.png',
-        imageAlt: 'Research and future directions',
+        // imageUrl: '' // REMOVED: Missing image - research-advances.png,
+        // imageAlt: 'Research and future directions',
         hint: '🔬 Science advances care!'
       },
 
@@ -1019,8 +1019,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#c2410c',
         animation: 'fade',
-        imageUrl: '/lessonimages/expert-consultation.png',
-        imageAlt: 'Expert consultation guidelines',
+        // imageUrl: '' // REMOVED: Missing image - expert-consultation.png,
+        // imageAlt: 'Expert consultation guidelines',
         hint: '🤝 Know when to ask for help!'
       },
 
@@ -1033,8 +1033,8 @@ export const optimizedLesson13: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#86198f',
         animation: 'fade',
-        imageUrl: '/lessonimages/unit6-complete-tachy.png',
-        imageAlt: 'Unit 6 advanced applications completed',
+        // imageUrl: '' // REMOVED: Missing image - unit6-complete-tachy.png,
+        // imageAlt: 'Unit 6 advanced applications completed',
         hint: '🎉 Expert-level mastery achieved!'
       }
     ],

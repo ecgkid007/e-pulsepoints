@@ -28,7 +28,7 @@ export const optimizedLesson56: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson56/shockable-rhythms-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson56%2Fshockable-rhythms-intro.jpg?alt=media',
         imageAlt: 'VF and pulseless VT examples showing shockable rhythms',
         audio: {
           narrationUrl: 'audio/module7/lesson56/shockable-rhythms-intro.mp3',
@@ -50,7 +50,7 @@ export const optimizedLesson56: Lesson = {
         videoDuration: 287, // 4 minutes, 47 seconds
         minimumWatchTime: 240, // 4 minutes minimum - critical for emergency
         requireFullWatch: true, // Essential for emergency providers
-        imageUrl: '/ecg/medical_accurate/vfib_coarse.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg%2Fmedical_accurate%2Fvfib_coarse.png?alt=media',
         imageAlt: 'ECGkid ACLS rhythms recognition on AED',
         hint: '🚨 Master ACLS rhythm recognition - shock or no shock decision!',
         highlights: [
@@ -77,7 +77,7 @@ export const optimizedLesson56: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson56/vf-recognition.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson56%2Fvf-recognition.jpg?alt=media',
         imageAlt: 'VF pattern showing chaotic irregular waveforms',
         audio: {
           narrationUrl: 'audio/module7/lesson56/vf-recognition.mp3',
@@ -93,7 +93,7 @@ export const optimizedLesson56: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson56/coarse-vs-fine-vf.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson56%2Fcoarse-vs-fine-vf.jpg?alt=media',
         imageAlt: 'Comparison of coarse VF vs fine VF with amplitude differences'},
       {
         id: 'pulseless-vt',
@@ -112,7 +112,7 @@ export const optimizedLesson56: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson56/pulseless-vt.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson56%2Fpulseless-vt.jpg?alt=media',
         imageAlt: 'Pulseless VT showing organized rhythm without mechanical activity'},
       {
         id: 'immediate-defibrillation',
@@ -123,7 +123,7 @@ export const optimizedLesson56: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson56/immediate-defibrillation.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson56%2Fimmediate-defibrillation.jpg?alt=media',
         imageAlt: 'Defibrillation protocol with energy settings and safety'},
       {
         id: 'post-shock-protocol',
@@ -142,7 +142,7 @@ export const optimizedLesson56: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson56/post-shock-protocol.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson56%2Fpost-shock-protocol.jpg?alt=media',
         imageAlt: 'Post-shock CPR protocol showing 2-minute cycles'},
       {
         id: 'refractory-vf-vt',
@@ -153,7 +153,7 @@ export const optimizedLesson56: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson56/refractory-vf-vt.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson56%2Frefractory-vf-vt.jpg?alt=media',
         imageAlt: 'Refractory VF/VT treatment with antiarrhythmics'},
       {
         id: 'survival-factors',
@@ -164,7 +164,7 @@ export const optimizedLesson56: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson56/survival-factors.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson56%2Fsurvival-factors.jpg?alt=media',
         imageAlt: 'Chain of survival for VF/VT with time-dependent outcomes'},
       {
         id: 'vf-vt-mastery',
@@ -175,7 +175,7 @@ export const optimizedLesson56: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson56/vf-vt-mastery.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson56%2Fvf-vt-mastery.jpg?alt=media',
         imageAlt: 'VF/VT mastery emphasizing immediate defibrillation urgency',
         audio: {
           narrationUrl: 'audio/module7/lesson56/vf-vt-mastery.mp3',

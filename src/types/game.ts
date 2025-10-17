@@ -4,6 +4,10 @@ export interface User {
   email?: string;
   xp: number;
   gems: number;
+  hearts: number; // Lives for quiz attempts (max 5)
+  heartsLastRestored?: string; // ISO timestamp of last restoration
+  pulsepoints: number; // Premium currency (restore hearts + 1000 gems, buy digital products)
+  pulsepointsHistory?: Record<string, any>; // Transaction history
   streak: number;
   streakCount?: number;
   totalPoints?: number;
@@ -53,7 +57,6 @@ export interface User {
   learningStreak?: number;
   lessonsPerfected?: number;
   modulesCompleted?: number;
-  hearts?: number;
   learningLevel?: number;
 }
 

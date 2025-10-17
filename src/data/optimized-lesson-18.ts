@@ -32,7 +32,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/mat-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fmat-overview.jpg?alt=media',
         imageAlt: 'Multifocal atrial tachycardia learning journey overview',
         hint: '⚠️ Critical arrhythmia requiring immediate recognition!',
         highlights: ['multifocal atrial tachycardia', 'dangerous', 'distinguish', 'emergency situations'],
@@ -51,7 +51,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#dc2626',
         animation: 'zoom',
-        imageUrl: 'images/ecg/medical_accurate/multifocal_atrial_tach_120bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fmultifocal_atrial_tach_120bpm_1.png?alt=media',
         imageAlt: 'ECG showing multifocal atrial tachycardia with multiple P wave morphologies',
         hint: '⚡ Chaotic but organized - controlled chaos!',
         flashcardFront: '🎯 What makes MAT different from atrial fibrillation?',
@@ -65,7 +65,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/who-gets-mat.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fwho-gets-mat.jpg?alt=media',
         imageAlt: 'MAT risk factors',
         hint: '🫁 Think lung disease first!'},
 
@@ -78,7 +78,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/multifocal_atrial_tach_135bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fmultifocal_atrial_tach_135bpm_2.png?alt=media',
         imageAlt: 'ECG demonstrating MAT diagnostic criteria',
         hint: '📝 All criteria must be met for MAT diagnosis!',
         steps: [
@@ -98,7 +98,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/pathophysiology.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fpathophysiology.jpg?alt=media',
         imageAlt: 'Atrial tissue showing multiple ectopic foci in MAT',
         hint: '🔬 Multiple atrial sites competing for control!',
         accordionItems: [
@@ -129,7 +129,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson18/high-risk-populations.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fhigh-risk-populations.jpg?alt=media',
         imageAlt: 'Clinical settings where MAT commonly occurs',
         hint: '🏥 Know your high-risk patients!',
         tabs: [
@@ -154,7 +154,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/mat-definition.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fmat-definition.jpg?alt=media',
         imageAlt: 'ECG showing multifocal atrial tachycardia with multiple P wave morphologies',
         hint: '🎯 Multiple P wave shapes at fast rate!'},
 
@@ -166,7 +166,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/mat-vs-wap.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fmat-vs-wap.jpg?alt=media',
         imageAlt: 'Comparison showing rate differences between MAT and WAP',
         hint: '🏃‍♂️ Speed makes it dangerous!'},
 
@@ -179,7 +179,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/who-gets-mat.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fwho-gets-mat.jpg?alt=media',
         imageAlt: 'Patient populations and conditions associated with MAT',
         hint: '🫁 Think lung disease first!'},
 
@@ -192,7 +192,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/why-matters.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fwhy-matters.jpg?alt=media',
         imageAlt: 'Clinical implications and importance of MAT recognition',
         hint: '🚨 MAT = sick patient needing help!'},
 
@@ -205,7 +205,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/triggers.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Ftriggers.jpg?alt=media',
         imageAlt: 'Common triggers and precipitating factors for MAT',
         hint: '💨 Fix the lungs, fix the rhythm!'},
 
@@ -218,7 +218,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/prognosis.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fprognosis.jpg?alt=media',
         imageAlt: 'Prognosis and outcomes for patients with MAT',
         hint: '🎯 Treat the cause, improve the outcome!',
         audio: {
@@ -237,7 +237,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson18/foundation-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Ffoundation-quiz.jpg?alt=media',
         imageAlt: 'MAT foundation quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What is the most common underlying condition associated with multifocal atrial tachycardia?",
@@ -262,7 +262,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/pathophysiology-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fpathophysiology-overview.jpg?alt=media',
         imageAlt: 'Pathophysiology mechanisms overview',
         hint: '🔬 Understanding WHY helps predict WHEN!'},
 
@@ -275,7 +275,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/hypoxia-mechanism.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fhypoxia-mechanism.jpg?alt=media',
         imageAlt: 'Effects of hypoxia on atrial electrophysiology',
         hint: '💨 No oxygen = angry atria!'},
 
@@ -288,7 +288,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/catecholamine-surge.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fcatecholamine-surge.jpg?alt=media',
         imageAlt: 'Catecholamine effects on atrial electrophysiology',
         hint: '⚡ Stress hormones = electrical chaos!'},
 
@@ -301,7 +301,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/acid-base-effects.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Facid-base-effects.jpg?alt=media',
         imageAlt: 'Metabolic disturbances contributing to MAT',
         hint: '⚖️ Chemical chaos = electrical chaos!'},
 
@@ -314,7 +314,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/multiple-foci.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fmultiple-foci.jpg?alt=media',
         imageAlt: 'Multiple competing atrial foci in MAT',
         hint: '👥 Too many chiefs, no Indians!'},
 
@@ -327,7 +327,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/medication-contributions.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fmedication-contributions.jpg?alt=media',
         imageAlt: 'Medications that can precipitate MAT',
         hint: '💊 Some meds make atria hyperexcitable!'},
 
@@ -340,7 +340,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/refractory-changes.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Frefractory-changes.jpg?alt=media',
         imageAlt: 'Cellular electrophysiologic changes in MAT',
         hint: '⚡ Shortened refractory = more chaos!'},
 
@@ -353,7 +353,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/vicious-cycle.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fvicious-cycle.jpg?alt=media',
         imageAlt: 'Vicious cycle of hypoxia and MAT',
         hint: '🔄 Break the cycle before it gets worse!'},
 
@@ -367,7 +367,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson18/pathophysiology-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fpathophysiology-quiz.jpg?alt=media',
         imageAlt: 'Pathophysiology quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "What is the primary pathophysiologic mechanism that triggers multifocal atrial tachycardia?",
@@ -392,7 +392,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/recognition-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Frecognition-overview.jpg?alt=media',
         imageAlt: 'ECG recognition mastery overview',
         hint: '👁️ Recognition skills save lives!'},
 
@@ -405,7 +405,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/p-wave-recognition.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fp-wave-recognition.jpg?alt=media',
         imageAlt: 'Clear P wave morphologies in MAT with annotations',
         hint: '🔍 Count the different P wave shapes!'},
 
@@ -418,7 +418,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/rate-assessment.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Frate-assessment.jpg?alt=media',
         imageAlt: 'Rate assessment techniques in MAT',
         hint: '📊 Fast and irregular but organized!'},
 
@@ -431,7 +431,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/pr-variability.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fpr-variability.jpg?alt=media',
         imageAlt: 'PR interval variability patterns in MAT',
         hint: '📏 Different P waves = different PR intervals!'},
 
@@ -444,7 +444,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_70bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236975116_atrial_fibrillation_70bpm_1.png?alt=media',
         imageAlt: 'Side-by-side visual comparison of MAT and atrial fibrillation',
         hint: '👀 Can you see P waves? = MAT!'},
 
@@ -457,7 +457,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/lead-selection.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Flead-selection.jpg?alt=media',
         imageAlt: 'Optimal ECG lead selection for MAT analysis',
         hint: '📊 Right lead = clear diagnosis!'},
 
@@ -470,7 +470,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/measurement-standards.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fmeasurement-standards.jpg?alt=media',
         imageAlt: 'Systematic measurement approach for MAT',
         hint: '📐 Measure systematically for accuracy!'},
 
@@ -483,7 +483,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/recognition-pitfalls.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Frecognition-pitfalls.jpg?alt=media',
         imageAlt: 'Common mistakes in MAT recognition and how to avoid them',
         hint: '⚠️ Don\'t fall into these traps!'},
 
@@ -497,7 +497,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson18/recognition-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Frecognition-quiz.jpg?alt=media',
         imageAlt: 'ECG recognition quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "What is the key ECG feature that distinguishes MAT from atrial fibrillation?",
@@ -522,7 +522,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/classification-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fclassification-overview.jpg?alt=media',
         imageAlt: 'MAT classification system overview',
         hint: '📂 Classification guides treatment urgency!'},
 
@@ -535,7 +535,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/severity-classification.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fseverity-classification.jpg?alt=media',
         imageAlt: 'Severity grading system for MAT',
         hint: '🌡️ Rate and symptoms determine urgency!'},
 
@@ -548,7 +548,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/etiology-classification.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fetiology-classification.jpg?alt=media',
         imageAlt: 'Classification based on underlying etiology',
         hint: '🎯 Know the cause to guide treatment!'},
 
@@ -561,7 +561,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/acute-chronic.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Facute-chronic.jpg?alt=media',
         imageAlt: 'Acute versus chronic MAT characteristics',
         hint: '⏰ Timing affects prognosis and treatment!'},
 
@@ -574,7 +574,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/hemodynamic-classification.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fhemodynamic-classification.jpg?alt=media',
         imageAlt: 'Hemodynamic stability classification in MAT',
         hint: '💓 Stable vs unstable = different urgency!'},
 
@@ -587,7 +587,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/prognostic-classification.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fprognostic-classification.jpg?alt=media',
         imageAlt: 'Prognostic indicators in MAT',
         hint: '🔮 Prognosis guides goals of care!'},
 
@@ -601,7 +601,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson18/classification-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fclassification-quiz.jpg?alt=media',
         imageAlt: 'Classification quiz',
         hint: '🧠 Test your Unit 4 knowledge!',
         question: "What determines whether MAT is classified as severe?",
@@ -626,7 +626,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/differential-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fdifferential-overview.jpg?alt=media',
         imageAlt: 'Differential diagnosis overview',
         hint: '🔍 Accurate diagnosis = appropriate treatment!'},
 
@@ -639,7 +639,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_85bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236977377_atrial_fibrillation_85bpm_2.png?alt=media',
         imageAlt: 'Detailed comparison between MAT and atrial fibrillation',
         hint: '🔍 P waves present = MAT, absent = A-fib!'},
 
@@ -652,7 +652,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_flutter_75bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237056861_atrial_flutter_75bpm_1.png?alt=media',
         imageAlt: 'Comparison between MAT and atrial flutter',
         hint: '🪚 Flutter = sawtooth, MAT = multiple shapes!'},
 
@@ -665,7 +665,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/vs-sinus-pacs.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fvs-sinus-pacs.jpg?alt=media',
         imageAlt: 'Comparison between MAT and sinus tachycardia with PACs',
         hint: '⚡ PACs interrupt, MAT is continuously chaotic!'},
 
@@ -678,7 +678,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/vs-wat.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fvs-wat.jpg?alt=media',
         imageAlt: 'Relationship between WAP, WAT, and MAT',
         hint: '📊 Same condition, different speeds!'},
 
@@ -691,7 +691,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/vs-junctional.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fvs-junctional.jpg?alt=media',
         imageAlt: 'Comparison between MAT and junctional tachycardia',
         hint: '🔍 P wave location tells the story!'},
 
@@ -704,7 +704,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/diagnostic-algorithm.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fdiagnostic-algorithm.jpg?alt=media',
         imageAlt: 'Comprehensive step-by-step diagnostic algorithm',
         hint: '✅ Systematic approach prevents errors!'},
 
@@ -718,7 +718,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson18/differential-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fdifferential-quiz.jpg?alt=media',
         imageAlt: 'Differential diagnosis quiz',
         hint: '🧠 Test your Unit 5 knowledge!',
         question: "A patient presents with a rapid irregular rhythm. You see discrete P waves with 4 different morphologies. What is the most likely diagnosis?",
@@ -743,7 +743,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/management-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fmanagement-overview.jpg?alt=media',
         imageAlt: 'Clinical management overview',
         hint: '⚕️ Treatment saves lives!'},
 
@@ -756,7 +756,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/treatment-principles.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Ftreatment-principles.jpg?alt=media',
         imageAlt: 'Primary treatment principles for MAT',
         hint: '🎯 Treat the cause, not just the rhythm!'},
 
@@ -769,7 +769,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/oxygenation.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Foxygenation.jpg?alt=media',
         imageAlt: 'Respiratory management strategies for MAT',
         hint: '💨 Oxygen is the best antiarrhythmic!'},
 
@@ -782,7 +782,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/electrolytes.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Felectrolytes.jpg?alt=media',
         imageAlt: 'Electrolyte correction strategies in MAT',
         hint: '🧪 Magnesium is the magic bullet!'},
 
@@ -795,7 +795,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/rate-control.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Frate-control.jpg?alt=media',
         imageAlt: 'Rate control medication options for MAT',
         hint: '💊 Careful drug choice in lung disease!'},
 
@@ -808,7 +808,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/what-not-to-do.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fwhat-not-to-do.jpg?alt=media',
         imageAlt: 'Common mistakes to avoid in MAT management',
         hint: '⛔ Don\'t make these dangerous mistakes!'},
 
@@ -821,7 +821,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/long-term.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Flong-term.jpg?alt=media',
         imageAlt: 'Long-term management strategies for MAT',
         hint: '🎯 Prevent recurrence with good chronic care!'},
 
@@ -835,7 +835,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson18/management-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fmanagement-quiz.jpg?alt=media',
         imageAlt: 'Clinical management quiz',
         hint: '🧠 Test your Unit 6 knowledge!',
         question: "What is the most important initial treatment for multifocal atrial tachycardia?",
@@ -858,7 +858,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/multifocal_atrial_tach_120bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fmultifocal_atrial_tach_120bpm_1.png?alt=media',
         imageAlt: 'Comprehensive MAT assessment quiz',
         hint: '🧠 Demonstrate your complete MAT mastery!',
         question: "A 72-year-old COPD patient has a rhythm with rate 125 bpm, 4 different P wave morphologies, irregular intervals. O2 sat 82%, K+ 2.8, Mg 1.4. What is the BEST immediate management approach?",
@@ -880,7 +880,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/multifocal_atrial_tach_135bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fmultifocal_atrial_tach_135bpm_2.png?alt=media',
         imageAlt: 'Clinical integration challenge',
         hint: '🏥 Real-world differential diagnosis skills!',
         question: "What is the BEST way to differentiate MAT from atrial fibrillation in a critically ill patient?",
@@ -902,7 +902,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson18/emergency-scenario.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Femergency-scenario.jpg?alt=media',
         imageAlt: 'Emergency management challenge',
         hint: '⚡ Critical care priorities matter!',
         question: "A patient with MAT is hemodynamically unstable. What is the MOST important principle?",
@@ -925,7 +925,7 @@ export const optimizedLesson18: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson18/mat-mastery-complete.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fmat-mastery-complete.jpg?alt=media',
         imageAlt: 'Completion celebration - MAT mastery achieved',
         hint: '🎉 You\'re now a MAT expert - ready for emergency medicine!',
         audio: {
@@ -974,7 +974,7 @@ export const optimizedLesson18: Lesson = {
         slideImages: [
           {
             slideId: 'final-assessment',
-            imageUrl: 'images/module2/lesson18/comprehensive-mat-case.jpg',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson18%2Fcomprehensive-mat-case.jpg?alt=media',
             imageAlt: 'Comprehensive MAT case with ECG and clinical scenario',
             caption: 'Apply all your MAT knowledge to this critical case'
           }

@@ -63,7 +63,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_180bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'AVNRT foundation - SVT at 180 bpm showing typical AVNRT pattern',
         videoUrl: '/lessonvideo/module3/lesson27/avnrt-foundation.mp4',
         audio: {
@@ -89,7 +89,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_200bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237071165_supraventricular_tachycardia_200bpm_3.png?alt=media',
         imageAlt: 'AVNRT definition - SVT at 200 bpm demonstrating typical AVNRT features',hint: '📊 #1 SVT worldwide!'
       },
 
@@ -100,7 +100,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Normal sinus rhythm showing AV node conduction for comparison with AVNRT',
         videoUrl: '/lessonvideo/module3/lesson27/av-node-anatomy.mp4',tabs: [
           {
@@ -130,7 +130,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_160bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237066631_supraventricular_tachycardia_160bpm_1.png?alt=media',
         imageAlt: 'AVNRT reentry circuit - SVT at 160 bpm showing reentrant mechanism',
         videoUrl: '/lessonvideo/module3/lesson27/reentry-circuit.mp4',steps: [
           {
@@ -176,7 +176,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_180bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'AVNRT foundation quiz - SVT pattern recognition',
         videoUrl: '/lessonvideo/module3/lesson27/unit1-quiz-explanation.mp4',
         audio: {
@@ -207,7 +207,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
         imageAlt: 'Normal sinus rhythm demonstrating baseline AV conduction',
         videoUrl: '/lessonvideo/module3/lesson27/dual-pathway-physiology.mp4',
         audio: {
@@ -231,7 +231,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/first_degree_av_block_60bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media',
         imageAlt: 'First degree AV block showing slow AV conduction properties',
         videoUrl: '/lessonvideo/module3/lesson27/pathway-properties.mp4',accordionItems: [
           {
@@ -263,7 +263,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/pvc_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237054651_pvc_85bpm_3.png?alt=media',
         imageAlt: 'PVC showing premature beat that can trigger AVNRT initiation',hint: '🚀 PAC hits the refractory sweet spot!'
       },
 
@@ -274,8 +274,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-dual-pathways.png',
-        imageAlt: 'Autonomic modulation of AVNRT pathways',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-dual-pathways.png,
+        // imageAlt: 'Autonomic modulation of AVNRT pathways',
         videoUrl: '/lessonvideo/module3/lesson27/autonomic-effects.mp4',
         tabs: [
           {
@@ -307,8 +307,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: '/lessonimages/avnrt-dual-pathways.png',
-        imageAlt: 'Dual pathway physiology quiz',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-dual-pathways.png,
+        // imageAlt: 'Dual pathway physiology quiz',
         videoUrl: '/lessonvideo/module3/lesson27/unit2-quiz-explanation.mp4',
         hint: '🧠 Master the pathway differences!',
         question: "Why does the slow pathway typically conduct the initiating PAC in typical AVNRT?",
@@ -334,7 +334,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_180bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'Typical AVNRT at 180 bpm showing classic narrow QRS tachycardia',
         videoUrl: '/lessonvideo/module3/lesson27/ecg-recognition.mp4',highlights: [
           '📈 Regular narrow QRS tachycardia',
@@ -355,7 +355,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_200bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237071165_supraventricular_tachycardia_200bpm_3.png?alt=media',
         imageAlt: 'Typical AVNRT at 200 bpm showing hidden P waves and regular rhythm',hint: '📈 P waves hide in the QRS!'
       },
 
@@ -366,7 +366,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_160bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237066631_supraventricular_tachycardia_160bpm_1.png?alt=media',
         imageAlt: 'AVNRT P wave analysis at 160 bpm demonstrating P wave timing patterns',
         videoUrl: '/lessonvideo/module3/lesson27/p-wave-analysis.mp4',tabs: [
           {
@@ -396,7 +396,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/avnrt_typical_180bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'Typical vs atypical AVNRT comparison',
         videoUrl: '/lessonvideo/module3/lesson27/typical-vs-atypical.mp4',
         accordionItems: [
@@ -429,7 +429,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/avnrt_typical_180bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'AVNRT ECG recognition quiz',
         videoUrl: '/lessonvideo/module3/lesson27/unit3-quiz-explanation.mp4',
         hint: '🧠 Master the ECG patterns!',
@@ -456,7 +456,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_flutter_150bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237062115_atrial_flutter_150bpm_3.png?alt=media',
         imageAlt: 'Atrial flutter at 150 bpm for comparison with AVNRT differential diagnosis',
         videoUrl: '/lessonvideo/module3/lesson27/differential-diagnosis.mp4',highlights: [
           '🆚 AVNRT vs AVRT: P wave timing',
@@ -475,7 +475,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_165bpm_7.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media',
         imageAlt: 'Narrow QRS tachycardia at 165 bpm for AVNRT vs AVRT comparison',
         videoUrl: '/lessonvideo/module3/lesson27/avnrt-vs-avrt.mp4',tabs: [
           {
@@ -505,7 +505,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_185bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'Narrow QRS tachycardia at 185 bpm showing systematic diagnostic approach',
         videoUrl: '/lessonvideo/module3/lesson27/narrow-qrs-differential.mp4',steps: [
           {
@@ -551,8 +551,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-differential-diagnosis.png',
-        imageAlt: 'AVNRT diagnostic maneuvers',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-differential-diagnosis.png,
+        // imageAlt: 'AVNRT diagnostic maneuvers',
         hint: '💊 All-or-nothing response!'
       },
 
@@ -565,8 +565,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'slide',
-        imageUrl: '/lessonimages/avnrt-differential-diagnosis.png',
-        imageAlt: 'AVNRT differential diagnosis quiz',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-differential-diagnosis.png,
+        // imageAlt: 'AVNRT differential diagnosis quiz',
         videoUrl: '/lessonvideo/module3/lesson27/unit4-quiz-explanation.mp4',
         hint: '🧠 Master the distinctions!',
         question: "What is the most reliable ECG feature to distinguish typical AVNRT from orthodromic AVRT?",
@@ -592,8 +592,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-clinical-management.png',
-        imageAlt: 'AVNRT clinical management strategies',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-clinical-management.png,
+        // imageAlt: 'AVNRT clinical management strategies',
         videoUrl: '/lessonvideo/module3/lesson27/clinical-management.mp4',
         highlights: [
           '🧘 Vagal maneuvers: first-line acute therapy',
@@ -612,8 +612,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-clinical-management.png',
-        imageAlt: 'AVNRT acute management decision tree',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-clinical-management.png,
+        // imageAlt: 'AVNRT acute management decision tree',
         videoUrl: '/lessonvideo/module3/lesson27/acute-management.mp4',
         steps: [
           {
@@ -657,7 +657,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_200bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237071165_supraventricular_tachycardia_200bpm_3.png?alt=media',
         imageAlt: 'AVNRT at 200 bpm showing response to vagal maneuvers',
         videoUrl: '/lessonvideo/module3/lesson27/vagal-maneuvers.mp4',accordionItems: [
           {
@@ -687,7 +687,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_165bpm_8.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media',
         imageAlt: 'Chronic AVNRT management with baseline comparison ECG',
         videoUrl: '/lessonvideo/module3/lesson27/chronic-management.mp4',tabs: [
           {
@@ -719,7 +719,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_175bpm_6.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg%2Fmedical_accurate%2Fsupraventricular_tachycardia_175bpm_6.png?alt=media',
         imageAlt: 'AVNRT clinical management case example at 175 bpm',
         videoUrl: '/lessonvideo/module3/lesson27/unit5-quiz-explanation.mp4',hint: '🧠 Master the treatment approach!',
         question: "What is the first-line acute treatment for hemodynamically stable AVNRT?",
@@ -745,8 +745,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-special-considerations.png',
-        imageAlt: 'AVNRT special considerations and populations',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-special-considerations.png,
+        // imageAlt: 'AVNRT special considerations and populations',
         videoUrl: '/lessonvideo/module3/lesson27/special-considerations.mp4',
         highlights: [
           '👶 Pediatric AVNRT recognition and treatment',
@@ -765,8 +765,8 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/avnrt-special-considerations.png',
-        imageAlt: 'Pediatric AVNRT management strategies',
+        // imageUrl: '' // REMOVED: Missing image - avnrt-special-considerations.png,
+        // imageAlt: 'Pediatric AVNRT management strategies',
         videoUrl: '/lessonvideo/module3/lesson27/pediatric-avnrt.mp4',
         accordionItems: [
           {
@@ -798,7 +798,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_80bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236908290_normal_80bpm.png?alt=media',
         imageAlt: 'Normal baseline ECG in pregnant patient for AVNRT comparison',hint: '🤰 Vagal maneuvers and adenosine are safe!'
       },
 
@@ -809,7 +809,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_190bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236999812_ventricular_tachycardia_195bpm_4.png?alt=media',
         imageAlt: 'Emergency department AVNRT case at 190 bpm requiring immediate intervention',
         videoUrl: '/lessonvideo/module3/lesson27/emergency-protocols.mp4',steps: [
           {
@@ -853,7 +853,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         imageAlt: 'Post-ablation normal sinus rhythm showing excellent long-term outcomes',
         videoUrl: '/lessonvideo/module3/lesson27/long-term-prognosis.mp4',tabs: [
           {
@@ -885,7 +885,7 @@ export const optimizedLesson27Comprehensive: Lesson = {
         backgroundColor: '#fdf4ff',
         textColor: '#7c3aed',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/supraventricular_tachycardia_180bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
         imageAlt: 'AVNRT special considerations case example at 180 bpm in special population',
         videoUrl: '/lessonvideo/module3/lesson27/unit6-quiz-explanation.mp4',hint: '🧠 Master special population care!',
         question: "What is the most appropriate first-line treatment for AVNRT in a pregnant patient?",

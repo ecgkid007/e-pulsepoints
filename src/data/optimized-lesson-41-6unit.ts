@@ -32,7 +32,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/rbbb_80bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237027146_rbbb_80bpm_2.png?alt=media',
         hint: '🫀 Master RBBB foundations!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson41: Lesson = {
           icon: '➡️',
           question: 'Describe the anatomical structure of the right bundle branch system.',
           answer: 'RIGHT BUNDLE BRANCH: Single, long, thin fascicle. Originates from Bundle of His. Courses down right side of interventricular septum. Terminates in Purkinje network of right ventricle. More vulnerable to damage than left bundle due to single blood supply.',
-          imageUrl: '/lessonimages/module5/lesson41/right-bundle-anatomy.jpg'
+          imageUrl: '' // REMOVED: Missing image - right-bundle-anatomy.jpg
         },
         hint: '🧠 Flip to learn the simple system!'
       },
@@ -63,7 +63,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/rbbb-blood-supply.jpg',
+        // imageUrl: '' // REMOVED: Missing image - rbbb-blood-supply.jpg,
         hint: '🩸 Single supply = vulnerability!'
       },
 
@@ -110,7 +110,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/rbbb-disruption.jpg',
+        // imageUrl: '' // REMOVED: Missing image - rbbb-disruption.jpg,
         hint: '⚡ Disrupted right-sided sequence!'
       },
 
@@ -161,7 +161,7 @@ export const optimizedLesson41: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The right bundle branch has a single blood supply from LAD septal perforators, making it more vulnerable to ischemia than the left bundle system with its dual supply.',
-        imageUrl: '/lessonimages/module5/lesson41/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about vulnerability!'
       },
 
@@ -177,7 +177,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/pathophysiology-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234703775_afib-pathophysiology-overview.png?alt=media',
         hint: '⚙️ Understand disease mechanisms!'
       },
 
@@ -241,7 +241,7 @@ export const optimizedLesson41: Lesson = {
           icon: '⚖️',
           question: 'When is RBBB clinically significant?',
           answer: 'NEW RBBB: May indicate acute pulmonary embolism or anterior MI. YOUNG PATIENT: Consider structural heart disease. WITH SYMPTOMS: Investigate underlying cause. PROGRESSIVE: Monitor for complete heart block risk.',
-          imageUrl: '/lessonimages/module5/lesson41/rbbb-significance.jpg'
+          imageUrl: '' // REMOVED: Missing image - rbbb-significance.jpg
         },
         hint: '🧠 Flip to understand significance!'
       },
@@ -255,7 +255,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/congenital-vs-acquired.jpg',
+        // imageUrl: '' // REMOVED: Missing image - congenital-vs-acquired.jpg,
         hint: '🔄 Age of onset matters!'
       },
 
@@ -268,7 +268,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/pe-association.jpg',
+        // imageUrl: '' // REMOVED: Missing image - pe-association.jpg,
         hint: '🚨 Think PE with new RBBB!'
       },
 
@@ -281,7 +281,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/age-considerations.jpg',
+        // imageUrl: '' // REMOVED: Missing image - age-considerations.jpg,
         hint: '👥 Age influences significance!'
       },
 
@@ -303,7 +303,7 @@ export const optimizedLesson41: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! New RBBB in a young patient should prompt evaluation for congenital heart disease (especially ASD), structural abnormalities, or other underlying cardiac conditions.',
-        imageUrl: '/lessonimages/module5/lesson41/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about structural causes!'
       },
 
@@ -319,7 +319,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/rbbb_90bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237029332_rbbb_90bpm.png?alt=media',
         hint: '📈 Master advanced RBBB recognition!'
       },
 
@@ -399,7 +399,7 @@ export const optimizedLesson41: Lesson = {
           icon: '🔸',
           question: 'How is incomplete RBBB different from complete RBBB?',
           answer: 'INCOMPLETE RBBB: QRS 100-119ms. Similar V1 morphology (RSR\'). Less prominent S waves in I, V6. May progress to complete block. Often rate-related in some patients.',
-          imageUrl: '/ecg/medical_accurate/rbbb_75bpm.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media'
         },
         hint: '🧠 Flip to understand incomplete patterns!'
       },
@@ -447,7 +447,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/axis-combinations.jpg',
+        // imageUrl: '' // REMOVED: Missing image - axis-combinations.jpg,
         hint: '⚖️ Axis tells the story!'
       },
 
@@ -469,7 +469,7 @@ export const optimizedLesson41: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The RSR\' pattern ("bunny ears" or "M" shape) in lead V1 is the most characteristic feature of RBBB, representing the delayed right ventricular activation.',
-        imageUrl: '/lessonimages/module5/lesson41/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about the bunny ears!'
       },
 
@@ -485,7 +485,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/clinical-implications.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-implications.jpg,
         hint: '👩‍⚕️ Understand clinical significance!'
       },
 
@@ -573,7 +573,7 @@ export const optimizedLesson41: Lesson = {
           icon: '🏃‍♂️',
           question: 'How does RBBB affect exercise capacity and activities?',
           answer: 'ISOLATED RBBB: Usually no exercise limitation. Normal chronotropic response. No activity restrictions needed. WITH SYMPTOMS: Investigate underlying cause. May need exercise testing to assess functional capacity.',
-          imageUrl: '/lessonimages/module5/lesson41/exercise-implications.jpg'
+          imageUrl: '' // REMOVED: Missing image - exercise-implications.jpg
         },
         hint: '🧠 Flip for exercise guidelines!'
       },
@@ -587,7 +587,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/monitoring-requirements.jpg',
+        // imageUrl: '' // REMOVED: Missing image - monitoring-requirements.jpg,
         hint: '📊 Tailored monitoring approach!'
       },
 
@@ -600,7 +600,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/special-populations.jpg',
+        // imageUrl: '' // REMOVED: Missing image - special-populations.jpg,
         hint: '👥 Population-specific considerations!'
       },
 
@@ -622,7 +622,7 @@ export const optimizedLesson41: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! RBBB combined with left anterior fascicular block is called bifascicular block, representing block in two of the three main fascicles of the conduction system.',
-        imageUrl: '/lessonimages/module5/lesson41/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about two fascicles blocked!'
       },
 
@@ -638,7 +638,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/management-approaches.jpg',
+        // imageUrl: '' // REMOVED: Missing image - management-approaches.jpg,
         hint: '⚕️ Evidence-based care!'
       },
 
@@ -752,7 +752,7 @@ export const optimizedLesson41: Lesson = {
           icon: '🎯',
           question: 'What underlying causes of RBBB require specific treatment?',
           answer: 'PULMONARY EMBOLISM: Anticoagulation, thrombolysis. ACUTE MI: Reperfusion therapy. PULMONARY HYPERTENSION: Vasodilators, oxygen. HEART FAILURE: Guideline-directed therapy. STRUCTURAL DISEASE: Specific interventions.',
-          imageUrl: '/lessonimages/module5/lesson41/underlying-causes-treatment.jpg'
+          imageUrl: '' // REMOVED: Missing image - underlying-causes-treatment.jpg
         },
         hint: '🧠 Flip for treatment strategies!'
       },
@@ -766,7 +766,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/follow-up-monitoring.jpg',
+        // imageUrl: '' // REMOVED: Missing image - follow-up-monitoring.jpg,
         hint: '📅 Tailored follow-up plans!'
       },
 
@@ -788,7 +788,7 @@ export const optimizedLesson41: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Asymptomatic isolated RBBB typically requires only reassurance and routine follow-up, as it is generally benign and does not require specific treatment.',
-        imageUrl: '/lessonimages/module5/lesson41/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Think about benign nature!'
       },
 
@@ -804,7 +804,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/expert-mastery.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-mastery.jpg,
         hint: '🏆 Expert-level achievement!'
       },
 
@@ -893,7 +893,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/expert-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-pearls.jpg,
         hint: '💎 Professional wisdom collection!'
       },
 
@@ -910,7 +910,7 @@ export const optimizedLesson41: Lesson = {
           icon: '🔬',
           question: 'What are emerging developments in RBBB understanding?',
           answer: 'Advanced imaging (cardiac MRI, CT). Genetic screening for familial causes. Improved risk stratification algorithms. Physiologic pacing techniques. AI-assisted ECG interpretation advances.',
-          imageUrl: '/lessonimages/module5/lesson41/research-developments.jpg'
+          imageUrl: '' // REMOVED: Missing image - research-developments.jpg
         },
         hint: '🧠 Flip for future directions!'
       },
@@ -924,7 +924,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/clinical-integration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-integration.jpg,
         hint: '🏥 Integrate into practice!'
       },
 
@@ -937,7 +937,7 @@ export const optimizedLesson41: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson41/mastery-achievement.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-achievement.jpg,
         hint: '🏆 Complete RBBB mastery achieved!'
       },
 
@@ -959,7 +959,7 @@ export const optimizedLesson41: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Excellent! New RBBB with chest pain and dyspnea is most concerning as it may indicate acute pulmonary embolism, anterior MI, or other serious acute conditions requiring urgent evaluation.',
-        imageUrl: '/lessonimages/module5/lesson41/expert-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-quiz.jpg,
         hint: '🎯 Think about acute presentations!'
       }
     ],
@@ -1011,7 +1011,7 @@ export const optimizedLesson41: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'The right bundle branch has a single blood supply from LAD septal perforators, making it more vulnerable to ischemic damage compared to the left bundle with its dual blood supply.',
-            imageUrl: '/lessonimages/module5/lesson41/assessment/vulnerability.jpg'
+            imageUrl: '' // REMOVED: Missing image - vulnerability.jpg
           },
           {
             id: 'rbbb-morphology-expert',
@@ -1025,7 +1025,7 @@ export const optimizedLesson41: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'The RSR\' pattern ("bunny ears") in lead V1 is pathognomonic for RBBB, representing the delayed right ventricular activation through the blocked right bundle.',
-            imageUrl: '/lessonimages/module5/lesson41/assessment/morphology.jpg'
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234801824_flutter-wave-morphology.png?alt=media'
           },
           {
             id: 'new-rbbb-expert',
@@ -1039,7 +1039,7 @@ export const optimizedLesson41: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'New RBBB with acute chest pain should prompt immediate evaluation for pulmonary embolism or anterior MI, both of which can cause acute right bundle branch block.',
-            imageUrl: '/lessonimages/module5/lesson41/assessment/new-rbbb.jpg'
+            imageUrl: '' // REMOVED: Missing image - new-rbbb.jpg
           },
           {
             id: 'bifascicular-block-expert',
@@ -1053,7 +1053,7 @@ export const optimizedLesson41: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'RBBB + LAFB represents bifascicular block, blocking two of three main fascicles and requiring monitoring for potential progression to complete heart block.',
-            imageUrl: '/lessonimages/module5/lesson41/assessment/bifascicular.jpg'
+            imageUrl: '' // REMOVED: Missing image - bifascicular.jpg
           }
         ]
       }

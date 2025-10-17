@@ -74,6 +74,12 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
+    // Algorithm Progress: Users can read/write their own algorithm progress
+    match /users/{userId}/algorithmProgress/{algorithmId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null;
+    }
+
     // User Notifications: Users can read/write their own notifications
     match /userNotifications/{notificationId} {
       allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
@@ -96,6 +102,15 @@ service cloud.firestore {
     match /test/{document} {
       allow read: if true;
       allow write: if request.auth != null;
+    }
+
+    // TEMPORARY: More permissive rules for debugging
+    match /notifications/{document} {
+      allow read, write: if true;  // TEMPORARY: Allow all access for debugging
+    }
+
+    match /onboarding/{document} {
+      allow read, write: if true;  // TEMPORARY: Allow all access for debugging
     }
 
     // Analytics and usage data (admin only)
@@ -125,10 +140,103 @@ service cloud.firestore {
       allow create: if request.auth != null;
     }
 
+    // Algorithm Modules: Public read access for all users (including guests)
+    match /algorithmModules/{moduleId} {
+      allow read: if true;  // Public read access for all users and guests
+      allow write, update: if request.auth != null && request.auth.token.admin == true;
+      allow create: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Algorithm Progress: TEMPORARY PUBLIC ACCESS FOR TESTING
+    match /algorithmProgress/{progressId} {
+      allow read, write: if true;  // TEMPORARY: Allow all access for testing
+      // TODO: Change back to user-specific after auth is working:
+      // allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      // allow create: if request.auth != null;
+    }
+
+    // Algorithm Hearts: TEMPORARY PUBLIC ACCESS FOR TESTING
+    match /algorithmHearts/{userId} {
+      allow read, write: if true;  // TEMPORARY: Allow all access for testing
+      // TODO: Change back to user-specific after auth is working:
+      // allow read, write: if request.auth != null && request.auth.uid == userId;
+      // allow create: if request.auth != null;
+    }
+
+    // Algorithm Stats: TEMPORARY PUBLIC ACCESS FOR TESTING
+    match /algorithmStats/{userId} {
+      allow read, write: if true;  // TEMPORARY: Allow all access for testing
+      // TODO: Change back to user-specific after auth is working:
+      // allow read, write: if request.auth != null && request.auth.uid == userId;
+      // allow create: if request.auth != null;
+    }
+
     // User Event Progress: Users can read/write their own event progress
     match /userEventProgress/{progressId} {
       allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
       allow create: if request.auth != null;
+    }
+
+    // ECG Quizzes: Public read access, write access for initial setup
+    match /ecg-quizzes/{quizId} {
+      allow read: if true;  // Public read access for all users
+      allow write, create, update, delete: if true;  // TEMPORARY: Allow writes for initial upload
+      // TODO: Change to admin-only after initial upload:
+      // allow write, create, update, delete: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // ECG Quiz Metadata: Public read access
+    match /ecg-quizzes-meta/{document} {
+      allow read: if true;  // Public read access
+      allow write, create, update: if true;  // TEMPORARY: Allow writes for initial upload
+    }
+
+    // ECG Quiz Categories: Public read access
+    match /ecg-quiz-categories/{categoryId} {
+      allow read: if true;  // Public read access
+      allow write, create, update: if true;  // TEMPORARY: Allow writes for initial upload
+    }
+
+    // ========================================
+    // DAILY TASKS SYSTEM - FIFA Mobile Style
+    // ========================================
+    
+    // Daily Tasks Progress: Users can read/write their own daily task progress
+    match /dailyTasks/{userId}/progress/{date} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Also allow guest users (matching pattern 'guest-*')
+      allow read, write: if userId.matches('guest-.*');
+    }
+    
+    // User Task Statistics: Users can read/write their own task stats
+    match /userTaskStats/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Also allow guest users
+      allow read, write: if userId.matches('guest-.*');
+    }
+    
+    // Daily Task Templates: Public read access for all users
+    match /dailyTaskTemplates/{templateId} {
+      allow read: if true;  // Public read access for all users
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+    
+    // Weekly Missions: Users can read/write their own weekly missions
+    match /weeklyMissions/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Also allow guest users
+      allow read, write: if userId.matches('guest-.*');
+    }
+    
+    // Streak Milestones: Users can read/write their own streak milestones
+    match /streakMilestones/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Also allow guest users
+      allow read, write: if userId.matches('guest-.*');
     }
   }
 }

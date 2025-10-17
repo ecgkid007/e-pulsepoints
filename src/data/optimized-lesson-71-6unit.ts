@@ -1,8 +1,8 @@
 import { Lesson } from '@/types/learning';
 
 export const optimizedLesson71: Lesson = {
-  id: 'lesson-71-optimized-6unit',
-  moduleId: 'module-4',
+  id: 'module-9-lesson-3',
+  moduleId: 'module-9',
   title: "Coronary Territory Mapping",
   description: "Master coronary artery territories and predict vessel occlusion from ECG patterns",
   order: 71,
@@ -728,7 +728,7 @@ export const optimizedLesson71: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Right dominance (85%) where RCA supplies both inferior wall (II, III, aVF) and posterior wall. This explains both the inferior STEMI and posterior extension pattern.",
-            imageUrl: "/ecg/MI_ecg_database/Inferior_wall_MI/IMI.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media'
           },
           {
             id: "proximal-lad-assessment",
@@ -742,7 +742,7 @@ export const optimizedLesson71: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Proximal LAD occlusion: widespread anterior elevation (V1-V6), reciprocal inferior depression, and new LBBB (septal perforator involvement). This is a massive anterior STEMI requiring urgent intervention.",
-            imageUrl: "/ecg/MI_ecg_database/Anterior_wall_MI/AMI3.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media'
           },
           {
             id: "rca-vs-lcx-assessment",
@@ -756,7 +756,7 @@ export const optimizedLesson71: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! RCA occlusion features: ST elevation III > II (vs LCX where II ≥ III), and AV block (RCA supplies AV node in 90%). LCX inferior STEMI typically shows lateral involvement without conduction blocks.",
-            imageUrl: "/ecg/MI_ecg_database/Inferior_wall_MI/imi (2).jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media'
           },
           {
             id: "posterior-recognition-assessment",
@@ -770,7 +770,7 @@ export const optimizedLesson71: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Tall R waves V1-V2 + ST depression V1-V3 = mirror image of posterior STEMI. This is the reciprocal pattern seen from anterior leads. Posterior leads V7-V9 would show direct ST elevation.",
-            imageUrl: "/ecg/MI_ecg_database/Posterior_wall_MI/PMI.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media'
           },
           {
             id: "left-main-equivalent-assessment",
@@ -784,7 +784,7 @@ export const optimizedLesson71: Lesson = {
             ],
             correctAnswer: 0,
             explanation: "Correct! ST elevation aVR + widespread ST depression = left main or severe LAD disease (left main equivalent). This pattern indicates large territory at risk and requires urgent catheterization with high mortality risk.",
-            imageUrl: "/lessonimages/left-main-equivalent-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - left-main-equivalent-pattern.png
           },
           {
             id: "wraparound-lad-assessment",
@@ -798,7 +798,7 @@ export const optimizedLesson71: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Wraparound LAD extends beyond apex to supply inferior wall (15% variant). Single vessel causes both anterior and inferior STEMI without reciprocal changes. Key differentiator from dual vessel occlusion.",
-            imageUrl: "/lessonimages/wraparound-lad-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - wraparound-lad-pattern.png
           },
           {
             id: "lcx-territory-assessment",
@@ -812,7 +812,7 @@ export const optimizedLesson71: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! LCX (lateral) territory is 'electrically silent' - subtle changes in I, aVL, V5-V6, may present as heart failure rather than typical STEMI. High clinical suspicion needed for LCX occlusion.",
-            imageUrl: "/lessonimages/lateral-stemi-subtle-changes.png"
+            imageUrl: '' // REMOVED: Missing image - lateral-stemi-subtle-changes.png
           },
           {
             id: "territory-complications-assessment",
@@ -826,7 +826,7 @@ export const optimizedLesson71: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Proximal LAD supplies 40% of LV mass (anterior wall + septum + apex). Large anterior STEMI has highest cardiogenic shock risk (15%) and mechanical complications. Requires urgent revascularization.",
-            imageUrl: "/ecg/MI_ecg_database/Anterior_wall_MI/AMI5.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media'
           }
         ]
       }

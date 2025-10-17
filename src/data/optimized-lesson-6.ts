@@ -38,7 +38,7 @@ export const optimizedLesson6: Lesson = {
         title: '🎯 Unit 1: Core Concepts',
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Rhythm vs rate core concepts',
         highlights: [
           '🎵 Understand the fundamental difference: Speed vs Pattern',
@@ -116,7 +116,7 @@ export const optimizedLesson6: Lesson = {
         title: 'Rate and Rhythm Are Independent',
         type: 'tabs',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Rate and rhythm independence',
         tabs: [
           {
@@ -140,7 +140,7 @@ export const optimizedLesson6: Lesson = {
         title: 'Musical Analogy',
         type: 'steps',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Musical analogy for rhythm vs rate',
         audioUrl: '/lessonaudio/rhythm-vs-rate/musical-analogy.mp3',
         steps: [
@@ -232,7 +232,7 @@ export const optimizedLesson6: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Core concepts quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What is the key difference between rate and rhythm?",
@@ -257,7 +257,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Rate analysis overview',
         hint: '📊 Categorizing heart rates!'
       },
@@ -272,7 +272,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_55bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236935314_bradycardia_55bpm.png?alt=media',
         imageAlt: 'Bradycardia analysis and causes',
         hint: '🐌 Slow but may be normal in athletes!'
       },
@@ -287,7 +287,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_80bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236908290_normal_80bpm.png?alt=media',
         imageAlt: 'Normal rate analysis across populations',
         hint: '✅ Normal range with individual variations!'
       },
@@ -302,7 +302,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_115bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236949626_tachycardia_115bpm_2.png?alt=media',
         imageAlt: 'Tachycardia analysis and causes',
         hint: '🏃‍♂️ Fast - but is it normal response or pathological?'
       },
@@ -317,7 +317,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Rate context and clinical considerations',
         hint: '🎯 Context makes rate meaningful!'
       },
@@ -332,7 +332,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Rate trending and monitoring',
         hint: '📈 Trends tell the story!'
       },
@@ -347,7 +347,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Rate-based interventions',
         hint: '💊 Rate guides treatment choices!'
       },
@@ -361,7 +361,7 @@ export const optimizedLesson6: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/rhythm-rate/regular-rhythm-analysis.mp3',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Rate analysis audio lesson',
         hint: '🔊 Listen to rate analysis techniques!'
       },
@@ -374,7 +374,7 @@ export const optimizedLesson6: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Rate analysis quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "A heart rate of 45 bpm in a marathon runner is most likely:",
@@ -399,7 +399,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/regular-rhythm-intervals.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fregular_rhythm_intervals.png?alt=media',
         imageAlt: 'Rhythm patterns overview',
         hint: '🎼 Pattern recognition mastery!'
       },
@@ -414,7 +414,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/sinus-arrhythmia-clinical-decision.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsinus_arrhythmia_clinical_decision.png?alt=media',
         imageAlt: 'Regular rhythm pattern examples',
         hint: '📏 Equal intervals like a metronome!'
       },
@@ -455,7 +455,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-patterns-examples.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_patterns_examples.png?alt=media',
         imageAlt: 'Rhythm assessment techniques',
         hint: '🔍 Systematic assessment is key!'
       },
@@ -470,7 +470,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/nsr-clinical-significance.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnsr_clinical_significance.png?alt=media',
         imageAlt: 'Clinical significance of rhythm patterns',
         hint: '🏥 Rhythm patterns have clinical meaning!'
       },
@@ -485,7 +485,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/normal-sinus-rhythm-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_sinus_rhythm_overview.png?alt=media',
         imageAlt: 'Rhythm documentation standards',
         hint: '📝 Clear documentation prevents errors!'
       },
@@ -499,7 +499,7 @@ export const optimizedLesson6: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/rhythm-rate/irregular-rhythm-analysis.mp3',
-        imageUrl: '/lessonimages/regular-rhythm-intervals.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fregular_rhythm_intervals.png?alt=media',
         imageAlt: 'Rhythm patterns audio lesson',
         hint: '🔊 Master rhythm pattern recognition!'
       },
@@ -512,7 +512,7 @@ export const optimizedLesson6: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/regular-rhythm-intervals.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fregular_rhythm_intervals.png?alt=media',
         imageAlt: 'Rhythm patterns quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "What type of rhythm pattern is characteristic of atrial fibrillation?",
@@ -537,7 +537,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Rate and rhythm integration',
         hint: '🔗 Bringing it all together!'
       },
@@ -552,7 +552,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Systematic integration steps',
         hint: '📋 Step-by-step integration!'
       },
@@ -567,7 +567,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Common rate-rhythm combinations',
         hint: '🔄 Learn these key combinations!'
       },
@@ -582,7 +582,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/nsr-clinical-significance.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnsr_clinical_significance.png?alt=media',
         imageAlt: 'Clinical interpretation guide',
         hint: '🎯 Interpretation drives action!'
       },
@@ -597,7 +597,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Priority assessment matrix',
         hint: '⚡ Some combinations need immediate attention!'
       },
@@ -612,7 +612,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Common integration pitfalls',
         hint: '⚠️ Avoid these integration errors!'
       },
@@ -627,7 +627,7 @@ export const optimizedLesson6: Lesson = {
       ],
         type: 'highlight',
         animation: 'fade',
-        imageUrl: '/lessonimages/rate-calculation-methods.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frate_calculation_methods.png?alt=media',
         imageAlt: 'Advanced integration concepts',
         hint: '🎓 Advanced integration skills!'
       },
@@ -641,7 +641,7 @@ export const optimizedLesson6: Lesson = {
         layout: 'centered',
         animation: 'fade',
         videoUrl: '/lessonvideos/rhythm-vs-rate-analysis.mp4',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
         imageAlt: 'Rhythm vs rate integration video',
         hint: '🎬 See integration in action!'
       },

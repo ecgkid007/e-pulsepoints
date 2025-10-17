@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.epulsepoints.app',
+  appId: 'com.ecgkid.pulsepoints',
   appName: 'E-Pulsepoints',
   webDir: 'dist',
   server: {

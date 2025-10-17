@@ -32,7 +32,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/ecg_dataset_clean/3AVB_third_degree_AV_block/clean_07688_third degree AV block.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media',
         hint: '💔 Independent cardiac chambers!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson37: Lesson = {
           icon: '🔀',
           question: 'What is AV dissociation?',
           answer: 'AV dissociation occurs when atria and ventricles beat independently, each controlled by separate pacemakers. The atrial and ventricular rhythms are not related, with no consistent PR interval.',
-          imageUrl: '/ecg/ecg_dataset_clean/NORM_normal_ECG/clean_00003_normal ECG.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media'
         },
         hint: '🧠 Flip to understand the concept!'
       },
@@ -63,7 +63,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/complete-vs-incomplete.jpg',
+        // imageUrl: '' // REMOVED: Missing image - complete-vs-incomplete.jpg,
         hint: '🔄 Degrees of independence!'
       },
 
@@ -182,7 +182,7 @@ export const optimizedLesson37: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! In complete AV dissociation, atria and ventricles beat completely independently with no relationship between P waves and QRS complexes.',
-        imageUrl: '/lessonimages/module4/lesson37/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about independence!'
       },
 
@@ -198,7 +198,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/mechanisms-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mechanisms-overview.jpg,
         hint: '⚙️ Understand the mechanisms!'
       },
 
@@ -257,7 +257,7 @@ export const optimizedLesson37: Lesson = {
           icon: '📊',
           question: 'What is the normal cardiac pacemaker hierarchy?',
           answer: 'SA Node (60-100 bpm) → AV Junction (40-60 bpm) → Ventricular (20-40 bpm). When higher pacemaker fails or is blocked, lower pacemaker takes over.',
-          imageUrl: '/lessonimages/module4/lesson37/pacemaker-hierarchy.jpg'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234901385_pacemaker-hierarchy.jpg?alt=media'
         },
         hint: '🧠 Flip to learn hierarchy!'
       },
@@ -271,7 +271,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/capture-fusion.jpg',
+        // imageUrl: '' // REMOVED: Missing image - capture-fusion.jpg,
         hint: '🔄 Occasional breakthrough conduction!'
       },
 
@@ -284,7 +284,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/isorhythmic-dissociation.jpg',
+        // imageUrl: '' // REMOVED: Missing image - isorhythmic-dissociation.jpg,
         hint: '⚖️ Similar but independent rates!'
       },
 
@@ -306,7 +306,7 @@ export const optimizedLesson37: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Capture beats indicate incomplete AV dissociation because they show that occasional AV conduction is still possible.',
-        imageUrl: '/lessonimages/module4/lesson37/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about partial conduction!'
       },
 
@@ -322,7 +322,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/ecg-recognition-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234769995_ecg-recognition-overview.png?alt=media',
         hint: '📈 Recognize dissociation patterns!'
       },
 
@@ -369,7 +369,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_35bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
         hint: '🚫 No AV conduction at all!'
       },
 
@@ -444,7 +444,7 @@ export const optimizedLesson37: Lesson = {
           icon: '🔍',
           question: 'What are subtle clues for AV dissociation?',
           answer: 'Variable P wave visibility (sometimes hidden in QRS or T waves), changing intensity of heart sounds (cannon A waves), variable pulse pressure, occasional capture or fusion beats.',
-          imageUrl: '/ecg/medical_accurate/ventricular_tachycardia_150bpm_1.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236993023_ventricular_tachycardia_150bpm_1.png?alt=media'
         },
         hint: '🧠 Flip for subtle clues!'
       },
@@ -467,7 +467,7 @@ export const optimizedLesson37: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! P waves marching independently of QRS complexes (no consistent relationship) is the most reliable ECG sign of AV dissociation.',
-        imageUrl: '/lessonimages/module4/lesson37/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about independence!'
       },
 
@@ -483,7 +483,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/differential-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - differential-overview.jpg,
         hint: '🔍 Distinguish true dissociation!'
       },
 
@@ -567,7 +567,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/block-vs-usurpation.jpg',
+        // imageUrl: '' // REMOVED: Missing image - block-vs-usurpation.jpg,
         hint: '⚖️ Block vs takeover!'
       },
 
@@ -584,7 +584,7 @@ export const optimizedLesson37: Lesson = {
           icon: '👩‍⚕️',
           question: 'How does clinical context help differentiate AV dissociation causes?',
           answer: 'Age, medications (digitalis), recent MI, hemodynamic status, symptoms. Young patient = more likely congenital. Elderly = more likely degenerative. Post-MI = more likely ischemic block.',
-          imageUrl: '/lessonimages/module4/lesson37/clinical-context.jpg'
+          imageUrl: '' // REMOVED: Missing image - clinical-context.jpg
         },
         hint: '🧠 Flip for context clues!'
       },
@@ -598,7 +598,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/drug-induced.jpg',
+        // imageUrl: '' // REMOVED: Missing image - drug-induced.jpg,
         hint: '💊 Drug-related dissociation!'
       },
 
@@ -620,7 +620,7 @@ export const optimizedLesson37: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! A wide QRS rhythm at 80 bpm with AV dissociation most likely represents accelerated ventricular rhythm (rate 50-100 bpm). VT would typically be >100 bpm.',
-        imageUrl: '/lessonimages/module4/lesson37/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Consider the heart rate!'
       },
 
@@ -636,7 +636,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/management-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - management-overview.jpg,
         hint: '👩‍⚕️ Clinical decision making!'
       },
 
@@ -707,7 +707,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/hemodynamic-assessment.jpg',
+        // imageUrl: '' // REMOVED: Missing image - hemodynamic-assessment.jpg,
         hint: '💓 Assess hemodynamic impact!'
       },
 
@@ -724,7 +724,7 @@ export const optimizedLesson37: Lesson = {
           icon: '💊',
           question: 'How do you manage drug-induced AV dissociation?',
           answer: 'Identify offending drug. Check drug levels if applicable (digitalis). Discontinue or reduce dose. Support hemodynamics. Consider antidotes (digibind for digitalis). Monitor for resolution.',
-          imageUrl: '/lessonimages/module4/lesson37/drug-management.jpg'
+          imageUrl: '' // REMOVED: Missing image - drug-management.jpg
         },
         hint: '🧠 Flip for drug management!'
       },
@@ -747,7 +747,7 @@ export const optimizedLesson37: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! Accelerated ventricular rhythms are usually protective escape rhythms and should be monitored but not suppressed unless causing hemodynamic compromise.',
-        imageUrl: '/lessonimages/module4/lesson37/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Think about protective rhythms!'
       },
 
@@ -763,7 +763,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/mastery-celebration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-celebration.jpg,
         hint: '🏆 You have reached mastery level!'
       },
 
@@ -851,7 +851,7 @@ export const optimizedLesson37: Lesson = {
           icon: '🛠️',
           question: 'How do you analyze complex AV dissociation patterns?',
           answer: 'Map P waves separately from QRS. Calculate independent rates. Look for capture/fusion beats. Consider underlying rhythm mechanisms. Use clinical context. Sometimes long rhythm strips needed.',
-          imageUrl: '/lessonimages/module4/lesson37/expert-troubleshooting.jpg'
+          imageUrl: '' // REMOVED: Missing image - expert-troubleshooting.jpg
         },
         hint: '🧠 Flip for expert analysis!'
       },
@@ -865,7 +865,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/prognostic-insights.jpg',
+        // imageUrl: '' // REMOVED: Missing image - prognostic-insights.jpg,
         hint: '🔮 Understanding prognosis!'
       },
 
@@ -878,7 +878,7 @@ export const optimizedLesson37: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson37/clinical-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-pearls.jpg,
         hint: '💎 Ultimate clinical wisdom!'
       },
 
@@ -900,7 +900,7 @@ export const optimizedLesson37: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Perfect! Complete heart block with wide QRS escape indicates block below the AV node with unreliable ventricular escape rhythm, requiring urgent pacing.',
-        imageUrl: '/lessonimages/module4/lesson37/mastery-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-quiz.jpg,
         hint: '🎯 Think about escape rhythm reliability!'
       }
     ],
@@ -952,7 +952,7 @@ export const optimizedLesson37: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'P waves marching independently of QRS complexes with no consistent relationship is the most reliable ECG sign of AV dissociation. This shows that atria and ventricles are beating independently.',
-            imageUrl: '/lessonimages/module4/lesson37/assessment/recognition.jpg'
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234769995_ecg-recognition-overview.png?alt=media'
           },
           {
             id: 'complete-heart-block-management-mastery',
@@ -966,7 +966,7 @@ export const optimizedLesson37: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Temporary transcutaneous pacing is the most appropriate immediate management for symptomatic complete heart block. This provides immediate hemodynamic support while preparing for permanent pacing.',
-            imageUrl: '/lessonimages/module4/lesson37/assessment/chb-management.jpg'
+            imageUrl: '' // REMOVED: Missing image - chb-management.jpg
           },
           {
             id: 'vt-dissociation-diagnosis-mastery',
@@ -980,7 +980,7 @@ export const optimizedLesson37: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'AV dissociation during wide QRS tachycardia strongly suggests ventricular tachycardia. This finding, along with capture or fusion beats, helps differentiate VT from SVT with aberrancy.',
-            imageUrl: '/lessonimages/module4/lesson37/assessment/vt-diagnosis.jpg'
+            imageUrl: '' // REMOVED: Missing image - vt-diagnosis.jpg
           },
           {
             id: 'accelerated-rhythm-management-mastery',
@@ -994,7 +994,7 @@ export const optimizedLesson37: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'Accelerated ventricular rhythms are usually protective escape rhythms and should be monitored without suppression unless causing hemodynamic compromise. Suppressing them may lead to asystole.',
-            imageUrl: '/lessonimages/module4/lesson37/assessment/avr-management.jpg'
+            imageUrl: '' // REMOVED: Missing image - avr-management.jpg
           }
         ]
       }

@@ -33,7 +33,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-rvr.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_rvr.png?alt=media',
         imageAlt: 'AFib foundation learning unit introduction',
         highlights: [
           '⚡ Most common sustained arrhythmia',
@@ -53,7 +53,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_85bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236977377_atrial_fibrillation_85bpm_2.png?alt=media',
         imageAlt: 'ECG showing atrial fibrillation with irregular rhythm',
         flashcardFront: '⚡ What makes AFib different from normal rhythm?',
         flashcardBack: '🌊 AFib = Chaotic atrial quivering with no organized P waves, creating completely irregular heartbeats. Normal = Organized atrial contractions with clear P waves creating regular rhythm. AFib is electrical chaos!',
@@ -69,7 +69,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-prevalence-stats.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_prevalence_stats.png?alt=media',
         imageAlt: 'Statistics showing AFib prevalence by age',
         steps: [
           {
@@ -105,7 +105,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
         imageAlt: 'Side-by-side comparison of normal rhythm and AFib',
         tabs: [
           {
@@ -133,7 +133,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_110bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media',
         imageAlt: 'ECG with AFib recognition checklist overlay',
         accordionItems: [
           {
@@ -165,7 +165,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_95bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236979575_atrial_fibrillation_95bpm_3.png?alt=media',
         imageAlt: 'ECG strip demonstrating irregularly irregular AFib pattern',
         flashcardFront: '🔍 How do you prove AFib is "irregularly irregular"?',
         flashcardBack: '📐 Use calipers to measure R-R intervals! In AFib, NO TWO intervals will be the same length. Other irregular rhythms have patterns, AFib has pure chaos. Complete randomness = AFib!',
@@ -186,7 +186,7 @@ export const optimizedLesson21: Lesson = {
         videoDuration: 247, // 4 minutes, 7 seconds
         minimumWatchTime: 210, // 3.5 minutes minimum
         requireFullWatch: true, // Important differential diagnosis
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_110bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media',
         imageAlt: 'ECGkid AFib vs Atrial Flutter comparison',
         hint: '🔍 Master the crucial AFib vs AFlutter differentiation!',
         highlights: [
@@ -206,7 +206,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-consequences.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_consequences.png?alt=media',
         imageAlt: 'Medical illustration showing AFib complications',
         accordionItems: [
           {
@@ -239,7 +239,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_120bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236984077_atrial_fibrillation_120bpm_5.png?alt=media',
         imageAlt: 'AFib foundation quiz with ECG',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What is the key ECG characteristic that definitively identifies atrial fibrillation?",
@@ -268,7 +268,7 @@ export const optimizedLesson21: Lesson = {
         textColor: '#1e40af',
         animation: 'fade',
         audioUrl: '/lessonaudio/module3/lesson21/afib-foundation-review.mp3',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_120bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236984077_atrial_fibrillation_120bpm_5.png?alt=media',
         imageAlt: 'AFib ECG for audio review',
         hint: '🎧 Listen and reinforce your AFib foundation!'
       },
@@ -285,7 +285,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-pathophysiology-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_pathophysiology_overview.png?alt=media',
         imageAlt: 'AFib pathophysiology unit introduction',
         highlights: [
           '🔬 Multiple reentry circuits create chaos',
@@ -305,7 +305,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/atrial-electrical-chaos.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fatrial_electrical_chaos.png?alt=media',
         imageAlt: 'Diagram showing chaotic electrical circuits in atria',
         flashcardFront: '⚡ What happens to normal electrical conduction in AFib?',
         flashcardBack: '🌪️ Normal: Single organized wave from SA node. AFib: Hundreds of tiny reentry circuits spinning chaotically like electrical tornadoes! No coordination, pure electrical chaos throughout both atria.',
@@ -321,7 +321,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/reentry-wavelets.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Freentry_wavelets.png?alt=media',
         imageAlt: 'Multiple wavelet reentry circuits in AFib',
         accordionItems: [
           {
@@ -353,7 +353,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/atrial-remodeling.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fatrial_remodeling.png?alt=media',
         imageAlt: 'Before and after images of atrial tissue changes',
         steps: [
           {
@@ -389,7 +389,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/triggers-substrate.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ftriggers_substrate.png?alt=media',
         imageAlt: 'Diagram showing AFib triggers and substrate relationship',
         tabs: [
           {
@@ -417,7 +417,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/pulmonary-veins-afib.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpulmonary_veins_afib.png?alt=media',
         imageAlt: 'Pulmonary veins with muscular sleeves highlighted',
         flashcardFront: '🫁 Why are pulmonary veins important in AFib?',
         flashcardBack: '⚡ Pulmonary veins have muscular sleeves that can fire rapidly and irregularly, triggering AFib episodes. This is why pulmonary vein isolation is the primary ablation strategy - eliminate the trigger source!',
@@ -433,7 +433,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/hemodynamic-impact.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fhemodynamic_impact.png?alt=media',
         imageAlt: 'Heart function comparison normal vs AFib',
         accordionItems: [
           {
@@ -465,7 +465,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-progression.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_progression.png?alt=media',
         imageAlt: 'AFib progression from paroxysmal to permanent',
         steps: [
           {
@@ -502,7 +502,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/afib-pathophysiology-quiz.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_pathophysiology_quiz.png?alt=media',
         imageAlt: 'AFib pathophysiology quiz',
         hint: '🧠 Test your Unit 2 science knowledge!',
         question: "What is the primary mechanism that sustains atrial fibrillation?",
@@ -531,7 +531,7 @@ export const optimizedLesson21: Lesson = {
         textColor: '#22543d',
         animation: 'fade',
         audioUrl: '/lessonaudio/module3/lesson21/pathophysiology-deep-dive.mp3',
-        imageUrl: '/lessonimages/reentry-wavelets.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Freentry_wavelets.png?alt=media',
         imageAlt: 'Multiple wavelet reentry circuits in AFib',
         hint: '🔬 Master the science behind AFib!'
       },
@@ -548,7 +548,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/ecg-recognition-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fecg_recognition_overview.png?alt=media',
         imageAlt: 'ECG analysis unit introduction',
         highlights: [
           '🌊 Fibrillatory wave identification',
@@ -568,7 +568,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_130bpm_6.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236986251_atrial_fibrillation_130bpm_6.png?alt=media',
         imageAlt: 'Close-up ECG showing detailed fibrillatory waves',
         flashcardFront: '🌊 What are fibrillatory waves and where do you see them best?',
         flashcardBack: '⚡ Fibrillatory waves (f-waves) are chaotic, irregular oscillations that replace normal P waves. Best seen in leads V1 and II. They\'re the atrial electrical chaos on the ECG - tiny, irregular, 400-600/min!',
@@ -584,7 +584,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/rr-analysis-calipers.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frr_analysis_calipers.png?alt=media',
         imageAlt: 'ECG with calipers measuring R-R intervals',
         steps: [
           {
@@ -620,7 +620,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_140bpm_7.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236988556_atrial_fibrillation_140bpm_7.png?alt=media',
         imageAlt: 'AFib with rapid ventricular response',
         tabs: [
           {
@@ -648,7 +648,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#be185d',
         animation: 'fade',
-        imageUrl: '/lessonimages/lead-selection-afib.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flead_selection_afib.png?alt=media',
         imageAlt: 'ECG leads highlighting best views for AFib analysis',
         accordionItems: [
           {
@@ -680,7 +680,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_70bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236975116_atrial_fibrillation_70bpm_1.png?alt=media',
         imageAlt: 'Subtle AFib with fine fibrillatory waves',
         accordionItems: [
           {
@@ -712,7 +712,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_flutter_150bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237062115_atrial_flutter_150bpm_3.png?alt=media',
         imageAlt: 'Atrial flutter that could be confused with AFib',
         flashcardFront: '⚠️ What are the main AFib mimics to avoid confusing?',
         flashcardBack: '🎭 Main AFib mimics: 1) Atrial flutter (organized sawtooth waves), 2) MAT (discrete P waves with ≥3 morphologies), 3) Sinus + frequent PACs (underlying regular rhythm). AFib = NO discrete waves, completely irregular!',
@@ -728,7 +728,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-measurements.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_measurements.png?alt=media',
         imageAlt: 'ECG measurement techniques for AFib',
         steps: [
           {
@@ -765,7 +765,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_150bpm_8.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media',
         imageAlt: 'ECG recognition quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "Which ECG lead is typically best for identifying fibrillatory waves in atrial fibrillation?",
@@ -788,7 +788,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/atrial_fibrillation_100bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236979575_atrial_fibrillation_95bpm_3.png?alt=media',
         imageAlt: 'Advanced AFib recognition patterns',
         audioUrl: '/lessonaudio/module3/lesson21/advanced-afib-recognition-audio.mp3',
         hint: '🎧 Master the art of AFib recognition!'
@@ -806,7 +806,7 @@ export const optimizedLesson21: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/afib-mastery-complete.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_mastery_complete.png?alt=media',
         imageAlt: 'Completion celebration - AFib mastery achieved',
         hint: '🎉 You\'re now an AFib expert!',
         audio: {
@@ -866,7 +866,7 @@ export const optimizedLesson21: Lesson = {
         slideImages: [
           {
             slideId: 'final-assessment',
-            imageUrl: '/lessonimages/afib-comprehensive-case.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fafib_comprehensive_case.png?alt=media',
             imageAlt: 'Comprehensive AFib case with ECG and clinical scenario',
             caption: 'Apply all your AFib knowledge to this critical case'
           }
@@ -887,7 +887,7 @@ export const optimizedLesson21: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! The combination of irregular rhythm, absent P waves, and rapid rate is classic for atrial fibrillation with RVR. The age and presentation are typical.",
-            imageUrl: "/ecg/medical_accurate/atrial_fibrillation_140bpm_7.png"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236988556_atrial_fibrillation_140bpm_7.png?alt=media'
           },
           {
             id: "stroke-prevention-priority",
@@ -901,7 +901,7 @@ export const optimizedLesson21: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! With a CHA2DS2-VASc score of 4, this patient has high stroke risk and anticoagulation is the most important intervention to prevent devastating stroke.",
-            imageUrl: "/lessonimages/stroke-prevention-priority.png"
+            imageUrl: "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fstroke_prevention_priority.png?alt=media"
           },
           {
             id: "pathophysiology-understanding",
@@ -915,7 +915,7 @@ export const optimizedLesson21: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Current understanding shows AFib is sustained by multiple small reentry wavelets moving chaotically around the atrial tissue, creating continuous electrical chaos.",
-            imageUrl: "/lessonimages/reentry-wavelets.png"
+            imageUrl: "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Freentry_wavelets.png?alt=media"
           }
         ]
       }

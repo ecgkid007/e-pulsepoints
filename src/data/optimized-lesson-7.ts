@@ -31,7 +31,7 @@ export const optimizedLesson7: Lesson = {
         type: 'highlight',
         layout: 'centered',
         animation: 'fade',
-        imageUrl: '/lessonimages/age-related-ecg-changes.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fage_related_ecg_changes.png?alt=media',
         imageAlt: 'Age-related ECG variants overview for foundation learning',
         highlights: [
           '👶 Pediatric normal variants',
@@ -180,7 +180,7 @@ export const optimizedLesson7: Lesson = {
         type: 'audio',
         layout: 'centered',
         animation: 'fade',
-        imageUrl: '/lessonimages/age-related-ecg-changes.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fage_related_ecg_changes.png?alt=media',
         imageAlt: 'Age variants audio lesson',
         hint: '🔊 Listen to age-related ECG wisdom!'
       },
@@ -193,7 +193,7 @@ export const optimizedLesson7: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/age-related-ecg-changes.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fage_related_ecg_changes.png?alt=media',
         imageAlt: 'Age variants quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "T wave inversions in leads V1-V3 in a 10-year-old child are:",
@@ -217,7 +217,7 @@ export const optimizedLesson7: Lesson = {
         type: 'highlight',
         layout: 'centered',
         animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
         imageAlt: 'Gender-specific ECG patterns overview',
         highlights: [
           '♀️ Female normal variants',
@@ -381,7 +381,7 @@ export const optimizedLesson7: Lesson = {
         layout: 'centered',
         animation: 'fade',
         audioUrl: '/lessonaudio/normal-variants/gender-differences-analysis.mp3',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
         imageAlt: 'Gender differences audio lesson',
         hint: '🔊 Master gender-specific patterns!'
       },
@@ -394,7 +394,7 @@ export const optimizedLesson7: Lesson = {
         type: 'quiz',
         layout: 'centered',
         animation: 'slide',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
         imageAlt: 'Gender differences quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "Why should women be monitored more carefully for drug-induced QT prolongation?",
@@ -418,7 +418,7 @@ export const optimizedLesson7: Lesson = {
         type: 'highlight',
         layout: 'centered',
         animation: 'fade',
-        imageUrl: '/lessonimages/positional-ecg-variations.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpositional_ecg_variations.png?alt=media',
         imageAlt: 'Positional ECG changes overview',
         highlights: [
           '🔄 Position-dependent changes',
@@ -439,7 +439,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/age-related-ecg-changes.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fage_related_ecg_changes.png?alt=media',
       imageAlt: 'Elderly ECG normal variants',
       hint: '👴 Slower but often still normal!'
     },
@@ -455,7 +455,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-      imageUrl: '/lessonimages/age-related-ecg-changes.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fage_related_ecg_changes.png?alt=media',
       imageAlt: 'Age-based interpretation principles',
       hint: '🎯 Age-appropriate interpretation!'
     },
@@ -468,7 +468,7 @@ export const optimizedLesson7: Lesson = {
       type: 'quiz',
       layout: 'centered',
       animation: 'slide',
-      imageUrl: '/lessonimages/age-related-ecg-changes.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fage_related_ecg_changes.png?alt=media',
       imageAlt: 'Age variants quiz',
       hint: '🧠 Test your Unit 1 knowledge!',
       question: "T wave inversions in leads V1-V3 in a 10-year-old child are:",
@@ -493,7 +493,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Gender differences overview',
       hint: '♀️♂️ Gender creates normal differences!'
     },
@@ -507,7 +507,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Female ECG characteristics',
       hint: '♀️ Female patterns are distinctive!'
     },
@@ -521,7 +521,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Male ECG characteristics',
       hint: '♂️ Male patterns show higher voltages!'
     },
@@ -535,7 +535,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Hormonal influences on ECG',
       hint: '🧬 Hormones shape ECG patterns!'
     },
@@ -549,7 +549,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Pregnancy-related ECG changes',
       hint: '🤰 Pregnancy creates predictable changes!'
     },
@@ -565,7 +565,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-      imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Gender-specific diagnostic criteria',
       hint: '📏 Different criteria for different genders!'
     },
@@ -582,7 +582,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-      imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Gender interpretation pitfalls',
       hint: '⚠️ Avoid gender bias in interpretation!'
     },
@@ -595,7 +595,7 @@ export const optimizedLesson7: Lesson = {
       layout: 'centered',
       animation: 'fade',
       audioUrl: '/lessonaudio/normal-variations/gender-differences.mp3',
-      imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Gender differences audio lesson',
       hint: '🔊 Learn gender-specific patterns!'
     },
@@ -608,7 +608,7 @@ export const optimizedLesson7: Lesson = {
       type: 'quiz',
       layout: 'centered',
       animation: 'slide',
-      imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Gender differences quiz',
       hint: '🧠 Test your Unit 2 knowledge!',
       question: "Which ECG characteristic is typically more prominent in men than women?",
@@ -633,7 +633,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/positional-ecg-variations.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpositional_ecg_variations.png?alt=media',
       imageAlt: 'Positional changes overview',
       hint: '📐 Position affects ECG patterns!'
     },
@@ -647,7 +647,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/positional-ecg-variations.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpositional_ecg_variations.png?alt=media',
       imageAlt: 'Body habitus ECG effects',
       hint: '📏 Body shape determines heart position!'
     },
@@ -661,7 +661,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/positional-ecg-variations.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpositional_ecg_variations.png?alt=media',
       imageAlt: 'Patient positioning effects',
       hint: '🛏️ Position matters for consistency!'
     },
@@ -675,7 +675,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/respiratory-sinus-arrhythmia-cycle.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frespiratory_sinus_arrhythmia_cycle.png?alt=media',
       imageAlt: 'Respiratory effects on ECG',
       hint: '🫁 Breathing changes heart position!'
     },
@@ -689,7 +689,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/positional-ecg-variations.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpositional_ecg_variations.png?alt=media',
       imageAlt: 'Chest anatomy ECG variations',
       hint: '🫁 Chest shape affects ECG!'
     },
@@ -703,7 +703,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/positional-ecg-variations.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpositional_ecg_variations.png?alt=media',
       imageAlt: 'Obesity effects on ECG',
       hint: '📊 More tissue = lower voltage!'
     },
@@ -717,7 +717,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/limb-lead-placement.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Flimb_lead_placement.png?alt=media',
       imageAlt: 'Electrode placement variations',
       hint: '📍 Consistent placement crucial!'
     },
@@ -729,7 +729,7 @@ export const optimizedLesson7: Lesson = {
       layout: 'centered',
       animation: 'fade',
       audioUrl: '/lessonaudio/normal-variations/age-related-variations.mp3',
-      imageUrl: '/lessonimages/positional-ecg-variations.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpositional_ecg_variations.png?alt=media',
       imageAlt: 'Positional variations audio lesson',
       hint: '🔊 Master positional effects!'
     },
@@ -742,7 +742,7 @@ export const optimizedLesson7: Lesson = {
       type: 'quiz',
       layout: 'centered',
       animation: 'slide',
-      imageUrl: '/lessonimages/positional-ecg-variations.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fpositional_ecg_variations.png?alt=media',
       imageAlt: 'Positional changes quiz',
       hint: '🧠 Test your Unit 3 knowledge!',
       question: "In obese patients, ECG voltage is typically:",
@@ -767,7 +767,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/athletic-heart-syndrome.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fathletic_heart_syndrome.png?alt=media',
       imageAlt: 'Athletic heart overview',
       hint: '🏃‍♂️ Fitness changes the heart!'
     },
@@ -781,7 +781,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_45bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
       imageAlt: 'Athletic bradycardia patterns',
       hint: '❤️ Efficient hearts beat slower!'
     },
@@ -795,7 +795,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/athletic-heart-syndrome.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fathletic_heart_syndrome.png?alt=media',
       imageAlt: 'Athletic voltage changes',
       hint: '💪 Stronger heart = bigger voltages!'
     },
@@ -809,7 +809,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/early-repolarization-vs-stemi.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fearly_repolarization_vs_stemi.png?alt=media',
       imageAlt: 'Early repolarization in athletes',
       hint: '📈 ST elevation that\'s normal!'
     },
@@ -823,7 +823,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/athletic-heart-syndrome.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fathletic_heart_syndrome.png?alt=media',
       imageAlt: 'Athletic conduction changes',
       hint: '🔄 Vagal tone affects conduction!'
     },
@@ -837,7 +837,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/athletic-heart-syndrome.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fathletic_heart_syndrome.png?alt=media',
       imageAlt: 'Sport-specific ECG patterns',
       hint: '🏃‍♂️ Different sports, different patterns!'
     },
@@ -851,7 +851,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/athletic-heart-syndrome.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fathletic_heart_syndrome.png?alt=media',
       imageAlt: 'Athletic vs pathological comparison',
       hint: '⚖️ Key distinction for diagnosis!'
     },
@@ -863,7 +863,7 @@ export const optimizedLesson7: Lesson = {
       layout: 'centered',
       animation: 'fade',
       videoUrl: '/lessonvideos/normal-ecg-variations.mp4',
-      imageUrl: '/lessonimages/athletic-heart-syndrome.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fathletic_heart_syndrome.png?alt=media',
       imageAlt: 'Normal variations video lesson',
       hint: '🎬 See all variations in action!'
     },
@@ -876,7 +876,7 @@ export const optimizedLesson7: Lesson = {
       type: 'quiz',
       layout: 'centered',
       animation: 'slide',
-      imageUrl: '/lessonimages/athletic-heart-syndrome.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fathletic_heart_syndrome.png?alt=media',
       imageAlt: 'Athletic heart quiz',
       hint: '🧠 Test your Unit 4 knowledge!',
       question: "A heart rate of 45 bpm in a trained marathon runner is:",
@@ -901,7 +901,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Population variations overview',
       hint: '🌍 Population diversity affects normals!'
     },
@@ -915,7 +915,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Ethnic ECG variations',
       hint: '👥 Genetics influence ECG patterns!'
     },
@@ -929,7 +929,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Altitude ECG effects',
       hint: '🏔️ Environment affects the heart!'
     },
@@ -943,7 +943,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Genetic factors in ECG',
       hint: '🧬 Genes determine normal ranges!'
     },
@@ -957,7 +957,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Socioeconomic factors affecting ECG',
       hint: '💰 Lifestyle affects cardiac health!'
     },
@@ -971,7 +971,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Reference range considerations',
       hint: '📊 Reference ranges must represent populations!'
     },
@@ -985,7 +985,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Global ECG standards',
       hint: '🌐 Global standards, local adaptations!'
     },
@@ -996,7 +996,7 @@ export const optimizedLesson7: Lesson = {
       type: 'audio',
       layout: 'centered',
       animation: 'fade',
-        imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Population variations audio lesson',
       hint: '🔊 Learn population-specific patterns!'
     },
@@ -1009,7 +1009,7 @@ export const optimizedLesson7: Lesson = {
       type: 'quiz',
       layout: 'centered',
       animation: 'slide',
-      imageUrl: '/lessonimages/normal-ecg-variations-overview.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fnormal_ecg_variations_overview.png?alt=media',
       imageAlt: 'Population variations quiz',
       hint: '🧠 Test your Unit 5 knowledge!',
       question: "Early repolarization patterns are most commonly seen in:",
@@ -1034,7 +1034,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
       imageAlt: 'Clinical recognition overview',
       hint: '🔍 Recognize variants to prevent errors!'
     },
@@ -1048,7 +1048,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/rhythm-vs-rate-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Frhythm_vs_rate_overview.png?alt=media',
       imageAlt: 'Systematic approach to variant recognition',
       hint: '📋 Systematic approach prevents errors!'
     },
@@ -1062,7 +1062,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/artifact-causes-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fartifact_causes_overview.png?alt=media',
       imageAlt: 'Red flags vs normal variants',
       hint: '🚩 Some patterns need investigation!'
     },
@@ -1076,7 +1076,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
       imageAlt: 'Variant documentation standards',
       hint: '📝 Clear documentation prevents confusion!'
     },
@@ -1090,7 +1090,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
       imageAlt: 'Patient education about variants',
       hint: '🗣️ Education reduces patient anxiety!'
     },
@@ -1104,7 +1104,7 @@ export const optimizedLesson7: Lesson = {
       ],
       type: 'highlight',
       animation: 'fade',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
       imageAlt: 'Quality assurance for variants',
       hint: '✅ Systems prevent misinterpretation!'
     },
@@ -1115,7 +1115,7 @@ export const optimizedLesson7: Lesson = {
       type: 'audio',
       layout: 'centered',
       animation: 'fade',
-        imageUrl: '/lessonimages/clinical-applications-overview.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
       imageAlt: 'Normal variations mastery celebration',
       hint: '🎉 You\'ve mastered normal variations!'
     },
@@ -1128,7 +1128,7 @@ export const optimizedLesson7: Lesson = {
       type: 'quiz',
       layout: 'centered',
       animation: 'slide',
-      imageUrl: '/lessonimages/clinical-applications-overview.png',
+      imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fclinical_applications_overview.png?alt=media',
       imageAlt: 'Clinical recognition quiz',
       hint: '🧠 Test your Unit 6 knowledge!',
       question: "When evaluating a potential ECG variant, the most important first step is:",
@@ -1201,7 +1201,7 @@ export const optimizedLesson7: Lesson = {
         }
       },
       images: {
-        mainImage: '/lessonimages/age-related-ecg-changes.png',
+        mainImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fage_related_ecg_changes.png?alt=media',
         slideImages: []
       },
       content: {
@@ -1219,7 +1219,7 @@ export const optimizedLesson7: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Early repolarization in young athletes is a common, benign training adaptation that requires no intervention.",
-            imageUrl: "/lessonimages/early-repolarization-athletic.png"
+            imageUrl: '' // REMOVED: Missing image - early-repolarization-athletic.png
           },
           {
             id: "pediatric-variant-recognition",
@@ -1233,7 +1233,7 @@ export const optimizedLesson7: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "T wave inversions in V1-V3 are normal developmental variants in children and may persist into the teenage years.",
-            imageUrl: "/lessonimages/pediatric-ecg-variants.png"
+            imageUrl: '' // REMOVED: Missing image - pediatric-ecg-variants.png
           },
           {
             id: "gender-voltage-differences",
@@ -1247,7 +1247,7 @@ export const optimizedLesson7: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Gender-specific voltage thresholds should be applied as men typically have higher baseline voltages than women.",
-            imageUrl: "/lessonimages/gender-criteria.png"
+            imageUrl: '' // REMOVED: Missing image - gender-criteria.png
           },
           {
             id: "positional-voltage-effects",
@@ -1261,7 +1261,7 @@ export const optimizedLesson7: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "In obese patients, low voltage is typically due to increased subcutaneous tissue creating greater distance between the heart and recording electrodes.",
-            imageUrl: "/lessonimages/obesity-ecg-effects.png"
+            imageUrl: '' // REMOVED: Missing image - obesity-ecg-effects.png
           },
           {
             id: "population-variation-recognition",
@@ -1275,7 +1275,7 @@ export const optimizedLesson7: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Early repolarization patterns are most commonly seen in young men, particularly those of African descent.",
-            imageUrl: "/lessonimages/ethnic-variations.png"
+            imageUrl: '' // REMOVED: Missing image - ethnic-variations.png
           },
           {
             id: "clinical-recognition-approach",
@@ -1289,7 +1289,7 @@ export const optimizedLesson7: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Patient demographics, clinical context, and correlation with symptoms are most important for determining if an ECG finding represents a normal variant versus pathology.",
-            imageUrl: "/lessonimages/systematic-approach.png"
+            imageUrl: '' // REMOVED: Missing image - systematic-approach.png
           }
         ]
       }

@@ -172,7 +172,7 @@ const DashboardContent: React.FC<DashboardContentProps> = ({ gameState, onComple
               <Card className="bg-gradient-to-br from-amber-50 to-amber-100 border-amber-200 hover:shadow-md transition-all duration-300">
                 <CardContent className="p-4 text-center">
                   <ProfileBadgeDisplay 
-                    userRank={user.rank || 'ECGKid Intern'} 
+                    userRank={user.rank || 'E-Pulsepoints Intern'} 
                     className="justify-center mb-2"
                   />
                   <p className="text-xs text-amber-600 font-medium uppercase tracking-wide">Current Rank</p>

@@ -1,17 +1,16 @@
 import { useState, useEffect, useCallback } from 'react';
 import { User, DailyTask, GameState, RANK_THRESHOLDS } from '@/types/game';
 import { toast } from '@/components/ui/use-toast';
-import { 
-  fetchAllActiveTasks, 
-  selectDailyTasks, 
-  updateTaskUsage,
-  FirestoreTask 
-} from '@/services/firestore-tasks';
+// Firestore tasks service
+import { fetchAllActiveTasks, selectDailyTasks, updateTaskUsage, FirestoreTask } from '@/services/firestore-tasks';
 import { checkAchievements, updateUserActivity } from '@/services/achievements';
 import { auth, db, getUserData, createUserIfNotExists, updateUserStreak } from "@/firebase";
-import { doc, setDoc, getDoc, onSnapshot, collection, query, where } from "firebase/firestore";
+import { doc, setDoc, getDoc, onSnapshot, collection, query, where, updateDoc } from "firebase/firestore";
 import { unifiedNotificationService } from '@/services/unifiedNotificationService';
 import { useRewardSound } from './useRewardSound';
+
+// Curated daily tasks with verified Firebase URLs
+import curatedDailyTasks from '@/data/curated-daily-tasks.json';
 
 // Valid task types and difficulties
 const validTaskTypes = ['quiz', 'flashcard', 'case', 'rhythm', 'lead-match', 'video'] as const;
@@ -35,62 +34,24 @@ const getRankFromXP = (xp: number): User['rank'] => {
       return RANK_THRESHOLDS[i].rank;
     }
   }
-  return 'ECGKid Intern'; // Default to the lowest rank
+  return 'E-Pulsepoints Intern'; // Default to the lowest rank
 };
 
-// Enhanced task selection with video prioritization
-const selectDailyTasksWithVideos = (allTasks: FirestoreTask[], seed: number, count: number = 5): FirestoreTask[] => {
-  console.log(`🎯 Selecting ${count} daily tasks from ${allTasks.length} available tasks`);
+/**
+ * Select random daily tasks from curated collection
+ * Uses date as seed for consistent daily selection
+ */
+const selectCuratedDailyTasks = (count: number = 5): any[] => {
+  const today = new Date().toISOString().split('T')[0];
+  const seed = today.split('-').reduce((acc, val) => acc + parseInt(val), 0);
   
-  if (allTasks.length === 0) return [];
-  
-  // Separate video tasks from other tasks
-  const videoTasks = allTasks.filter(task => task.taskType === 'video');
-  const otherTasks = allTasks.filter(task => task.taskType !== 'video');
-  
-  console.log(`📺 Found ${videoTasks.length} video tasks, ${otherTasks.length} other tasks`);
-  
-  // Ensure at least 1 video task appears every day (if available)
-  const selectedTasks: FirestoreTask[] = [];
-  
-  // Always include 1 video task if available (guaranteed video every day)
-  if (videoTasks.length > 0) {
-    const videoIndex = seed % videoTasks.length;
-    selectedTasks.push(videoTasks[videoIndex]);
-    console.log(`✅ Selected video task: ${videoTasks[videoIndex].question}`);
-  }
-  
-  // Create weighted list for remaining tasks
-  const remainingSlots = count - selectedTasks.length;
-  const availableOtherTasks = otherTasks.filter(task => !selectedTasks.includes(task));
-  
-  // Simple random selection for remaining slots
-  const shuffledOtherTasks = [...availableOtherTasks].sort(() => {
-    // Use seed for deterministic "randomness"
-    return (seed * 9301 + 49297) % 233280 / 233280 - 0.5;
+  const shuffled = [...curatedDailyTasks].sort((a, b) => {
+    const hashA = (seed + a.id.charCodeAt(0)) % 100;
+    const hashB = (seed + b.id.charCodeAt(0)) % 100;
+    return hashA - hashB;
   });
   
-  // Fill remaining slots with other task types
-  for (let i = 0; i < remainingSlots && i < shuffledOtherTasks.length; i++) {
-    selectedTasks.push(shuffledOtherTasks[i]);
-  }
-  
-  // Add more video tasks if we have slots and video tasks available
-  const remainingVideoTasks = videoTasks.filter(task => !selectedTasks.includes(task));
-  const stillNeedTasks = count - selectedTasks.length;
-  
-  for (let i = 0; i < stillNeedTasks && i < remainingVideoTasks.length; i++) {
-    selectedTasks.push(remainingVideoTasks[i]);
-    console.log(`✅ Added additional video task: ${remainingVideoTasks[i].question}`);
-  }
-  
-  console.log('✅ Final task selection:', selectedTasks.map(t => ({ 
-    id: t.id, 
-    type: t.taskType,
-    question: t.question?.substring(0, 50) + '...',
-  })));
-
-  return selectedTasks.slice(0, count);
+  return shuffled.slice(0, count);
 };
 
 export const useGameState = () => {
@@ -118,133 +79,29 @@ export const useGameState = () => {
     try {
       console.log('🔄 Fetching daily tasks from Firestore...');
       
-      // Get today's date as seed for consistent daily selection
-      const daysSinceEpoch = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      // Use curated daily tasks with verified Firebase URLs
+      console.log('✨ Using curated daily tasks with verified Firebase URLs');
       
-      // Check if we're in guest mode
-      const isGuestMode = gameState.isGuestUser;
-      console.log(isGuestMode ? '🧑‍🦱 Operating in guest mode' : '👤 Operating in authenticated mode');
+      const selectedTasks = selectCuratedDailyTasks(5);
       
-      // Fetch all active tasks from Firestore - pass the guest mode flag
-      const firestoreTasks = await fetchAllActiveTasks(isGuestMode);
-      
-      // Log more details about the Firestore connection
-      console.log('🔥 Firebase connection status:', db ? 'Connected' : 'Not connected');
-      console.log('🔑 Firebase authentication status:', auth?.currentUser ? `Authenticated as ${auth.currentUser.uid}` : 'Not authenticated');
-      
-      if (firestoreTasks.length === 0) {
-        console.warn('⚠️ No active tasks found in Firestore');
-        toast({
-          title: 'No Tasks Available',
-          description: 'No active tasks found. Please import tasks to Firestore.',
-          variant: 'destructive',
-        });
-        return [];
-      }
+      console.log(`🎯 Selected ${selectedTasks.length} curated tasks for today`);
 
-      console.log(`📋 Found ${firestoreTasks.length} active tasks in Firestore`);
-      console.log(`📺 Video tasks available: ${firestoreTasks.filter(t => t.taskType === 'video').length}`);
-
-      // DEBUG: Log raw Firestore tasks
-      console.log('🔍 DEBUG: Raw Firestore tasks:', firestoreTasks.map(t => ({
-        id: t.id,
-        taskType: t.taskType,
-        question: t.question?.substring(0, 50),
-        youtubeVideoId: t.youtubeVideoId
-      })));
-
-      // Use enhanced selection with video prioritization
-      const selectedTasks = selectDailyTasksWithVideos(firestoreTasks, daysSinceEpoch, 5);
-      
-      console.log(`🎯 Selected ${selectedTasks.length} tasks for today`);
-
-      // DEBUG: Log selected tasks
-      console.log('🔍 DEBUG: Selected tasks:', selectedTasks.map(t => ({
-        id: t.id,
-        taskType: t.taskType,
-        question: t.question?.substring(0, 50),
-        youtubeVideoId: t.youtubeVideoId
-      })));
-
-      // Update usage tracking for selected tasks (async, non-blocking)
-      selectedTasks.forEach(task => {
-        updateTaskUsage(task.id).catch(console.error);
-      });
-
-      // Convert to DailyTask format with proper type validation
-      const processedTasks: DailyTask[] = selectedTasks
-        .map((firestoreTask) => {
-          // Validate and sanitize task type
-          const rawTaskType = firestoreTask.taskType || 'quiz';
-          const taskType: ValidTaskType = isValidTaskType(rawTaskType) ? rawTaskType : 'quiz';
-          
-          // Validate and sanitize difficulty
-          const rawDifficulty = firestoreTask.difficulty || 'easy';
-          const difficulty: ValidDifficulty = isValidDifficulty(rawDifficulty) ? rawDifficulty : 'easy';
-          
-          const optionsArray: string[] = [
-            firestoreTask.optionA,
-            firestoreTask.optionB, 
-            firestoreTask.optionC,
-            firestoreTask.optionD,
-          ].filter(Boolean);
-
-          let parsedCorrectAnswer: string | number;
-          if (taskType === 'flashcard' || taskType === 'video') {
-            parsedCorrectAnswer = firestoreTask.correctAnswer;
-          } else {
-            parsedCorrectAnswer = parseInt(firestoreTask.correctAnswer, 10);
-            if (isNaN(parsedCorrectAnswer)) {
-              parsedCorrectAnswer = optionsArray.indexOf(firestoreTask.correctAnswer);
-              if (parsedCorrectAnswer === -1) parsedCorrectAnswer = firestoreTask.correctAnswer;
-            }
-          }
-
-          // Ensure all required fields are present
-          if (!firestoreTask.question) {
-            console.warn(`⚠️ Task ${firestoreTask.id} missing question, skipping`);
-            return null;
-          }
-
-          return {
-            id: firestoreTask.id,
-            type: taskType,
-            title: taskType === 'video' 
-              ? (firestoreTask.videoTitle || `${taskType.charAt(0).toUpperCase() + taskType.slice(1)} Task`)
-              : `${taskType.charAt(0).toUpperCase() + taskType.slice(1)} Task`,
-            question: firestoreTask.question,
-            options: optionsArray.length > 0 ? optionsArray : undefined,
-            correctAnswer: taskType === 'flashcard' || taskType === 'video' 
-              ? firestoreTask.correctAnswer 
-              : (typeof parsedCorrectAnswer === 'number' ? parsedCorrectAnswer : 0),
-            points: firestoreTask.xp || 10,
-            difficulty: difficulty,
-            imageUrl: firestoreTask.ecgImageUrl || firestoreTask.imageUrl,
-            explanation: firestoreTask.explanation || '',
-            completed: false,
-            earnedPoints: 0,
-            
-            // Add YouTube video properties:
-            youtubeVideoId: firestoreTask.youtubeVideoId,
-            youtubeEmbedUrl: firestoreTask.youtubeEmbedUrl,
-            youtubeWatchUrl: firestoreTask.youtubeWatchUrl,
-            youtubeThumbnail: firestoreTask.youtubeThumbnail,
-            videoTitle: firestoreTask.videoTitle,
-            videoDescription: firestoreTask.videoDescription,
-            videoDuration: firestoreTask.videoDuration,
-            gems: firestoreTask.gems,
-          };
-        })
-        .filter((task) => task !== null);
-
-      // DEBUG: Log final processed tasks
-      console.log('🔍 DEBUG: Final processed tasks:', processedTasks.map(t => ({
-        id: t.id,
-        type: t.type,
-        question: t.question?.substring(0, 50),
-        youtubeVideoId: t.youtubeVideoId,
-        options: t.options?.length
-      })));
+      // Convert curated tasks to DailyTask format
+      const processedTasks: DailyTask[] = selectedTasks.map((task: any) => ({
+        id: task.id,
+        type: task.taskType,
+        title: `${task.taskType.charAt(0).toUpperCase() + task.taskType.slice(1)} Task`,
+        question: task.question,
+        options: [task.optionA, task.optionB, task.optionC, task.optionD].filter(Boolean),
+        correctAnswer: parseInt(task.correctAnswer, 10),
+        points: task.xp,
+        difficulty: task.difficulty,
+        imageUrl: task.imageUrl, // ✅ Already has Firebase URL
+        explanation: task.explanation,
+        completed: false,
+        earnedPoints: 0,
+        gems: task.gems,
+      }));
 
       console.log('✅ Processed tasks:', processedTasks.length);
       console.log('📊 Task breakdown:', {
@@ -303,11 +160,14 @@ export const useGameState = () => {
       email: userEmail,
       xp: 0,
       gems: 50, // Give guest users some starting gems
+      hearts: 5, // Start with full hearts
+      heartsLastRestored: new Date().toISOString(),
+      pulsepoints: 0, // Premium currency
       streak: 0,
       streakCount: 0,
       totalPoints: 0,
       lastLoginDate: new Date().toDateString(),
-      rank: 'ECGKid Intern'
+      rank: 'E-Pulsepoints Intern'
     };
 
     // Only load from Firebase if not a guest user
@@ -395,6 +255,7 @@ export const useGameState = () => {
             lessonsPerfected: 0,
             modulesCompleted: 0,
             hearts: 5,
+            pulsepoints: 0,
             learningLevel: 1
           });
           console.log('✅ New user created in Firebase');
@@ -907,6 +768,7 @@ export const useGameState = () => {
             isGuestUser: false,
             dailyTasks: [],
             hearts: 5,
+            pulsepoints: 0,
             currentStreak: 0
           }));
           
@@ -1632,6 +1494,28 @@ export const useGameState = () => {
     }
   }, [gameState.learningProgress, gameState.user, gameState.isGuestUser, playRewardSound]);
 
+  // Alias for lesson viewer compatibility
+  const completeLesson = useCallback(async (
+    lessonId: string,
+    moduleId: string,
+    score: number,
+    timeSpent: number,
+    isFirstAttempt: boolean
+  ) => {
+    const perfect = score >= 90;
+    await completeLearningLesson(moduleId, lessonId, score, timeSpent, perfect);
+  }, [completeLearningLesson]);
+
+  const checkAndUnlockNextLesson = useCallback(async (moduleId: string, lessonId: string) => {
+    // This is handled automatically in completeLearningLesson
+    console.log('✅ Next lesson check handled in completion logic');
+  }, []);
+
+  const refreshModuleProgress = useCallback(async (moduleId: string) => {
+    // Reload learning progress
+    await loadLearningProgress();
+  }, [loadLearningProgress]);
+
   const loseHeart = useCallback(async () => {
     if (gameState.isGuestUser) {
       // Handle heart loss for guest users
@@ -1917,6 +1801,7 @@ export const useGameState = () => {
         isGuestUser: false,
         dailyTasks: [],
         hearts: 5,
+        pulsepoints: 0,
         currentStreak: 0,
         totalXP: 0,
         todayXP: 0,
@@ -2081,6 +1966,191 @@ export const useGameState = () => {
     }
   }, []);
 
+  // Add XP to user (for legacy compatibility)
+  const addXP = useCallback(async (amount: number, reason?: string) => {
+    if (!gameState.user) {
+      console.warn('⚠️ Cannot add XP: No user logged in');
+      return;
+    }
+
+    try {
+      const newXP = gameState.user.xp + amount;
+      setGameState(prev => ({
+        ...prev,
+        user: prev.user ? { ...prev.user, xp: newXP } : prev.user
+      }));
+
+      // Update Firebase if authenticated
+      if (auth.currentUser && !gameState.isGuestUser) {
+        const userRef = doc(db, 'users', auth.currentUser.uid);
+        await updateDoc(userRef, { xp: newXP });
+      }
+
+      console.log(`✅ Added ${amount} XP${reason ? ` (${reason})` : ''}`);
+    } catch (error) {
+      console.error('❌ Error adding XP:', error);
+    }
+  }, [gameState.user, gameState.isGuestUser]);
+
+  // Add gems to user (for legacy compatibility)
+  const addGems = useCallback(async (amount: number, reason?: string) => {
+    if (!gameState.user) {
+      console.warn('⚠️ Cannot add gems: No user logged in');
+      return;
+    }
+
+    try {
+      const newGems = gameState.user.gems + amount;
+      setGameState(prev => ({
+        ...prev,
+        user: prev.user ? { ...prev.user, gems: newGems } : prev.user
+      }));
+
+      // Update Firebase if authenticated
+      if (auth.currentUser && !gameState.isGuestUser) {
+        const userRef = doc(db, 'users', auth.currentUser.uid);
+        await updateDoc(userRef, { gems: newGems });
+      }
+
+      console.log(`✅ Added ${amount} gems${reason ? ` (${reason})` : ''}`);
+    } catch (error) {
+      console.error('❌ Error adding gems:', error);
+    }
+  }, [gameState.user, gameState.isGuestUser]);
+
+  // Handle shop purchase (for legacy compatibility)
+  const handleShopPurchase = useCallback(async (itemId: string, currency?: string, cost?: number, reward?: any) => {
+    console.log(`🛒 Shop purchase: ${itemId}`, { currency, cost, reward });
+    
+    if (!gameState.user?.id) {
+      toast({
+        title: 'Error',
+        description: 'Please sign in to make purchases',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    try {
+      // Handle hearts purchase with gems
+      if (reward?.type === 'hearts' && currency === 'gems' && cost) {
+        const currentGems = gameState.user.gems || 0;
+
+        if (currentGems < cost) {
+          toast({
+            title: 'Not Enough Gems',
+            description: `You need ${cost} gems. You have ${currentGems} gems.`,
+            variant: 'destructive',
+          });
+          return;
+        }
+
+        // Import hearts service dynamically
+        const { purchaseHeartsWithGems, MAX_HEARTS } = await import('@/services/hearts.service');
+        const result = await purchaseHeartsWithGems(gameState.user.id, currentGems);
+
+        if (result.success) {
+          // Update user state with new values
+          setGameState(prev => ({
+            ...prev,
+            user: prev.user ? {
+              ...prev.user,
+              hearts: result.newHearts,
+              gems: result.newGems
+            } : null
+          }));
+
+          toast({
+            title: '💖 Hearts Purchased!',
+            description: `You now have ${result.newHearts}/${MAX_HEARTS} hearts!`,
+            variant: 'default',
+          });
+        } else {
+          toast({
+            title: 'Purchase Failed',
+            description: result.error || 'Unable to complete purchase',
+            variant: 'destructive',
+          });
+        }
+        return;
+      }
+
+      // Handle other reward types (gems, xp, etc.)
+      if (reward && currency && cost) {
+        const updates: Partial<User> = {};
+        
+        // Deduct currency
+        if (currency === 'gems' && gameState.user.gems) {
+          updates.gems = Math.max(0, gameState.user.gems - cost);
+        } else if (currency === 'xp' && gameState.user.xp) {
+          updates.xp = Math.max(0, gameState.user.xp - cost);
+        }
+
+        // Add reward
+        if (reward.type === 'gems') {
+          updates.gems = (updates.gems ?? gameState.user.gems ?? 0) + reward.amount;
+        } else if (reward.type === 'xp') {
+          updates.xp = (updates.xp ?? gameState.user.xp ?? 0) + reward.amount;
+        } else if (reward.type === 'hearts') {
+          updates.hearts = Math.min(5, (gameState.user.hearts || 5) + reward.amount);
+        }
+
+        // Update Firebase
+        if (Object.keys(updates).length > 0) {
+          await updateDoc(doc(db, 'users', gameState.user.id), updates);
+          
+          setGameState(prev => ({
+            ...prev,
+            user: prev.user ? { ...prev.user, ...updates } : null
+          }));
+
+          toast({
+            title: '🎉 Purchase Successful!',
+            description: `You received ${reward.amount} ${reward.type}!`,
+            variant: 'default',
+          });
+        }
+      }
+    } catch (error) {
+      console.error('❌ Shop purchase error:', error);
+      toast({
+        title: 'Purchase Failed',
+        description: 'Something went wrong. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  }, [gameState.user]);
+
+  // Handle using a Pulsepoint (restore all hearts + 1000 gems)
+  const usePulsepoint = useCallback(async () => {
+    if (!gameState.user?.id) {
+      throw new Error('User not authenticated');
+    }
+
+    const { usePulsepointForRewards } = await import('@/services/pulsepoints.service');
+    
+    const result = await usePulsepointForRewards(
+      gameState.user.id,
+      gameState.user.hearts || 0,
+      gameState.user.gems || 0
+    );
+
+    if (result.success) {
+      // Update local state
+      setGameState(prev => ({
+        ...prev,
+        user: prev.user ? {
+          ...prev.user,
+          hearts: result.newHearts,
+          gems: result.newGems,
+          pulsepoints: result.newPulsepoints
+        } : null
+      }));
+    } else {
+      throw new Error('Not enough Pulsepoints');
+    }
+  }, [gameState.user]);
+
   return { 
     gameState, 
     login, 
@@ -2093,13 +2163,21 @@ export const useGameState = () => {
     // Learning functions
     loadLearningProgress,
     completeLearningLesson,
+    completeLesson, // Alias for LessonViewer
+    checkAndUnlockNextLesson, // For LessonViewer
+    refreshModuleProgress, // For LessonViewer
     updateLearningProgressInState,
     loseHeart,
     regenerateHearts,
     // Heart shop functions
     showHeartShop,
     hideHeartShop,
-    handleHeartPurchaseSuccess
+    handleHeartPurchaseSuccess,
+    // Legacy compatibility functions
+    addXP,
+    addGems,
+    handleShopPurchase,
+    // Pulsepoints
+    usePulsepoint
   };
 };
-

@@ -40,7 +40,7 @@ export const optimizedLesson9: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_95bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
         imageAlt: 'Normal ECG axis concepts',
         highlights: [
           '🧭 Electrical compass concept',
@@ -166,7 +166,7 @@ export const optimizedLesson9: Lesson = {
 
   animation: 'fade',
 
-  imageUrl: '/lessonimages/axis-mastery.png',
+  imageUrl: '' // REMOVED: Missing image - axis-mastery.png,
 
   imageAlt: 'ECG axis mastery',
 
@@ -232,7 +232,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! The normal ECG axis range is -30° to +90°. Some sources extend this to +100°, but -30° to +90° is the most widely accepted range.',
             hint: 'Think about the most commonly cited normal range',
-            imageUrl: '/lessonimages/normal-axis-range.png',
+            imageUrl: '' // REMOVED: Missing image - normal-axis-range.png,
             imageAlt: 'Normal axis range on hexaxial system'
           },
           {
@@ -248,7 +248,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Perfect! When both Lead I and Lead II are positive, the axis is likely normal. This is a quick bedside check that works in most cases.',
             hint: 'Remember the quick visual check rule',
-            imageUrl: '/lessonimages/normal-axis-recognition.png',
+            imageUrl: '' // REMOVED: Missing image - normal-axis-recognition.png,
             imageAlt: 'Quick normal axis recognition'
           },
           {
@@ -264,7 +264,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Correct! The left ventricle is much thicker and more muscular than the right ventricle, so its electrical forces dominate, creating a leftward axis.',
             hint: 'Think about which ventricle does more work',
-            imageUrl: '/lessonimages/axis-physiology.png',
+            imageUrl: '' // REMOVED: Missing image - axis-physiology.png,
             imageAlt: 'Physiological basis of ECG axis'
           }
         ]
@@ -292,7 +292,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 2,
             explanation: 'Excellent! Lead I positive + aVF negative = Left axis deviation (-30° to -90°). This is a classic quadrant method application.',
             hint: 'Use the quadrant method with these two key leads',
-            imageUrl: '/lessonimages/quadrant-method.png',
+            imageUrl: '' // REMOVED: Missing image - quadrant-method.png,
             imageAlt: 'Quadrant method for axis determination'
           },
           {
@@ -308,7 +308,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Perfect! The axis is perpendicular (90°) to the most isoelectric lead. Since Lead II is at +60°, the axis is at -30° or +150°.',
             hint: 'The axis is 90° away from the isoelectric lead',
-            imageUrl: '/lessonimages/isoelectric-method.png',
+            imageUrl: '' // REMOVED: Missing image - isoelectric-method.png,
             imageAlt: 'Isoelectric lead method explained'
           },
           {
@@ -324,7 +324,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 2,
             explanation: 'Correct! Mathematical calculation using net QRS deflections in perpendicular leads provides the most precise axis determination (within 5°).',
             hint: 'Think about which method uses actual measurements',
-            imageUrl: '/lessonimages/precise-calculation.png',
+            imageUrl: '' // REMOVED: Missing image - precise-calculation.png,
             imageAlt: 'Precise mathematical axis calculation'
           }
         ]
@@ -352,7 +352,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! Left axis deviation is defined as an axis more negative than -30°. This is the most widely accepted definition.',
             hint: 'Remember the standard LAD definition threshold',
-            imageUrl: '/lessonimages/lad-definition.png',
+            imageUrl: '' // REMOVED: Missing image - lad-definition.png,
             imageAlt: 'Left axis deviation definition'
           },
           {
@@ -368,7 +368,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 2,
             explanation: 'Perfect! Left anterior fascicular block (LAFB) is the most common cause of left axis deviation. It causes classic qR in Lead I and rS in Lead III.',
             hint: 'Think about the most frequent conduction abnormality',
-            imageUrl: '/lessonimages/lafb-details.png',
+            imageUrl: '' // REMOVED: Missing image - lafb-details.png,
             imageAlt: 'Left anterior fascicular block details'
           },
           {
@@ -384,7 +384,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! LAFB + RBBB = bifascicular block, which carries risk of progression to complete heart block. This requires monitoring and possible pacemaker evaluation.',
             hint: 'Think about conduction system progression risk',
-            imageUrl: '/lessonimages/lad-clinical.png',
+            imageUrl: '' // REMOVED: Missing image - lad-clinical.png,
             imageAlt: 'Clinical significance of left axis deviation'
           }
         ]
@@ -412,7 +412,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 0,
             explanation: 'Correct! Right axis deviation is commonly defined as an axis more positive than +90°. Some sources use +100°, but +90° is most standard.',
             hint: 'Remember the standard RAD definition threshold',
-            imageUrl: '/lessonimages/rad-definition.png',
+            imageUrl: '' // REMOVED: Missing image - rad-definition.png,
             imageAlt: 'Right axis deviation definition'
           },
           {
@@ -428,7 +428,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Perfect! Tall R wave in V1 and deep S wave in V6 are classic signs of RVH. Combined with RAD and COPD history, this strongly suggests RVH.',
             hint: 'Think about precordial lead changes in RVH',
-            imageUrl: '/lessonimages/rvh-details.png',
+            imageUrl: '' // REMOVED: Missing image - rvh-details.png,
             imageAlt: 'Right ventricular hypertrophy details'
           },
           {
@@ -444,7 +444,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! RAD is normal in young children due to physiological right ventricular dominance. The axis gradually shifts leftward with age.',
             hint: 'Consider normal developmental physiology',
-            imageUrl: '/lessonimages/rad-age.png',
+            imageUrl: '' // REMOVED: Missing image - rad-age.png,
             imageAlt: 'Age considerations for right axis deviation'
           }
         ]
@@ -472,7 +472,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 2,
             explanation: 'Perfect! Extreme axis deviation occurs when both Lead I and aVF are negative, placing the axis in "no man\'s land" (-90° to ±180°).',
             hint: 'Think about which quadrant is "no man\'s land"',
-            imageUrl: '/lessonimages/extreme-recognition.png',
+            imageUrl: '' // REMOVED: Missing image - extreme-recognition.png,
             imageAlt: 'Extreme axis deviation recognition patterns'
           },
           {
@@ -488,7 +488,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent! Wide QRS + extreme axis + tachycardia = strong concern for ventricular tachycardia. This requires immediate evaluation and treatment.',
             hint: 'Think about the most dangerous possibility',
-            imageUrl: '/lessonimages/vt-vs-extreme.png',
+            imageUrl: '' // REMOVED: Missing image - vt-vs-extreme.png,
             imageAlt: 'VT vs other extreme axis causes'
           },
           {
@@ -504,7 +504,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 3,
             explanation: 'Correct! RA-LA lead reversal causes extreme axis deviation. Always verify lead placement when you see extreme axis, especially if the patient appears stable.',
             hint: 'Think about how lead reversal affects the axis',
-            imageUrl: '/lessonimages/lead-misplacement.png',
+            imageUrl: '' // REMOVED: Missing image - lead-misplacement.png,
             imageAlt: 'Lead misplacement causing extreme axis'
           }
         ]
@@ -532,7 +532,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 2,
             explanation: 'Perfect! Extreme axis deviation with wide QRS requires immediate concern as it may represent ventricular tachycardia or severe hyperkalemia.',
             hint: 'Think about which finding could be immediately life-threatening',
-            imageUrl: '/lessonimages/when-to-worry.png',
+            imageUrl: '' // REMOVED: Missing image - when-to-worry.png,
             imageAlt: 'When to worry about axis deviations'
           },
           {
@@ -548,7 +548,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 2,
             explanation: 'Excellent! New right axis deviation (change from baseline) suggests acute pathology like pulmonary embolism, pneumothorax, or acute RV strain.',
             hint: 'Focus on the word "new" - change from baseline is important',
-            imageUrl: '/lessonimages/axis-progression.png',
+            imageUrl: '' // REMOVED: Missing image - axis-progression.png,
             imageAlt: 'Axis progression monitoring'
           },
           {
@@ -564,7 +564,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Perfect! LAFB alone usually requires monitoring for progression, especially if RBBB develops (bifascicular block), which increases complete heart block risk.',
             hint: 'Think about when isolated LAFB becomes concerning',
-            imageUrl: '/lessonimages/treatment-implications.png',
+            imageUrl: '' // REMOVED: Missing image - treatment-implications.png,
             imageAlt: 'Axis treatment implications'
           }
         ]
@@ -600,7 +600,7 @@ export const optimizedLesson9: Lesson = {
             correctAnswer: 1,
             explanation: 'Excellent comprehensive thinking! Lead I positive + Lead II positive + aVF positive = Normal axis (~+30°). Combined with bradycardia in a young athlete, this is completely normal and expected.',
             hint: 'Consider normal findings in athletic population',
-            imageUrl: '/ecg/medical_accurate/normal_80bpm.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236908290_normal_80bpm.png?alt=media',
             imageAlt: 'Normal axis in athlete ECG'
           }
         ]

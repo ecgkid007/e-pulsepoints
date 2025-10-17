@@ -28,7 +28,7 @@ export const optimizedLesson57: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_48bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236928326_bradycardia_48bpm_3.png?alt=media',
         imageAlt: 'Unstable bradycardia with hemodynamic compromise signs',
         audio: {
           narrationUrl: 'audio/module7/lesson57/unstable-bradycardia-concept.mp3',
@@ -52,7 +52,7 @@ export const optimizedLesson57: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_50bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media',
         imageAlt: 'Complete heart block causing hemodynamic instability',
         audio: {
           narrationUrl: 'audio/module7/lesson57/bradycardia-causes.mp3',
@@ -68,7 +68,7 @@ export const optimizedLesson57: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson57/atropine-first-line.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson57%2Fatropine-first-line.jpg?alt=media',
         imageAlt: 'Atropine dosing and administration for unstable bradycardia'},
       {
         id: 'transcutaneous-pacing',
@@ -87,7 +87,7 @@ export const optimizedLesson57: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson57/transcutaneous-pacing.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson57%2Ftranscutaneous-pacing.jpg?alt=media',
         imageAlt: 'Transcutaneous pacing setup with proper pad placement'},
       {
         id: 'pacing-capture',
@@ -98,7 +98,7 @@ export const optimizedLesson57: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson57/pacing-capture.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson57%2Fpacing-capture.jpg?alt=media',
         imageAlt: 'Examples of electrical and mechanical capture in pacing'},
       {
         id: 'vasoactive-drugs',
@@ -117,7 +117,7 @@ export const optimizedLesson57: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson57/vasoactive-drugs.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson57%2Fvasoactive-drugs.jpg?alt=media',
         imageAlt: 'Vasoactive drug dosing for unstable bradycardia'},
       {
         id: 'permanent-pacing-indications',
@@ -128,7 +128,7 @@ export const optimizedLesson57: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson57/permanent-pacing-indications.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson57%2Fpermanent-pacing-indications.jpg?alt=media',
         imageAlt: 'Class I indications for permanent pacemaker implantation'},
       {
         id: 'bradycardia-mastery',
@@ -139,7 +139,7 @@ export const optimizedLesson57: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_52bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236933038_bradycardia_52bpm_4.png?alt=media',
         imageAlt: 'Bradycardia emergency management algorithm summary',
         audio: {
           narrationUrl: 'audio/module7/lesson57/bradycardia-mastery.mp3',

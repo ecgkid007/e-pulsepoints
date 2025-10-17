@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "ecgkid-pulsepoint"
-  }
+    "default": "ecgkid-pulsepoint",
+    "y": "ecgkid-pulsepoint"
+  },
+  "targets": {},
+  "etags": {}
 }

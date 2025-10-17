@@ -28,7 +28,7 @@ export const optimizedLesson55: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_155bpm_6.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236969924_tachycardia_155bpm_6.png?alt=media',
         imageAlt: 'Unstable tachycardia with hemodynamic compromise indicators',
         audio: {
           narrationUrl: 'audio/module7/lesson55/unstable-tachycardia-concept.mp3',
@@ -52,7 +52,7 @@ export const optimizedLesson55: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson55/hemodynamic-instability.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson55%2Fhemodynamic-instability.jpg?alt=media',
         imageAlt: 'Signs of hemodynamic compromise in unstable tachycardia',
         audio: {
           narrationUrl: 'audio/module7/lesson55/hemodynamic-instability.mp3',
@@ -68,7 +68,7 @@ export const optimizedLesson55: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson55/cardioversion-preparation.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson55%2Fcardioversion-preparation.jpg?alt=media',
         imageAlt: 'Synchronized cardioversion setup with proper pad placement'},
       {
         id: 'energy-selection',
@@ -87,7 +87,7 @@ export const optimizedLesson55: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson55/energy-selection.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson55%2Fenergy-selection.jpg?alt=media',
         imageAlt: 'Energy selection chart for different tachycardia types'},
       {
         id: 'wide-vs-narrow',
@@ -98,7 +98,7 @@ export const optimizedLesson55: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson55/wide-vs-narrow.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson55%2Fwide-vs-narrow.jpg?alt=media',
         imageAlt: 'Wide vs narrow complex tachycardia cardioversion approach'},
       {
         id: 'post-cardioversion',
@@ -117,7 +117,7 @@ export const optimizedLesson55: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson55/post-cardioversion.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson55%2Fpost-cardioversion.jpg?alt=media',
         imageAlt: 'Post-cardioversion monitoring and assessment protocol'},
       {
         id: 'recurrent-tachycardia',
@@ -128,7 +128,7 @@ export const optimizedLesson55: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_165bpm_7.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media',
         imageAlt: 'Algorithm for managing recurrent unstable tachycardia'},
       {
         id: 'cardioversion-mastery',
@@ -139,7 +139,7 @@ export const optimizedLesson55: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson55/cardioversion-mastery.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson55%2Fcardioversion-mastery.jpg?alt=media',
         imageAlt: 'Emergency cardioversion mastery summary with safety protocols',
         audio: {
           narrationUrl: 'audio/module7/lesson55/cardioversion-mastery.mp3',

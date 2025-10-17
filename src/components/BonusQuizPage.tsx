@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { usePulseStore } from './usePulseStore';
 
 const BONUS_QUIZ = {
   question: 'Which ECG finding is most specific for acute myocardial infarction?',
@@ -20,7 +19,6 @@ const BonusQuizPage = ({ onReward }) => {
   const [timeLeft, setTimeLeft] = useState(60);
   const [rewarded, setRewarded] = useState(false);
   const navigate = useNavigate();
-  const { awardBonusQuizReward } = usePulseStore();
 
   useEffect(() => {
     if (timeLeft <= 0 && !submitted) {
@@ -36,7 +34,7 @@ const BonusQuizPage = ({ onReward }) => {
     setSubmitted(true);
     if (selected === BONUS_QUIZ.correct && !rewarded) {
       setRewarded(true);
-      await awardBonusQuizReward();
+      // Reward system removed - just show success feedback
       if (onReward) onReward();
     }
   };

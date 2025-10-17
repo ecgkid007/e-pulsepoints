@@ -158,47 +158,47 @@ export class LazyLessonLoader {
           lessonModule = await import('@/data/optimized-lesson-29');
           return lessonModule.optimizedLesson29;
         case 30:
-          lessonModule = await import('@/data/optimized-lesson-30');
+          lessonModule = await import('@/data/optimized-lesson-30-6unit');
           return lessonModule.optimizedLesson30;
         // Continue pattern for all lessons...
         case 31:
           lessonModule = await import('@/data/optimized-lesson-31-6unit');
           return lessonModule.optimizedLesson31;
         case 32:
-          lessonModule = await import('@/data/optimized-lesson-32');
+          lessonModule = await import('@/data/optimized-lesson-32-6unit');
           return lessonModule.optimizedLesson32;
         case 33:
-          lessonModule = await import('@/data/optimized-lesson-33');
+          lessonModule = await import('@/data/optimized-lesson-33-6unit');
           return lessonModule.optimizedLesson33;
         case 34:
-          lessonModule = await import('@/data/optimized-lesson-34');
+          lessonModule = await import('@/data/optimized-lesson-34-6unit');
           return lessonModule.optimizedLesson34;
         case 35:
-          lessonModule = await import('@/data/optimized-lesson-35');
+          lessonModule = await import('@/data/optimized-lesson-35-6unit');
           return lessonModule.optimizedLesson35;
         case 36:
-          lessonModule = await import('@/data/optimized-lesson-36');
+          lessonModule = await import('@/data/optimized-lesson-36-6unit');
           return lessonModule.optimizedLesson36;
         case 37:
-          lessonModule = await import('@/data/optimized-lesson-37');
+          lessonModule = await import('@/data/optimized-lesson-37-6unit');
           return lessonModule.optimizedLesson37;
         case 38:
-          lessonModule = await import('@/data/optimized-lesson-38');
+          lessonModule = await import('@/data/optimized-lesson-38-6unit');
           return lessonModule.optimizedLesson38;
         case 39:
-          lessonModule = await import('@/data/optimized-lesson-39');
+          lessonModule = await import('@/data/optimized-lesson-39-6unit');
           return lessonModule.optimizedLesson39;
         case 40:
-          lessonModule = await import('@/data/optimized-lesson-40');
+          lessonModule = await import('@/data/optimized-lesson-40-6unit');
           return lessonModule.optimizedLesson40;
         case 41:
-          lessonModule = await import('@/data/optimized-lesson-41');
+          lessonModule = await import('@/data/optimized-lesson-41-6unit');
           return lessonModule.optimizedLesson41;
         case 42:
-          lessonModule = await import('@/data/optimized-lesson-42');
+          lessonModule = await import('@/data/optimized-lesson-42-6unit');
           return lessonModule.optimizedLesson42;
         case 43:
-          lessonModule = await import('@/data/optimized-lesson-43');
+          lessonModule = await import('@/data/optimized-lesson-43-6unit');
           return lessonModule.optimizedLesson43;
         case 44:
           lessonModule = await import('@/data/optimized-lesson-44');
@@ -335,10 +335,39 @@ export class LazyLessonLoader {
 
   /**
    * Extract lesson number from lesson ID
+   * Supports formats: "lesson-1", "module-1-lesson-1", "lesson1"
+   * For module-X-lesson-Y format, calculates absolute lesson number
    */
   private static extractLessonNumber(lessonId: string): number | null {
+    // Try pattern: "module-X-lesson-Y" - calculate absolute lesson number
+    const moduleMatch = lessonId.match(/module-(\d+)-lesson-(\d+)/);
+    if (moduleMatch) {
+      const moduleNum = parseInt(moduleMatch[1], 10);
+      const lessonNum = parseInt(moduleMatch[2], 10);
+      
+      // Calculate absolute lesson number
+      // Module 1: lessons 1-10 (1-10)
+      // Module 2: lessons 1-10 (11-20)
+      // Module 3: lessons 1-10 (21-30)
+      // etc.
+      const absoluteLessonNumber = (moduleNum - 1) * 10 + lessonNum;
+      console.log(`📍 Extracted from ${lessonId}: Module ${moduleNum}, Lesson ${lessonNum} → Absolute Lesson ${absoluteLessonNumber}`);
+      return absoluteLessonNumber;
+    }
+    
+    // Try pattern: "lesson-Y"
     const match = lessonId.match(/lesson-(\d+)/);
-    return match ? parseInt(match[1], 10) : null;
+    if (match) {
+      return parseInt(match[1], 10);
+    }
+    
+    // Try pattern: "lessonY" (no dash)
+    const simpleMatch = lessonId.match(/lesson(\d+)/);
+    if (simpleMatch) {
+      return parseInt(simpleMatch[1], 10);
+    }
+    
+    return null;
   }
 
   /**

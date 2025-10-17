@@ -32,7 +32,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/ecg_dataset_clean/3AVB_third_degree_AV_block/clean_08210_third degree AV block.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media',
         hint: '🚫 Complete electrical blockade!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson35: Lesson = {
           icon: '🚫',
           question: 'What is third degree (complete) AV block?',
           answer: 'NO conduction from atria to ventricles. Atria and ventricles beat independently with separate pacemakers. P waves and QRS complexes are completely dissociated.',
-          imageUrl: '/ecg/ecg_dataset_clean/3AVB_third_degree_AV_block/clean_10505_third degree AV block.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media'
         },
         hint: '🧠 Flip to learn complete block!'
       },
@@ -63,7 +63,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/ecg/ecg_dataset_clean/3AVB_third_degree_AV_block/clean_07688_third degree AV block.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media',
         hint: '🔄 Block causes dissociation!'
       },
 
@@ -139,7 +139,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/anatomical-block-levels.jpg',
+        // imageUrl: '' // REMOVED: Missing image - anatomical-block-levels.jpg,
         hint: '📍 Location matters for prognosis!'
       },
 
@@ -161,7 +161,7 @@ export const optimizedLesson35: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! In third degree (complete) AV block, NO P waves conduct to the ventricles. This creates complete AV dissociation.',
-        imageUrl: '/lessonimages/module4/lesson35/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about "complete" blockade!'
       },
 
@@ -177,7 +177,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/mechanisms-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mechanisms-overview.jpg,
         hint: '⚙️ Understand complete blockade!'
       },
 
@@ -241,7 +241,7 @@ export const optimizedLesson35: Lesson = {
           icon: '👶',
           question: 'What causes congenital complete AV block?',
           answer: 'Maternal anti-Ro/anti-La antibodies cross placenta and damage fetal conduction system. Present from birth. Usually requires pacing early in life. Associated with maternal lupus.',
-          imageUrl: '/lessonimages/module4/lesson35/congenital-block.jpg'
+          imageUrl: '' // REMOVED: Missing image - congenital-block.jpg
         },
         hint: '🧠 Flip to learn congenital causes!'
       },
@@ -255,7 +255,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/progressive-development.jpg',
+        // imageUrl: '' // REMOVED: Missing image - progressive-development.jpg,
         hint: '📈 Block can progress over time!'
       },
 
@@ -268,7 +268,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/reversible-vs-permanent.jpg',
+        // imageUrl: '' // REMOVED: Missing image - reversible-vs-permanent.jpg,
         hint: '🔄 Some blocks can reverse!'
       },
 
@@ -290,7 +290,7 @@ export const optimizedLesson35: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Acute inferior MI can cause reversible complete AV block due to ischemia of the AV node, which may resolve with reperfusion.',
-        imageUrl: '/lessonimages/module4/lesson35/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about acute vs chronic causes!'
       },
 
@@ -306,7 +306,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/ecg_dataset_clean/3AVB_third_degree_AV_block/clean_16271_third degree AV block.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media',
         hint: '📈 Read complete block patterns!'
       },
 
@@ -386,7 +386,7 @@ export const optimizedLesson35: Lesson = {
           icon: '📊',
           question: 'How do you calculate rates in complete AV block?',
           answer: 'Calculate P wave rate (atrial rate) and QRS rate (ventricular rate) SEPARATELY. They are completely independent. Atrial rate usually 60-100 bpm, ventricular rate 20-60 bpm depending on escape origin.',
-          imageUrl: '/ecg/ecg_dataset_clean/NORM_normal_ECG/clean_00001_normal ECG.png'
+          imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media'
         },
         hint: '🧠 Flip to learn rate calculation!'
       },
@@ -429,7 +429,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/recognition-pitfalls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - recognition-pitfalls.jpg,
         hint: '⚠️ Avoid common mistakes!'
       },
 
@@ -451,7 +451,7 @@ export const optimizedLesson35: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! The absence of capture beats is key. In AV dissociation, occasional capture beats may occur, but in complete AV block, NO capture beats are ever seen.',
-        imageUrl: '/lessonimages/module4/lesson35/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about capture beat presence!'
       },
 
@@ -467,7 +467,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/hemodynamic-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - hemodynamic-overview.jpg,
         hint: '💓 Understand circulatory impact!'
       },
 
@@ -493,7 +493,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/cardiac-output-impact.jpg',
+        // imageUrl: '' // REMOVED: Missing image - cardiac-output-impact.jpg,
         hint: '📊 Output = Rate × Volume!'
       },
 
@@ -573,7 +573,7 @@ export const optimizedLesson35: Lesson = {
           icon: '🌀',
           question: 'What are Stokes-Adams attacks?',
           answer: 'Sudden syncope due to ventricular standstill in complete AV block. Occurs when escape rhythm fails temporarily. Classic: Sudden loss of consciousness, pale, may have seizure-like activity. Recovery usually rapid.',
-          imageUrl: '/lessonimages/module4/lesson35/stokes-adams.jpg'
+          imageUrl: '' // REMOVED: Missing image - stokes-adams.jpg
         },
         hint: '🧠 Flip to learn about syncope!'
       },
@@ -596,7 +596,7 @@ export const optimizedLesson35: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Ventricular standstill (when escape rhythm fails) can cause Stokes-Adams attacks and potentially fatal outcomes.',
-        imageUrl: '/lessonimages/module4/lesson35/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about worst-case scenarios!'
       },
 
@@ -612,7 +612,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/clinical-overview.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-overview.jpg,
         hint: '👩‍⚕️ From ECG to bedside!'
       },
 
@@ -688,7 +688,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/temporary-vs-permanent.jpg',
+        // imageUrl: '' // REMOVED: Missing image - temporary-vs-permanent.jpg,
         hint: '⏰ Timing of intervention matters!'
       },
 
@@ -705,7 +705,7 @@ export const optimizedLesson35: Lesson = {
           icon: '🚨',
           question: 'What is the emergency management of symptomatic complete AV block?',
           answer: 'IMMEDIATE: Transcutaneous pacing if available. MEDICATIONS: Atropine rarely effective (may help if nodal). Dopamine or epinephrine for hemodynamic support. DEFINITIVE: Transvenous pacing ASAP.',
-          imageUrl: '/lessonimages/module4/lesson35/emergency-management.jpg'
+          imageUrl: '' // REMOVED: Missing image - emergency-management.jpg
         },
         hint: '🧠 Flip for emergency protocol!'
       },
@@ -728,7 +728,7 @@ export const optimizedLesson35: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! Ventricular escape rate <40 bpm (especially <30 bpm) with symptoms requires urgent pacing due to high risk of hemodynamic compromise.',
-        imageUrl: '/lessonimages/module4/lesson35/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Consider the escape rate!'
       },
 
@@ -744,7 +744,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/mastery-celebration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-celebration.jpg,
         hint: '🏆 You have reached mastery level!'
       },
 
@@ -837,7 +837,7 @@ export const optimizedLesson35: Lesson = {
           icon: '🔮',
           question: 'What factors determine prognosis in complete AV block?',
           answer: 'ESCAPE RATE: Higher is better. QRS WIDTH: Narrow better than wide. UNDERLYING CAUSE: Reversible vs permanent. SYMPTOMS: Asymptomatic better. AGE: Younger patients do better. COMORBIDITIES: Affect outcomes.',
-          imageUrl: '/lessonimages/module4/lesson35/prognostic-factors.jpg'
+          imageUrl: '' // REMOVED: Missing image - prognostic-factors.jpg
         },
         hint: '🧠 Flip to learn prognosis!'
       },
@@ -851,7 +851,7 @@ export const optimizedLesson35: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson35/clinical-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - clinical-pearls.jpg,
         hint: '💎 Precious clinical wisdom!'
       },
 
@@ -873,7 +873,7 @@ export const optimizedLesson35: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Perfect! Escape rate and symptoms determine urgency. Slow escape rates (<40 bpm) and symptoms (especially syncope) require urgent intervention.',
-        imageUrl: '/lessonimages/module4/lesson35/mastery-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-quiz.jpg,
         hint: '🎯 Think about immediate risk factors!'
       }
     ],
@@ -925,7 +925,7 @@ export const optimizedLesson35: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'This represents third degree (complete) AV block. The key features are: regular P waves and QRS complexes that are completely independent with no relationship. The slow ventricular rate suggests ventricular escape rhythm.',
-            imageUrl: '/lessonimages/module4/lesson35/assessment/definition-mastery.jpg'
+            imageUrl: '' // REMOVED: Missing image - definition-mastery.jpg
           },
           {
             id: 'escape-rhythm-significance-mastery',
@@ -939,7 +939,7 @@ export const optimizedLesson35: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'A wide QRS escape rhythm at 25 bpm indicates ventricular escape with very slow rate, requiring urgent pacing. The combination of wide QRS (ventricular origin) and very slow rate (<30 bpm) indicates high risk for hemodynamic compromise.',
-            imageUrl: '/lessonimages/module4/lesson35/assessment/escape-significance.jpg'
+            imageUrl: '' // REMOVED: Missing image - escape-significance.jpg
           },
           {
             id: 'differential-diagnosis-mastery',
@@ -953,7 +953,7 @@ export const optimizedLesson35: Lesson = {
             ],
             correctAnswer: 2,
             explanation: 'The absence of capture beats is the key distinguishing feature. In AV dissociation, occasional capture beats may occur when timing allows, but in complete AV block, NO capture beats ever occur because no conduction is possible.',
-            imageUrl: '/lessonimages/module4/lesson35/assessment/differential-diagnosis.jpg'
+            imageUrl: '' // REMOVED: Missing image - differential-diagnosis.jpg
           },
           {
             id: 'emergency-management-mastery',
@@ -967,7 +967,7 @@ export const optimizedLesson35: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Immediate transcutaneous pacing is required for hemodynamically unstable patients with complete AV block. The very slow ventricular escape (20 bpm) with instability requires immediate intervention to restore adequate heart rate and cardiac output.',
-            imageUrl: '/lessonimages/module4/lesson35/assessment/emergency-management.jpg'
+            imageUrl: '' // REMOVED: Missing image - emergency-management.jpg
           }
         ]
       }

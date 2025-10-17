@@ -32,7 +32,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/rbbb_70bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237022733_rbbb_70bpm_1.png?alt=media',
         hint: '⚡ Master IVCD foundations!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson43: Lesson = {
           icon: '🔄',
           question: 'What constitutes an intraventricular conduction delay (IVCD)?',
           answer: 'IVCD: ANY abnormal delay in ventricular depolarization. QRS DURATION: ≥120ms (some sources ≥110ms). PATTERNS: May be specific (LBBB, RBBB) or nonspecific. MECHANISM: Delayed conduction through ventricular myocardium or specialized conduction system.',
-          imageUrl: '/lessonimages/module5/lesson43/ivcd-definition.jpg'
+          imageUrl: '' // REMOVED: Missing image - ivcd-definition.jpg
         },
         hint: '🧠 Flip to understand IVCD scope!'
       },
@@ -126,7 +126,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/nonspecific-ivcd.jpg',
+        // imageUrl: '' // REMOVED: Missing image - nonspecific-ivcd.jpg,
         hint: '🔍 Variable patterns, important implications!'
       },
 
@@ -173,7 +173,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/prevalence-demographics.jpg',
+        // imageUrl: '' // REMOVED: Missing image - prevalence-demographics.jpg,
         hint: '📊 Age and disease strongly linked!'
       },
 
@@ -195,7 +195,7 @@ export const optimizedLesson43: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Nonspecific IVCD is defined as QRS duration ≥120ms that does not meet the specific morphologic criteria for complete LBBB or RBBB patterns.',
-        imageUrl: '/lessonimages/module5/lesson43/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about wide QRS without specific pattern!'
       },
 
@@ -211,7 +211,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/pathophysiology-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234703775_afib-pathophysiology-overview.png?alt=media',
         hint: '⚙️ Understand IVCD mechanisms!'
       },
 
@@ -309,7 +309,7 @@ export const optimizedLesson43: Lesson = {
           icon: '🔄',
           question: 'What are the main types of cardiac dyssynchrony in IVCD?',
           answer: 'INTERVENTRICULAR: Delay between RV and LV activation. INTRAVENTRICULAR: Delay within same ventricle (LV most important). AV DYSSYNCHRONY: Timing mismatch between atria and ventricles. COMBINATIONS: Multiple types often coexist.',
-          imageUrl: '/lessonimages/module5/lesson43/dyssynchrony-types.jpg'
+          imageUrl: '' // REMOVED: Missing image - dyssynchrony-types.jpg
         },
         hint: '🧠 Flip to understand dyssynchrony!'
       },
@@ -323,7 +323,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/myocardial-consequences.jpg',
+        // imageUrl: '' // REMOVED: Missing image - myocardial-consequences.jpg,
         hint: '🫀 Long-term myocardial effects!'
       },
 
@@ -336,7 +336,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/crt-mechanism.jpg',
+        // imageUrl: '' // REMOVED: Missing image - crt-mechanism.jpg,
         hint: '⚡ CRT reverses dyssynchrony!'
       },
 
@@ -349,7 +349,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/metabolic-coupling.jpg',
+        // imageUrl: '' // REMOVED: Missing image - metabolic-coupling.jpg,
         hint: '🔋 Energy waste in dyssynchrony!'
       },
 
@@ -371,7 +371,7 @@ export const optimizedLesson43: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The primary hemodynamic consequence of IVCD is ventricular dyssynchrony, which leads to uncoordinated contraction and reduced cardiac output efficiency.',
-        imageUrl: '/lessonimages/module5/lesson43/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about coordination loss!'
       },
 
@@ -387,7 +387,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/lbbb_90bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237047865_lbbb_90bpm_4.png?alt=media',
         hint: '📈 Master advanced IVCD patterns!'
       },
 
@@ -467,7 +467,7 @@ export const optimizedLesson43: Lesson = {
           icon: '📏',
           question: 'How does QRS duration correlate with clinical significance in IVCD?',
           answer: 'QRS <120ms: Usually minimal significance. QRS 120-150ms: Moderate dyssynchrony, monitor closely. QRS >150ms: Significant dyssynchrony, CRT candidate if heart failure. QRS >180ms: Severe dyssynchrony, high mortality risk.',
-          imageUrl: '/lessonimages/module5/lesson43/qrs-significance.jpg'
+          imageUrl: '' // REMOVED: Missing image - qrs-significance.jpg
         },
         hint: '🧠 Flip for duration significance!'
       },
@@ -515,7 +515,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/fragmented-qrs.jpg',
+        // imageUrl: '' // REMOVED: Missing image - fragmented-qrs.jpg,
         hint: '⚡ Fragmentation indicates scarring!'
       },
 
@@ -528,7 +528,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/differential-approach.jpg',
+        // imageUrl: '' // REMOVED: Missing image - differential-approach.jpg,
         hint: '🔍 Systematic differential approach!'
       },
 
@@ -550,7 +550,7 @@ export const optimizedLesson43: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Fragmented QRS complexes in IVCD indicate myocardial scarring and heterogeneous ventricular activation, associated with increased arrhythmia risk.',
-        imageUrl: '/lessonimages/module5/lesson43/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about scarring and heterogeneity!'
       },
 
@@ -566,7 +566,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/clinical-significance.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234874116_nsr-clinical-significance.png?alt=media',
         hint: '👩‍⚕️ Understand clinical impact!'
       },
 
@@ -659,7 +659,7 @@ export const optimizedLesson43: Lesson = {
           icon: '⚡',
           question: 'What are the key CRT eligibility criteria for IVCD patients?',
           answer: 'HEART FAILURE: NYHA Class II-IV despite optimal medical therapy. EJECTION FRACTION: ≤35%. QRS DURATION: ≥120ms (≥150ms preferred). LBBB MORPHOLOGY: Strongest indication. NONSPECIFIC IVCD: Weaker indication but still beneficial.',
-          imageUrl: '/lessonimages/module5/lesson43/crt-eligibility.jpg'
+          imageUrl: '' // REMOVED: Missing image - crt-eligibility.jpg
         },
         hint: '🧠 Flip for CRT criteria!'
       },
@@ -673,7 +673,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/mortality-predictors.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mortality-predictors.jpg,
         hint: '📈 Multiple interacting risk factors!'
       },
 
@@ -686,7 +686,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/acute-significance.jpg',
+        // imageUrl: '' // REMOVED: Missing image - acute-significance.jpg,
         hint: '🚨 New IVCD requires investigation!'
       },
 
@@ -708,7 +708,7 @@ export const optimizedLesson43: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! LBBB morphology with QRS >150ms has the strongest evidence for CRT benefit, with the best response rates and outcomes.',
-        imageUrl: '/lessonimages/module5/lesson43/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about LBBB and wide QRS!'
       },
 
@@ -724,7 +724,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/management-approaches.jpg',
+        // imageUrl: '' // REMOVED: Missing image - management-approaches.jpg,
         hint: '⚕️ Evidence-based IVCD management!'
       },
 
@@ -833,7 +833,7 @@ export const optimizedLesson43: Lesson = {
           icon: '👁️',
           question: 'What monitoring is required for IVCD patients?',
           answer: 'REGULAR ECG: Monitor QRS progression. ECHO SURVEILLANCE: Assess function changes. SYMPTOM MONITORING: Watch for HF progression. DEVICE FOLLOW-UP: If CRT/ICD implanted. MEDICATION MONITORING: Titrate heart failure therapy.',
-          imageUrl: '/lessonimages/module5/lesson43/monitoring-surveillance.jpg'
+          imageUrl: '' // REMOVED: Missing image - monitoring-surveillance.jpg
         },
         hint: '🧠 Flip for monitoring strategy!'
       },
@@ -847,7 +847,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/special-populations.jpg',
+        // imageUrl: '' // REMOVED: Missing image - special-populations.jpg,
         hint: '👥 Tailored approaches needed!'
       },
 
@@ -869,7 +869,7 @@ export const optimizedLesson43: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The first step in managing new IVCD is assessment of the underlying cause and comprehensive structural evaluation with echocardiography.',
-        imageUrl: '/lessonimages/module5/lesson43/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Think about comprehensive evaluation first!'
       },
 
@@ -885,7 +885,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/expert-mastery.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-mastery.jpg,
         hint: '🏆 Expert-level IVCD achievement!'
       },
 
@@ -978,7 +978,7 @@ export const optimizedLesson43: Lesson = {
           icon: '🔮',
           question: 'What are the most promising future directions in IVCD management?',
           answer: 'CONDUCTION SYSTEM PACING: His-bundle and LBBB area pacing. AI-ENHANCED ECG: Better prediction algorithms. PRECISION MEDICINE: Genetic-guided therapy. REGENERATIVE THERAPY: Stem cell and gene therapy approaches. REMOTE MONITORING: Continuous rhythm and function assessment.',
-          imageUrl: '/lessonimages/module5/lesson43/future-directions.jpg'
+          imageUrl: '' // REMOVED: Missing image - future-directions.jpg
         },
         hint: '🧠 Flip for future innovations!'
       },
@@ -992,7 +992,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/expert-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-pearls.jpg,
         hint: '💎 Professional wisdom collection!'
       },
 
@@ -1005,7 +1005,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/research-frontiers.jpg',
+        // imageUrl: '' // REMOVED: Missing image - research-frontiers.jpg,
         hint: '🔬 Cutting-edge research directions!'
       },
 
@@ -1018,7 +1018,7 @@ export const optimizedLesson43: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson43/mastery-achievement.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-achievement.jpg,
         hint: '🏆 Complete IVCD mastery achieved!'
       },
 
@@ -1040,7 +1040,7 @@ export const optimizedLesson43: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Outstanding! LBBB morphology with QRS duration >150ms is the strongest predictor of CRT benefit, with the best evidence for improved outcomes and reverse remodeling.',
-        imageUrl: '/lessonimages/module5/lesson43/expert-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-quiz.jpg,
         hint: '🎯 Think about optimal CRT response!'
       }
     ],
@@ -1092,7 +1092,7 @@ export const optimizedLesson43: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Nonspecific IVCD is defined as QRS duration ≥120ms that does not meet the specific morphologic criteria for complete LBBB or RBBB patterns, often indicating complex or extensive conduction abnormalities.',
-            imageUrl: '/lessonimages/module5/lesson43/assessment/classification.jpg'
+            imageUrl: '' // REMOVED: Missing image - classification.jpg
           },
           {
             id: 'dyssynchrony-mechanism-expert',
@@ -1106,7 +1106,7 @@ export const optimizedLesson43: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'The primary hemodynamic consequence of IVCD is ventricular dyssynchrony, which leads to uncoordinated contraction, reduced mechanical efficiency, and decreased cardiac output.',
-            imageUrl: '/lessonimages/module5/lesson43/assessment/dyssynchrony.jpg'
+            imageUrl: '' // REMOVED: Missing image - dyssynchrony.jpg
           },
           {
             id: 'crt-optimization-expert',
@@ -1120,7 +1120,7 @@ export const optimizedLesson43: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'LBBB morphology with QRS duration >150ms has the strongest evidence for CRT benefit, with the best response rates, reverse remodeling, and mortality reduction.',
-            imageUrl: '/lessonimages/module5/lesson43/assessment/crt-benefit.jpg'
+            imageUrl: '' // REMOVED: Missing image - crt-benefit.jpg
           },
           {
             id: 'clinical-significance-expert',
@@ -1134,7 +1134,7 @@ export const optimizedLesson43: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Fragmented QRS complexes in IVCD indicate myocardial scarring and heterogeneous activation, serving as independent predictors of increased arrhythmia risk and mortality.',
-            imageUrl: '/lessonimages/module5/lesson43/assessment/fragmentation.jpg'
+            imageUrl: '' // REMOVED: Missing image - fragmentation.jpg
           }
         ]
       }

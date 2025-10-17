@@ -28,7 +28,7 @@ export const optimizedLesson20: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/normal_sinus_75bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         imageAlt: 'ECG showing normal sinus rhythm at 75 bpm',
         hint: '🎯 Perfect regularity and normal P waves!',
         question: "This ECG shows regular rhythm at 75 bpm with normal P waves before each QRS. What is the diagnosis?",
@@ -54,7 +54,7 @@ export const optimizedLesson20: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: 'images/ecg/medical_accurate/sinus_bradycardia_45bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fecg%2Fmedical_accurate%2Fsinus_bradycardia_45bpm_1.png?alt=media',
         imageAlt: 'ECG showing sinus bradycardia at 45 bpm',
         hint: '🐌 Slow but steady wins the race!',
         question: "This ECG shows regular rhythm at 45 bpm with normal P waves. What is your diagnosis?",
@@ -74,7 +74,7 @@ export const optimizedLesson20: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_150bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236965364_tachycardia_150bpm.png?alt=media',
         imageAlt: 'ECG showing physiologic sinus tachycardia in athlete',
         question: 'A 30-year-old runner post-marathon shows HR 140 bpm with normal P waves. This represents:',
         options: [
@@ -93,7 +93,7 @@ export const optimizedLesson20: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson20/complex-rhythm-analysis.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson20%2Fcomplex-rhythm-analysis.jpg?alt=media',
         imageAlt: 'ECG showing tachy-brady syndrome pattern',
         question: 'This rhythm shows alternating fast atrial fibrillation and long pauses. This pattern suggests:',
         options: [
@@ -112,7 +112,7 @@ export const optimizedLesson20: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#b91c1c',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson20/differential-diagnosis.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson20%2Fdifferential-diagnosis.jpg?alt=media',
         imageAlt: 'ECG comparing MAT and Atrial Fibrillation',
         question: 'Irregular rhythm with clear P waves of varying morphology vs irregular rhythm with no clear P waves. These represent:',
         options: [
@@ -131,7 +131,7 @@ export const optimizedLesson20: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson20/clinical-application.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson20%2Fclinical-application.jpg?alt=media',
         imageAlt: 'Clinical scenario showing symptomatic sinus arrest requiring intervention',
         question: 'A patient with dizziness has a 4-second sinus pause on their ECG. What is the most appropriate next step?',
         options: [
@@ -151,7 +151,7 @@ export const optimizedLesson20: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson20/mastery-confirmation.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson20%2Fmastery-confirmation.jpg?alt=media',
         imageAlt: 'Completion certificate for Module 2 mastery achievement',
         audio: {
           narrationUrl: 'audio/module2/lesson20/mastery-confirmation.mp3',
@@ -167,7 +167,7 @@ export const optimizedLesson20: Lesson = {
         backgroundColor: '#dcfce7',
         textColor: '#166534',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson20/mastery-celebration.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson20%2Fmastery-celebration.jpg?alt=media',
         imageAlt: 'Module 2 mastery celebration',
         hint: '🏆 You are now an atrial arrhythmia expert!',
         highlights: ['complete mastery', 'advanced arrhythmias', 'expert analysis', 'arrhythmia specialist'],
@@ -216,7 +216,7 @@ export const optimizedLesson20: Lesson = {
         slideImages: [
           {
             slideId: 'ultimate-mastery',
-            imageUrl: 'images/module2/lesson20/comprehensive-mastery-ecg.png',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson20%2Fcomprehensive-mastery-ecg.png?alt=media',
             imageAlt: 'Comprehensive ECG challenge demonstrating complete Module 2 mastery',
             caption: 'Final mastery challenge: Apply ALL your Module 2 knowledge!'
           }

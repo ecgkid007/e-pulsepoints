@@ -84,15 +84,19 @@ class AndroidLessonLoader {
     'module-3-lesson-7': () => this.safeImport(() => import('@/data/optimized-lesson-27-comprehensive')),
     'module-3-lesson-8': () => this.safeImport(() => import('@/data/optimized-lesson-28')),
     'module-3-lesson-9': () => this.safeImport(() => import('@/data/optimized-lesson-29')),
-    'module-3-lesson-10': () => this.safeImport(() => import('@/data/optimized-lesson-30')),
+    'module-3-lesson-10': () => this.safeImport(() => import('@/data/optimized-lesson-30-6unit')),
 
     // Module 4 - 6-unit lessons
     'module-4-lesson-1-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-31-6unit')),
     'module-4-lesson-2-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-32-6unit')),
     'module-4-lesson-3-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-33-6unit')),
     'module-4-lesson-4-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-34-6unit')),
-    'module-4-lesson-5-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-37-6unit')),
-    'module-4-lesson-6-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-38-6unit')),
+    'module-4-lesson-5-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-35-6unit')),
+    'module-4-lesson-6-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-36-6unit')),
+    'module-4-lesson-7-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-37-6unit')),
+    'module-4-lesson-8-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-38-6unit')),
+    'module-4-lesson-9-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-39-6unit')),
+    'module-4-lesson-10-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-40-6unit')),
 
     // Module 5 - 6-unit lessons
     'module-5-lesson-1-6unit': () => this.safeImport(() => import('@/data/optimized-lesson-41-6unit')),

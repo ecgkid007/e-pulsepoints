@@ -28,7 +28,7 @@ export const optimizedLesson60: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson60/emergency-assessment-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson60%2Femergency-assessment-intro.jpg?alt=media',
         imageAlt: 'Emergency arrhythmia assessment overview with critical scenarios',
         audio: {
           narrationUrl: 'audio/module7/lesson60/emergency-assessment-intro.mp3',
@@ -52,7 +52,7 @@ export const optimizedLesson60: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson60/pea-scenario.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson60%2Fpea-scenario.jpg?alt=media',
         imageAlt: 'PEA scenario with organized ECG but no pulse',
         audio: {
           narrationUrl: 'audio/module7/lesson60/pea-scenario.mp3',
@@ -76,7 +76,7 @@ export const optimizedLesson60: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson60/vf-recognition.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson60%2Fvf-recognition.jpg?alt=media',
         imageAlt: 'Ventricular fibrillation requiring immediate defibrillation'},
       {
         id: 'unstable-tachycardia',
@@ -95,7 +95,7 @@ export const optimizedLesson60: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/tachycardia_125bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236954061_tachycardia_125bpm_3.png?alt=media',
         imageAlt: 'Unstable SVT requiring immediate cardioversion'},
       {
         id: 'torsades-management',
@@ -114,7 +114,7 @@ export const optimizedLesson60: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson60/torsades-management.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson60%2Ftorsades-management.jpg?alt=media',
         imageAlt: 'Torsades de pointes requiring magnesium therapy'},
       {
         id: 'bradycardia-emergency',
@@ -133,7 +133,7 @@ export const optimizedLesson60: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_40bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236921135_bradycardia_40bpm.png?alt=media',
         imageAlt: 'Complete heart block requiring immediate intervention'},
       {
         id: 'team-leadership',
@@ -152,7 +152,7 @@ export const optimizedLesson60: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson60/team-leadership.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson60%2Fteam-leadership.jpg?alt=media',
         imageAlt: 'ACLS team leader coordinating emergency response'},
       {
         id: 'module7-mastery-achievement',
@@ -163,7 +163,7 @@ export const optimizedLesson60: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module7/lesson60/module7-mastery-achievement.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule7%2Flesson60%2Fmodule7-mastery-achievement.jpg?alt=media',
         imageAlt: 'Module 7 completion certificate for emergency arrhythmia mastery',
         audio: {
           narrationUrl: 'audio/module7/lesson60/module7-mastery-achievement.mp3',

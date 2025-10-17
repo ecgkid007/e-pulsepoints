@@ -2,8 +2,8 @@ import { Lesson } from '@/types/learning';
 
 // ENHANCED LESSON 70: NSTEMI Recognition Mastery - 6-Unit Comprehensive Structure
 export const optimizedLesson70: Lesson = {
-  id: 'module-4-lesson-2',
-  moduleId: 'module-4',
+  id: 'module-9-lesson-2',
+  moduleId: 'module-9',
   title: "NSTEMI Recognition Mastery",
   description: "Master NSTEMI recognition through 6 focused learning units: NSTEMI Fundamentals, ST Depression Patterns, Risk Stratification, Dynamic Changes, Troponin Integration, and Treatment Pathways - each with medical-accurate ECGs and interactive assessments",
   order: 2,
@@ -33,7 +33,7 @@ export const optimizedLesson70: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Anterolateral_MI/ANTEROLATERAL.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media',
         imageAlt: 'Classic NSTEMI pattern showing ischemic changes in anterolateral leads',
         highlights: [
           '💔 Most common ACS type',
@@ -54,7 +54,7 @@ export const optimizedLesson70: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
         imageAlt: 'NSTEMI showing subendocardial injury pattern'
       },
 
@@ -127,8 +127,8 @@ export const optimizedLesson70: Lesson = {
         textColor: '#c2410c',
         animation: 'fade',
         content: 'NSTEMI represents 70% of all acute coronary syndromes, making it the most common type of heart attack. While acute mortality is lower than STEMI, long-term prognosis is similar.',
-        imageUrl: '/lessonimages/nstemi-epidemiology-chart.png',
-        imageAlt: 'Chart showing NSTEMI epidemiology and outcomes compared to STEMI',
+        // imageUrl: '' // REMOVED: Missing image - nstemi-epidemiology-chart.png,
+        // imageAlt: 'Chart showing NSTEMI epidemiology and outcomes compared to STEMI',
         highlights: [
           '📊 70% of all acute coronary syndromes',
           '📈 Increasing incidence with aging population', 
@@ -196,7 +196,7 @@ export const optimizedLesson70: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Lateral_wall_MI/lmi (2).jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media',
         imageAlt: 'ECG showing non-specific ST changes pattern',
         highlights: [
           '⬇️ Horizontal ST depression',
@@ -305,8 +305,8 @@ export const optimizedLesson70: Lesson = {
         textColor: '#991b1b',
         animation: 'fade',
         content: 'Wellens syndrome shows biphasic or deeply inverted T waves in V2-V3, indicating critical LAD stenosis. Often presents during pain-free periods but indicates impending anterior STEMI.',
-        imageUrl: '/lessonimages/wellens-syndrome-pattern.png',
-        imageAlt: 'ECG showing classic Wellens syndrome T wave patterns in precordial leads',
+        // imageUrl: '' // REMOVED: Missing image - wellens-syndrome-pattern.png,
+        // imageAlt: 'ECG showing classic Wellens syndrome T wave patterns in precordial leads',
         highlights: [
           '🚨 Critical LAD stenosis (>90%)',
           '📈 Type A: Biphasic T waves V2-V3',
@@ -325,7 +325,7 @@ export const optimizedLesson70: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_IWMI.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237164510_Post_IWMI.jpg?alt=media',
         imageAlt: 'ECG showing ischemic changes in anteroseptal leads'
       },
 
@@ -359,8 +359,8 @@ export const optimizedLesson70: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#166534',
         animation: 'fade',
-        imageUrl: '/lessonimages/nstemi-risk-stratification-chart.png',
-        imageAlt: 'Risk stratification flowchart for NSTEMI patients',
+        // imageUrl: '' // REMOVED: Missing image - nstemi-risk-stratification-chart.png,
+        // imageAlt: 'Risk stratification flowchart for NSTEMI patients',
         highlights: [
           '⚖️ TIMI and GRACE scores',
           '🚨 High-risk indicators',
@@ -477,8 +477,8 @@ export const optimizedLesson70: Lesson = {
         textColor: '#c2410c',
         animation: 'fade',
         content: 'Risk stratification directly determines treatment timing and intensity in NSTEMI. High-risk patients need urgent intervention, while low-risk patients can be managed conservatively.',
-        imageUrl: '/lessonimages/nstemi-treatment-timing-flowchart.png',
-        imageAlt: 'Flowchart showing treatment timing based on NSTEMI risk stratification',
+        // imageUrl: '' // REMOVED: Missing image - nstemi-treatment-timing-flowchart.png,
+        // imageAlt: 'Flowchart showing treatment timing based on NSTEMI risk stratification',
         highlights: [
           '🚨 Very high risk: <2 hours',
           '⚡ High risk: <24 hours',
@@ -529,8 +529,8 @@ export const optimizedLesson70: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/dynamic-ecg-changes-timeline.png',
-        imageAlt: 'Timeline showing evolution of dynamic ECG changes in NSTEMI',
+        // imageUrl: '' // REMOVED: Missing image - dynamic-ecg-changes-timeline.png,
+        // imageAlt: 'Timeline showing evolution of dynamic ECG changes in NSTEMI',
         highlights: [
           '📈 Evolving ST patterns',
           '🔄 T wave dynamics',
@@ -610,8 +610,8 @@ export const optimizedLesson70: Lesson = {
         textColor: '#991b1b',
         animation: 'fade',
         content: 'Transient ST elevation during chest pain episodes in NSTEMI patients indicates very high-risk unstable plaque with intermittent complete occlusion. Requires urgent catheterization.',
-        imageUrl: '/lessonimages/transient-st-elevation-pattern.png',
-        imageAlt: 'ECG showing transient ST elevation resolving back to baseline',
+        // imageUrl: '' // REMOVED: Missing image - transient-st-elevation-pattern.png,
+        // imageAlt: 'ECG showing transient ST elevation resolving back to baseline',
         highlights: [
           '🚨 Highest risk NSTEMI pattern',
           '🔄 Intermittent complete occlusion',
@@ -690,8 +690,8 @@ export const optimizedLesson70: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/troponin-integration-diagram.png',
-        imageAlt: 'Diagram showing integration of troponin with ECG and clinical findings',
+        // imageUrl: '' // REMOVED: Missing image - troponin-integration-diagram.png,
+        // imageAlt: 'Diagram showing integration of troponin with ECG and clinical findings',
         highlights: [
           '🔬 High-sensitivity troponins',
           '📈 Serial troponin protocols',
@@ -799,8 +799,8 @@ export const optimizedLesson70: Lesson = {
         textColor: '#c2410c',
         animation: 'fade',
         content: 'NSTEMI diagnosis requires elevated troponins with clinical evidence of myocardial ischemia. The combination of symptoms, ECG changes, and rising troponins confirms the diagnosis.',
-        imageUrl: '/lessonimages/nstemi-diagnostic-triad.png',
-        imageAlt: 'Diagnostic triad showing symptoms, ECG changes, and troponins for NSTEMI diagnosis',
+        // imageUrl: '' // REMOVED: Missing image - nstemi-diagnostic-triad.png,
+        // imageAlt: 'Diagnostic triad showing symptoms, ECG changes, and troponins for NSTEMI diagnosis',
         highlights: [
           '🔬 Elevated troponins (rising pattern)',
           '💔 Clinical evidence of ischemia',
@@ -888,8 +888,8 @@ export const optimizedLesson70: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: '/lessonimages/nstemi-treatment-pathways.png',
-        imageAlt: 'Treatment pathway flowchart for NSTEMI management',
+        // imageUrl: '' // REMOVED: Missing image - nstemi-treatment-pathways.png,
+        // imageAlt: 'Treatment pathway flowchart for NSTEMI management',
         highlights: [
           '💊 Evidence-based medical therapy',
           '⚖️ Invasive vs conservative strategy',
@@ -997,8 +997,8 @@ export const optimizedLesson70: Lesson = {
         textColor: '#991b1b',
         animation: 'fade',
         content: 'High-risk NSTEMI patients require aggressive management with early invasive strategy, intensive medical therapy, and close monitoring for complications.',
-        imageUrl: '/lessonimages/high-risk-nstemi-protocol.png',
-        imageAlt: 'Protocol flowchart for high-risk NSTEMI management',
+        // imageUrl: '' // REMOVED: Missing image - high-risk-nstemi-protocol.png,
+        // imageAlt: 'Protocol flowchart for high-risk NSTEMI management',
         highlights: [
           '🚨 Urgent catheterization (<24 hours)',
           '💊 Intensive medical therapy',
@@ -1086,8 +1086,8 @@ export const optimizedLesson70: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/nstemi-mastery-complete.png',
-        imageAlt: 'Completion celebration - NSTEMI recognition mastery achieved',
+        // imageUrl: '' // REMOVED: Missing image - nstemi-mastery-complete.png,
+        // imageAlt: 'Completion celebration - NSTEMI recognition mastery achieved',
         highlights: [
           '✅ NSTEMI fundamentals mastery',
           '✅ ST depression pattern expertise',
@@ -1139,7 +1139,7 @@ export const optimizedLesson70: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Rising troponin with ST depression and appropriate clinical presentation confirms NSTEMI. The lateral leads (V4-V6) indicate lateral territory involvement.",
-            imageUrl: "/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI.jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media'
           },
           {
             id: "st-depression-pattern-assessment",
@@ -1153,7 +1153,7 @@ export const optimizedLesson70: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Horizontal ST depression ≥1mm is most specific for myocardial ischemia and indicates significant coronary artery disease requiring urgent evaluation.",
-            imageUrl: "/ecg/MI_ecg_database/Lateral_wall_MI/lmi (2).jpg"
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media'
           },
           {
             id: "risk-stratification-assessment",
@@ -1167,7 +1167,7 @@ export const optimizedLesson70: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Age ≥65 (1), ≥3 risk factors (1), prior CAD (1), ST deviation (1), severe angina (1), elevated biomarkers (1), plus ongoing pain indicates very high risk = TIMI 7.",
-            imageUrl: "/lessonimages/nstemi-risk-stratification-chart.png"
+            imageUrl: '' // REMOVED: Missing image - nstemi-risk-stratification-chart.png
           },
           {
             id: "wellens-syndrome-assessment",
@@ -1181,7 +1181,7 @@ export const optimizedLesson70: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Deep symmetric T inversions in V2-V3 during pain-free periods = Wellens Type B syndrome, indicating critical LAD stenosis requiring urgent catheterization to prevent anterior STEMI.",
-            imageUrl: "/lessonimages/wellens-syndrome-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - wellens-syndrome-pattern.png
           },
           {
             id: "troponin-kinetics-assessment",
@@ -1195,7 +1195,7 @@ export const optimizedLesson70: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! The rising troponin pattern (0.05 → 3.2 → 8.9) confirms acute myocardial injury. This kinetic pattern is diagnostic for acute MI when combined with clinical presentation.",
-            imageUrl: "/lessonimages/troponin-integration-diagram.png"
+            imageUrl: '' // REMOVED: Missing image - troponin-integration-diagram.png
           },
           {
             id: "treatment-strategy-assessment",
@@ -1209,7 +1209,7 @@ export const optimizedLesson70: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Very high-risk features (refractory pain, dynamic changes, high TIMI score) require immediate catheterization within 2 hours. This patient has unstable coronary syndrome requiring urgent intervention.",
-            imageUrl: "/lessonimages/high-risk-nstemi-protocol.png"
+            imageUrl: '' // REMOVED: Missing image - high-risk-nstemi-protocol.png
           },
           {
             id: "dapt-selection-assessment",
@@ -1223,7 +1223,7 @@ export const optimizedLesson70: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Optimal DAPT for NSTEMI is aspirin 81mg daily + ticagrelor 90mg BID for at least 12 months. Ticagrelor is preferred over clopidogrel in ACS patients without contraindications.",
-            imageUrl: "/lessonimages/nstemi-treatment-pathways.png"
+            imageUrl: '' // REMOVED: Missing image - nstemi-treatment-pathways.png
           },
           {
             id: "dynamic-changes-assessment",
@@ -1237,7 +1237,7 @@ export const optimizedLesson70: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Dynamic ST changes (varying with symptoms) indicate unstable plaque with ongoing ischemia. This pattern suggests high-risk coronary anatomy requiring urgent catheterization.",
-            imageUrl: "/lessonimages/dynamic-ecg-changes-timeline.png"
+            imageUrl: '' // REMOVED: Missing image - dynamic-ecg-changes-timeline.png
           }
         ]
       }

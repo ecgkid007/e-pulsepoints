@@ -32,7 +32,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit1/tachycardia-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234986791_sinus-tachycardia-overview.png?alt=media',
         imageAlt: 'Junctional tachycardia definition overview',
         audio: {
           narrationUrl: 'audio/module4/lesson32/unit1/tachycardia-overview.mp3',
@@ -50,7 +50,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/tachycardia_150bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Ftachycardia_150bpm.png?alt=media',
         imageAlt: 'ECG showing junctional tachycardia at 150 bpm',hint: '📊 The 100+ bpm threshold!'
       },
 
@@ -63,8 +63,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit1/pacemaker-dominance.jpg',
-        imageAlt: 'Pacemaker dominance in junctional tachycardia',hint: '👑 Junction takes the crown!'
+        // imageUrl: '' // REMOVED: Missing image - pacemaker-dominance.jpg,
+        // imageAlt: 'Pacemaker dominance in junctional tachycardia',hint: '👑 Junction takes the crown!'
       },
 
       {
@@ -76,8 +76,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit1/clinical-spectrum.jpg',
-        imageAlt: 'Clinical spectrum of junctional tachycardia',hint: '🌈 Wide range of presentations!'
+        // imageUrl: '' // REMOVED: Missing image - clinical-spectrum.jpg,
+        // imageAlt: 'Clinical spectrum of junctional tachycardia',hint: '🌈 Wide range of presentations!'
       },
 
       {
@@ -89,7 +89,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit1/hemodynamic-impact.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234817965_hemodynamic-impact.png?alt=media',
         imageAlt: 'Hemodynamic effects of junctional tachycardia',hint: '💓 Fast can mean trouble!'
       },
 
@@ -102,7 +102,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson32/unit1/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         imageAlt: 'Tachycardia definition quiz',
         hint: '🧠 Test your definition knowledge!',
         question: "Junctional tachycardia is defined as a junctional rhythm with a rate:",
@@ -132,7 +132,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit2/ecg-recognition-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234769995_ecg-recognition-overview.png?alt=media',
         imageAlt: 'ECG recognition overview for junctional tachycardia',
         audio: {
           narrationUrl: 'audio/module4/lesson32/unit2/ecg-recognition-overview.mp3',
@@ -150,7 +150,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/supraventricular_tachycardia_160bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsupraventricular_tachycardia_160bpm_1.png?alt=media',
         imageAlt: 'ECG showing narrow QRS complexes in junctional tachycardia',hint: '📏 Narrow and fast!'
       },
 
@@ -163,8 +163,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit2/p-wave-patterns.jpg',
-        imageAlt: 'P wave patterns in junctional tachycardia',hint: '🔍 Where are the P waves?'
+        // imageUrl: '' // REMOVED: Missing image - p-wave-patterns.jpg,
+        // imageAlt: 'P wave patterns in junctional tachycardia',hint: '🔍 Where are the P waves?'
       },
 
       {
@@ -176,8 +176,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit2/av-dissociation.jpg',
-        imageAlt: 'AV dissociation in junctional tachycardia',hint: '🚂 Trains on different tracks!'
+        // imageUrl: '' // REMOVED: Missing image - av-dissociation.jpg,
+        // imageAlt: 'AV dissociation in junctional tachycardia',hint: '🚂 Trains on different tracks!'
       },
 
       {
@@ -189,8 +189,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/supraventricular_tachycardia_140bpm_2.png',
-        imageAlt: 'ECG showing regular junctional tachycardia pattern',hint: '📐 Steady fast rhythm!'
+        // imageUrl: '' // REMOVED: Missing image - supraventricular_tachycardia_140bpm_2.png,
+        // imageAlt: 'ECG showing regular junctional tachycardia pattern',hint: '📐 Steady fast rhythm!'
       },
 
       {
@@ -202,7 +202,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson32/unit2/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         imageAlt: 'ECG recognition quiz',
         hint: '👁️ What do you see?',
         question: "In junctional tachycardia, QRS complexes are typically:",
@@ -227,8 +227,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit3/mechanism-overview.jpg',
-        imageAlt: 'Mechanism types overview',hint: '⚙️ Two different engines!'
+        // imageUrl: '' // REMOVED: Missing image - mechanism-overview.jpg,
+        // imageAlt: 'Mechanism types overview',hint: '⚙️ Two different engines!'
       },
 
       {
@@ -240,8 +240,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit3/automatic-mechanism.jpg',
-        imageAlt: 'Automatic junctional tachycardia mechanism',hint: '🌡️ Gradual temperature change!'
+        // imageUrl: '' // REMOVED: Missing image - automatic-mechanism.jpg,
+        // imageAlt: 'Automatic junctional tachycardia mechanism',hint: '🌡️ Gradual temperature change!'
       },
 
       {
@@ -253,8 +253,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit3/reentrant-mechanism.jpg',
-        imageAlt: 'Reentrant junctional tachycardia mechanism',hint: '🔄 Circuit going round and round!'
+        // imageUrl: '' // REMOVED: Missing image - reentrant-mechanism.jpg,
+        // imageAlt: 'Reentrant junctional tachycardia mechanism',hint: '🔄 Circuit going round and round!'
       },
 
       {
@@ -266,8 +266,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit3/mechanism-comparison.jpg',
-        imageAlt: 'Comparison of automatic vs reentrant mechanisms',hint: '⚖️ Two sides of the coin!'
+        // imageUrl: '' // REMOVED: Missing image - mechanism-comparison.jpg,
+        // imageAlt: 'Comparison of automatic vs reentrant mechanisms',hint: '⚖️ Two sides of the coin!'
       },
 
       {
@@ -279,8 +279,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit3/clinical-clues.jpg',
-        imageAlt: 'Clinical clues to identify mechanism type',hint: '🕵️ Detective work!'
+        // imageUrl: '' // REMOVED: Missing image - clinical-clues.jpg,
+        // imageAlt: 'Clinical clues to identify mechanism type',hint: '🕵️ Detective work!'
       },
 
       {
@@ -292,7 +292,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson32/unit3/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         imageAlt: 'Mechanism types quiz',
         hint: '⚙️ Which mechanism is it?',
         question: "Junctional tachycardia with gradual onset and termination suggests:",
@@ -317,8 +317,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit4/differential-overview.jpg',
-        imageAlt: 'Differential diagnosis overview',hint: '🔍 What\'s the difference?'
+        // imageUrl: '' // REMOVED: Missing image - differential-overview.jpg,
+        // imageAlt: 'Differential diagnosis overview',hint: '🔍 What\'s the difference?'
       },
 
       {
@@ -330,8 +330,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit4/vs-avnrt.jpg',
-        imageAlt: 'Comparison with AVNRT',hint: '🔄 Similar but different circuits!'
+        // imageUrl: '' // REMOVED: Missing image - vs-avnrt.jpg,
+        // imageAlt: 'Comparison with AVNRT',hint: '🔄 Similar but different circuits!'
       },
 
       {
@@ -343,8 +343,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit4/vs-avrt.jpg',
-        imageAlt: 'Comparison with AVRT',hint: '🛤️ Different pathways!'
+        // imageUrl: '' // REMOVED: Missing image - vs-avrt.jpg,
+        // imageAlt: 'Comparison with AVRT',hint: '🛤️ Different pathways!'
       },
 
       {
@@ -356,8 +356,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit4/vs-atrial-tachycardia.jpg',
-        imageAlt: 'Comparison with atrial tachycardia',hint: '📍 Location matters!'
+        // imageUrl: '' // REMOVED: Missing image - vs-atrial-tachycardia.jpg,
+        // imageAlt: 'Comparison with atrial tachycardia',hint: '📍 Location matters!'
       },
 
       {
@@ -369,7 +369,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/sinus_tachycardia_120bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2Fsinus_tachycardia.png?alt=media',
         imageAlt: 'Comparison with sinus tachycardia',hint: '🔍 Look for P waves!'
       },
 
@@ -382,7 +382,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson32/unit4/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         imageAlt: 'Differential diagnosis quiz',
         hint: '🔍 What helps distinguish?',
         question: "What feature most helps distinguish junctional tachycardia from AVNRT?",
@@ -407,8 +407,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit5/clinical-presentation-overview.jpg',
-        imageAlt: 'Clinical presentation overview',hint: '🏥 How patients present!'
+        // imageUrl: '' // REMOVED: Missing image - clinical-presentation-overview.jpg,
+        // imageAlt: 'Clinical presentation overview',hint: '🏥 How patients present!'
       },
 
       {
@@ -420,8 +420,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit5/symptom-spectrum.jpg',
-        imageAlt: 'Symptom spectrum in junctional tachycardia',hint: '😰 Range of patient experiences!'
+        // imageUrl: '' // REMOVED: Missing image - symptom-spectrum.jpg,
+        // imageAlt: 'Symptom spectrum in junctional tachycardia',hint: '😰 Range of patient experiences!'
       },
 
       {
@@ -433,8 +433,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit5/pediatric-presentation.jpg',
-        imageAlt: 'Pediatric junctional tachycardia presentation',hint: '👶 Different in children!'
+        // imageUrl: '' // REMOVED: Missing image - pediatric-presentation.jpg,
+        // imageAlt: 'Pediatric junctional tachycardia presentation',hint: '👶 Different in children!'
       },
 
       {
@@ -446,8 +446,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit5/adult-triggers.jpg',
-        imageAlt: 'Adult triggers and causes',hint: '🎯 What sets it off!'
+        // imageUrl: '' // REMOVED: Missing image - adult-triggers.jpg,
+        // imageAlt: 'Adult triggers and causes',hint: '🎯 What sets it off!'
       },
 
       {
@@ -459,8 +459,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit5/hemodynamic-consequences.jpg',
-        imageAlt: 'Hemodynamic consequences',hint: '💓 Impact on circulation!'
+        // imageUrl: '' // REMOVED: Missing image - hemodynamic-consequences.jpg,
+        // imageAlt: 'Hemodynamic consequences',hint: '💓 Impact on circulation!'
       },
 
       {
@@ -472,7 +472,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson32/unit5/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         imageAlt: 'Clinical presentation quiz',
         hint: '🏥 How do patients present?',
         question: "Junctional ectopic tachycardia (JET) is most commonly seen in:",
@@ -497,8 +497,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit6/management-overview.jpg',
-        imageAlt: 'Advanced management overview',hint: '⚕️ Treatment mastery!'
+        // imageUrl: '' // REMOVED: Missing image - management-overview.jpg,
+        // imageAlt: 'Advanced management overview',hint: '⚕️ Treatment mastery!'
       },
 
       {
@@ -510,8 +510,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit6/initial-assessment.jpg',
-        imageAlt: 'Initial assessment protocol',hint: '🔍 Systematic evaluation!'
+        // imageUrl: '' // REMOVED: Missing image - initial-assessment.jpg,
+        // imageAlt: 'Initial assessment protocol',hint: '🔍 Systematic evaluation!'
       },
 
       {
@@ -523,7 +523,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit6/acute-management.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234782063_flutter-acute-management.png?alt=media',
         imageAlt: 'Acute management strategies',hint: '🚨 Emergency approaches!'
       },
 
@@ -536,8 +536,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit6/cause-specific-treatment.jpg',
-        imageAlt: 'Cause-specific treatment approaches',hint: '🎯 Target the cause!'
+        // imageUrl: '' // REMOVED: Missing image - cause-specific-treatment.jpg,
+        // imageAlt: 'Cause-specific treatment approaches',hint: '🎯 Target the cause!'
       },
 
       {
@@ -549,8 +549,8 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/lessonimages/module4/lesson32/unit6/specialized-therapies.jpg',
-        imageAlt: 'Specialized therapy options',hint: '🎛️ Advanced techniques!'
+        // imageUrl: '' // REMOVED: Missing image - specialized-therapies.jpg,
+        // imageAlt: 'Specialized therapy options',hint: '🎛️ Advanced techniques!'
       },
 
       {
@@ -562,7 +562,7 @@ export const optimizedLesson32: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'slide',
-        imageUrl: '/lessonimages/module4/lesson32/unit6/unit6-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234751676_atrial-flutter-unit6-quiz.png?alt=media',
         imageAlt: 'Advanced management quiz',
         hint: '⚕️ What\'s the best treatment?',
         question: "First-line treatment for junctional tachycardia should focus on:",

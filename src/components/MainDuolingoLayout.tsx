@@ -36,7 +36,6 @@ import {
   Crown,
   Play,
   Stethoscope,
-  ShoppingBag,
   BookMarked,
   HeartPulse,
   Wrench,
@@ -48,33 +47,35 @@ import {
   UserCircle,
   HelpCircle,
   LogOut,
+  Home as HomeIcon,
   FileText,
   Package2,
-  Activity
+  Activity,
+  ShoppingBag
 } from 'lucide-react';
 
 // Import existing components
-import DashboardContent from './DashboardContent';
-import ECGMasterHub from './ECGMasterHub';
+import { DailyTasksScreen } from './daily-tasks/DailyTasksScreen';
+import ECGMasterHub from './OptimizedECGMasterHub';
 import UnifiedNotificationComponent from './UnifiedNotificationComponent';
+import EPulsepointsHome from './EPulsepointsHome';
 import NotificationSettings from './NotificationSettings';
 import Profile from './Profile';
 import ProgressComponent from './ProgressComponent';
 import LockedProfile from './LockedProfile';
 import ResourcesModal from './ResourcesModal';
-import AdvancedOnboardingAssessment from './AdvancedOnboardingAssessment';
 import LoginForm from './LoginForm';
-import PulsepointStore from './PulsepointStore';
 import EventsMain from './Events/EventsMain';
+import AlgorithmsDashboard from './Algorithms/AlgorithmsDashboard';
 import ECGSimulator from './ECGSimulator';
-import DownloadsManager from './DownloadsManager';
+import { ShopModal } from './ShopModal';
 import { androidRecoveryManager } from '@/utils/AndroidRecoveryManager';
 
-type ActiveTab = 'daily-tasks' | 'learn' | 'progress' | 'store' | 'profile' | 'events' | 'ecg-simulator' | 'downloads';
+type ActiveTab = 'home' | 'daily-tasks' | 'learn' | 'algorithms' | 'progress' | 'profile' | 'events' | 'ecg-simulator';
 
 const MainDuolingoLayout: React.FC = () => {
   // All useState hooks first
-  const [activeTab, setActiveTab] = useState<ActiveTab>('learn');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [showResourcesModal, setShowResourcesModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
@@ -90,6 +91,7 @@ const MainDuolingoLayout: React.FC = () => {
   const [showNotificationCenter, setShowNotificationCenter] = useState(false);
   const [showNotificationSettings, setShowNotificationSettings] = useState(false);
   const [showOrderDashboard, setShowOrderDashboard] = useState(false);
+  const [showShopModal, setShowShopModal] = useState(false);
 
   // Custom hooks after all useState calls
   const { 
@@ -107,7 +109,10 @@ const MainDuolingoLayout: React.FC = () => {
     // Heart shop functions
     showHeartShop,
     hideHeartShop,
-    handleHeartPurchaseSuccess
+    handleHeartPurchaseSuccess,
+    handleShopPurchase,
+    // Pulsepoints
+    usePulsepoint
   } = useGameState();
   
   const { notifications, unreadCount: unreadNotifications } = useUnifiedNotifications();
@@ -137,13 +142,14 @@ const MainDuolingoLayout: React.FC = () => {
 
   const stats = userStats || defaultStats;
 
-  // Navigation items for bottom tabs (moved stats to header, added store to bottom)
+  // Navigation items for bottom tabs
   const navItems = [
-    { id: 'learn', label: 'E-Pulsepoints', icon: BookOpen },
-    { id: 'daily-tasks', label: 'Daily', icon: CheckSquare },
-    { id: 'ecg-simulator', label: 'ECG Sim', icon: Activity },
-    { id: 'events', label: 'Events', icon: Calendar },
-    { id: 'store', label: 'Store', icon: ShoppingBag },
+    { id: 'home', label: 'Home', icon: HomeIcon },
+    { id: 'learn', label: 'Learn', icon: GraduationCap },
+    { id: 'algorithms', label: 'Algorithms', icon: HeartPulse },
+    { id: 'daily-tasks', label: 'Tasks', icon: Target },
+    { id: 'ecg-simulator', label: 'Simulator', icon: Activity },
+    { id: 'events', label: 'Events', icon: Trophy },
   ];
 
   // Check admin status
@@ -316,82 +322,15 @@ const MainDuolingoLayout: React.FC = () => {
   }, [isInLessonView, isInEventsView, activeTab, showNotificationSettings]);
 
   // Show onboarding if user is new or hasn't completed professional onboarding
+  // Removed AdvancedOnboarding component - skip onboarding for now
   if (!gameState.isAuthenticated && !gameState.isGuestUser && showOnboarding) {
-    return (
-      <OnboardingErrorBoundary>
-        <AdvancedOnboardingAssessment 
-          userId="guest-user" 
-          onComplete={async (onboardingData) => {
-            localStorage.setItem('ecg-onboarding-completed', 'true');
-            localStorage.setItem('ecg-onboarding-data', JSON.stringify(onboardingData));
-            
-            // If user is already authenticated, update their profile immediately
-            if (gameState.isAuthenticated && updateUserOnboardingData) {
-              await updateUserOnboardingData(onboardingData);
-            }
-            
-            setShowOnboarding(false);
-            setShowLoginForm(true);
-          }} 
-        />
-      </OnboardingErrorBoundary>
-    );
+    setShowOnboarding(false);
+    setShowLoginForm(true);
   }
 
-  // Show assessment if user is authenticated but hasn't completed onboarding
+  // Removed AdvancedOnboarding assessment - skip for authenticated users
   if (gameState.isAuthenticated && showOnboardingAssessment && gameState.user?.id) {
-    return (
-      <OnboardingErrorBoundary>
-        <AdvancedOnboardingAssessment 
-          onComplete={async (data) => {
-            console.log('🎯 MainDuolingo: onComplete received data:', data);
-            
-            // Use Android-safe navigation to prevent UI freeze
-            androidRecoveryManager.safeNavigate(
-              () => {
-                setShowOnboardingAssessment(false);
-                toast({
-                  title: "Assessment Complete! 🎉",
-                  description: `Starting with Module ${data.recommendedModule} based on your performance.`,
-                  duration: 3000,
-                });
-              },
-              () => {
-                // Fallback navigation
-                console.log('🔄 Using fallback navigation for onboarding completion');
-                setShowOnboardingAssessment(false);
-              }
-            );
-            
-            // Move heavy operations to background using Android-safe wrapper
-            if (updateUserOnboardingData) {
-              androidRecoveryManager.safeAsyncOperation(
-                () => updateUserOnboardingData(data),
-                'onboarding-data-update',
-                {
-                  maxRetries: 3,
-                  retryDelay: 1000,
-                  fallbackAction: () => {
-                    console.warn('⚠️ Failed to save onboarding data, will retry later');
-                    // Store data locally as fallback
-                    localStorage.setItem('pending-onboarding-data', JSON.stringify(data));
-                  }
-                }
-              ).catch(error => {
-                console.error('❌ MainDuolingo: Error saving assessment data:', error);
-              });
-            }
-          }}
-          onBack={() => {
-            androidRecoveryManager.safeNavigate(
-              () => setShowOnboardingAssessment(false),
-              () => setShowOnboardingAssessment(false)
-            );
-          }}
-          userId={gameState.user.id}
-        />
-      </OnboardingErrorBoundary>
-    );
+    setShowOnboardingAssessment(false);
   }
 
   // Show login form after onboarding or if returning user hasn't authenticated OR if explicitly requested
@@ -445,9 +384,6 @@ const MainDuolingoLayout: React.FC = () => {
           // Navigate to achievements section in profile or progress
           setActiveTab('progress');
           break;
-        case '/store':
-          setActiveTab('store');
-          break;
         case '/daily-tasks':
           setActiveTab('daily-tasks');
           break;
@@ -464,6 +400,29 @@ const MainDuolingoLayout: React.FC = () => {
   // Main content based on active tab
   const renderMainContent = () => {
     switch (activeTab) {
+      case 'home':
+        return (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
+            <EPulsepointsHome 
+              gameState={gameState}
+              totalModules={10}
+              onNavigate={(view) => {
+                if (view === 'roadmap') {
+                  setActiveTab('learn');
+                } else if (view === 'stats') {
+                  setActiveTab('progress');
+                } else if (view === 'achievements') {
+                  setActiveTab('progress');
+                } else if (view === 'practice') {
+                  setActiveTab('ecg-simulator');
+                } else if (view === 'algorithms') {
+                  setActiveTab('algorithms');
+                }
+              }}
+              onBack={() => setActiveTab('learn')}
+            />
+          </div>
+        );
       case 'learn':
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
@@ -524,6 +483,8 @@ const MainDuolingoLayout: React.FC = () => {
               }}
               onBack={() => setActiveTab('learn')}
               onLessonViewChange={(isInLesson) => setIsInLessonView(isInLesson)}
+              onNavigateToProgress={() => setActiveTab('progress')}
+              onNavigateToSimulator={() => setActiveTab('ecg-simulator')}
             />
           </div>
         );
@@ -531,31 +492,7 @@ const MainDuolingoLayout: React.FC = () => {
       case 'daily-tasks':
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
-            <div className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 text-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] border-0">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-white/20 backdrop-blur-sm rounded-lg border border-white/30">
-                  <Target className="w-6 h-6" />
-                </div>
-                <div>
-                  <h1 className="text-2xl font-bold mb-1">Daily ECG Challenge 🎯</h1>
-                  <p className="text-blue-100">Complete today's tasks to maintain your streak!</p>
-                </div>
-              </div>
-              {stats.currentStreak > 0 && (
-                <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-2 rounded-lg border border-white/20">
-                  <Flame className="w-4 h-4 text-orange-300 animate-pulse" />
-                  <span className="text-sm font-medium">Current streak: {stats.currentStreak} days</span>
-                </div>
-              )}
-            </div>
-            
-            <div className="animate-in fade-in slide-in-from-bottom duration-700 delay-200">
-              <DashboardContent
-                gameState={gameState}
-                onCompleteTask={handleCompleteTask}
-                onRefreshTasks={refreshDailyTasks}
-              />
-            </div>
+            <DailyTasksScreen onNavigate={(target) => setActiveTab(target as any)} />
           </div>
         );
 
@@ -566,68 +503,6 @@ const MainDuolingoLayout: React.FC = () => {
           </div>
         );
 
-      case 'store':
-        return (
-          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
-            <div className="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 text-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] border-0">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-white/20 backdrop-blur-sm rounded-lg border border-white/30">
-                  <ShoppingBag className="w-6 h-6" />
-                </div>
-                <div>
-                  <h1 className="text-2xl font-bold mb-1">PulsePoint Store 🛒</h1>
-                  <p className="text-emerald-100">Redeem your XP and gems for amazing rewards!</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-2 rounded-lg border border-white/20">
-                  <Star className="w-4 h-4 text-yellow-300" />
-                  <span className="text-sm font-medium">{stats.xp} XP</span>
-                </div>
-                <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-2 rounded-lg border border-white/20">
-                  <Diamond className="w-4 h-4 text-blue-300" />
-                  <span className="text-sm font-medium">{stats.gems} Gems</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="animate-in fade-in slide-in-from-bottom duration-700 delay-200">
-              <PulsepointStore />
-            </div>
-          </div>
-        );
-
-      case 'downloads':
-        return (
-          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
-            <div className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-600 text-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] border-0">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-white/20 backdrop-blur-sm rounded-lg border border-white/30">
-                  <FileText className="w-6 h-6" />
-                </div>
-                <div>
-                  <h1 className="text-2xl font-bold mb-1">My Downloads 📥</h1>
-                  <p className="text-indigo-100">Access your digital ECG learning materials anytime!</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-2 rounded-lg border border-white/20">
-                  <Activity className="w-4 h-4 text-green-300" />
-                  <span className="text-sm font-medium">Offline Ready</span>
-                </div>
-                <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-2 rounded-lg border border-white/20">
-                  <BookOpen className="w-4 h-4 text-yellow-300" />
-                  <span className="text-sm font-medium">Study Library</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="animate-in fade-in slide-in-from-bottom duration-700 delay-200">
-              <DownloadsManager onBack={() => setActiveTab('store')} />
-            </div>
-          </div>
-        );
-
       case 'events':
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
@@ -635,6 +510,13 @@ const MainDuolingoLayout: React.FC = () => {
               onShowLogin={() => setShowLoginForm(true)}
               onBack={() => setActiveTab('learn')}
             />
+          </div>
+        );
+
+      case 'algorithms':
+        return (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
+            <AlgorithmsDashboard onShowLogin={() => setShowLoginForm(true)} />
           </div>
         );
 
@@ -662,7 +544,7 @@ const MainDuolingoLayout: React.FC = () => {
                   <div className="p-1 rounded-lg bg-gradient-to-br from-green-400 to-emerald-500">
                     <Stethoscope className="w-4 h-4 md:w-5 md:h-5 text-white" />
                   </div>
-                  <h1 className="text-lg md:text-xl font-bold text-gray-900">ECG Master</h1>
+                  <h1 className="text-lg md:text-xl font-bold text-gray-900">E-Pulsepoints</h1>
                 </div>
                 {stats.currentStreak > 0 && (
                   <div className="flex items-center gap-1 bg-gradient-to-r from-orange-100 to-amber-100 px-2 py-1 md:px-3 md:py-1.5 rounded-full border border-orange-200">
@@ -686,7 +568,49 @@ const MainDuolingoLayout: React.FC = () => {
                   </div>
                 </Button>
                 
+                {/* Daily Tasks Button */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setActiveTab('daily-tasks')}
+                  className={cn(
+                    "relative group p-1.5 md:p-2",
+                    activeTab === 'daily-tasks' 
+                      ? "bg-gradient-to-br from-orange-50 to-amber-50"
+                      : "hover:bg-orange-50"
+                  )}
+                >
+                  <div className="relative">
+                    <Target className={cn(
+                      "w-4 h-4 md:w-5 md:h-5",
+                      activeTab === 'daily-tasks' ? "text-orange-600" : "text-orange-500"
+                    )} />
+                    {/* Hot badge for uncompleted tasks */}
+                    {(gameState.completedTasks || 0) < (gameState.dailyTasks?.length || 5) && (
+                      <div className="absolute -top-1 -right-1">
+                        <Flame className="w-3 h-3 text-orange-500 animate-pulse" />
+                      </div>
+                    )}
+                    {/* Checkmark for all tasks completed */}
+                    {(gameState.completedTasks || 0) >= (gameState.dailyTasks?.length || 5) && (
+                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full flex items-center justify-center">
+                        <CheckSquare className="w-2 h-2 text-white" />
+                      </div>
+                    )}
+                  </div>
+                </Button>
+                
                 <UnifiedNotificationComponent showBell={true} maxVisible={5} className="relative" />
+
+                {/* Shop Button */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowShopModal(true)}
+                  className="relative group hover:bg-purple-50 p-1.5 md:p-2"
+                >
+                  <ShoppingBag className="w-4 h-4 md:w-5 md:h-5 text-purple-600" />
+                </Button>
 
                 {/* Mobile Menu Button */}
                 <Button
@@ -750,13 +674,18 @@ const MainDuolingoLayout: React.FC = () => {
                       )}>
                         <Icon className="w-4 h-4 md:w-5 md:h-5" />
                       </div>
+                      {/* Hot notification badge for incomplete tasks */}
                       {isDailyTasks && completedTasksCount < totalTasksCount && (
-                        <Badge className="absolute -top-1 -right-1 px-1 py-0 text-xs bg-gradient-to-r from-orange-500 to-amber-500 text-white border-0 min-h-0 h-4">
-                          {completedTasksCount}/{totalTasksCount}
-                        </Badge>
+                        <div className="absolute -top-1 -right-1">
+                          <div className="relative">
+                            <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
+                            <div className="absolute inset-0 bg-orange-400 blur-sm opacity-50 animate-pulse" />
+                          </div>
+                        </div>
                       )}
+                      {/* All tasks completed badge */}
                       {isDailyTasks && completedTasksCount === totalTasksCount && (
-                        <div className="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center">
+                        <div className="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center shadow-lg">
                           <CheckSquare className="w-2.5 h-2.5 text-white" />
                         </div>
                       )}
@@ -854,153 +783,173 @@ const MainDuolingoLayout: React.FC = () => {
             <div className="flex-1 overflow-y-auto">
               <div className="p-3 space-y-4">
                 
-                {/* Learning & Progress Section */}
+                {/* Main Navigation */}
                 <div>
                   <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                    🎯 Learning & Progress
-                  </h4>
-                  <div className="space-y-0.5">
-                    {[
-                      { 
-                        icon: BookMarked, 
-                        text: 'All Modules', 
-                        badge: '8', 
-                        badgeColor: 'bg-blue-100 text-blue-700',
-                        iconColor: 'text-blue-600',
-                        action: () => { setActiveTab('learn'); setShowMobileMenu(false); }
-                      },
-                      { 
-                        icon: BookOpen, 
-                        text: 'Current Module', 
-                        badge: 'Active', 
-                        badgeColor: 'bg-green-100 text-green-700',
-                        iconColor: 'text-green-600',
-                        action: () => { setActiveTab('learn'); setShowMobileMenu(false); }
-                      },
-                      { 
-                        icon: CheckSquare, 
-                        text: 'Completed Modules', 
-                        badge: '1', 
-                        badgeColor: 'bg-purple-100 text-purple-700',
-                        iconColor: 'text-purple-600',
-                        action: () => { setActiveTab('learn'); setShowMobileMenu(false); }
-                      },
-                      { 
-                        icon: Target, 
-                        text: 'Daily Tasks', 
-                        badge: `${gameState.completedTasks || 0}/${gameState.dailyTasks?.length || 5}`, 
-                        badgeColor: 'bg-orange-100 text-orange-700',
-                        iconColor: 'text-orange-600',
-                        action: () => { setActiveTab('daily-tasks'); setShowMobileMenu(false); }
-                      },
-                      { 
-                        icon: Trophy, 
-                        text: 'Achievements', 
-                        badge: 'New!', 
-                        badgeColor: 'bg-yellow-100 text-yellow-700',
-                        iconColor: 'text-yellow-600',
-                        action: () => { setShowProfileModal(true); setShowMobileMenu(false); }
-                      }
-                    ].map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <Button
-                          key={item.text}
-                          variant="ghost"
-                          className="w-full justify-start gap-2 py-2 h-auto"
-                          onClick={item.action}
-                        >
-                          <Icon className={`w-4 h-4 ${item.iconColor}`} />
-                          <span className="flex-1 text-left text-sm">{item.text}</span>
-                          <Badge className={`text-xs px-1.5 py-0 ${item.badgeColor} border-0`}>
-                            {item.badge}
-                          </Badge>
-                        </Button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Digital Content Section */}
-                <div>
-                  <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
-                    <div className="w-1.5 h-1.5 bg-purple-500 rounded-full"></div>
-                    📱 Digital Content
+                    Main
                   </h4>
                   <div className="space-y-0.5">
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto"
-                      onClick={() => { setActiveTab('store'); setShowMobileMenu(false); }}
+                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'home' ? 'bg-blue-50 text-blue-700' : ''}`}
+                      onClick={() => { setActiveTab('home'); setShowMobileMenu(false); }}
                     >
-                      <ShoppingBag className="w-4 h-4 text-blue-600" />
-                      <span className="flex-1 text-left text-sm">PulsePoints Store</span>
+                      <HomeIcon className={`w-4 h-4 ${activeTab === 'home' ? 'text-blue-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-sm font-medium">Home</span>
+                    </Button>
+                    
+                    <Button
+                      variant="ghost"
+                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'learn' ? 'bg-blue-50 text-blue-700' : ''}`}
+                      onClick={() => { setActiveTab('learn'); setShowMobileMenu(false); }}
+                    >
+                      <BookOpen className={`w-4 h-4 ${activeTab === 'learn' ? 'text-blue-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-sm font-medium">Learn</span>
                       <Badge className="text-xs px-1.5 py-0 bg-blue-100 text-blue-700 border-0">
-                        Shop
+                        8 Modules
                       </Badge>
                     </Button>
                     
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto"
-                      onClick={() => { setActiveTab('downloads'); setShowMobileMenu(false); }}
+                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'daily-tasks' ? 'bg-orange-50 text-orange-700' : ''}`}
+                      onClick={() => { setActiveTab('daily-tasks'); setShowMobileMenu(false); }}
                     >
-                      <FileText className="w-4 h-4 text-green-600" />
-                      <span className="flex-1 text-left text-sm">My Downloads</span>
-                      <Badge className="text-xs px-1.5 py-0 bg-green-100 text-green-700 border-0">
-                        Library
+                      <Target className={`w-4 h-4 ${activeTab === 'daily-tasks' ? 'text-orange-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-sm font-medium">Daily Tasks</span>
+                      <Badge className="text-xs px-1.5 py-0 bg-orange-100 text-orange-700 border-0">
+                        {gameState.completedTasks || 0}/{gameState.dailyTasks?.length || 5}
                       </Badge>
                     </Button>
-
+                    
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto"
+                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'progress' ? 'bg-purple-50 text-purple-700' : ''}`}
+                      onClick={() => { setActiveTab('progress'); setShowMobileMenu(false); }}
+                    >
+                      <BarChart3 className={`w-4 h-4 ${activeTab === 'progress' ? 'text-purple-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-sm font-medium">Progress & Stats</span>
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Practice & Tools */}
+                <div>
+                  <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
+                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+                    Practice & Tools
+                  </h4>
+                  <div className="space-y-0.5">
+                    <Button
+                      variant="ghost"
+                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'ecg-simulator' ? 'bg-green-50 text-green-700' : ''}`}
+                      onClick={() => { setActiveTab('ecg-simulator'); setShowMobileMenu(false); }}
+                    >
+                      <Activity className={`w-4 h-4 ${activeTab === 'ecg-simulator' ? 'text-green-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-sm font-medium">ECG Simulator</span>
+                      <Badge className="text-xs px-1.5 py-0 bg-green-100 text-green-700 border-0">
+                        Practice
+                      </Badge>
+                    </Button>
+                    
+                    <Button
+                      variant="ghost"
+                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'algorithms' ? 'bg-indigo-50 text-indigo-700' : ''}`}
+                      onClick={() => { setActiveTab('algorithms'); setShowMobileMenu(false); }}
+                    >
+                      <HeartPulse className={`w-4 h-4 ${activeTab === 'algorithms' ? 'text-indigo-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-sm font-medium">ACLS Algorithms</span>
+                      <Badge className="text-xs px-1.5 py-0 bg-indigo-100 text-indigo-700 border-0">
+                        New
+                      </Badge>
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Community & Events */}
+                <div>
+                  <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
+                    <div className="w-1.5 h-1.5 bg-pink-500 rounded-full"></div>
+                    Community
+                  </h4>
+                  <div className="space-y-0.5">
+                    <Button
+                      variant="ghost"
+                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'events' ? 'bg-pink-50 text-pink-700' : ''}`}
                       onClick={() => { setActiveTab('events'); setShowMobileMenu(false); }}
                     >
-                      <Calendar className="w-4 h-4 text-purple-600" />
-                      <span className="flex-1 text-left text-sm">Events & Challenges</span>
-                      <Badge className="text-xs px-1.5 py-0 bg-purple-100 text-purple-700 border-0">
+                      <Calendar className={`w-4 h-4 ${activeTab === 'events' ? 'text-pink-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-sm font-medium">Events & Challenges</span>
+                      <Badge className="text-xs px-1.5 py-0 bg-pink-100 text-pink-700 border-0">
                         Live
                       </Badge>
                     </Button>
-                  </div>
-                </div>
-
-                {/* Settings & Account Section */}
-                <div>
-                  <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1">
-                    ⚙️ Settings & Account
-                  </h4>
-                  <div className="space-y-0.5">
-                    {isAdmin && (
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-start gap-2 py-2 h-auto bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700"
-                        onClick={() => {
-                          console.log('🛒 Order Management clicked! isAdmin:', isAdmin);
-                          setShowOrderDashboard(true);
-                          setShowMobileMenu(false);
-                        }}
-                      >
-                        <Package2 className="w-4 h-4 text-green-600" />
-                        <span className="flex-1 text-left text-sm">Order Management</span>
-                        <span className="text-xs px-1.5 py-0 rounded-full bg-green-100 text-green-700">Admin</span>
-                      </Button>
-                    )}
                     
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto"
-                      onClick={() => {
-                        setShowMobileMenu(false);
-                        setShowNotificationCenter(true);
-                      }}
+                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      onClick={() => { setShowProfileModal(true); setShowMobileMenu(false); }}
                     >
-                      <Bell className="w-4 h-4 text-blue-600" />
+                      <Trophy className="w-4 h-4 text-yellow-600" />
+                      <span className="flex-1 text-left text-sm font-medium">Achievements</span>
+                      <Badge className="text-xs px-1.5 py-0 bg-yellow-100 text-yellow-700 border-0">
+                        {gameState.user?.achievements?.length || 0}
+                      </Badge>
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Shop */}
+                <div>
+                  <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
+                    <div className="w-1.5 h-1.5 bg-purple-500 rounded-full"></div>
+                    Store
+                  </h4>
+                  <div className="space-y-0.5">
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-2 py-2.5 h-auto hover:bg-purple-50"
+                      onClick={() => { setShowShopModal(true); setShowMobileMenu(false); }}
+                    >
+                      <ShoppingBag className="w-4 h-4 text-purple-600" />
+                      <span className="flex-1 text-left text-sm font-medium">Shop</span>
+                      <div className="flex items-center gap-1">
+                        <Heart className="w-3 h-3 text-red-500" />
+                        <Diamond className="w-3 h-3 text-blue-500" />
+                      </div>
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Divider */}
+                <div className="border-t border-gray-200"></div>
+
+                {/* Account & Settings */}
+                <div>
+                  <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
+                    <div className="w-1.5 h-1.5 bg-gray-500 rounded-full"></div>
+                    Account
+                  </h4>
+                  <div className="space-y-0.5">
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      onClick={() => { setShowProfileModal(true); setShowMobileMenu(false); }}
+                    >
+                      <UserCircle className="w-4 h-4 text-gray-600" />
+                      <span className="flex-1 text-left text-sm">Profile Settings</span>
+                    </Button>
+                    
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      onClick={() => { setShowNotificationCenter(true); setShowMobileMenu(false); }}
+                    >
+                      <Bell className="w-4 h-4 text-gray-600" />
                       <span className="flex-1 text-left text-sm">Notifications</span>
                       {unreadNotifications > 0 && (
-                        <span className="text-xs px-1.5 py-0 rounded-full bg-red-500 text-white">
+                        <span className="text-xs px-1.5 py-0.5 rounded-full bg-red-500 text-white font-medium">
                           {unreadNotifications}
                         </span>
                       )}
@@ -1008,87 +957,101 @@ const MainDuolingoLayout: React.FC = () => {
                     
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto"
-                      onClick={() => {
-                        setShowMobileMenu(false);
-                        setShowNotificationSettings(true);
-                      }}
+                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      onClick={() => { setShowNotificationSettings(true); setShowMobileMenu(false); }}
                     >
                       <Settings className="w-4 h-4 text-gray-600" />
                       <span className="flex-1 text-left text-sm">Notification Settings</span>
                     </Button>
                     
+                    {isAdmin && (
+                      <Button
+                        variant="ghost"
+                        className="w-full justify-start gap-2 py-2.5 h-auto bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700 hover:from-green-100 hover:to-emerald-100"
+                        onClick={() => {
+                          setShowOrderDashboard(true);
+                          setShowMobileMenu(false);
+                        }}
+                      >
+                        <Package2 className="w-4 h-4 text-green-600" />
+                        <span className="flex-1 text-left text-sm font-medium">Order Management</span>
+                        <Badge className="text-xs px-1.5 py-0 bg-green-600 text-white border-0">
+                          Admin
+                        </Badge>
+                      </Button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Help & Legal */}
+                <div>
+                  <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
+                    <div className="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                    Help & Legal
+                  </h4>
+                  <div className="space-y-0.5">
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto"
-                      onClick={() => {
-                        setShowMobileMenu(false);
-                        window.location.href = '/privacy-policy.html';
-                      }}
-                    >
-                      <Shield className="w-4 h-4 text-green-600" />
-                      <span className="flex-1 text-left text-sm">Privacy Policy</span>
-                    </Button>
-                    
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto"
-                      onClick={() => {
-                        setShowMobileMenu(false);
-                        window.location.href = '/terms-of-service.html';
-                      }}
-                    >
-                      <FileText className="w-4 h-4 text-blue-600" />
-                      <span className="flex-1 text-left text-sm">Terms of Service</span>
-                    </Button>
-                    
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto"
-                      onClick={() => {
-                        setShowProfileModal(true);
-                        setShowMobileMenu(false);
-                      }}
-                    >
-                      <UserCircle className="w-4 h-4 text-purple-600" />
-                      <span className="flex-1 text-left text-sm">Profile Settings</span>
-                    </Button>
-                    
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto"
+                      className="w-full justify-start gap-2 py-2.5 h-auto"
                       onClick={() => {
                         setShowMobileMenu(false);
                         window.location.href = '/help-support.html';
                       }}
                     >
-                      <HelpCircle className="w-4 h-4 text-green-600" />
+                      <HelpCircle className="w-4 h-4 text-gray-600" />
                       <span className="flex-1 text-left text-sm">Help & Support</span>
                     </Button>
                     
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2 h-auto text-red-600 hover:text-red-700 hover:bg-red-50"
-                      onClick={async () => {
-                        if (confirm('Are you sure you want to logout?')) {
-                          try {
-                            await logout();
-                            setShowMobileMenu(false);
-                          } catch (error) {
-                            console.error('Logout error:', error);
-                            toast({
-                              title: "Logout Failed",
-                              description: "An error occurred during logout. Please try again.",
-                              variant: "destructive",
-                            });
-                          }
-                        }
+                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      onClick={() => {
+                        setShowMobileMenu(false);
+                        window.location.href = '/privacy-policy.html';
                       }}
                     >
-                      <LogOut className="w-4 h-4" />
-                      <span className="flex-1 text-left text-sm">Logout</span>
+                      <Shield className="w-4 h-4 text-gray-600" />
+                      <span className="flex-1 text-left text-sm">Privacy Policy</span>
+                    </Button>
+                    
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      onClick={() => {
+                        setShowMobileMenu(false);
+                        window.location.href = '/terms-of-service.html';
+                      }}
+                    >
+                      <FileText className="w-4 h-4 text-gray-600" />
+                      <span className="flex-1 text-left text-sm">Terms of Service</span>
                     </Button>
                   </div>
+                </div>
+
+                {/* Logout */}
+                <div className="pt-2">
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start gap-2 py-2.5 h-auto text-red-600 hover:text-red-700 hover:bg-red-50 border border-red-200"
+                    onClick={async () => {
+                      if (confirm('Are you sure you want to logout?')) {
+                        try {
+                          await logout();
+                          setShowMobileMenu(false);
+                        } catch (error) {
+                          console.error('Logout error:', error);
+                          toast({
+                            title: "Logout Failed",
+                            description: "An error occurred during logout. Please try again.",
+                            variant: "destructive",
+                          });
+                        }
+                      }
+                    }}
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span className="flex-1 text-left text-sm font-medium">Logout</span>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -1228,6 +1191,32 @@ const MainDuolingoLayout: React.FC = () => {
             />
           </div>
         </div>
+      )}
+
+      {/* Shop Modal */}
+      {showShopModal && gameState.user && (
+        <ShopModal
+          isOpen={showShopModal}
+          onClose={() => setShowShopModal(false)}
+          userStats={{
+            gems: gameState.user.gems || 0,
+            xp: gameState.user.xp || 0,
+            hearts: stats.hearts || 0,
+            pulsepoints: gameState.user.pulsepoints || 0
+          }}
+          onPurchase={async (itemId, currency, cost, reward) => {
+            if (handleShopPurchase) {
+              await handleShopPurchase(itemId, currency, cost, reward);
+              await refreshUserStatsImmediately();
+            }
+          }}
+          onUsePulsepoint={async () => {
+            if (usePulsepoint) {
+              await usePulsepoint();
+              await refreshUserStatsImmediately();
+            }
+          }}
+        />
       )}
 
     </div>

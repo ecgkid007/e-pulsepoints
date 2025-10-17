@@ -32,7 +32,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/lbbb_65bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237036614_lbbb_65bpm_1.png?alt=media',
         hint: '🌿 Master fascicular foundations!'
       },
       
@@ -49,7 +49,7 @@ export const optimizedLesson42: Lesson = {
           icon: '🌲',
           question: 'Describe the anatomical structure of the left fascicular system.',
           answer: 'LEFT BUNDLE TRUNK divides into TWO FASCICLES: ANTERIOR FASCICLE (thin, long, vulnerable) activates anterosuperior LV. POSTERIOR FASCICLE (thick, short, dual blood supply) activates posteroinferior LV. Both create rapid, coordinated LV activation.',
-          imageUrl: '/lessonimages/module5/lesson42/fascicular-anatomy.jpg'
+          imageUrl: '' // REMOVED: Missing image - fascicular-anatomy.jpg
         },
         hint: '🧠 Flip to learn the dual system!'
       },
@@ -63,7 +63,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#f0fdf4',
         textColor: '#15803d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/anterior-fascicle.jpg',
+        // imageUrl: '' // REMOVED: Missing image - anterior-fascicle.jpg,
         hint: '↖️ Thin and vulnerable pathway!'
       },
 
@@ -168,7 +168,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/trifascicular-system.jpg',
+        // imageUrl: '' // REMOVED: Missing image - trifascicular-system.jpg,
         hint: '3️⃣ Three pathways, three possibilities!'
       },
 
@@ -190,7 +190,7 @@ export const optimizedLesson42: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! The left posterior fascicle has dual blood supply from both LAD septal branches and RCA posterior branches, making it the most resistant fascicle to ischemic damage.',
-        imageUrl: '/lessonimages/module5/lesson42/unit1-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234740547_atrial-flutter-unit1-quiz.png?alt=media',
         hint: '🎯 Think about dual protection!'
       },
 
@@ -206,7 +206,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/pathophysiology-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234703775_afib-pathophysiology-overview.png?alt=media',
         hint: '⚙️ Understand block mechanisms!'
       },
 
@@ -270,7 +270,7 @@ export const optimizedLesson42: Lesson = {
           icon: '🔸',
           question: 'Why is left posterior fascicular block (LPFB) so rare?',
           answer: 'LPFB is rare because: DUAL BLOOD SUPPLY provides protection. THICK FASCICLE is more resistant to damage. SHORT LENGTH reduces vulnerability. When LPFB occurs, it usually indicates EXTENSIVE disease affecting both LAD and RCA territories.',
-          imageUrl: '/lessonimages/module5/lesson42/lpfb-rarity.jpg'
+          imageUrl: '' // REMOVED: Missing image - lpfb-rarity.jpg
         },
         hint: '🧠 Flip to understand rarity!'
       },
@@ -284,7 +284,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/electrical-consequences.jpg',
+        // imageUrl: '' // REMOVED: Missing image - electrical-consequences.jpg,
         hint: '⚡ Axis deviation is key!'
       },
 
@@ -297,7 +297,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/age-related-disease.jpg',
+        // imageUrl: '' // REMOVED: Missing image - age-related-disease.jpg,
         hint: '👥 Age influences etiology!'
       },
 
@@ -310,7 +310,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/fascicular-vs-bundle.jpg',
+        // imageUrl: '' // REMOVED: Missing image - fascicular-vs-bundle.jpg,
         hint: '⚖️ Different mechanisms, different patterns!'
       },
 
@@ -323,7 +323,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fffbeb',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/progression-patterns.jpg',
+        // imageUrl: '' // REMOVED: Missing image - progression-patterns.jpg,
         hint: '📈 Progressive conduction disease!'
       },
 
@@ -345,7 +345,7 @@ export const optimizedLesson42: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Ischemic heart disease affecting the LAD and its septal branches is the most common cause of LAFB, as the anterior fascicle is supplied by these vulnerable vessels.',
-        imageUrl: '/lessonimages/module5/lesson42/unit2-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234742774_atrial-flutter-unit2-quiz.png?alt=media',
         hint: '🎯 Think about LAD territory!'
       },
 
@@ -361,7 +361,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/lbbb_85bpm_3.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237045561_lbbb_85bpm_3.png?alt=media',
         hint: '📈 Master advanced fascicular recognition!'
       },
 
@@ -475,7 +475,7 @@ export const optimizedLesson42: Lesson = {
           icon: '📊',
           question: 'What are the key morphology differences between LAFB and LPFB?',
           answer: 'LAFB: qR in I, aVL; rS in II, III, aVF; Left axis -45° to -90°. LPFB: rS in I, aVL; qR in II, III, aVF; Right axis +90° to +120°. Both usually have normal QRS width.',
-          imageUrl: '/lessonimages/module5/lesson42/morphology-patterns.jpg'
+          imageUrl: '' // REMOVED: Missing image - morphology-patterns.jpg
         },
         hint: '🧠 Flip to understand patterns!'
       },
@@ -518,7 +518,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/differential-diagnosis.jpg',
+        // imageUrl: '' // REMOVED: Missing image - differential-diagnosis.jpg,
         hint: '🔍 Rule out mimics!'
       },
 
@@ -540,7 +540,7 @@ export const optimizedLesson42: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! LAFB is characterized by left axis deviation (-45° to -90°) with qR pattern in lead I and rS pattern in inferior leads (II, III, aVF).',
-        imageUrl: '/lessonimages/module5/lesson42/unit3-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234744946_atrial-flutter-unit3-quiz.png?alt=media',
         hint: '🎯 Think about axis and morphology!'
       },
 
@@ -556,7 +556,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/clinical-significance.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234874116_nsr-clinical-significance.png?alt=media',
         hint: '👩‍⚕️ Understand clinical impact!'
       },
 
@@ -644,7 +644,7 @@ export const optimizedLesson42: Lesson = {
           icon: '🩺',
           question: 'What symptoms might indicate progression in fascicular blocks?',
           answer: 'SYNCOPE or presyncope (concerning). FATIGUE or exercise intolerance. DYSPNEA on exertion. CHEST PAIN or palpitations. BRADYCARDIA symptoms. Any NEW symptoms in known bifascicular block require evaluation.',
-          imageUrl: '/lessonimages/module5/lesson42/symptoms-assessment.jpg'
+          imageUrl: '' // REMOVED: Missing image - symptoms-assessment.jpg
         },
         hint: '🧠 Flip for symptom recognition!'
       },
@@ -658,7 +658,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/mi-implications.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mi-implications.jpg,
         hint: '🚨 New blocks in MI are concerning!'
       },
 
@@ -671,7 +671,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/exercise-capacity.jpg',
+        // imageUrl: '' // REMOVED: Missing image - exercise-capacity.jpg,
         hint: '🏃‍♂️ Function usually preserved!'
       },
 
@@ -693,7 +693,7 @@ export const optimizedLesson42: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Correct! Bifascicular block (RBBB + fascicular block) carries the highest risk for progression to complete heart block, with annual progression rates of 1-2%.',
-        imageUrl: '/lessonimages/module5/lesson42/unit4-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234747224_atrial-flutter-unit4-quiz.png?alt=media',
         hint: '🎯 Think about two fascicles blocked!'
       },
 
@@ -709,7 +709,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/management-strategies.jpg',
+        // imageUrl: '' // REMOVED: Missing image - management-strategies.jpg,
         hint: '⚕️ Evidence-based care approach!'
       },
 
@@ -823,7 +823,7 @@ export const optimizedLesson42: Lesson = {
           icon: '⚡',
           question: 'When should EP study be considered in fascicular blocks?',
           answer: 'BIFASCICULAR BLOCK + SYNCOPE: To assess CHB risk. PROLONGED HV INTERVAL: >70ms suggests high risk. INTERMITTENT AV BLOCK: Document severity. PACEMAKER DECISION-MAKING: When indication unclear.',
-          imageUrl: '/lessonimages/module5/lesson42/ep-study-role.jpg'
+          imageUrl: '' // REMOVED: Missing image - ep-study-role.jpg
         },
         hint: '🧠 Flip for EP study indications!'
       },
@@ -837,7 +837,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/patient-education.jpg',
+        // imageUrl: '' // REMOVED: Missing image - patient-education.jpg,
         hint: '🎓 Educate for safety!'
       },
 
@@ -859,7 +859,7 @@ export const optimizedLesson42: Lesson = {
         ],
         correctAnswer: 1,
         explanation: 'Correct! Asymptomatic isolated LAFB has a benign prognosis and typically requires only reassurance and annual follow-up monitoring.',
-        imageUrl: '/lessonimages/module5/lesson42/unit5-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234749471_atrial-flutter-unit5-quiz.png?alt=media',
         hint: '🎯 Think about benign prognosis!'
       },
 
@@ -875,7 +875,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/expert-mastery.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-mastery.jpg,
         hint: '🏆 Expert-level achievement!'
       },
 
@@ -964,7 +964,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/expert-pearls.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-pearls.jpg,
         hint: '💎 Professional wisdom collection!'
       },
 
@@ -981,7 +981,7 @@ export const optimizedLesson42: Lesson = {
           icon: '🚀',
           question: 'What emerging technologies may impact fascicular block management?',
           answer: 'AI-ENHANCED ECG analysis for progression prediction. CONTINUOUS MONITORING devices for early detection. GENETIC TESTING for familial conduction disease. PHYSIOLOGIC PACING to preserve normal conduction. REMOTE MONITORING for progression surveillance.',
-          imageUrl: '/lessonimages/module5/lesson42/emerging-technologies.jpg'
+          imageUrl: '' // REMOVED: Missing image - emerging-technologies.jpg
         },
         hint: '🧠 Flip for future innovations!'
       },
@@ -995,7 +995,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/practice-integration.jpg',
+        // imageUrl: '' // REMOVED: Missing image - practice-integration.jpg,
         hint: '🏥 Integrate expert knowledge!'
       },
 
@@ -1008,7 +1008,7 @@ export const optimizedLesson42: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c2d12',
         animation: 'fade',
-        imageUrl: '/lessonimages/module5/lesson42/mastery-achievement.jpg',
+        // imageUrl: '' // REMOVED: Missing image - mastery-achievement.jpg,
         hint: '🏆 Complete fascicular mastery achieved!'
       },
 
@@ -1030,7 +1030,7 @@ export const optimizedLesson42: Lesson = {
         ],
         correctAnswer: 2,
         explanation: 'Excellent! Bifascicular block with prolonged PR interval (trifascicular block) has the highest clinical significance, representing the highest risk for progression to complete heart block.',
-        imageUrl: '/lessonimages/module5/lesson42/expert-quiz.jpg',
+        // imageUrl: '' // REMOVED: Missing image - expert-quiz.jpg,
         hint: '🎯 Think about highest CHB risk!'
       }
     ],
@@ -1082,7 +1082,7 @@ export const optimizedLesson42: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'The left posterior fascicle has dual blood supply from both LAD septal branches and RCA posterior branches, plus it is thick and short, making it most resistant to ischemic damage.',
-            imageUrl: '/lessonimages/module5/lesson42/assessment/resistance.jpg'
+            imageUrl: '' // REMOVED: Missing image - resistance.jpg
           },
           {
             id: 'lafb-criteria-expert',
@@ -1096,7 +1096,7 @@ export const optimizedLesson42: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'LAFB criteria include left axis deviation (-45° to -90°), qR pattern in lead I, rS pattern in inferior leads (II, III, aVF), and usually normal QRS duration.',
-            imageUrl: '/lessonimages/module5/lesson42/assessment/lafb-criteria.jpg'
+            imageUrl: '' // REMOVED: Missing image - lafb-criteria.jpg
           },
           {
             id: 'bifascicular-risk-expert',
@@ -1110,7 +1110,7 @@ export const optimizedLesson42: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Bifascicular block carries a 1-2% annual risk of progression to complete heart block, requiring regular monitoring but not necessarily immediate pacing.',
-            imageUrl: '/lessonimages/module5/lesson42/assessment/progression-risk.jpg'
+            imageUrl: '' // REMOVED: Missing image - progression-risk.jpg
           },
           {
             id: 'management-expert',
@@ -1124,7 +1124,7 @@ export const optimizedLesson42: Lesson = {
             ],
             correctAnswer: 1,
             explanation: 'Asymptomatic isolated LAFB has an excellent prognosis and requires only reassurance and annual follow-up monitoring, as progression risk is minimal.',
-            imageUrl: '/lessonimages/module5/lesson42/assessment/management.jpg'
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762234782063_flutter-acute-management.png?alt=media'
           }
         ]
       }

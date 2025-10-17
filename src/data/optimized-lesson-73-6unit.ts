@@ -766,7 +766,7 @@ export const optimizedLesson73: Lesson = {
             ],
             correctAnswer: 0,
             explanation: "Correct! LQT1 characteristics: exercise-triggered events (especially swimming), broad-based T waves, KCNQ1 mutation affecting IKs current. Most common congenital type with good beta-blocker response.",
-            imageUrl: "/lessonimages/lqt1-ecg-pattern.png"
+            imageUrl: '' // REMOVED: Missing image - lqt1-ecg-pattern.png
           },
           {
             id: "drug-induced-lqts-assessment",
@@ -794,7 +794,7 @@ export const optimizedLesson73: Lesson = {
             ],
             correctAnswer: 2,
             explanation: "Correct! Schwartz scoring: QTc 485ms = 2 points, syncope with stress = 2 points, family sudden death = 1 point. Total = 5 points = High probability LQTS (≥4 points).",
-            imageUrl: "/lessonimages/schwartz-score-calculator.png"
+            imageUrl: '' // REMOVED: Missing image - schwartz-score-calculator.png
           },
           {
             id: "lqt3-management-assessment",
@@ -808,7 +808,7 @@ export const optimizedLesson73: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! LQT3 has poor beta-blocker response due to persistent late sodium current. Mexiletine blocks late INa, shortens QT, and is specifically effective in LQT3 patients.",
-            imageUrl: "/lessonimages/lqt3-mexiletine-response.png"
+            imageUrl: '' // REMOVED: Missing image - lqt3-mexiletine-response.png
           },
           {
             id: "pregnancy-lqts-assessment",
@@ -822,7 +822,7 @@ export const optimizedLesson73: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! Propranolol and metoprolol are safe in pregnancy. Avoid atenolol (IUGR risk). LQT2 has increased risk during pregnancy/postpartum, so continue beta-blocker protection.",
-            imageUrl: "/lessonimages/pregnancy-lqts-management.png"
+            imageUrl: '' // REMOVED: Missing image - pregnancy-lqts-management.png
           },
           {
             id: "high-risk-features-assessment",
@@ -836,7 +836,7 @@ export const optimizedLesson73: Lesson = {
             ],
             correctAnswer: 1,
             explanation: "Correct! QTc >500ms + breakthrough syncope on therapy = very high risk requiring ICD consideration. Extreme QT prolongation with therapy-refractory symptoms indicates severe phenotype.",
-            imageUrl: "/lessonimages/high-risk-lqts-features.png"
+            imageUrl: '' // REMOVED: Missing image - high-risk-lqts-features.png
           },
           {
             id: "acquired-lqts-management-assessment",

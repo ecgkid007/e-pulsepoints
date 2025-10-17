@@ -28,7 +28,7 @@ export const optimizedLesson50: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson50/bbb-intro.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson50%2Fbbb-intro.jpg?alt=media',
         imageAlt: 'Bundle branch anatomy showing right and left bundle branch pathways',
         audio: {
           narrationUrl: 'audio/module6/lesson50/bbb-intro.mp3',
@@ -44,7 +44,7 @@ export const optimizedLesson50: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson50/conduction-mechanism.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson50%2Fconduction-mechanism.jpg?alt=media',
         imageAlt: 'Diagram showing normal vs blocked bundle branch conduction pathways'},
       {
         id: 'rbbb-recognition',
@@ -63,7 +63,7 @@ export const optimizedLesson50: Lesson = {
         backgroundColor: '#fef7ff',
         textColor: '#7c3aed',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/rbbb_95bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237034435_rbbb_95bpm_4.png?alt=media',
         imageAlt: 'RBBB pattern showing RSR\' in V1 and wide S waves in lateral leads'},
       {
         id: 'lbbb-recognition',
@@ -74,7 +74,7 @@ export const optimizedLesson50: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/lbbb_65bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237036614_lbbb_65bpm_1.png?alt=media',
         imageAlt: 'LBBB pattern showing broad R waves laterally and deep QS in V1'},
       {
         id: 'morphology-memory',
@@ -93,7 +93,7 @@ export const optimizedLesson50: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson50/morphology-memory.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson50%2Fmorphology-memory.jpg?alt=media',
         imageAlt: 'Memory aid diagram showing WiLLiaM MaRRoW patterns for BBB recognition'},
       {
         id: 'clinical-significance',
@@ -104,7 +104,7 @@ export const optimizedLesson50: Lesson = {
         backgroundColor: '#fff7ed',
         textColor: '#ea580c',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson50/clinical-significance.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson50%2Fclinical-significance.jpg?alt=media',
         imageAlt: 'Clinical significance comparison between RBBB and LBBB',
         audio: {
           narrationUrl: 'audio/module6/lesson50/clinical-significance.mp3',
@@ -128,7 +128,7 @@ export const optimizedLesson50: Lesson = {
         backgroundColor: '#f0f9ff',
         textColor: '#1e40af',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson50/fascicular-blocks.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson50%2Ffascicular-blocks.jpg?alt=media',
         imageAlt: 'Fascicular block patterns showing axis deviations and morphology changes'},
       {
         id: 'bbb-mastery',
@@ -139,7 +139,7 @@ export const optimizedLesson50: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module6/lesson50/bbb-mastery.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule6%2Flesson50%2Fbbb-mastery.jpg?alt=media',
         imageAlt: 'Bundle branch block mastery summary with recognition patterns and significance',
         audio: {
           narrationUrl: 'audio/module6/lesson50/bbb-mastery.mp3',

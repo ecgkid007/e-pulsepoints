@@ -32,7 +32,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_35bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236918491_bradycardia_35bpm_1.png?alt=media',
         imageAlt: 'Sick sinus syndrome learning journey overview with warning indicators',
         hint: '⚠️ Critical condition requiring immediate recognition!',
         highlights: [
@@ -55,7 +55,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fff1f2',
         textColor: '#e11d48',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_42bpm_2.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236923591_bradycardia_42bpm_2.png?alt=media',
         imageAlt: 'ECG showing sick sinus syndrome with irregular, slow rhythm',
         hint: '🚨 Group of disorders, not just one!',
         flashcardFront: 'What is Sick Sinus Syndrome?',
@@ -70,7 +70,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_50bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media',
         imageAlt: 'Spectrum of sick sinus syndrome manifestations on ECG',
         hint: '📊 Multiple manifestations of the same disease!',
         accordionItems: [
@@ -106,7 +106,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_52bpm_4.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236933038_bradycardia_52bpm_4.png?alt=media',
         imageAlt: 'Risk factors and demographics for sick sinus syndrome development',
         hint: '👥 Age is the biggest risk factor!',
         tabs: [
@@ -137,7 +137,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_55bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236937622_bradycardia_55bpm_5.png?alt=media',
         imageAlt: 'Clinical complications and dangers of sick sinus syndrome',
         hint: '⚠️ Life-threatening complications require urgent action!',
         steps: [
@@ -176,7 +176,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/symptoms.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fsymptoms.jpg?alt=media',
         imageAlt: 'Patient symptoms and presentation of sick sinus syndrome',
         hint: '😵 Syncope is the red flag symptom!'},
 
@@ -189,7 +189,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/reversible-permanent.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Freversible-permanent.jpg?alt=media',
         imageAlt: 'Comparison of reversible versus permanent causes of SSS',
         hint: '💊 Always check medications first!'},
 
@@ -203,7 +203,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson16/foundation-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Ffoundation-quiz.jpg?alt=media',
         imageAlt: 'Sick sinus syndrome foundation quiz',
         hint: '🧠 Test your Unit 1 knowledge!',
         question: "What is the most common symptom of sick sinus syndrome?",
@@ -228,7 +228,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/pathophysiology-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fpathophysiology-overview.jpg?alt=media',
         imageAlt: 'Pathophysiology mechanisms overview',
         hint: '🔬 Understanding WHY helps predict WHEN!'},
 
@@ -241,7 +241,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/sinus-node-anatomy.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fsinus-node-anatomy.jpg?alt=media',
         imageAlt: 'Anatomical diagram of sinus node location and structure',
         hint: '💓 Small but mighty - 20mm controls everything!'},
 
@@ -254,7 +254,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/fibrosis-process.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Ffibrosis-process.jpg?alt=media',
         imageAlt: 'Progressive fibrosis of sinus node tissue over time',
         hint: '🧓 Age + fibrosis = sick sinus!'},
 
@@ -267,7 +267,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/ischemic-damage.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fischemic-damage.jpg?alt=media',
         imageAlt: 'Ischemic damage to sinus node from coronary artery disease',
         hint: '🫀 Poor blood flow = poor pacemaker function!'},
 
@@ -280,7 +280,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/medication-effects.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fmedication-effects.jpg?alt=media',
         imageAlt: 'Common medications causing iatrogenic sick sinus syndrome',
         hint: '💊 Check the med list first!'},
 
@@ -293,7 +293,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/autonomic-dysfunction.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fautonomic-dysfunction.jpg?alt=media',
         imageAlt: 'Autonomic nervous system dysfunction in sick sinus syndrome',
         hint: '⚖️ Lost balance = lost rhythm control!'},
 
@@ -306,7 +306,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/tachy-brady-mechanism.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Ftachy-brady-mechanism.jpg?alt=media',
         imageAlt: 'Mechanism of tachy-brady syndrome showing cycle of arrhythmias',
         hint: '🔄 Vicious cycle of fast then dangerously slow!'},
 
@@ -319,7 +319,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/compensatory-mechanisms.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fcompensatory-mechanisms.jpg?alt=media',
         imageAlt: 'Hierarchy of backup pacemakers when sinus node fails',
         hint: '🆘 Backup systems aren\'t good enough!'},
 
@@ -333,7 +333,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson16/pathophysiology-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fpathophysiology-quiz.jpg?alt=media',
         imageAlt: 'Pathophysiology quiz',
         hint: '🧠 Test your Unit 2 knowledge!',
         question: "What is the primary mechanism of age-related sick sinus syndrome?",
@@ -358,7 +358,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/recognition-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Frecognition-overview.jpg?alt=media',
         imageAlt: 'ECG recognition patterns overview',
         hint: '👁️ Pattern recognition saves lives!'},
 
@@ -371,7 +371,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/bradycardia_50bpm.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media',
         imageAlt: 'ECG showing severe sinus bradycardia in sick sinus syndrome',
         hint: '🐌 Too slow to sustain life!'},
 
@@ -384,7 +384,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/sinus-pause-arrest.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fsinus-pause-arrest.jpg?alt=media',
         imageAlt: 'ECG showing sinus pauses and arrest with escape beats',
         hint: '⏸️ Pauses >3 seconds = emergency!'},
 
@@ -397,7 +397,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/sa-exit-block.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fsa-exit-block.jpg?alt=media',
         imageAlt: 'ECG patterns of Type I and Type II sinoatrial exit block',
         hint: '🔢 Count the pattern - math doesn\'t lie!'},
 
@@ -410,7 +410,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/tachy-brady-pattern.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Ftachy-brady-pattern.jpg?alt=media',
         imageAlt: 'ECG showing classic tachy-brady syndrome pattern',
         hint: '⚡➡️⏸️ Fast to slow = most dangerous!'},
 
@@ -423,7 +423,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/chronotropic-incompetence.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fchronotropic-incompetence.jpg?alt=media',
         imageAlt: 'Exercise stress test showing chronotropic incompetence',
         hint: '🏃‍♂️ Heart can\'t speed up when needed!'},
 
@@ -436,7 +436,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/measurement-techniques.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fmeasurement-techniques.jpg?alt=media',
         imageAlt: 'Techniques for measuring critical intervals in SSS',
         hint: '📏 Precise measurement guides treatment!'},
 
@@ -449,7 +449,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/holter-findings.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fholter-findings.jpg?alt=media',
         imageAlt: 'Holter monitor results showing sick sinus syndrome patterns',
         hint: '📊 24 hours tells the whole story!'},
 
@@ -463,7 +463,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson16/recognition-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Frecognition-quiz.jpg?alt=media',
         imageAlt: 'ECG recognition quiz',
         hint: '🧠 Test your Unit 3 knowledge!',
         question: "What pause duration is considered dangerous in sick sinus syndrome?",
@@ -488,7 +488,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/classification-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fclassification-overview.jpg?alt=media',
         imageAlt: 'SSS classification system overview',
         hint: '📂 Classification guides treatment!'},
 
@@ -501,7 +501,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/type1-intrinsic.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Ftype1-intrinsic.jpg?alt=media',
         imageAlt: 'Intrinsic sick sinus syndrome characteristics and ECG patterns',
         hint: '🔴 Primary disease = permanent problem!'},
 
@@ -514,7 +514,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/type2-extrinsic.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Ftype2-extrinsic.jpg?alt=media',
         imageAlt: 'Extrinsic causes of sick sinus syndrome',
         hint: '🟡 Secondary causes = potentially fixable!'},
 
@@ -527,7 +527,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/severity-grading.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fseverity-grading.jpg?alt=media',
         imageAlt: 'Severity grading system for sick sinus syndrome',
         hint: '📊 Severity = urgency of treatment!'},
 
@@ -540,7 +540,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/brady-only.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fbrady-only.jpg?alt=media',
         imageAlt: 'Bradycardia-only form of sick sinus syndrome',
         hint: '🐌 Simple slow, but still serious!'},
 
@@ -553,7 +553,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/tachy-brady-form.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Ftachy-brady-form.jpg?alt=media',
         imageAlt: 'Tachy-brady form showing alternating rhythms',
         hint: '⚡⏸️ Most dangerous form - dual threat!'},
 
@@ -566,7 +566,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/chronotropic-form.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fchronotropic-form.jpg?alt=media',
         imageAlt: 'Chronotropic incompetence with exercise testing',
         hint: '🏃‍♂️ Can\'t keep up with life\'s demands!'},
 
@@ -580,7 +580,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson16/classification-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fclassification-quiz.jpg?alt=media',
         imageAlt: 'Classification quiz',
         hint: '🧠 Test your Unit 4 knowledge!',
         question: "Which form of sick sinus syndrome is considered most dangerous?",
@@ -605,7 +605,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/differential-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fdifferential-overview.jpg?alt=media',
         imageAlt: 'Differential diagnosis overview',
         hint: '🔍 Accurate diagnosis saves lives!'},
 
@@ -618,7 +618,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/normal_sinus_100bpm_5.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236901176_normal_sinus_100bpm_5.png?alt=media',
         imageAlt: 'Comparison of normal versus pathologic bradycardia',
         hint: '💪 Athletes are different from patients!'},
 
@@ -631,7 +631,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: '/ecg/medical_accurate/first_degree_av_block_60bpm_1.png',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media',
         imageAlt: 'Comparison of sick sinus syndrome with AV blocks',
         hint: '🔗 AV blocks = connection problem, SSS = generation problem!'},
 
@@ -644,7 +644,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/vs-medications.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fvs-medications.jpg?alt=media',
         imageAlt: 'Distinguishing medication effects from intrinsic SSS',
         hint: '💊 Check timing and reversibility!'},
 
@@ -657,7 +657,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/vs-hypothyroidism.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fvs-hypothyroidism.jpg?alt=media',
         imageAlt: 'Comparison of hypothyroid versus sick sinus bradycardia',
         hint: '🦋 Check TSH in every bradycardia!'},
 
@@ -670,7 +670,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/vs-sleep-apnea.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fvs-sleep-apnea.jpg?alt=media',
         imageAlt: 'Sleep apnea versus sick sinus syndrome patterns',
         hint: '😴 Timing and breathing patterns matter!'},
 
@@ -683,7 +683,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/diagnostic-algorithm.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fdiagnostic-algorithm.jpg?alt=media',
         imageAlt: 'Step-by-step diagnostic algorithm for SSS',
         hint: '✅ Systematic approach prevents misdiagnosis!'},
 
@@ -697,7 +697,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson16/differential-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fdifferential-quiz.jpg?alt=media',
         imageAlt: 'Differential diagnosis quiz',
         hint: '🧠 Test your Unit 5 knowledge!',
         question: "What is the key difference between sick sinus syndrome and AV block?",
@@ -722,7 +722,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/management-overview.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fmanagement-overview.jpg?alt=media',
         imageAlt: 'Clinical management overview',
         hint: '⚕️ Management saves lives!'},
 
@@ -735,7 +735,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f0fff4',
         textColor: '#22543d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/emergency-management.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Femergency-management.jpg?alt=media',
         imageAlt: 'Emergency management protocols for SSS',
         hint: '🚨 Atropine often doesn\'t work in SSS!'},
 
@@ -748,7 +748,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef3c7',
         textColor: '#92400e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/pacemaker-indications.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fpacemaker-indications.jpg?alt=media',
         imageAlt: 'Pacemaker indications for sick sinus syndrome',
         hint: '🔋 Symptoms + SSS = pacemaker needed!'},
 
@@ -761,7 +761,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#ecfdf5',
         textColor: '#065f46',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/pacemaker-types.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fpacemaker-types.jpg?alt=media',
         imageAlt: 'Different pacemaker types for SSS management',
         hint: '🔧 DDDR is usually the best choice!'},
 
@@ -774,7 +774,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fdf2f8',
         textColor: '#9d174d',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/tachy-brady-management.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Ftachy-brady-management.jpg?alt=media',
         imageAlt: 'Management strategy for tachy-brady syndrome',
         hint: '🔄 Pace first, then control the fast rhythms!'},
 
@@ -787,7 +787,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#f3f4f6',
         textColor: '#374151',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/medications.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fmedications.jpg?alt=media',
         imageAlt: 'Medication considerations in SSS management',
         hint: '💊 Pacemaker = safety net for meds!'},
 
@@ -800,7 +800,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fefce8',
         textColor: '#854d0e',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/prognosis.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fprognosis.jpg?alt=media',
         imageAlt: 'Long-term prognosis with and without treatment',
         hint: '🎯 Treatment works - excellent prognosis!'},
 
@@ -814,7 +814,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#dc2626',
         animation: 'slide',
-        imageUrl: 'images/module2/lesson16/management-quiz.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fmanagement-quiz.jpg?alt=media',
         imageAlt: 'Clinical management quiz',
         hint: '🧠 Test your Unit 6 knowledge!',
         question: "What is the definitive treatment for symptomatic sick sinus syndrome?",
@@ -837,7 +837,7 @@ export const optimizedLesson16: Lesson = {
         backgroundColor: '#fef2f2',
         textColor: '#991b1b',
         animation: 'fade',
-        imageUrl: 'images/module2/lesson16/sss-mastery-complete.jpg',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fsss-mastery-complete.jpg?alt=media',
         imageAlt: 'Completion celebration - sick sinus syndrome mastery achieved',
         hint: '🎉 You\'re now a SSS expert - ready to save lives!',
         audio: {
@@ -886,7 +886,7 @@ export const optimizedLesson16: Lesson = {
         slideImages: [
           {
             slideId: 'final-assessment',
-            imageUrl: 'images/module2/lesson16/comprehensive-sss-case.jpg',
+            imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/images%2Fmodule2%2Flesson16%2Fcomprehensive-sss-case.jpg?alt=media',
             imageAlt: 'Comprehensive sick sinus syndrome case with multiple ECG strips',
             caption: 'Apply all your SSS knowledge to this critical case'
           }
