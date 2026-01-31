@@ -179,30 +179,19 @@ export const getUserProgress = async (userId) => {
         return null;
     }
 };
-// Update user activity
+// ❌ ARCHIVED: userActivity collection moved to Cloudflare
+// Community features including activity tracking now use Cloudflare Workers
+// See: FIRESTORE_ARCHIVAL_COMPLETE.md for details
 export const updateUserActivity = async (userId, activity) => {
-    try {
-        const activityRef = collection(db, 'userActivity');
-        await addDoc(activityRef, {
-            userId,
-            ...activity,
-            timestamp: new Date().toISOString(),
-            date: new Date().toDateString()
-        });
-    }
-    catch (error) {
-        console.error('Error updating user activity:', error);
-    }
+    // ARCHIVED: userActivity tracking disabled
+    // Community features moved to Cloudflare (see COMMUNITY_MIGRATION_COMPLETE.md)
+    console.warn('⚠️ userActivity tracking archived - community moved to Cloudflare');
+    return;
 };
 // Get user activity log
 export const getUserActivity = async (userId, limit = 10) => {
-    try {
-        // This would need to be implemented with proper query
-        // For now, return empty array
-        return [];
-    }
-    catch (error) {
-        console.error('Error getting user activity:', error);
-        return [];
-    }
+    // ARCHIVED: userActivity collection no longer used
+    // Community features moved to Cloudflare (see COMMUNITY_MIGRATION_COMPLETE.md)
+    console.warn('⚠️ getUserActivity archived - community moved to Cloudflare');
+    return [];
 };

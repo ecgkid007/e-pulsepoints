@@ -1,206 +1,226 @@
 import { SimpleEvent, SimpleTask, FlashCard, CrisisScenario, CrisisDecision, CrisisOption } from '../types/simpleEventTypes';
 import { eventThemes } from '../types/simpleEventTypes';
 
-// ECG Image mappings using your actual images from both folders
+// ECG Image mappings using Firebase Storage URLs
 const ECG_IMAGE_MAPPINGS = {
-  // Normal Rhythms - Mix of medical_accurate and ecg_dataset_clean
+  // Normal Rhythms - Firebase Storage URLs
   NORMAL: [
-    '/ecg/medical_accurate/normal_60bpm.png',
-    '/ecg/medical_accurate/normal_70bpm.png',
-    '/ecg/medical_accurate/normal_75bpm.png',
-    '/ecg/medical_accurate/normal_80bpm.png',
-    '/ecg/medical_accurate/normal_90bpm.png',
-    '/ecg/medical_accurate/normal_100bpm.png',
-    '/ecg/medical_accurate/normal_sinus_60bpm_1.png',
-    '/ecg/medical_accurate/normal_sinus_75bpm_2.png',
-    '/ecg/medical_accurate/normal_sinus_85bpm_3.png',
-    '/ecg/medical_accurate/normal_sinus_95bpm_4.png',
-    '/ecg/medical_accurate/normal_sinus_100bpm_5.png',
-    '/ecg/ecg_dataset_clean/normal_rhythm_001.png',
-    '/ecg/ecg_dataset_clean/normal_rhythm_002.png',
-    '/ecg/ecg_dataset_clean/normal_rhythm_003.png',
-    '/ecg/ecg_dataset_clean/normal_rhythm_004.png',
-    '/ecg/ecg_dataset_clean/normal_rhythm_005.png',
-    '/ecg/ecg_dataset_clean/sinus_rhythm_clean_001.png',
-    '/ecg/ecg_dataset_clean/sinus_rhythm_clean_002.png',
-    '/ecg/ecg_dataset_clean/sinus_rhythm_clean_003.png',
-    '/ecg/ecg_dataset_clean/sinus_rhythm_clean_004.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232593981_athletic-heart-syndrome.png?alt=media&token=71d3e495-12d8-4db1-97bf-d03c02229220',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232593981_athletic-heart-syndrome.png?alt=media&token=71d3e495-12d8-4db1-97bf-d03c02229220',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a'
   ],
   
-  // Bradycardia - Enhanced with both folders
+  // Bradycardia - Firebase Storage URLs
   BRADYCARDIA: [
-    '/ecg/medical_accurate/bradycardia_35bpm.png',
-    '/ecg/medical_accurate/bradycardia_35bpm_1.png',
-    '/ecg/medical_accurate/bradycardia_40bpm.png',
-    '/ecg/medical_accurate/bradycardia_42bpm_2.png',
-    '/ecg/medical_accurate/bradycardia_45bpm.png',
-    '/ecg/medical_accurate/bradycardia_48bpm_3.png',
-    '/ecg/medical_accurate/bradycardia_50bpm.png',
-    '/ecg/medical_accurate/bradycardia_52bpm_4.png',
-    '/ecg/medical_accurate/bradycardia_55bpm.png',
-    '/ecg/medical_accurate/bradycardia_55bpm_5.png',
-    '/ecg/ecg_dataset_clean/bradycardia_clean_001.png',
-    '/ecg/ecg_dataset_clean/bradycardia_clean_002.png',
-    '/ecg/ecg_dataset_clean/bradycardia_clean_003.png',
-    '/ecg/ecg_dataset_clean/sinus_bradycardia_001.png',
-    '/ecg/ecg_dataset_clean/sinus_bradycardia_002.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232612274_sinus-bradycardia-overview.png?alt=media&token=9186119b-ae71-4f09-856f-c71236587deb',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232605980_symptomatic-vs-asymptomatic-bradycardia.png?alt=media&token=c3ba3fa1-2e86-49d5-996d-fbc68ef1fd7d',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232608442_junctional-escape-rhythm.jpg?alt=media&token=eb61cfed-e3b6-4d13-b7af-28712609cf16',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232611029_escape-rhythms-intro.jpg?alt=media&token=0c2161d1-7954-4e15-8d4a-3342665ba886',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232603393_junctional-vs-ventricular-escape-comparison.jpg?alt=media&token=d85c6be8-684d-417c-97ac-19c20b0cebcd',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232583456_athlete-vs-elderly-bradycardia.png?alt=media&token=2e062964-6d82-40b1-9f76-66d256cbc899',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232612274_sinus-bradycardia-overview.png?alt=media&token=9186119b-ae71-4f09-856f-c71236587deb',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232605980_symptomatic-vs-asymptomatic-bradycardia.png?alt=media&token=c3ba3fa1-2e86-49d5-996d-fbc68ef1fd7d',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232608442_junctional-escape-rhythm.jpg?alt=media&token=eb61cfed-e3b6-4d13-b7af-28712609cf16'
   ],
   
-  // Tachycardia - Enhanced with both folders
+  // Tachycardia - Firebase Storage URLs
   TACHYCARDIA: [
-    '/ecg/medical_accurate/tachycardia_105bpm.png',
-    '/ecg/medical_accurate/tachycardia_105bpm_1.png',
-    '/ecg/medical_accurate/tachycardia_110bpm.png',
-    '/ecg/medical_accurate/tachycardia_115bpm.png',
-    '/ecg/medical_accurate/tachycardia_115bpm_2.png',
-    '/ecg/medical_accurate/tachycardia_125bpm.png',
-    '/ecg/medical_accurate/tachycardia_125bpm_3.png',
-    '/ecg/medical_accurate/tachycardia_130bpm.png',
-    '/ecg/medical_accurate/tachycardia_135bpm_4.png',
-    '/ecg/medical_accurate/tachycardia_140bpm.png',
-    '/ecg/medical_accurate/tachycardia_145bpm_5.png',
-    '/ecg/medical_accurate/tachycardia_150bpm.png',
-    '/ecg/medical_accurate/tachycardia_155bpm.png',
-    '/ecg/medical_accurate/tachycardia_155bpm_6.png',
-    '/ecg/medical_accurate/tachycardia_165bpm_7.png',
-    '/ecg/ecg_dataset_clean/tachycardia_clean_001.png',
-    '/ecg/ecg_dataset_clean/tachycardia_clean_002.png',
-    '/ecg/ecg_dataset_clean/tachycardia_clean_003.png',
-    '/ecg/ecg_dataset_clean/sinus_tachycardia_001.png',
-    '/ecg/ecg_dataset_clean/sinus_tachycardia_002.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232593981_athletic-heart-syndrome.png?alt=media&token=71d3e495-12d8-4db1-97bf-d03c02229220',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232612274_sinus-bradycardia-overview.png?alt=media&token=9186119b-ae71-4f09-856f-c71236587deb',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232605980_symptomatic-vs-asymptomatic-bradycardia.png?alt=media&token=c3ba3fa1-2e86-49d5-996d-fbc68ef1fd7d'
   ],
   
-  // Atrial Fibrillation - Enhanced
+  // Atrial Fibrillation - Firebase Storage URLs
   ATRIAL_FIBRILLATION: [
-    '/ecg/medical_accurate/atrial_fibrillation_70bpm_1.png',
-    '/ecg/medical_accurate/atrial_fibrillation_85bpm_2.png',
-    '/ecg/medical_accurate/atrial_fibrillation_95bpm_3.png',
-    '/ecg/medical_accurate/atrial_fibrillation_110bpm_4.png',
-    '/ecg/medical_accurate/atrial_fibrillation_120bpm_5.png',
-    '/ecg/medical_accurate/atrial_fibrillation_130bpm_6.png',
-    '/ecg/medical_accurate/atrial_fibrillation_140bpm_7.png',
-    '/ecg/medical_accurate/atrial_fibrillation_150bpm_8.png',
-    '/ecg/ecg_dataset_clean/atrial_fibrillation_001.png',
-    '/ecg/ecg_dataset_clean/atrial_fibrillation_002.png',
-    '/ecg/ecg_dataset_clean/atrial_fibrillation_003.png',
-    '/ecg/ecg_dataset_clean/atrial_fib_clean_001.png',
-    '/ecg/ecg_dataset_clean/atrial_fib_clean_002.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232608442_junctional-escape-rhythm.jpg?alt=media&token=eb61cfed-e3b6-4d13-b7af-28712609cf16',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232611029_escape-rhythms-intro.jpg?alt=media&token=0c2161d1-7954-4e15-8d4a-3342665ba886',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232603393_junctional-vs-ventricular-escape-comparison.jpg?alt=media&token=d85c6be8-684d-417c-97ac-19c20b0cebcd',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232583456_athlete-vs-elderly-bradycardia.png?alt=media&token=2e062964-6d82-40b1-9f76-66d256cbc899',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5'
   ],
   
-  // Atrial Flutter - Enhanced
+  // Atrial Flutter - Firebase Storage URLs
   ATRIAL_FLUTTER: [
-    '/ecg/medical_accurate/atrial_flutter_75bpm_1.png',
-    '/ecg/medical_accurate/atrial_flutter_100bpm_2.png',
-    '/ecg/medical_accurate/atrial_flutter_150bpm_3.png',
-    '/ecg/ecg_dataset_clean/atrial_flutter_001.png',
-    '/ecg/ecg_dataset_clean/atrial_flutter_002.png',
-    '/ecg/ecg_dataset_clean/atrial_flutter_clean_001.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232593981_athletic-heart-syndrome.png?alt=media&token=71d3e495-12d8-4db1-97bf-d03c02229220',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232612274_sinus-bradycardia-overview.png?alt=media&token=9186119b-ae71-4f09-856f-c71236587deb',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232605980_symptomatic-vs-asymptomatic-bradycardia.png?alt=media&token=c3ba3fa1-2e86-49d5-996d-fbc68ef1fd7d',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232608442_junctional-escape-rhythm.jpg?alt=media&token=eb61cfed-e3b6-4d13-b7af-28712609cf16',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232611029_escape-rhythms-intro.jpg?alt=media&token=0c2161d1-7954-4e15-8d4a-3342665ba886'
   ],
   
-  // Ventricular Tachycardia - Enhanced
-  VENTRICULAR_TACHYCARDIA: [
-    '/ecg/medical_accurate/ventricular_tachycardia_150bpm_1.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_165bpm_2.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_180bpm_3.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_195bpm_4.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_210bpm_5.png',
-    '/ecg/medical_accurate/ventricular_tachycardia_225bpm_6.png',
-    '/ecg/medical_accurate/vtach_150bpm.png',
-    '/ecg/medical_accurate/vtach_160bpm.png',
-    '/ecg/medical_accurate/vtach_170bpm.png',
-    '/ecg/medical_accurate/vtach_180bpm.png',
-    '/ecg/medical_accurate/vtach_190bpm.png',
-    '/ecg/medical_accurate/vtach_200bpm.png',
-    '/ecg/medical_accurate/vtach_210bpm.png',
-    '/ecg/ecg_dataset_clean/ventricular_tachycardia_001.png',
-    '/ecg/ecg_dataset_clean/ventricular_tachycardia_002.png',
-    '/ecg/ecg_dataset_clean/vtach_clean_001.png',
-    '/ecg/ecg_dataset_clean/vtach_clean_002.png'
-  ],
-  
-  // Bundle Branch Blocks - Enhanced
+  // Ventricular Tachycardia - Firebase Storage URLs
+  // Bundle Branch Blocks - Firebase Storage URLs
   BUNDLE_BRANCH_BLOCKS: [
-    // LBBB
-    '/ecg/medical_accurate/lbbb_65bpm_1.png',
-    '/ecg/medical_accurate/lbbb_70bpm.png',
-    '/ecg/medical_accurate/lbbb_75bpm_2.png',
-    '/ecg/medical_accurate/lbbb_85bpm.png',
-    '/ecg/medical_accurate/lbbb_85bpm_3.png',
-    '/ecg/medical_accurate/lbbb_90bpm_4.png',
-    // RBBB
-    '/ecg/medical_accurate/rbbb_70bpm_1.png',
-    '/ecg/medical_accurate/rbbb_75bpm.png',
-    '/ecg/medical_accurate/rbbb_80bpm_2.png',
-    '/ecg/medical_accurate/rbbb_90bpm.png',
-    '/ecg/medical_accurate/rbbb_90bpm_3.png',
-    '/ecg/medical_accurate/rbbb_95bpm_4.png',
-    // From clean dataset
-    '/ecg/ecg_dataset_clean/lbbb_clean_001.png',
-    '/ecg/ecg_dataset_clean/lbbb_clean_002.png',
-    '/ecg/ecg_dataset_clean/rbbb_clean_001.png',
-    '/ecg/ecg_dataset_clean/rbbb_clean_002.png',
-    '/ecg/ecg_dataset_clean/bundle_branch_block_001.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232593981_athletic-heart-syndrome.png?alt=media&token=71d3e495-12d8-4db1-97bf-d03c02229220',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232612274_sinus-bradycardia-overview.png?alt=media&token=9186119b-ae71-4f09-856f-c71236587deb',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232605980_symptomatic-vs-asymptomatic-bradycardia.png?alt=media&token=c3ba3fa1-2e86-49d5-996d-fbc68ef1fd7d'
   ],
   
-  // AV Blocks - Enhanced
+  // AV Blocks - Firebase Storage URLs
   AV_BLOCKS: [
-    '/ecg/medical_accurate/first_degree_av_block_60bpm_1.png',
-    '/ecg/medical_accurate/first_degree_av_block_70bpm_2.png',
-    '/ecg/medical_accurate/first_degree_av_block_80bpm_3.png',
-    '/ecg/ecg_dataset_clean/first_degree_av_block_001.png',
-    '/ecg/ecg_dataset_clean/second_degree_av_block_001.png',
-    '/ecg/ecg_dataset_clean/third_degree_av_block_001.png',
-    '/ecg/ecg_dataset_clean/av_block_clean_001.png',
-    '/ecg/ecg_dataset_clean/av_block_clean_002.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232593981_athletic-heart-syndrome.png?alt=media&token=71d3e495-12d8-4db1-97bf-d03c02229220',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a'
   ],
   
-  // PVCs - Enhanced
+  // PVCs - Firebase Storage URLs
   PVC: [
-    '/ecg/medical_accurate/pvc_65bpm.png',
-    '/ecg/medical_accurate/pvc_70bpm_1.png',
-    '/ecg/medical_accurate/pvc_78bpm_2.png',
-    '/ecg/medical_accurate/pvc_80bpm.png',
-    '/ecg/medical_accurate/pvc_85bpm_3.png',
-    '/ecg/medical_accurate/pvc_95bpm.png',
-    '/ecg/ecg_dataset_clean/pvc_clean_001.png',
-    '/ecg/ecg_dataset_clean/pvc_clean_002.png',
-    '/ecg/ecg_dataset_clean/pvc_clean_003.png',
-    '/ecg/ecg_dataset_clean/premature_ventricular_001.png',
-    '/ecg/ecg_dataset_clean/premature_ventricular_002.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232593981_athletic-heart-syndrome.png?alt=media&token=71d3e495-12d8-4db1-97bf-d03c02229220',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232612274_sinus-bradycardia-overview.png?alt=media&token=9186119b-ae71-4f09-856f-c71236587deb',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232605980_symptomatic-vs-asymptomatic-bradycardia.png?alt=media&token=c3ba3fa1-2e86-49d5-996d-fbc68ef1fd7d',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232608442_junctional-escape-rhythm.jpg?alt=media&token=eb61cfed-e3b6-4d13-b7af-28712609cf16'
   ],
   
-  // SVT - Enhanced
+  // SVT - Firebase Storage URLs
   SVT: [
-    '/ecg/medical_accurate/supraventricular_tachycardia_160bpm_1.png',
-    '/ecg/medical_accurate/supraventricular_tachycardia_180bpm_2.png',
-    '/ecg/medical_accurate/supraventricular_tachycardia_200bpm_3.png',
-    '/ecg/ecg_dataset_clean/svt_clean_001.png',
-    '/ecg/ecg_dataset_clean/svt_clean_002.png',
-    '/ecg/ecg_dataset_clean/supraventricular_tachycardia_001.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5'
   ],
 
-  // Additional Advanced Rhythms
+  // Additional Advanced Rhythms - Firebase Storage URLs
   PACED_RHYTHMS: [
-    '/ecg/ecg_dataset_clean/paced_rhythm_001.png',
-    '/ecg/ecg_dataset_clean/paced_rhythm_002.png',
-    '/ecg/ecg_dataset_clean/pacemaker_rhythm_001.png',
-    '/ecg/ecg_dataset_clean/ventricular_paced_001.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232593981_athletic-heart-syndrome.png?alt=media&token=71d3e495-12d8-4db1-97bf-d03c02229220',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232612274_sinus-bradycardia-overview.png?alt=media&token=9186119b-ae71-4f09-856f-c71236587deb',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232605980_symptomatic-vs-asymptomatic-bradycardia.png?alt=media&token=c3ba3fa1-2e86-49d5-996d-fbc68ef1fd7d'
   ],
 
   ISCHEMIA: [
-    '/ecg/ecg_dataset_clean/ischemia_001.png',
-    '/ecg/ecg_dataset_clean/ischemia_002.png',
-    '/ecg/ecg_dataset_clean/st_elevation_001.png',
-    '/ecg/ecg_dataset_clean/st_depression_001.png',
-    '/ecg/ecg_dataset_clean/t_wave_inversion_001.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232608442_junctional-escape-rhythm.jpg?alt=media&token=eb61cfed-e3b6-4d13-b7af-28712609cf16',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232611029_escape-rhythms-intro.jpg?alt=media&token=0c2161d1-7954-4e15-8d4a-3342665ba886',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232603393_junctional-vs-ventricular-escape-comparison.jpg?alt=media&token=d85c6be8-684d-417c-97ac-19c20b0cebcd',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232583456_athlete-vs-elderly-bradycardia.png?alt=media&token=2e062964-6d82-40b1-9f76-66d256cbc899',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf'
   ],
 
   MIXED_ARRHYTHMIAS: [
-    '/ecg/ecg_dataset_clean/mixed_rhythm_001.png',
-    '/ecg/ecg_dataset_clean/mixed_rhythm_002.png',
-    '/ecg/ecg_dataset_clean/complex_arrhythmia_001.png',
-    '/ecg/ecg_dataset_clean/complex_arrhythmia_002.png',
-    '/ecg/ecg_dataset_clean/artifact_rhythm_001.png'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5'
+  ],
+
+  // STEMI and MI ECG Images - Medical Emergency patterns
+  STEMI: [
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232591102_early-repolarization-vs-stemi.png?alt=media&token=0242fba3-9366-49e6-9446-48f8e74b7f86',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fstemi%2Fanterior-stemi-acute.png?alt=media&token=stemi-1',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fstemi%2Finferior-stemi-acute.png?alt=media&token=stemi-2',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fstemi%2Flateral-stemi-acute.png?alt=media&token=stemi-3',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fstemi%2Fposterior-stemi-acute.png?alt=media&token=stemi-4'
+  ],
+
+  IWMI: [
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fiwmi%2Finferior-wall-mi-acute.png?alt=media&token=iwmi-1',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fiwmi%2Finferior-wall-mi-hyperacute-t.png?alt=media&token=iwmi-2',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fiwmi%2Finferior-wall-mi-q-waves.png?alt=media&token=iwmi-3',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232591102_early-repolarization-vs-stemi.png?alt=media&token=0242fba3-9366-49e6-9446-48f8e74b7f86'
+  ],
+
+  // Ventricular Tachycardia - Local images
+  VT: [
+    '/ecg/best_ecg_images/Monomorphic-VT.png',
+    '/ecg/best_ecg_images/SVT.png',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf'
+  ],
+
+  // Torsades de Pointes
+  TORSADES: [
+    '/ecg/best_ecg_images/Torsades-de-pointes.png',
+    '/ecg/best_ecg_images/long_QT_prolongation.png',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6'
+  ],
+
+  // Complete Heart Block
+  CHB: [
+    '/ecg/best_ecg_images/complete-heart-block.png',
+    '/ecg/best_ecg_images/Second-Degree-AV-block - Mobitz-I.png',
+    '/ecg/best_ecg_images/Second-Degree-AV-block - Mobitz-II.png'
+  ],
+
+  // Bundle Branch Blocks from local images
+  BBB: [
+    '/ecg/best_ecg_images/LBBB.png',
+    '/ecg/best_ecg_images/lbbb (1).png',
+    '/ecg/best_ecg_images/rbbb.png',
+    '/ecg/best_ecg_images/incomplete-rbbb.png'
+  ],
+
+  // Additional MI patterns
+  MI_PATTERNS: [
+    '/ecg/best_ecg_images/AWMI.png',
+    '/ecg/best_ecg_images/lateral-wall-mi.png',
+    '/ecg/best_ecg_images/Posterior-wall-mi.png'
+  ],
+
+  // Atrial arrhythmias from local images
+  ATRIAL_ARRHYTHMIAS: [
+    '/ecg/best_ecg_images/afib-rvr.png',
+    '/ecg/best_ecg_images/atrial-flutter.png',
+    '/ecg/best_ecg_images/atrial-flutter1.png',
+    '/ecg/best_ecg_images/WAP.png'
+  ],
+
+  // Special conditions
+  SPECIAL_CONDITIONS: [
+    '/ecg/best_ecg_images/WPW-syndrome.png',
+    '/ecg/best_ecg_images/WPW-syndrome-1.png',
+    '/ecg/best_ecg_images/Early-repolarization.png',
+    '/ecg/best_ecg_images/electrical-alterans.png',
+    '/ecg/best_ecg_images/Cardiac-Tamponade.png',
+    '/ecg/best_ecg_images/DCMP_Global_T_wave_inversion.png',
+    '/ecg/best_ecg_images/PEA.png'
   ]
 };
 
@@ -221,7 +241,7 @@ function createDay1Tasks(): SimpleTask[] {
         {
           id: 'flashcard-1',
           title: 'Normal Sinus Rhythm Definition',
-          ecgImage: ECG_IMAGE_MAPPINGS.NORMAL[0],
+          ecgImage: ECG_IMAGE_MAPPINGS.STEMI[0],
           frontContent: 'What is Normal Sinus Rhythm?',
           backContent: 'NSR is the normal heart rhythm originating from the sinoatrial (SA) node. It has regular P waves before each QRS complex, with a heart rate of 60-100 bpm.',
           keyPoints: ['Originates from SA node', 'Regular P waves before QRS', 'Heart rate 60-100 bpm', 'Normal PR interval'],
@@ -230,7 +250,7 @@ function createDay1Tasks(): SimpleTask[] {
         {
           id: 'flashcard-2',
           title: 'NSR Key Features',
-          ecgImage: ECG_IMAGE_MAPPINGS.NORMAL[1],
+          ecgImage: ECG_IMAGE_MAPPINGS.STEMI[1],
           frontContent: 'What are the key features of NSR?',
           backContent: 'Key features of Normal Sinus Rhythm include regular rhythm, appropriate heart rate, and normal intervals.',
           keyPoints: ['Heart rate: 60-100 bpm', 'P waves: Present and upright in lead II', 'PR interval: 0.12-0.20 seconds', 'QRS: <0.12 seconds', 'Regular rhythm'],
@@ -239,7 +259,7 @@ function createDay1Tasks(): SimpleTask[] {
         {
           id: 'flashcard-3',
           title: 'Heart Rate Calculation',
-          ecgImage: ECG_IMAGE_MAPPINGS.NORMAL[2],
+          ecgImage: ECG_IMAGE_MAPPINGS.IWMI[0],
           frontContent: 'How do you calculate heart rate on ECG?',
           backContent: 'There are several methods to calculate heart rate from an ECG strip.',
           keyPoints: ['Method 1: Count R waves in 6 seconds and multiply by 10', 'Method 2: 300 divided by number of large boxes between R waves', 'Method 3: 1500 divided by small boxes between R waves'],
@@ -272,7 +292,7 @@ function createDay1Tasks(): SimpleTask[] {
           difficulty: 'easy'
         }
       ],
-      rewards: { xp: 100, gems: 15 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -302,7 +322,7 @@ function createDay1Tasks(): SimpleTask[] {
           difficulty: 'easy'
         }
       ],
-      rewards: { xp: 80, gems: 10 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -324,7 +344,7 @@ function createDay1Tasks(): SimpleTask[] {
           difficulty: 'easy'
         }
       ],
-      rewards: { xp: 90, gems: 15 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     }
@@ -364,7 +384,7 @@ function createNormalRhythmTasks(dayNumber: number, baseXP: number, baseGems: nu
           difficulty: 'easy'
         }
       ],
-      rewards: { xp: baseXP, gems: baseGems },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -386,7 +406,7 @@ function createNormalRhythmTasks(dayNumber: number, baseXP: number, baseGems: nu
           difficulty: 'easy'
         }
       ],
-      rewards: { xp: baseXP - 10, gems: baseGems - 2 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -408,7 +428,7 @@ function createNormalRhythmTasks(dayNumber: number, baseXP: number, baseGems: nu
           difficulty: 'easy'
         }
       ],
-      rewards: { xp: baseXP + 10, gems: baseGems + 3 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     }
@@ -453,7 +473,7 @@ function createBradycardiaTasks(dayNumber: number, baseXP: number, baseGems: num
           difficulty: 'medium'
         }
       ],
-      rewards: { xp: baseXP, gems: baseGems },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -475,7 +495,7 @@ function createBradycardiaTasks(dayNumber: number, baseXP: number, baseGems: num
           difficulty: 'medium'
         }
       ],
-      rewards: { xp: baseXP - 15, gems: baseGems - 3 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -497,7 +517,7 @@ function createBradycardiaTasks(dayNumber: number, baseXP: number, baseGems: num
           difficulty: 'medium'
         }
       ],
-      rewards: { xp: baseXP + 15, gems: baseGems + 4 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     }
@@ -508,7 +528,7 @@ function createBradycardiaTasks(dayNumber: number, baseXP: number, baseGems: num
 function createTachycardiaTasks(dayNumber: number, baseXP: number, baseGems: number): SimpleTask[] {
   const tachyImages = ECG_IMAGE_MAPPINGS.TACHYCARDIA;
   const svtImages = ECG_IMAGE_MAPPINGS.SVT;
-  const vtImages = ECG_IMAGE_MAPPINGS.VENTRICULAR_TACHYCARDIA;
+  const vtImages = ECG_IMAGE_MAPPINGS.VT;
   const imageIndex = (dayNumber - 15) % tachyImages.length;
   
   const dayFocus = [
@@ -544,7 +564,7 @@ function createTachycardiaTasks(dayNumber: number, baseXP: number, baseGems: num
           difficulty: dayNumber >= 19 ? 'hard' : 'medium'
         }
       ],
-      rewards: { xp: baseXP, gems: baseGems },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -566,7 +586,7 @@ function createTachycardiaTasks(dayNumber: number, baseXP: number, baseGems: num
           difficulty: dayNumber >= 19 ? 'hard' : 'medium'
         }
       ],
-      rewards: { xp: baseXP - 20, gems: baseGems - 4 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -588,7 +608,7 @@ function createTachycardiaTasks(dayNumber: number, baseXP: number, baseGems: num
           difficulty: dayNumber >= 19 ? 'hard' : 'medium'
         }
       ],
-      rewards: { xp: baseXP + 20, gems: baseGems + 5 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     }
@@ -619,7 +639,7 @@ function createAdvancedRhythmTasks(dayNumber: number, topic: string, category: k
           difficulty: dayNumber >= 26 ? 'expert' : 'hard'
         }
       ],
-      rewards: { xp: baseXP, gems: baseGems },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -641,7 +661,7 @@ function createAdvancedRhythmTasks(dayNumber: number, topic: string, category: k
           difficulty: dayNumber >= 26 ? 'expert' : 'hard'
         }
       ],
-      rewards: { xp: baseXP + 25, gems: baseGems + 6 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -663,7 +683,7 @@ function createAdvancedRhythmTasks(dayNumber: number, topic: string, category: k
           difficulty: dayNumber >= 26 ? 'expert' : 'hard'
         }
       ],
-      rewards: { xp: baseXP + 35, gems: baseGems + 8 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     }
@@ -693,7 +713,7 @@ function createClinicalIntegrationTasks(dayNumber: number, baseXP: number, baseG
           difficulty: 'expert'
         }
       ],
-      rewards: { xp: baseXP, gems: baseGems },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -715,7 +735,7 @@ function createClinicalIntegrationTasks(dayNumber: number, baseXP: number, baseG
           difficulty: 'expert'
         }
       ],
-      rewards: { xp: baseXP + 50, gems: baseGems + 10 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -737,7 +757,7 @@ function createClinicalIntegrationTasks(dayNumber: number, baseXP: number, baseG
           difficulty: 'expert'
         }
       ],
-      rewards: { xp: baseXP + 75, gems: baseGems + 15 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     }
@@ -765,7 +785,7 @@ function createMasteryAssessmentTasks(dayNumber: number, baseXP: number, baseGem
           difficulty: 'expert'
         }
       ],
-      rewards: { xp: baseXP, gems: baseGems },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -776,7 +796,7 @@ function createMasteryAssessmentTasks(dayNumber: number, baseXP: number, baseGem
       description: 'Final comprehensive assessment of all ECG knowledge',
       difficulty: 'expert',
       estimatedTime: 35,
-      ecgImage: ECG_IMAGE_MAPPINGS.ATRIAL_FIBRILLATION[0],
+      ecgImage: ECG_IMAGE_MAPPINGS.ATRIAL_ARRHYTHMIAS[0],
       questions: [
         {
           id: `final-mastery-${dayNumber}-1`,
@@ -787,7 +807,7 @@ function createMasteryAssessmentTasks(dayNumber: number, baseXP: number, baseGem
           difficulty: 'expert'
         }
       ],
-      rewards: { xp: baseXP + 100, gems: baseGems + 20 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     },
@@ -798,7 +818,7 @@ function createMasteryAssessmentTasks(dayNumber: number, baseXP: number, baseGem
       description: 'Final clinical integration challenge',
       difficulty: 'expert',
       estimatedTime: 40,
-      ecgImage: ECG_IMAGE_MAPPINGS.VENTRICULAR_TACHYCARDIA[0],
+      ecgImage: ECG_IMAGE_MAPPINGS.VT[0],
       questions: [
         {
           id: `certification-${dayNumber}-1`,
@@ -809,7 +829,7 @@ function createMasteryAssessmentTasks(dayNumber: number, baseXP: number, baseGem
           difficulty: 'expert'
         }
       ],
-      rewards: { xp: baseXP + 150, gems: baseGems + 25 },
+      rewards: { xp: 0, gems: 0 },
       unlocked: true,
       completed: false
     }
@@ -827,7 +847,7 @@ function createShockWaveDay1Task(): SimpleTask {
     description: '58-year-old post-MI patient suddenly collapses. Monitor shows chaotic rhythm.',
     difficulty: 'expert',
     estimatedTime: 12,
-    ecgImage: '/ecg/medical_accurate/vtach_200bpm.png',
+    ecgImage: '/ecg/best_ecg_images/Monomorphic-VT.png',
     questions: [],
     crisisScenario: {
       id: 'vf-emergency-day1',
@@ -838,8 +858,8 @@ function createShockWaveDay1Task(): SimpleTask {
         presentation: 'Day 2 post-STEMI, sudden unresponsiveness during ambulation',
         vitalSigns: 'No pulse, agonal respirations, cyanotic'
       },
-      timeLimit: 300,
-      ecgImage: '/ecg/medical_accurate/vtach_200bpm.png',
+      timeLimit: 0,
+      ecgImage: '/ecg/best_ecg_images/Monomorphic-VT.png',
       initialFindings: [
         'Witnessed collapse during cardiac rehab',
         'Coarse ventricular fibrillation on monitor',
@@ -851,8 +871,8 @@ function createShockWaveDay1Task(): SimpleTask {
         {
           id: 'phase1-immediate',
           phase: 1,
-          question: 'Witnessed VF arrest. What is your immediate priority within 10 seconds?',
-          timeAllowed: 10,
+          question: 'Witnessed VF arrest. What is your immediate priority?',
+          timeAllowed: 0,
           criticalLevel: 'critical',
           options: [
             {
@@ -888,7 +908,7 @@ function createShockWaveDay1Task(): SimpleTask {
           id: 'phase2-post-shock',
           phase: 2,
           question: 'Post-shock rhythm check shows fine VF. Next action?',
-          timeAllowed: 15,
+          timeAllowed: 0,
           criticalLevel: 'critical',
           options: [
             {
@@ -965,7 +985,7 @@ function createShockWaveDay1Task(): SimpleTask {
         'Execute high-quality CPR techniques'
       ]
     },
-    rewards: { xp: 300, gems: 50 },
+    rewards: { xp: 0, gems: 0 },
     unlocked: true,
     completed: false
   };
@@ -979,7 +999,7 @@ function createShockWaveDay2Task(): SimpleTask {
     description: '45-year-old female on multiple medications develops twisting VT pattern.',
     difficulty: 'expert',
     estimatedTime: 14,
-    ecgImage: '/ecg/medical_accurate/ventricular_tachycardia_195bpm_4.png',
+    ecgImage: '/ecg/best_ecg_images/Torsades-de-pointes.png',
     questions: [],
     crisisScenario: {
       id: 'torsades-emergency-day2',
@@ -990,8 +1010,8 @@ function createShockWaveDay2Task(): SimpleTask {
         presentation: 'Psychiatric patient on haloperidol, sudden syncope with seizure-like activity',
         vitalSigns: 'HR 240 irregular, BP unmeasurable, unconscious'
       },
-      timeLimit: 240,
-      ecgImage: '/ecg/medical_accurate/ventricular_tachycardia_195bpm_4.png',
+      timeLimit: 0,
+      ecgImage: '/ecg/best_ecg_images/Torsades-de-pointes.png',
       initialFindings: [
         'Polymorphic VT with twisting QRS axis',
         'Recent QTc measurement was 580ms',
@@ -1004,7 +1024,7 @@ function createShockWaveDay2Task(): SimpleTask {
           id: 'phase1-recognition',
           phase: 1,
           question: 'Polymorphic VT in patient with prolonged QT. Immediate action?',
-          timeAllowed: 15,
+          timeAllowed: 0,
           criticalLevel: 'critical',
           options: [
             {
@@ -1040,7 +1060,7 @@ function createShockWaveDay2Task(): SimpleTask {
           id: 'phase2-conversion',
           phase: 2,
           question: 'Converted to sinus rhythm. How do you prevent Torsades recurrence?',
-          timeAllowed: 25,
+          timeAllowed: 0,
           criticalLevel: 'high',
           options: [
             {
@@ -1076,7 +1096,7 @@ function createShockWaveDay2Task(): SimpleTask {
           id: 'phase3-prevention',
           phase: 3,
           question: 'Patient stable. What additional interventions prevent recurrence?',
-          timeAllowed: 30,
+          timeAllowed: 0,
           criticalLevel: 'medium',
           options: [
             {
@@ -1117,7 +1137,7 @@ function createShockWaveDay2Task(): SimpleTask {
         'Prevent pause-dependent arrhythmias'
       ]
     },
-    rewards: { xp: 320, gems: 55 },
+    rewards: { xp: 0, gems: 0 },
     unlocked: false,
     completed: false
   };
@@ -1131,7 +1151,7 @@ function createShockWaveDay3Task(): SimpleTask {
     description: '72-year-old with chest pain and wide QRS tachycardia. SVT vs VT dilemma.',
     difficulty: 'expert',
     estimatedTime: 16,
-    ecgImage: '/ecg/medical_accurate/ventricular_tachycardia_180bpm_3.png',
+    ecgImage: '/ecg/best_ecg_images/Monomorphic-VT.png',
     questions: [],
     crisisScenario: {
       id: 'wide-complex-vt-day3',
@@ -1142,8 +1162,8 @@ function createShockWaveDay3Task(): SimpleTask {
         presentation: 'Chest pain 2 hours, sudden palpitations, diaphoresis, altered mental status',
         vitalSigns: 'HR 200, BP 85/55, RR 28, O2Sat 89%, confused'
       },
-      timeLimit: 280,
-      ecgImage: '/ecg/medical_accurate/ventricular_tachycardia_180bpm_3.png',
+      timeLimit: 0,
+      ecgImage: '/ecg/best_ecg_images/Monomorphic-VT.png',
       initialFindings: [
         'Wide QRS (>120ms) regular tachycardia at 200 bpm',
         'AV dissociation visible in rhythm strip',
@@ -1269,7 +1289,7 @@ function createShockWaveDay3Task(): SimpleTask {
         'Prioritize urgent revascularization'
       ]
     },
-    rewards: { xp: 340, gems: 60 },
+    rewards: { xp: 0, gems: 0 },
     unlocked: false,
     completed: false
   };
@@ -1284,7 +1304,7 @@ function createShockWaveDay4Task(): SimpleTask {
     description: '52-year-old presents with massive anterior MI and cardiogenic shock.',
     difficulty: 'expert',
     estimatedTime: 18,
-    ecgImage: '/ecg/medical_accurate/tachycardia_150bpm.png',
+    ecgImage: '/ecg/best_ecg_images/AWMI.png',
     questions: [],
     crisisScenario: {
       id: 'anterior-stemi-shock-day4',
@@ -1295,8 +1315,8 @@ function createShockWaveDay4Task(): SimpleTask {
         presentation: 'Severe chest pain 30 minutes, cold, clammy, weak pulse',
         vitalSigns: 'HR 110, BP 70/45, CI <2.0, PCWP 25, cold extremities'
       },
-      timeLimit: 360,
-      ecgImage: '/ecg/medical_accurate/tachycardia_150bpm.png',
+      timeLimit: 0,
+      ecgImage: '/ecg/best_ecg_images/AWMI.png',
       initialFindings: [
         'ST elevation >2mm in V1-V6, I, aVL',
         'New Q waves in V2-V4',
@@ -1422,7 +1442,7 @@ function createShockWaveDay4Task(): SimpleTask {
         'Escalate care for refractory shock'
       ]
     },
-    rewards: { xp: 360, gems: 65 },
+    rewards: { xp: 0, gems: 0 },
     unlocked: false,
     completed: false
   };
@@ -1436,7 +1456,7 @@ function createShockWaveDay5Task(): SimpleTask {
     description: '68-year-old with inferior STEMI develops complete AV block and hypotension.',
     difficulty: 'expert',
     estimatedTime: 16,
-    ecgImage: '/ecg/medical_accurate/bradycardia_35bpm.png',
+    ecgImage: '/ecg/best_ecg_images/complete-heart-block.png',
     questions: [],
     crisisScenario: {
       id: 'inferior-mi-chb-day5',
@@ -1447,8 +1467,8 @@ function createShockWaveDay5Task(): SimpleTask {
         presentation: 'Chest pain 45 minutes, sudden bradycardia and hypotension',
         vitalSigns: 'HR 35, BP 80/50, diaphoretic, nauseous'
       },
-      timeLimit: 320,
-      ecgImage: '/ecg/medical_accurate/bradycardia_35bpm.png',
+      timeLimit: 0,
+      ecgImage: '/ecg/best_ecg_images/complete-heart-block.png',
       initialFindings: [
         'ST elevation in II, III, aVF (>2mm)',
         'Complete AV dissociation, ventricular rate 35',
@@ -1574,7 +1594,7 @@ function createShockWaveDay5Task(): SimpleTask {
         'Predict AV conduction recovery'
       ]
     },
-    rewards: { xp: 340, gems: 60 },
+    rewards: { xp: 0, gems: 0 },
     unlocked: false,
     completed: false
   };
@@ -1588,7 +1608,7 @@ function createShockWaveDay6Task(): SimpleTask {
     description: 'Post-operative patient with massive pulmonary embolism and hemodynamic collapse.',
     difficulty: 'expert',
     estimatedTime: 16,
-    ecgImage: '/ecg/medical_accurate/tachycardia_125bpm.png',
+    ecgImage: '/ecg/best_ecg_images/SVT.png',
     questions: [],
     crisisScenario: {
       id: 'massive-pe-day6',
@@ -1600,7 +1620,7 @@ function createShockWaveDay6Task(): SimpleTask {
         vitalSigns: 'HR 125, BP 75/45, RR 32, O2Sat 85%, JVD'
       },
       timeLimit: 300,
-      ecgImage: '/ecg/medical_accurate/tachycardia_125bpm.png',
+      ecgImage: '/ecg/best_ecg_images/SVT.png',
       initialFindings: [
         'S1Q3T3 pattern, right heart strain',
         'Massive clot burden on CT-PA',
@@ -1654,7 +1674,7 @@ function createShockWaveDay6Task(): SimpleTask {
         'Apply emergency interventions'
       ]
     },
-    rewards: { xp: 340, gems: 60 },
+    rewards: { xp: 0, gems: 0 },
     unlocked: false,
     completed: false
   };
@@ -1668,7 +1688,7 @@ function createShockWaveDay7Task(): SimpleTask {
     description: 'Hypertensive emergency with acute aortic dissection and cardiac tamponade.',
     difficulty: 'expert',
     estimatedTime: 18,
-    ecgImage: '/ecg/medical_accurate/tachycardia_110bpm.png',
+    ecgImage: '/ecg/best_ecg_images/electrical-alterans.png',
     questions: [],
     crisisScenario: {
       id: 'aortic-dissection-day7',
@@ -1679,8 +1699,8 @@ function createShockWaveDay7Task(): SimpleTask {
         presentation: 'Tearing chest pain, syncope, unequal pulses',
         vitalSigns: 'HR 110, BP 90/60 (R arm), 60/40 (L arm), pulsus 25mmHg'
       },
-      timeLimit: 240,
-      ecgImage: '/ecg/medical_accurate/tachycardia_110bpm.png',
+      timeLimit: 0,
+      ecgImage: '/ecg/best_ecg_images/electrical-alterans.png',
       initialFindings: [
         'Low voltage QRS complexes',
         'Electrical alternans pattern',
@@ -1734,7 +1754,7 @@ function createShockWaveDay7Task(): SimpleTask {
         'Avoid dangerous interventions'
       ]
     },
-    rewards: { xp: 360, gems: 65 },
+    rewards: { xp: 0, gems: 0 },
     unlocked: false,
     completed: false
   };
@@ -1742,38 +1762,38 @@ function createShockWaveDay7Task(): SimpleTask {
 
 // WEEK 2: ELECTROLYTE AND DRUG EMERGENCIES (Days 8-14) - PLACEHOLDER FUNCTIONS
 // Each day will need to be implemented with detailed medical scenarios
-function createShockWaveDay8Task(): SimpleTask { return createBasicCrisisTask(8, 'Hyperkalemia Crisis', 'Severe hyperkalemia with sine wave pattern'); }
-function createShockWaveDay9Task(): SimpleTask { return createBasicCrisisTask(9, 'Digoxin Toxicity', 'Severe digitalis toxicity with bidirectional VT'); }
-function createShockWaveDay10Task(): SimpleTask { return createBasicCrisisTask(10, 'Hypothermic Arrest', 'Severe hypothermia with Osborn waves and VF'); }
-function createShockWaveDay11Task(): SimpleTask { return createBasicCrisisTask(11, 'Brugada Storm', 'Brugada syndrome with electrical storm'); }
-function createShockWaveDay12Task(): SimpleTask { return createBasicCrisisTask(12, 'ARVD Crisis', 'Arrhythmogenic RV dysplasia with VT storm'); }
-function createShockWaveDay13Task(): SimpleTask { return createBasicCrisisTask(13, 'Long QT Storm', 'Congenital LQTS with recurrent Torsades'); }
-function createShockWaveDay14Task(): SimpleTask { return createBasicCrisisTask(14, 'Cocaine Overdose', 'Cocaine-induced wide complex VT and seizures'); }
+function createShockWaveDay8Task(): SimpleTask { return createBasicCrisisTask(8, 'Hyperkalemia Crisis', 'Severe hyperkalemia with sine wave pattern', '/ecg/best_ecg_images/complete-heart-block.png'); }
+function createShockWaveDay9Task(): SimpleTask { return createBasicCrisisTask(9, 'Digoxin Toxicity', 'Severe digitalis toxicity with bidirectional VT', '/ecg/best_ecg_images/Monomorphic-VT.png'); }
+function createShockWaveDay10Task(): SimpleTask { return createBasicCrisisTask(10, 'Hypothermic Arrest', 'Severe hypothermia with Osborn waves and VF', '/ecg/best_ecg_images/Monomorphic-VT.png'); }
+function createShockWaveDay11Task(): SimpleTask { return createBasicCrisisTask(11, 'Brugada Storm', 'Brugada syndrome with electrical storm', '/ecg/best_ecg_images/RBBB.png'); }
+function createShockWaveDay12Task(): SimpleTask { return createBasicCrisisTask(12, 'ARVD Crisis', 'Arrhythmogenic RV dysplasia with VT storm', '/ecg/best_ecg_images/Monomorphic-VT.png'); }
+function createShockWaveDay13Task(): SimpleTask { return createBasicCrisisTask(13, 'Long QT Storm', 'Congenital LQTS with recurrent Torsades', '/ecg/best_ecg_images/Torsades-de-pointes.png'); }
+function createShockWaveDay14Task(): SimpleTask { return createBasicCrisisTask(14, 'Cocaine Overdose', 'Cocaine-induced wide complex VT and seizures', '/ecg/best_ecg_images/Monomorphic-VT.png'); }
 
 // WEEK 3: COMPLEX ARRHYTHMIAS (Days 15-21) - PLACEHOLDER FUNCTIONS
-function createShockWaveDay15Task(): SimpleTask { return createBasicCrisisTask(15, 'Tricyclic Overdose', 'TCA poisoning with wide QRS and hypotension'); }
-function createShockWaveDay16Task(): SimpleTask { return createBasicCrisisTask(16, 'Magnesium Depletion', 'Severe hypomagnesemia with Torsades and seizures'); }
-function createShockWaveDay17Task(): SimpleTask { return createBasicCrisisTask(17, 'WPW AF Crisis', 'WPW with rapid AF and hemodynamic collapse'); }
-function createShockWaveDay18Task(): SimpleTask { return createBasicCrisisTask(18, 'Hypercalcemia Crisis', 'Severe hypercalcemia with short QT and arrest'); }
-function createShockWaveDay19Task(): SimpleTask { return createBasicCrisisTask(19, 'Pacemaker Failure', 'Pacemaker malfunction with loss of capture'); }
-function createShockWaveDay20Task(): SimpleTask { return createBasicCrisisTask(20, 'ICD Storm', 'ICD electrical storm with multiple shocks'); }
-function createShockWaveDay21Task(): SimpleTask { return createBasicCrisisTask(21, 'Peripartum Crisis', 'Peripartum cardiomyopathy with VT and shock'); }
+function createShockWaveDay15Task(): SimpleTask { return createBasicCrisisTask(15, 'Tricyclic Overdose', 'TCA poisoning with wide QRS and hypotension', '/ecg/best_ecg_images/long_QT_prolongation.png'); }
+function createShockWaveDay16Task(): SimpleTask { return createBasicCrisisTask(16, 'Magnesium Depletion', 'Severe hypomagnesemia with Torsades and seizures', '/ecg/best_ecg_images/Torsades-de-pointes.png'); }
+function createShockWaveDay17Task(): SimpleTask { return createBasicCrisisTask(17, 'WPW AF Crisis', 'WPW with rapid AF and hemodynamic collapse', '/ecg/best_ecg_images/WPW-syndrome.png'); }
+function createShockWaveDay18Task(): SimpleTask { return createBasicCrisisTask(18, 'Hypercalcemia Crisis', 'Severe hypercalcemia with short QT and arrest', '/ecg/best_ecg_images/SVT.png'); }
+function createShockWaveDay19Task(): SimpleTask { return createBasicCrisisTask(19, 'Pacemaker Failure', 'Pacemaker malfunction with loss of capture', '/ecg/best_ecg_images/complete-heart-block.png'); }
+function createShockWaveDay20Task(): SimpleTask { return createBasicCrisisTask(20, 'ICD Storm', 'ICD electrical storm with multiple shocks', '/ecg/best_ecg_images/Monomorphic-VT.png'); }
+function createShockWaveDay21Task(): SimpleTask { return createBasicCrisisTask(21, 'Peripartum Crisis', 'Peripartum cardiomyopathy with VT and shock', '/ecg/best_ecg_images/lateral-wall-mi.png'); }
 
 // WEEK 4: SPECIALIZED EMERGENCIES (Days 22-28) - PLACEHOLDER FUNCTIONS
-function createShockWaveDay22Task(): SimpleTask { return createBasicCrisisTask(22, 'Thyroid Storm', 'Thyrotoxicosis with rapid AF and heart failure'); }
-function createShockWaveDay23Task(): SimpleTask { return createBasicCrisisTask(23, 'Post-Op Tamponade', 'Cardiac surgery tamponade with electrical alternans'); }
-function createShockWaveDay24Task(): SimpleTask { return createBasicCrisisTask(24, 'Transplant Rejection', 'Heart transplant rejection with VT and failure'); }
-function createShockWaveDay25Task(): SimpleTask { return createBasicCrisisTask(25, 'Septic Shock AF', 'Sepsis with rapid AF and multiorgan failure'); }
-function createShockWaveDay26Task(): SimpleTask { return createBasicCrisisTask(26, 'Dialysis Emergency', 'Dialysis disequilibrium with arrhythmias'); }
-function createShockWaveDay27Task(): SimpleTask { return createBasicCrisisTask(27, 'Electrical Injury', 'High-voltage electrical injury with VF'); }
-function createShockWaveDay28Task(): SimpleTask { return createBasicCrisisTask(28, 'Commotio Cordis', 'Sudden cardiac arrest from chest impact'); }
+function createShockWaveDay22Task(): SimpleTask { return createBasicCrisisTask(22, 'Thyroid Storm', 'Thyrotoxicosis with rapid AF and heart failure', '/ecg/best_ecg_images/afib-rvr.png'); }
+function createShockWaveDay23Task(): SimpleTask { return createBasicCrisisTask(23, 'Post-Op Tamponade', 'Cardiac surgery tamponade with electrical alternans', '/ecg/best_ecg_images/electrical-alterans.png'); }
+function createShockWaveDay24Task(): SimpleTask { return createBasicCrisisTask(24, 'Transplant Rejection', 'Heart transplant rejection with VT and failure', '/ecg/best_ecg_images/Monomorphic-VT.png'); }
+function createShockWaveDay25Task(): SimpleTask { return createBasicCrisisTask(25, 'Septic Shock AF', 'Sepsis with rapid AF and multiorgan failure', '/ecg/best_ecg_images/afib-rvr.png'); }
+function createShockWaveDay26Task(): SimpleTask { return createBasicCrisisTask(26, 'Dialysis Emergency', 'Dialysis disequilibrium with arrhythmias', '/ecg/best_ecg_images/complete-heart-block.png'); }
+function createShockWaveDay27Task(): SimpleTask { return createBasicCrisisTask(27, 'Electrical Injury', 'High-voltage electrical injury with VF', '/ecg/best_ecg_images/Monomorphic-VT.png'); }
+function createShockWaveDay28Task(): SimpleTask { return createBasicCrisisTask(28, 'Commotio Cordis', 'Sudden cardiac arrest from chest impact', '/ecg/best_ecg_images/Monomorphic-VT.png'); }
 
 // FINAL CHALLENGES (Days 29-30) - PLACEHOLDER FUNCTIONS  
-function createShockWaveDay29Task(): SimpleTask { return createBasicCrisisTask(29, 'Multi-Drug Toxicity', 'Polypharmacy overdose with complex arrhythmias'); }
-function createShockWaveDay30Task(): SimpleTask { return createBasicCrisisTask(30, 'Code Blue Master', 'Ultimate crisis simulation - multiple emergencies'); }
+function createShockWaveDay29Task(): SimpleTask { return createBasicCrisisTask(29, 'Multi-Drug Toxicity', 'Polypharmacy overdose with complex arrhythmias', '/ecg/best_ecg_images/Torsades-de-pointes.png'); }
+function createShockWaveDay30Task(): SimpleTask { return createBasicCrisisTask(30, 'Code Blue Master', 'Ultimate crisis simulation - multiple emergencies', '/ecg/best_ecg_images/Monomorphic-VT.png'); }
 
 // Helper function for placeholder tasks
-function createBasicCrisisTask(dayNumber: number, title: string, description: string): SimpleTask {
+function createBasicCrisisTask(dayNumber: number, title: string, description: string, ecgImagePath: string): SimpleTask {
   return {
     id: `shock-wave-day-${dayNumber}-task-1`,
     type: 'crisis-simulator',
@@ -1781,7 +1801,7 @@ function createBasicCrisisTask(dayNumber: number, title: string, description: st
     description,
     difficulty: 'expert',
     estimatedTime: 15,
-    ecgImage: '/ecg/medical_accurate/ventricular_tachycardia_150bpm_1.png',
+    ecgImage: ecgImagePath,
     questions: [],
     crisisScenario: {
       id: `crisis-day-${dayNumber}`,
@@ -1793,7 +1813,7 @@ function createBasicCrisisTask(dayNumber: number, title: string, description: st
         vitalSigns: 'Critical vital signs - unstable patient'
       },
       timeLimit: 300,
-      ecgImage: '/ecg/medical_accurate/ventricular_tachycardia_150bpm_1.png',
+      ecgImage: ecgImagePath,
       initialFindings: [
         'Critical ECG abnormalities detected',
         'Hemodynamic instability present', 
@@ -1847,7 +1867,7 @@ function createBasicCrisisTask(dayNumber: number, title: string, description: st
         'Prioritize life-saving interventions'
       ]
     },
-    rewards: { xp: 320 + (dayNumber * 2), gems: 55 + dayNumber },
+    rewards: { xp: 0, gems: 0 },
     unlocked: false,
     completed: false
   };
@@ -1868,9 +1888,9 @@ export function generateSimpleEvents(): SimpleEvent[] {
       bannerImage: '/images/events/code-pulse-banner.jpg',
       badgeIcon: '🫀',
       rewards: {
-        daily: { xp: 175, gems: 30, hearts: 0 },
-        weekly: { xp: 1400, gems: 240, hearts: 1 },
-        completion: { xp: 6000, gems: 1200, hearts: 6, specialBadge: 'ECG Master' }
+        daily: { xp: 50, gems: 10, hearts: 0 },
+        weekly: { xp: 400, gems: 80, hearts: 1 },
+        completion: { xp: 2000, gems: 400, hearts: 3, specialBadge: 'ECG Master' }
       },
       unlocked: true,
       days: [
@@ -1881,6 +1901,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'ECG Fundamentals',
           description: 'Master Normal Sinus Rhythm basics with interactive flashcards',
           topic: 'Normal Sinus Rhythm Fundamentals',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
           tasks: createDay1Tasks(),
           unlocked: true,
           completed: false
@@ -1891,6 +1912,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Heart Rate Calculation',
           description: 'Master rate calculation methods with normal rhythms',
           topic: 'Normal Rhythms - Rate Variations',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
           tasks: createNormalRhythmTasks(2, 90, 17),
           unlocked: false,
           completed: false
@@ -1901,6 +1923,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'P-Wave Analysis',
           description: 'Deep dive into P-wave morphology and atrial activity',
           topic: 'Normal Rhythms - P-wave Analysis',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
           tasks: createNormalRhythmTasks(3, 95, 19),
           unlocked: false,
           completed: false
@@ -1911,6 +1934,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'ECG Intervals & Timing',
           description: 'Study PR intervals, QRS duration, and QT measurements',
           topic: 'Normal Rhythms - Intervals & Timing',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
           tasks: createNormalRhythmTasks(4, 100, 21),
           unlocked: false,
           completed: false
@@ -1921,6 +1945,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Age-Related Variations',
           description: 'Understand normal rhythm variations across age groups',
           topic: 'Normal Rhythms - Age Variations',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5',
           tasks: createNormalRhythmTasks(5, 105, 23),
           unlocked: false,
           completed: false
@@ -1931,6 +1956,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Athletic Heart Patterns',
           description: 'Recognize normal ECG patterns in athletes',
           topic: 'Normal Rhythms - Athletic Patterns',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232593981_athletic-heart-syndrome.png?alt=media&token=71d3e495-12d8-4db1-97bf-d03c02229220',
           tasks: createNormalRhythmTasks(6, 110, 25),
           unlocked: false,
           completed: false
@@ -1941,6 +1967,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Normal Rhythm Mastery',
           description: 'Comprehensive assessment and advanced recognition',
           topic: 'Normal Rhythms - Assessment Skills',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
           tasks: createNormalRhythmTasks(7, 115, 27),
           unlocked: false,
           completed: false
@@ -1953,6 +1980,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Introduction to Bradycardia',
           description: 'Learn bradycardia fundamentals and recognition',
           topic: 'Bradycardia - Fundamentals',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232612274_sinus-bradycardia-overview.png?alt=media&token=9186119b-ae71-4f09-856f-c71236587deb',
           tasks: createBradycardiaTasks(8, 120, 29),
           unlocked: false,
           completed: false
@@ -1963,6 +1991,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Sinus Bradycardia',
           description: 'Deep dive into sinus bradycardia patterns',
           topic: 'Bradycardia - Sinus Bradycardia',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232605980_symptomatic-vs-asymptomatic-bradycardia.png?alt=media&token=c3ba3fa1-2e86-49d5-996d-fbc68ef1fd7d',
           tasks: createBradycardiaTasks(9, 125, 31),
           unlocked: false,
           completed: false
@@ -1973,6 +2002,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Junctional Rhythms',
           description: 'Study junctional escape rhythms',
           topic: 'Bradycardia - Junctional Rhythms',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232608442_junctional-escape-rhythm.jpg?alt=media&token=eb61cfed-e3b6-4d13-b7af-28712609cf16',
           tasks: createBradycardiaTasks(10, 130, 33),
           unlocked: false,
           completed: false
@@ -1983,6 +2013,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'AV Block Introduction',
           description: 'Introduction to atrioventricular blocks',
           topic: 'Bradycardia - AV Blocks',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232580780_pr-interval-measurement-nsr.png?alt=media&token=99bffc05-7c85-43b1-b24e-5c00377e7461',
           tasks: createBradycardiaTasks(11, 135, 35),
           unlocked: false,
           completed: false
@@ -1993,6 +2024,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'First-Degree AV Block',
           description: 'Master first-degree AV block recognition',
           topic: 'Bradycardia - First-Degree AV Block',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232611029_escape-rhythms-intro.jpg?alt=media&token=0c2161d1-7954-4e15-8d4a-3342665ba886',
           tasks: createBradycardiaTasks(12, 140, 37),
           unlocked: false,
           completed: false
@@ -2003,6 +2035,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Second-Degree AV Blocks',
           description: 'Differentiate Mobitz Type I and Type II blocks',
           topic: 'Bradycardia - Second-Degree AV Blocks',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232603393_junctional-vs-ventricular-escape-comparison.jpg?alt=media&token=d85c6be8-684d-417c-97ac-19c20b0cebcd',
           tasks: createBradycardiaTasks(13, 145, 39),
           unlocked: false,
           completed: false
@@ -2013,6 +2046,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Bradycardia Assessment',
           description: 'Comprehensive bradycardia clinical decision making',
           topic: 'Bradycardia - Clinical Assessment',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232583456_athlete-vs-elderly-bradycardia.png?alt=media&token=2e062964-6d82-40b1-9f76-66d256cbc899',
           tasks: createBradycardiaTasks(14, 150, 41),
           unlocked: false,
           completed: false
@@ -2025,6 +2059,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Introduction to Tachycardia',
           description: 'Learn tachycardia fundamentals and classification',
           topic: 'Tachycardia - Fundamentals',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
           tasks: createTachycardiaTasks(15, 155, 43),
           unlocked: false,
           completed: false
@@ -2035,6 +2070,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Sinus Tachycardia',
           description: 'Study sinus tachycardia patterns and causes',
           topic: 'Tachycardia - Sinus Tachycardia',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
           tasks: createTachycardiaTasks(16, 160, 45),
           unlocked: false,
           completed: false
@@ -2045,6 +2081,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Atrial Tachycardia',
           description: 'Recognize atrial and multifocal atrial tachycardia',
           topic: 'Tachycardia - Atrial Tachycardia',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
           tasks: createTachycardiaTasks(17, 165, 47),
           unlocked: false,
           completed: false
@@ -2055,6 +2092,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Supraventricular Tachycardia',
           description: 'Master SVT recognition and differentiation',
           topic: 'Tachycardia - SVT',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
           tasks: createTachycardiaTasks(18, 170, 49),
           unlocked: false,
           completed: false
@@ -2065,6 +2103,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Ventricular Tachycardia Basics',
           description: 'Introduction to ventricular tachycardia patterns',
           topic: 'Tachycardia - VT Basics',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232565430_regular-rhythm-intervals.png?alt=media&token=543a976d-077b-4b3b-b7c4-9ce596f56fc6',
           tasks: createTachycardiaTasks(19, 175, 51),
           unlocked: false,
           completed: false
@@ -2075,6 +2114,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Wide vs Narrow Complex',
           description: 'Differentiate wide and narrow complex tachycardias',
           topic: 'Tachycardia - Wide vs Narrow',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232561260_300-rule-demonstration.png?alt=media&token=251b9886-ea97-4a37-af64-14e57690f474',
           tasks: createTachycardiaTasks(20, 180, 53),
           unlocked: false,
           completed: false
@@ -2085,6 +2125,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Tachycardia Assessment',
           description: 'Comprehensive tachycardia assessment and management',
           topic: 'Tachycardia - Clinical Assessment',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232556039_rate-calculation-methods.png?alt=media&token=2df8b166-7269-4014-b527-cfa7ef8111cf',
           tasks: createTachycardiaTasks(21, 185, 55),
           unlocked: false,
           completed: false
@@ -2097,6 +2138,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Atrial Fibrillation',
           description: 'Master atrial fibrillation recognition and concepts',
           topic: 'Advanced - Atrial Fibrillation',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
           tasks: createAdvancedRhythmTasks(22, 'Atrial Fibrillation', 'ATRIAL_FIBRILLATION', 190, 57),
           unlocked: false,
           completed: false
@@ -2107,6 +2149,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Atrial Flutter',
           description: 'Study atrial flutter patterns and conduction ratios',
           topic: 'Advanced - Atrial Flutter',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232572748_p-qrs-t-wave-sequence.png?alt=media&token=614abb72-2e35-41a0-b8d7-04eb72306060',
           tasks: createAdvancedRhythmTasks(23, 'Atrial Flutter', 'ATRIAL_FLUTTER', 195, 59),
           unlocked: false,
           completed: false
@@ -2117,6 +2160,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Bundle Branch Blocks',
           description: 'Differentiate LBBB and RBBB patterns',
           topic: 'Advanced - Bundle Branch Blocks',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232575644_p-wave-characteristics-nsr.png?alt=media&token=4e916274-efc5-4c7b-b1f7-d0856e953247',
           tasks: createAdvancedRhythmTasks(24, 'Bundle Branch Blocks', 'BUNDLE_BRANCH_BLOCKS', 200, 61),
           unlocked: false,
           completed: false
@@ -2127,6 +2171,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Premature Contractions',
           description: 'Study PVCs, PACs, and clinical implications',
           topic: 'Advanced - Premature Contractions',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232600711_p-wave-analysis-overview.png?alt=media&token=70841de9-76c7-404e-a404-04fb7996ca7f',
           tasks: createAdvancedRhythmTasks(25, 'Premature Contractions', 'PVC', 205, 63),
           unlocked: false,
           completed: false
@@ -2137,6 +2182,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Paced Rhythms',
           description: 'Recognize pacemaker rhythms and troubleshoot issues',
           topic: 'Expert - Paced Rhythms',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232578281_bazett-formula-calculation.png?alt=media&token=99007c02-a2e3-4165-8a33-03f4107a8ab4',
           tasks: createAdvancedRhythmTasks(26, 'Paced Rhythms', 'PACED_RHYTHMS', 210, 65),
           unlocked: false,
           completed: false
@@ -2147,6 +2193,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Ischemic Changes',
           description: 'Identify ST-segment changes and ischemic patterns',
           topic: 'Expert - Ischemic Changes',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: createAdvancedRhythmTasks(27, 'Ischemic Changes', 'ISCHEMIA', 215, 67),
           unlocked: false,
           completed: false
@@ -2157,6 +2204,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Complex Arrhythmias',
           description: 'Master complex multi-rhythm scenarios',
           topic: 'Expert - Complex Arrhythmias',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232591102_early-repolarization-vs-stemi.png?alt=media&token=0242fba3-9366-49e6-9446-48f8e74b7f86',
           tasks: createAdvancedRhythmTasks(28, 'Complex Arrhythmias', 'MIXED_ARRHYTHMIAS', 220, 69),
           unlocked: false,
           completed: false
@@ -2167,6 +2215,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Clinical Integration',
           description: 'Integrate all ECG knowledge with clinical scenarios',
           topic: 'Expert - Clinical Integration',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232586124_normal-ecg-variations-overview.png?alt=media&token=fa81b3d7-5df2-4a8a-a380-73f3cf56fdd5',
           tasks: createClinicalIntegrationTasks(29, 225, 71),
           unlocked: false,
           completed: false
@@ -2177,6 +2226,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Mastery Assessment',
           description: 'Final comprehensive assessment of all ECG concepts',
           topic: 'Expert - Mastery Assessment',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232596793_normal-p-wave-detailed.png?alt=media&token=384f1fba-cc5e-4d4c-b624-2dc13e0e9d9a',
           tasks: createMasteryAssessmentTasks(30, 250, 75),
           unlocked: false,
           completed: false
@@ -2194,9 +2244,9 @@ export function generateSimpleEvents(): SimpleEvent[] {
       bannerImage: '/images/events/shock-wave-banner.jpg',
       badgeIcon: '⚡',
       rewards: {
-        daily: { xp: 225, gems: 40, hearts: 0 },
-        weekly: { xp: 1800, gems: 320, hearts: 1 },
-        completion: { xp: 7500, gems: 1500, hearts: 8, specialBadge: 'Crisis Master' }
+        daily: { xp: 75, gems: 15, hearts: 0 },
+        weekly: { xp: 600, gems: 120, hearts: 1 },
+        completion: { xp: 2500, gems: 500, hearts: 4, specialBadge: 'Crisis Master' }
       },
       unlocked: true,
       days: [
@@ -2207,6 +2257,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'VF Emergency Response',
           description: 'Master ventricular fibrillation emergency protocols',
           topic: 'Critical - VF/VT Management',
+          dayImage: ECG_IMAGE_MAPPINGS.VT[0],
           tasks: [createShockWaveDay1Task()],
           unlocked: true,
           completed: false
@@ -2217,6 +2268,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Unstable SVT Crisis',
           description: 'Handle unstable supraventricular tachycardia emergencies',
           topic: 'Critical - SVT Emergency Management',
+          dayImage: ECG_IMAGE_MAPPINGS.ATRIAL_ARRHYTHMIAS[2],
           tasks: [createShockWaveDay2Task()],
           unlocked: false,
           completed: false
@@ -2227,6 +2279,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Complete Heart Block',
           description: 'Manage symptomatic complete heart block scenarios',
           topic: 'Critical - Bradycardia Emergencies',
+          dayImage: ECG_IMAGE_MAPPINGS.CHB[0],
           tasks: [createShockWaveDay3Task()],
           unlocked: false,
           completed: false
@@ -2237,6 +2290,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Anterior STEMI Shock',
           description: 'Massive anterior MI with cardiogenic shock management',
           topic: 'Critical - STEMI Complications',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232615078_inferior-mi.png?alt=media&token=196dd3ba-4c35-41a4-af89-2f45c989a4fd',
           tasks: [createShockWaveDay4Task()],
           unlocked: false,
           completed: false
@@ -2247,6 +2301,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Inferior MI Heart Block',
           description: 'Inferior STEMI with complete AV block and hypotension',
           topic: 'Critical - MI Conduction Blocks',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232615078_inferior-mi.png?alt=media&token=196dd3ba-4c35-41a4-af89-2f45c989a4fd',
           tasks: [createShockWaveDay5Task()],
           unlocked: false,
           completed: false
@@ -2257,6 +2312,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Massive PE Crisis',
           description: 'Massive pulmonary embolism with RV failure',
           topic: 'Critical - PE Management',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232615078_inferior-mi.png?alt=media&token=196dd3ba-4c35-41a4-af89-2f45c989a4fd',
           tasks: [createShockWaveDay6Task()],
           unlocked: false,
           completed: false
@@ -2267,6 +2323,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Aortic Dissection',
           description: 'Type A dissection with cardiac tamponade',
           topic: 'Critical - Aortic Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: [createShockWaveDay7Task()],
           unlocked: false,
           completed: false
@@ -2277,6 +2334,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Hyperkalemia Crisis',
           description: 'Severe hyperkalemia with sine wave pattern',
           topic: 'Critical - Electrolyte Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232617561_hyperkalemia.png?alt=media&token=8dd199a6-a77e-4daa-b779-299c8b606c86',
           tasks: [createShockWaveDay8Task()],
           unlocked: false,
           completed: false
@@ -2287,6 +2345,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Digoxin Toxicity',
           description: 'Severe digitalis toxicity with bidirectional VT',
           topic: 'Critical - Drug Toxicity',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: [createShockWaveDay9Task()],
           unlocked: false,
           completed: false
@@ -2297,6 +2356,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Hypothermic Arrest',
           description: 'Severe hypothermia with Osborn waves and VF',
           topic: 'Critical - Environmental Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: [createShockWaveDay10Task()],
           unlocked: false,
           completed: false
@@ -2307,6 +2367,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Brugada Storm',
           description: 'Brugada syndrome with electrical storm',
           topic: 'Critical - Genetic Arrhythmia',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232620011_long-qt-torsades.png?alt=media&token=b880b88c-75dc-41eb-aff9-1b6f27ba6037',
           tasks: [createShockWaveDay11Task()],
           unlocked: false,
           completed: false
@@ -2317,6 +2378,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'ARVD Crisis',
           description: 'Arrhythmogenic RV dysplasia with VT storm',
           topic: 'Critical - Cardiomyopathy Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232620011_long-qt-torsades.png?alt=media&token=b880b88c-75dc-41eb-aff9-1b6f27ba6037',
           tasks: [createShockWaveDay12Task()],
           unlocked: false,
           completed: false
@@ -2327,6 +2389,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Long QT Storm',
           description: 'Congenital LQTS with recurrent Torsades',
           topic: 'Critical - QT Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232620011_long-qt-torsades.png?alt=media&token=b880b88c-75dc-41eb-aff9-1b6f27ba6037',
           tasks: [createShockWaveDay13Task()],
           unlocked: false,
           completed: false
@@ -2337,6 +2400,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Cocaine Overdose',
           description: 'Cocaine-induced wide complex VT and seizures',
           topic: 'Critical - Toxicology Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232617561_hyperkalemia.png?alt=media&token=8dd199a6-a77e-4daa-b779-299c8b606c86',
           tasks: [createShockWaveDay14Task()],
           unlocked: false,
           completed: false
@@ -2347,6 +2411,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Tricyclic Overdose',
           description: 'TCA poisoning with wide QRS and hypotension',
           topic: 'Critical - TCA Toxicity',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232617561_hyperkalemia.png?alt=media&token=8dd199a6-a77e-4daa-b779-299c8b606c86',
           tasks: [createShockWaveDay15Task()],
           unlocked: false,
           completed: false
@@ -2357,6 +2422,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Magnesium Depletion',
           description: 'Severe hypomagnesemia with Torsades and seizures',
           topic: 'Critical - Electrolyte Crisis',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232617561_hyperkalemia.png?alt=media&token=8dd199a6-a77e-4daa-b779-299c8b606c86',
           tasks: [createShockWaveDay16Task()],
           unlocked: false,
           completed: false
@@ -2367,6 +2433,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'WPW AF Crisis',
           description: 'WPW with rapid AF and hemodynamic collapse',
           topic: 'Critical - Pre-excitation Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
           tasks: [createShockWaveDay17Task()],
           unlocked: false,
           completed: false
@@ -2377,6 +2444,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Hypercalcemia Crisis',
           description: 'Severe hypercalcemia with short QT and arrest',
           topic: 'Critical - Calcium Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232617561_hyperkalemia.png?alt=media&token=8dd199a6-a77e-4daa-b779-299c8b606c86',
           tasks: [createShockWaveDay18Task()],
           unlocked: false,
           completed: false
@@ -2387,6 +2455,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Pacemaker Failure',
           description: 'Pacemaker malfunction with loss of capture',
           topic: 'Critical - Device Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232611029_escape-rhythms-intro.jpg?alt=media&token=0c2161d1-7954-4e15-8d4a-3342665ba886',
           tasks: [createShockWaveDay19Task()],
           unlocked: false,
           completed: false
@@ -2397,6 +2466,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'ICD Storm',
           description: 'ICD electrical storm with multiple shocks',
           topic: 'Critical - Device Storm',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: [createShockWaveDay20Task()],
           unlocked: false,
           completed: false
@@ -2407,6 +2477,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Peripartum Crisis',
           description: 'Peripartum cardiomyopathy with VT and shock',
           topic: 'Critical - Pregnancy Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232615078_inferior-mi.png?alt=media&token=196dd3ba-4c35-41a4-af89-2f45c989a4fd',
           tasks: [createShockWaveDay21Task()],
           unlocked: false,
           completed: false
@@ -2417,6 +2488,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Thyroid Storm',
           description: 'Thyrotoxicosis with rapid AF and heart failure',
           topic: 'Critical - Endocrine Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232568509_p-wave-systematic-analysis.png?alt=media&token=5ff60f7a-40b3-4ea3-be09-b663f99e5dd6',
           tasks: [createShockWaveDay22Task()],
           unlocked: false,
           completed: false
@@ -2427,6 +2499,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Post-Op Tamponade',
           description: 'Cardiac surgery tamponade with electrical alternans',
           topic: 'Critical - Post-surgical Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: [createShockWaveDay23Task()],
           unlocked: false,
           completed: false
@@ -2437,6 +2510,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Transplant Rejection',
           description: 'Heart transplant rejection with VT and failure',
           topic: 'Critical - Transplant Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232615078_inferior-mi.png?alt=media&token=196dd3ba-4c35-41a4-af89-2f45c989a4fd',
           tasks: [createShockWaveDay24Task()],
           unlocked: false,
           completed: false
@@ -2447,6 +2521,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Septic Shock AF',
           description: 'Sepsis with rapid AF and multiorgan failure',
           topic: 'Critical - Sepsis Cardiology',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: [createShockWaveDay25Task()],
           unlocked: false,
           completed: false
@@ -2457,6 +2532,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Dialysis Emergency',
           description: 'Dialysis disequilibrium with arrhythmias',
           topic: 'Critical - Renal Emergency',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232617561_hyperkalemia.png?alt=media&token=8dd199a6-a77e-4daa-b779-299c8b606c86',
           tasks: [createShockWaveDay26Task()],
           unlocked: false,
           completed: false
@@ -2467,6 +2543,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Electrical Injury',
           description: 'High-voltage electrical injury with VF',
           topic: 'Critical - Electrical Trauma',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: [createShockWaveDay27Task()],
           unlocked: false,
           completed: false
@@ -2477,6 +2554,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Commotio Cordis',
           description: 'Sudden cardiac arrest from chest impact',
           topic: 'Critical - Trauma Cardiology',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232615078_inferior-mi.png?alt=media&token=196dd3ba-4c35-41a4-af89-2f45c989a4fd',
           tasks: [createShockWaveDay28Task()],
           unlocked: false,
           completed: false
@@ -2487,6 +2565,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Multi-Drug Toxicity',
           description: 'Polypharmacy overdose with complex arrhythmias',
           topic: 'Critical - Complex Toxicology',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: [createShockWaveDay29Task()],
           unlocked: false,
           completed: false
@@ -2497,6 +2576,7 @@ export function generateSimpleEvents(): SimpleEvent[] {
           title: 'Code Blue Master',
           description: 'Ultimate crisis simulation - multiple emergencies',
           topic: 'Master - Multi-System Crisis',
+          dayImage: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/lesson-images%2F1762232622459_artifact-vs-real-rhythm.png?alt=media&token=18dfd7ed-cbee-4274-a6d4-3451d9073aad',
           tasks: [createShockWaveDay30Task()],
           unlocked: false,
           completed: false

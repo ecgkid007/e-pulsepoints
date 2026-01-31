@@ -174,10 +174,12 @@ const AchievementTree: React.FC<AchievementTreeProps> = ({ achievements, onClaim
               )}
               
               {achievement.completed && (
-                <Badge className="mt-2 bg-green-500 text-white text-xs">
-                  <CheckCircle className="w-3 h-3 mr-1" />
-                  Completed
-                </Badge>
+                <div className="mt-3 flex items-center gap-2">
+                  <Badge className="bg-green-500 text-white text-xs flex-1 justify-center py-1.5">
+                    <CheckCircle className="w-3 h-3 mr-1" />
+                    Completed
+                  </Badge>
+                </div>
               )}
             </div>
           </div>

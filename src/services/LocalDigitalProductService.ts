@@ -6,9 +6,10 @@ export interface LocalDigitalProduct {
   description: string;
   category: 'pdf' | 'audio' | 'interactive' | 'image';
   filename: string;
-  cost: { gems: number };
+  cost: { pulsepoints: number };
   fileSize: string;
   filePath: string; // Local path in public folder
+  image?: string; // Thumbnail image path
   uploadDate: Date;
 }
 
@@ -26,7 +27,7 @@ export class LocalDigitalProductService {
       title: string;
       description: string;
       category: 'pdf' | 'audio' | 'interactive' | 'image';
-      gems: number;
+      pulsepoints: number;
     }
   ): Promise<{ success: boolean; product?: LocalDigitalProduct; message: string }> {
     try {
@@ -43,7 +44,7 @@ export class LocalDigitalProductService {
         description: productInfo.description,
         category: productInfo.category,
         filename,
-        cost: { gems: productInfo.gems },
+        cost: { pulsepoints: productInfo.pulsepoints },
         fileSize: this.formatFileSize(file.size),
         filePath,
         uploadDate: new Date()
@@ -242,6 +243,122 @@ public/
   /**
    * Initialize storage structure (creates sample products)
    */
+  static initializeWithBackupProducts(): { success: boolean; message: string } {
+    try {
+      const enhancedProducts: LocalDigitalProduct[] = [
+        {
+          id: 'ecg-flashcards-pro-pack',
+          title: '📚 ECG Flashcards Pro Pack',
+          description: 'Professional-grade ECG flashcards with 200+ patterns, systematic analysis, and clinical correlation',
+          category: 'pdf',
+          filename: 'ecg-flashcards-pro-pack.pdf',
+          cost: { pulsepoints: 1 },
+          fileSize: '25.8 MB',
+          filePath: '/digital-products/pdf/ecg-flashcards-pro-pack.pdf',
+          image: '/images/lesson-complete.png',
+          uploadDate: new Date()
+        },
+        {
+          id: 'bls-acls-algorithms-bundle',
+          title: '🚨 BLS + ACLS Algorithm Bundle',
+          description: 'Complete emergency algorithms for cardiac arrest, stroke, and acute coronary syndromes',
+          category: 'pdf',
+          filename: 'bls-acls-algorithms-bundle.pdf',
+          cost: { pulsepoints: 1 },
+          fileSize: '18.4 MB',
+          filePath: '/digital-products/pdf/bls-acls-algorithms-bundle.pdf',
+          image: '/images/achievement.png',
+          uploadDate: new Date()
+        },
+        {
+          id: 'ecg-pocket-reference-book',
+          title: '📖 ECG Pocket Reference Book',
+          description: 'Comprehensive pocket guide with quick reference tables, normal values, and interpretation criteria',
+          category: 'pdf',
+          filename: 'ecg-pocket-reference-book.pdf',
+          cost: { pulsepoints: 1 },
+          fileSize: '12.7 MB',
+          filePath: '/digital-products/pdf/ecg-pocket-reference-book.pdf',
+          image: '/images/lesson-complete.png',
+          uploadDate: new Date()
+        },
+        {
+          id: 'clinical-case-scenarios-pack',
+          title: '🏥 Clinical Case Scenarios Pack',
+          description: 'Real-world clinical cases with ECG interpretation and treatment decisions',
+          category: 'pdf',
+          filename: 'clinical-case-scenarios-pack.pdf',
+          cost: { pulsepoints: 1 },
+          fileSize: '22.1 MB',
+          filePath: '/digital-products/pdf/clinical-case-scenarios-pack.pdf',
+          image: '/images/daily-goal.png',
+          uploadDate: new Date()
+        },
+        {
+          id: 'ecg-axis-determination-guide',
+          title: '🧭 ECG Axis Determination Guide',
+          description: 'Master cardiac axis calculation with step-by-step methods and practice examples',
+          category: 'pdf',
+          filename: 'ecg-axis-determination-guide.pdf',
+          cost: { pulsepoints: 1 },
+          fileSize: '9.3 MB',
+          filePath: '/digital-products/pdf/ecg-axis-determination-guide.pdf',
+          image: '/images/streak.png',
+          uploadDate: new Date()
+        },
+        {
+          id: 'microlearning-pack',
+          title: '⚡ ECG Microlearning Pack',
+          description: 'Bite-sized learning modules perfect for quick study sessions and knowledge reinforcement',
+          category: 'pdf',
+          filename: 'microlearning_pack.pdf',
+          cost: { pulsepoints: 1 },
+          fileSize: '14.2 MB',
+          filePath: '/digital-products/pdf/microlearning_pack.pdf',
+          image: '/images/daily-goal.png',
+          uploadDate: new Date()
+        },
+        {
+          id: 'medical-journal-template-pages',
+          title: '📝 Medical Journal Template Pages',
+          description: 'Professional journal templates for ECG analysis, case notes, and study planning',
+          category: 'pdf',
+          filename: 'medical-journal-template-pages.pdf',
+          cost: { pulsepoints: 1 },
+          fileSize: '8.9 MB',
+          filePath: '/digital-products/pdf/medical-journal-template-pages.pdf',
+          image: '/images/lesson-complete.png',
+          uploadDate: new Date()
+        },
+        {
+          id: 'weekly-bonus-quiz-pack',
+          title: '🎯 Weekly Bonus Quiz Pack',
+          description: 'Challenging ECG quizzes to test your knowledge and prepare for exams',
+          category: 'pdf',
+          filename: 'weekly-bonus-quiz-pack.pdf',
+          cost: { pulsepoints: 1 },
+          fileSize: '11.6 MB',
+          filePath: '/digital-products/pdf/weekly-bonus-quiz-pack.pdf',
+          image: '/images/achievement.png',
+          uploadDate: new Date()
+        }
+      ];
+
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(enhancedProducts));
+      
+      return {
+        success: true,
+        message: `Initialized with ${enhancedProducts.length} backup products`
+      };
+    } catch (error) {
+      console.error('❌ Failed to initialize with backup products:', error);
+      return {
+        success: false,
+        message: 'Failed to initialize backup products'
+      };
+    }
+  }
+
   static initializeLocalStorage(): { success: boolean; message: string } {
     try {
       const sampleProducts: LocalDigitalProduct[] = [
@@ -251,9 +368,10 @@ public/
           description: 'Essential ECG values, lead placement, and common rhythms in one handy guide',
           category: 'pdf',
           filename: 'ecg-quick-ref-sample.pdf',
-          cost: { gems: 75 },
+          cost: { pulsepoints: 1 },
           fileSize: '2.1 MB',
           filePath: '/digital-products/pdf/ecg-quick-ref-sample.pdf',
+          image: '/images/lesson-complete.png',
           uploadDate: new Date()
         },
         {
@@ -262,9 +380,10 @@ public/
           description: 'Visual guide to identifying different heart rhythms',
           category: 'pdf',
           filename: 'rhythm-chart-sample.pdf',
-          cost: { gems: 85 },
+          cost: { pulsepoints: 1 },
           fileSize: '1.8 MB',
           filePath: '/digital-products/pdf/rhythm-chart-sample.pdf',
+          image: '/images/streak.png',
           uploadDate: new Date()
         },
         {
@@ -273,9 +392,10 @@ public/
           description: 'Real ECG strips with step-by-step analysis and answers',
           category: 'pdf',
           filename: 'practice-cases-25-sample.pdf',
-          cost: { gems: 120 },
+          cost: { pulsepoints: 1 },
           fileSize: '8.5 MB',
           filePath: '/digital-products/pdf/practice-cases-25-sample.pdf',
+          image: '/images/achievement.png',
           uploadDate: new Date()
         }
       ];

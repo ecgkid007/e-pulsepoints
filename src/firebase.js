@@ -1,6 +1,7 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updateProfile, onAuthStateChanged } from 'firebase/auth';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, limit, getDocs } from 'firebase/firestore';
+import { getStorage } from 'firebase/storage';
 import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 import { getAnalytics } from 'firebase/analytics';
 // Firebase Configuration with fallback values
@@ -32,6 +33,7 @@ const getFirebaseConfig = () => {
 let app;
 let auth;
 let db;
+let storage = null;
 let messaging = null;
 let analytics = null;
 const initializeFirebase = () => {
@@ -52,6 +54,15 @@ const initializeFirebase = () => {
         // Initialize Firestore
         db = getFirestore(app);
         console.log('🗄️ Firestore initialized');
+        
+        // Initialize Storage
+        try {
+            storage = getStorage(app);
+            console.log('📦 Firebase Storage initialized');
+        } catch (error) {
+            console.warn('⚠️ Firebase Storage not supported:', error);
+            storage = null;
+        }
         // Initialize Messaging (with error handling)
         if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
             try {
@@ -85,7 +96,7 @@ const initializeFirebase = () => {
 // Initialize Firebase immediately
 initializeFirebase();
 // Export initialized services
-export { app, auth, db, messaging, analytics };
+export { app, auth, db, storage, messaging, analytics };
 // Google Auth Provider
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({
@@ -158,12 +169,15 @@ export const createUserIfNotExists = async (userId, userData) => {
                 totalPoints: userData.totalPoints || 0,
                 xp: userData.xp || 0,
                 gems: userData.gems || 50,
+                hearts: 5, // 5 free hearts on signup
+                pulsepoints: 1, // Always 1 PulsePoint on first signup
+                consultationCredits: 1, // 1 free consultation credit on signup
                 createdAt: new Date().toISOString(),
                 lastCompletionDate: null,
                 rank: 'Intern'
             };
             await setDoc(userRef, newUserData);
-            console.log('👤 New user created successfully');
+            console.log('👤 New user created successfully with 5 hearts, 1 PulsePoint, and 1 consultation credit');
             return newUserData;
         }
         else {
@@ -230,12 +244,29 @@ export const signInWithEmail = async (email, password) => {
         if (!auth) {
             throw new Error('Firebase Auth not initialized');
         }
-        const result = await signInWithEmailAndPassword(auth, email, password);
+        
+        // Use the enhanced auth service with reviewer bypass
+        const authModule = await import('./services/authService.js');
+        const result = await authModule.signInWithEmailPassword(email, password);
+        
+        if (result.error) {
+            return { user: null, userData: null, error: result.error, isReviewer: false };
+        }
+        
         const user = result.user;
         console.log('✅ Email sign-in successful:', user.uid);
-        // Get existing user data
-        const userData = await getUserData(user.uid);
-        return { user, userData, error: null };
+        
+        // Get or create user data
+        let userData = await getUserData(user.uid);
+        if (!userData) {
+            userData = await createUserIfNotExists(user.uid, {
+                name: user.displayName || 'User',
+                email: user.email || '',
+                username: user.displayName || user.email?.split('@')[0] || 'User'
+            });
+        }
+        
+        return { user, userData, error: null, isReviewer: result.isReviewer };
     }
     catch (error) {
         console.error('❌ Email sign-in error:', error);
@@ -248,22 +279,30 @@ export const signUpWithEmail = async (email, password, displayName) => {
         if (!auth) {
             throw new Error('Firebase Auth not initialized');
         }
-        const result = await createUserWithEmailAndPassword(auth, email, password);
+        
+        // Use the enhanced auth service with reviewer bypass
+        const authModule = await import('./services/authService.js');
+        const result = await authModule.createAccountWithEmailPassword(email, password, displayName);
+        
+        if (result.error) {
+            return { user: null, userData: null, error: result.error, isReviewer: false };
+        }
+        
         const user = result.user;
-        // Update user profile
-        await updateProfile(user, { displayName });
         console.log('✅ Email sign-up successful:', user.uid);
+        
         // Create user document
         const userData = await createUserIfNotExists(user.uid, {
-            name: displayName,
+            name: displayName || user.displayName || 'User',
             email: email,
-            username: displayName
+            username: displayName || user.email?.split('@')[0] || 'User'
         });
-        return { user, userData, error: null };
+        
+        return { user, userData, error: null, isReviewer: result.isReviewer };
     }
     catch (error) {
         console.error('❌ Email sign-up error:', error);
-        return { user: null, userData: null, error: handleFirebaseError(error) };
+        return { user: null, userData: null, error: handleFirebaseError(error), isReviewer: false };
     }
 };
 export const signOutUser = async () => {

@@ -1,5 +1,4 @@
 import React from 'react';
-import { logError } from '../firebase';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -21,7 +20,20 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    logError(error, errorInfo);
+    // Log error to console
+    console.error('🚨 ErrorBoundary caught:', error);
+    console.error('🔍 Error Info:', errorInfo);
+    
+    // Try to log to Firebase if available, but don't fail if it's not
+    try {
+      import('../firebase').then(({ logError }) => {
+        logError(error, errorInfo);
+      }).catch(err => {
+        console.warn('⚠️ Could not import Firebase logger:', err);
+      });
+    } catch (err) {
+      console.warn('⚠️ Firebase logger not available');
+    }
   }
 
   render() {

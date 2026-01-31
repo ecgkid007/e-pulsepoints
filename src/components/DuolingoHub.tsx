@@ -27,7 +27,6 @@ import {
 // Import our new Duolingo components
 import ECGLearningPath from './ECGLearningPath';
 import DuolingoLesson from './DuolingoLesson';
-import DuolingoProgress from './DuolingoProgress';
 
 interface DuolingoHubProps {
   user: {
@@ -154,16 +153,7 @@ const DuolingoHub: React.FC<DuolingoHubProps> = ({
     );
   }
 
-  if (currentView === 'progress') {
-    return (
-      <DuolingoProgress
-        userStats={user}
-        achievements={achievements}
-        weeklyGoal={7}
-        onClaimReward={handleClaimReward}
-      />
-    );
-  }
+  // Progress view removed - use Profile component from main navigation instead
 
   if (currentView === 'learn') {
     return (

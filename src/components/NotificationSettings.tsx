@@ -1,315 +1,523 @@
 /**
- * 🎯 DUOLINGO-STYLE NOTIFICATION SETTINGS
- * Allow users to customize their daily reminder preferences
+ * 🔔 Notification Settings Component
+ * 
+ * UI for users to manage push notification preferences
+ * GUARDED: Safe against null user state, empty lists, failed API calls
+ * 
+ * @version 2.1.0 - Added crash prevention guards
  */
 
 import React, { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Bell, Clock, Calendar, Smartphone, Globe, Flame, BookOpen } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { toast } from '@/components/ui/use-toast';
+import { usePushNotifications } from '@/hooks/usePushNotifications';
+import { Bell, BellOff, Moon, Trophy, BookOpen, Flame, Gift, Crown, Heart, Megaphone, AlertTriangle } from 'lucide-react';
+import { auth } from '@/firebase';
 
-interface NotificationSettingsProps {
-  userId: string;
-  className?: string;
-}
-
-interface NotificationPreferences {
-  enableDaily: boolean;
-  enableStreak: boolean;
-  enableTips: boolean;
-  reminderTime: string; // "19:00"
-  streakReminders: boolean;
-  achievementNotifications: boolean;
-  weeklyProgress: boolean;
-  timezone: string;
-  dailyReminders: boolean;
-}
-
-const NotificationSettings: React.FC<NotificationSettingsProps> = ({ userId, className = '' }) => {
-  const [preferences, setPreferences] = useState<NotificationPreferences>({
-    enableDaily: true,
-    enableStreak: true,
-    enableTips: true,
-    reminderTime: '19:00',
-    streakReminders: true,
-    achievementNotifications: true,
-    weeklyProgress: true,
-    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    dailyReminders: true
-  });
+export function NotificationSettings() {
+  // GUARD: Check if user is authenticated first
+  const isAuthenticated = auth.currentUser !== null;
   
+  const { preferences, updatePreferences, isLoading, stats, sendNotification } = usePushNotifications();
+  
+  const [localPrefs, setLocalPrefs] = useState(preferences);
   const [isSaving, setIsSaving] = useState(false);
-  const [lastSaved, setLastSaved] = useState<Date | null>(null);
+  const [testSent, setTestSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  // Load preferences from localStorage
   useEffect(() => {
-    loadPreferences();
-  }, [userId]);
+    if (preferences) {
+      setLocalPrefs(preferences);
+      setError(null); // Clear error if preferences loaded
+    }
+  }, [preferences]);
 
-  const loadPreferences = async () => {
+  // GUARD: User not authenticated
+  if (!isAuthenticated) {
+    return (
+      <Card className="w-full">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <AlertTriangle className="h-5 w-5 text-orange-500" />
+            Authentication Required
+          </CardTitle>
+          <CardDescription>Please sign in to manage notification settings.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">
+            You need to be logged in to configure push notifications.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // GUARD: Loading state
+  if (isLoading) {
+    return (
+      <Card className="w-full">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Bell className="h-5 w-5" />
+            Notification Settings
+          </CardTitle>
+          <CardDescription>Loading preferences...</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-center py-8">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // GUARD: Failed to load preferences
+  if (!localPrefs || !preferences) {
+    return (
+      <Card className="w-full border-orange-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-orange-700">
+            <AlertTriangle className="h-5 w-5" />
+            Could Not Load Settings
+          </CardTitle>
+          <CardDescription>Failed to load notification preferences</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            We couldn't load your notification settings. This might be due to a connection issue or permissions problem.
+          </p>
+          <Button 
+            onClick={() => window.location.reload()}
+            variant="outline"
+            className="w-full"
+          >
+            Retry
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  const handleToggle = (key: keyof typeof localPrefs) => {
     try {
-      // Load from localStorage as fallback since client scheduler is disabled
-      const stored = localStorage.getItem(`notification_prefs_${userId}`);
-      if (stored) {
-        const existing = JSON.parse(stored);
-        setPreferences({
-          enableDaily: existing.enableDaily ?? true,
-          enableStreak: existing.enableStreak ?? true,
-          enableTips: existing.enableTips ?? true,
-          reminderTime: existing.reminderTime || '19:00',
-          streakReminders: existing.streakReminders ?? true,
-          achievementNotifications: existing.achievementNotifications ?? true,
-          weeklyProgress: existing.weeklyProgress ?? true,
-          timezone: existing.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
-          dailyReminders: existing.dailyReminders ?? true
-        });
-      }
-    } catch (error) {
-      console.error('Error loading notification preferences:', error);
+      setLocalPrefs(prev => prev ? { ...prev, [key]: !prev[key] } : null);
+      setError(null);
+    } catch (err) {
+      console.error('❌ Toggle error:', err);
+      setError('Failed to update setting');
     }
   };
 
-  const savePreferences = async () => {
-    setIsSaving(true);
+  const handleTimeChange = (key: 'quietHoursStart' | 'quietHoursEnd', value: string) => {
     try {
-      // Save to localStorage since client-side scheduler is disabled
-      localStorage.setItem(`notification_prefs_${userId}`, JSON.stringify({
-        ...preferences,
-        userId
-      }));
-      
-      setLastSaved(new Date());
-      
-      console.log('✅ Notification preferences saved to localStorage');
-      
+      setLocalPrefs(prev => prev ? { ...prev, [key]: value } : null);
+      setError(null);
+    } catch (err) {
+      console.error('❌ Time change error:', err);
+      setError('Failed to update time');
+    }
+  };
+
+  const handleSave = async () => {
+    if (!localPrefs) {
+      setError('No preferences to save');
+      return;
+    }
+
+    setIsSaving(true);
+    setError(null);
+    
+    try {
+      await updatePreferences(localPrefs);
+      toast({
+        title: "✅ Settings Saved",
+        description: "Your notification preferences have been updated.",
+      });
     } catch (error) {
-      console.error('Error saving notification preferences:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      console.error('❌ Failed to save preferences:', error);
+      
+      setError(errorMessage);
+      
+      toast({
+        title: "❌ Error",
+        description: "Failed to save notification settings. Please try again.",
+        variant: "destructive"
+      });
     } finally {
       setIsSaving(false);
     }
   };
 
-  const timeOptions = [
-    { value: '08:00', label: '8:00 AM', emoji: '☀️' },
-    { value: '12:00', label: '12:00 PM', emoji: '🌞' },
-    { value: '17:00', label: '5:00 PM', emoji: '🌅' },
-    { value: '19:00', label: '7:00 PM', emoji: '🌆' },
-    { value: '20:00', label: '8:00 PM', emoji: '🌙' },
-    { value: '21:00', label: '9:00 PM', emoji: '🌃' },
-  ];
+  const handleTestNotification = async () => {
+    if (!auth.currentUser) {
+      toast({
+        title: "⚠️ Not Signed In",
+        description: "You must be signed in to send test notifications.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    try {
+      setError(null);
+      
+      const success = await sendNotification({
+        userId: auth.currentUser.uid,
+        type: 'system',
+        title: '🔔 Test Notification',
+        body: 'This is a test notification from ECGKid PulsePoints!',
+        priority: 'high'
+      } as any);
+
+      if (success) {
+        setTestSent(true);
+        toast({
+          title: "📬 Test Sent",
+          description: "Check your device for the test notification!",
+        });
+        setTimeout(() => setTestSent(false), 5000);
+      } else {
+        toast({
+          title: "⚠️ Failed",
+          description: "Could not send test notification. Check your connection.",
+          variant: "destructive"
+        });
+      }
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      console.error('❌ Test notification error:', error);
+      
+      setError(errorMessage);
+      
+      toast({
+        title: "❌ Error",
+        description: "Failed to send test notification. Please try again.",
+        variant: "destructive"
+      });
+    }
+  };
+
+  const hasChanges = JSON.stringify(preferences) !== JSON.stringify(localPrefs);
+
+  // GUARD: Safely get stats with defaults
+  const safeStats = stats || { daily: 0, total: 0, unread: 0 };
 
   return (
-    <Card className={`${className}`}>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Bell className="w-5 h-5 text-blue-600" />
-          Notification Settings
-        </CardTitle>
-        <p className="text-sm text-gray-600">
-          Customize your daily learning reminders to build consistent ECG study habits
-        </p>
-      </CardHeader>
-      
-      <CardContent className="space-y-6">
-        {/* Daily Goal Reminders */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Flame className="w-5 h-5 text-orange-500" />
-            <div>
-              <Label className="font-medium">Daily Goal Reminders</Label>
-              <p className="text-sm text-gray-500">Get reminded to complete daily tasks</p>
-            </div>
-          </div>
-          <Switch
-            checked={preferences.enableDaily}
-            onCheckedChange={(checked) => setPreferences(prev => ({ ...prev, enableDaily: checked }))}
-          />
-        </div>
-
-        {/* Streak Maintenance */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Flame className="w-5 h-5 text-red-500" />
-            <div>
-              <Label className="font-medium">Streak Maintenance</Label>
-              <p className="text-sm text-gray-500">Don't lose your learning streak!</p>
-            </div>
-          </div>
-          <Switch
-            checked={preferences.enableStreak}
-            onCheckedChange={(checked) => setPreferences(prev => ({ ...prev, enableStreak: checked }))}
-          />
-        </div>
-
-        {/* Educational Tips */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <BookOpen className="w-5 h-5 text-blue-500" />
-            <div>
-              <Label className="font-medium">ECG Tips</Label>
-              <p className="text-sm text-gray-500">Daily educational content</p>
-            </div>
-          </div>
-          <Switch
-            checked={preferences.enableTips}
-            onCheckedChange={(checked) => setPreferences(prev => ({ ...prev, enableTips: checked }))}
-          />
-        </div>
-
-        {/* Reminder Time */}
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-gray-600" />
-            <Label className="font-medium">Reminder Time</Label>
-          </div>
-          
-          <div className="grid grid-cols-2 gap-2">
-            {timeOptions.map((option) => (
-              <button
-                key={option.value}
-                onClick={() => setPreferences(prev => ({ ...prev, reminderTime: option.value }))}
-                className={`p-3 rounded-lg border-2 text-left transition-all ${
-                  preferences.reminderTime === option.value
-                    ? 'border-blue-500 bg-blue-50 text-blue-700'
-                    : 'border-gray-200 bg-white hover:border-gray-300'
-                }`}
+    <div className="space-y-6">
+      {/* Error Banner */}
+      {error && (
+        <Card className="border-orange-200 bg-orange-50">
+          <CardContent className="pt-4">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="h-5 w-5 text-orange-600 flex-shrink-0 mt-0.5" />
+              <div className="flex-1">
+                <p className="text-sm font-medium text-orange-900">Error</p>
+                <p className="text-sm text-orange-700">{error}</p>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setError(null)}
+                className="text-orange-600 hover:text-orange-800"
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">{option.emoji}</span>
-                  <span className="font-medium text-sm">{option.label}</span>
-                </div>
-              </button>
-            ))}
-          </div>
-          
-          <p className="text-xs text-gray-500">
-            Daily reminders will be sent at this time. Streak reminders come 2 hours later.
-          </p>
-        </div>
+                Dismiss
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
-        {/* Streak Reminders */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-lg">🔥</span>
-            <span className="font-medium">Streak Protection</span>
-            <Badge variant="outline" className="text-xs">Duolingo-style</Badge>
-          </div>
-          <button
-            onClick={() => setPreferences(prev => ({ ...prev, streakReminders: !prev.streakReminders }))}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              preferences.streakReminders ? 'bg-orange-600' : 'bg-gray-200'
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                preferences.streakReminders ? 'translate-x-6' : 'translate-x-1'
-              }`}
-            />
-          </button>
-        </div>
-
-        {/* Achievement Notifications */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-lg">🏆</span>
-            <span className="font-medium">Achievement Alerts</span>
-          </div>
-          <button
-            onClick={() => setPreferences(prev => ({ ...prev, achievementNotifications: !prev.achievementNotifications }))}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              preferences.achievementNotifications ? 'bg-yellow-600' : 'bg-gray-200'
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                preferences.achievementNotifications ? 'translate-x-6' : 'translate-x-1'
-              }`}
-            />
-          </button>
-        </div>
-
-        {/* Weekly Progress */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-lg">📊</span>
-            <span className="font-medium">Weekly Progress Reports</span>
-          </div>
-          <button
-            onClick={() => setPreferences(prev => ({ ...prev, weeklyProgress: !prev.weeklyProgress }))}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              preferences.weeklyProgress ? 'bg-green-600' : 'bg-gray-200'
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                preferences.weeklyProgress ? 'translate-x-6' : 'translate-x-1'
-              }`}
-            />
-          </button>
-        </div>
-
-        {/* Timezone Info */}
-        <div className="bg-gray-50 rounded-lg p-3">
-          <div className="flex items-center gap-2 text-sm text-gray-600">
-            <Globe className="w-4 h-4" />
-            <span>Timezone: {preferences.timezone}</span>
-          </div>
-        </div>
-
-        {/* Platform Info */}
-        <div className="bg-blue-50 rounded-lg p-3">
-          <div className="flex items-center gap-2 text-sm text-blue-700">
-            <Smartphone className="w-4 h-4" />
-            <span>Push notifications work on both web and mobile</span>
-          </div>
-        </div>
-
-        {/* Save Button */}
-        <div className="flex flex-col gap-2">
-          <Button 
-            onClick={savePreferences}
-            disabled={isSaving}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white"
-          >
-            {isSaving ? (
-              <>
-                <div className="w-4 h-4 border-2 border-t-transparent border-white rounded-full animate-spin mr-2"></div>
-                Saving...
-              </>
+      {/* Main Settings Card */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            {localPrefs.enabled ? (
+              <Bell className="h-5 w-5 text-blue-500" />
             ) : (
-              <>
-                <Bell className="w-4 h-4 mr-2" />
-                Save Notification Settings
-              </>
+              <BellOff className="h-5 w-5 text-gray-400" />
             )}
-          </Button>
-          
-          {lastSaved && (
-            <p className="text-xs text-gray-500 text-center">
-              Last saved: {lastSaved.toLocaleTimeString()}
-            </p>
-          )}
-        </div>
-
-        {/* Preview */}
-        {preferences.dailyReminders && (
-          <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-            <h4 className="font-medium text-green-800 mb-1">Preview:</h4>
-            <p className="text-sm text-green-700">
-              "📚 Daily ECG Practice Time! Complete today's tasks to maintain your streak. 
-              You're doing amazing! 🎯"
-            </p>
-            <p className="text-xs text-green-600 mt-1">
-              Will arrive daily at {timeOptions.find(t => t.value === preferences.reminderTime)?.label}
-            </p>
+            Push Notifications
+          </CardTitle>
+          <CardDescription>
+            Manage how and when you receive notifications
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          {/* Master Toggle */}
+          <div className="flex items-center justify-between p-4 bg-blue-50 dark:bg-blue-950 rounded-lg">
+            <div className="space-y-1">
+              <Label htmlFor="master-toggle" className="text-base font-semibold">
+                Enable Notifications
+              </Label>
+              <p className="text-sm text-muted-foreground">
+                Turn all notifications on or off
+              </p>
+            </div>
+            <Switch
+              id="master-toggle"
+              checked={localPrefs.enabled}
+              onCheckedChange={() => handleToggle('enabled')}
+            />
           </div>
-        )}
-      </CardContent>
-    </Card>
-  );
-};
 
-export default NotificationSettings;
+          {/* Notification Types */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+              Notification Types
+            </h3>
+
+            {/* Achievement Notifications */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Trophy className="h-5 w-5 text-yellow-500" />
+                <div>
+                  <Label htmlFor="achievements" className="font-medium">
+                    Achievements
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    Badge unlocks and milestones
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="achievements"
+                checked={localPrefs.achievements}
+                onCheckedChange={() => handleToggle('achievements')}
+                disabled={!localPrefs.enabled}
+              />
+            </div>
+
+            {/* Lesson Notifications */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <BookOpen className="h-5 w-5 text-blue-500" />
+                <div>
+                  <Label htmlFor="lessons" className="font-medium">
+                    Lessons
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    Lesson completions and new content
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="lessons"
+                checked={localPrefs.lessons}
+                onCheckedChange={() => handleToggle('lessons')}
+                disabled={!localPrefs.enabled}
+              />
+            </div>
+
+            {/* Reminder Notifications */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Bell className="h-5 w-5 text-purple-500" />
+                <div>
+                  <Label htmlFor="reminders" className="font-medium">
+                    Daily Reminders
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    Practice reminders at 6 PM
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="reminders"
+                checked={localPrefs.reminders}
+                onCheckedChange={() => handleToggle('reminders')}
+                disabled={!localPrefs.enabled}
+              />
+            </div>
+
+            {/* Streak Notifications */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Flame className="h-5 w-5 text-orange-500" />
+                <div>
+                  <Label htmlFor="streaks" className="font-medium">
+                    Streaks
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    Streak milestones and warnings
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="streaks"
+                checked={localPrefs.streaks}
+                onCheckedChange={() => handleToggle('streaks')}
+                disabled={!localPrefs.enabled}
+              />
+            </div>
+
+            {/* Reward Notifications */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Gift className="h-5 w-5 text-green-500" />
+                <div>
+                  <Label htmlFor="rewards" className="font-medium">
+                    Rewards
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    XP, gems, and hearts earned
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="rewards"
+                checked={localPrefs.rewards}
+                onCheckedChange={() => handleToggle('rewards')}
+                disabled={!localPrefs.enabled}
+              />
+            </div>
+
+            {/* Leaderboard Notifications */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Crown className="h-5 w-5 text-amber-500" />
+                <div>
+                  <Label htmlFor="leaderboard" className="font-medium">
+                    Leaderboard
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    Rank changes and competition updates
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="leaderboard"
+                checked={localPrefs.leaderboard}
+                onCheckedChange={() => handleToggle('leaderboard')}
+                disabled={!localPrefs.enabled}
+              />
+            </div>
+
+            {/* Hearts Notifications */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Heart className="h-5 w-5 text-red-500" />
+                <div>
+                  <Label htmlFor="hearts" className="font-medium">
+                    Hearts
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    Hearts refilled notifications
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="hearts"
+                checked={localPrefs.hearts}
+                onCheckedChange={() => handleToggle('hearts')}
+                disabled={!localPrefs.enabled}
+              />
+            </div>
+
+            {/* System Notifications */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Megaphone className="h-5 w-5 text-indigo-500" />
+                <div>
+                  <Label htmlFor="system" className="font-medium">
+                    System Updates
+                  </Label>
+                  <p className="text-sm text-muted-foreground">
+                    App updates and announcements
+                  </p>
+                </div>
+              </div>
+              <Switch
+                id="system"
+                checked={localPrefs.system}
+                onCheckedChange={() => handleToggle('system')}
+                disabled={!localPrefs.enabled}
+              />
+            </div>
+          </div>
+
+          {/* Quiet Hours */}
+          <div className="space-y-4 pt-4 border-t">
+            <div className="flex items-center gap-2">
+              <Moon className="h-5 w-5 text-indigo-500" />
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                Quiet Hours
+              </h3>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Notifications will be queued during these hours
+            </p>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="quiet-start">Start Time</Label>
+                <Input
+                  id="quiet-start"
+                  type="time"
+                  value={localPrefs.quietHoursStart || '22:00'}
+                  onChange={(e) => handleTimeChange('quietHoursStart', e.target.value)}
+                  disabled={!localPrefs.enabled}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="quiet-end">End Time</Label>
+                <Input
+                  id="quiet-end"
+                  type="time"
+                  value={localPrefs.quietHoursEnd || '08:00'}
+                  onChange={(e) => handleTimeChange('quietHoursEnd', e.target.value)}
+                  disabled={!localPrefs.enabled}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex gap-3 pt-4">
+            <Button
+              onClick={handleSave}
+              disabled={!hasChanges || isSaving}
+              className="flex-1"
+            >
+              {isSaving ? 'Saving...' : 'Save Settings'}
+            </Button>
+            <Button
+              onClick={handleTestNotification}
+              variant="outline"
+              disabled={!localPrefs.enabled || testSent}
+            >
+              {testSent ? '✓ Sent' : 'Test'}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Statistics Card - GUARDED against null stats */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">Notification Statistics</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-3 gap-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-blue-500">{safeStats.daily ?? 0}</div>
+              <div className="text-sm text-muted-foreground">Today</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-green-500">{safeStats.total ?? 0}</div>
+              <div className="text-sm text-muted-foreground">Total</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-orange-500">{safeStats.unread ?? 0}</div>
+              <div className="text-sm text-muted-foreground">Unread</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

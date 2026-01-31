@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opening Reel - ECGKid PulsePoints</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #718096;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 24px;
+            background: #f7fafc;
+            color: #4a5568;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .secondary-btn:hover {
+            background: #edf2f7;
+        }
+
+        .error {
+            color: #e53e3e;
+            margin-top: 16px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="/logo.png" alt="ECGKid Logo" class="logo">
+        <div class="spinner"></div>
+        <h1>Opening in App...</h1>
+        <p id="status">Launching ECGKid PulsePoints to view this reel</p>
+        
+        <div id="fallback" style="display: none;">
+            <p>Install ECGKid PulsePoints to view this reel!</p>
+            <a href="https://play.google.com/store/apps/details?id=com.ecgkid.pulsepoints" class="btn" id="playStoreBtn">
+                📱 Download on Play Store
+            </a>
+            <p style="color: #718096; font-size: 14px; margin-top: 16px;">
+                The app is required to view ECG reels
+            </p>
+        </div>
+        
+        <p class="error" id="error">Unable to open the app. Please install ECGKid PulsePoints from the Play Store.</p>
+    </div>
+
+    <script>
+        // Get reel ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const reelId = urlParams.get('id') || window.location.pathname.split('/').pop();
+        
+        console.log('🔗 Attempting to open reel:', reelId);
+
+        // Android Intent URL - Forces app or Play Store, NO web fallback
+        const intentUrl = `intent://ecgkid-pulsepoint.web.app/reel/${reelId}#Intent;scheme=https;package=com.ecgkid.pulsepoints;S.browser_fallback_url=https://play.google.com/store/apps/details?id=com.ecgkid.pulsepoints;end`;
+        
+        // HTTPS deep link for App Links (verified via assetlinks.json)
+        const httpsDeepLink = `https://ecgkid-pulsepoint.web.app/reel/${reelId}`;
+        
+        let appOpened = false;
+
+        function tryOpenApp() {
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            
+            if (isAndroid) {
+                // Android: Use intent URL (forces app or Play Store)
+                console.log('📱 Android detected - Using intent URL');
+                document.getElementById('status').textContent = 'Opening in ECGKid PulsePoints app...';
+                
+                // Try intent URL immediately
+                window.location.href = intentUrl;
+                
+                // Backup: If intent fails, try HTTPS deep link after 1.5s
+                setTimeout(() => {
+                    if (!appOpened) {
+                        console.log('🔄 Trying HTTPS deep link as backup');
+                        window.location.href = httpsDeepLink;
+                    }
+                }, 1500);
+                
+                // Final fallback: Redirect to Play Store after 3s
+                setTimeout(() => {
+                    if (!appOpened) {
+                        console.log('🏪 Redirecting to Play Store');
+                        document.querySelector('.spinner').style.display = 'none';
+                        document.getElementById('status').textContent = 'App not installed - Opening Play Store...';
+                        window.location.href = 'https://play.google.com/store/apps/details?id=com.ecgkid.pulsepoints';
+                    }
+                }, 3000);
+                
+            } else {
+                // Non-Android: Direct Play Store link
+                console.log('🌐 Non-Android device - Redirecting to Play Store');
+                document.querySelector('.spinner').style.display = 'none';
+                document.getElementById('status').textContent = 'This app is only available on Android';
+                setTimeout(() => {
+                    window.location.href = 'https://play.google.com/store/apps/details?id=com.ecgkid.pulsepoints';
+                }, 2000);
+            }
+        }
+
+        // Detect if app was opened successfully
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                appOpened = true;
+                console.log('✅ App opened successfully (visibility change)');
+            }
+        });
+
+        window.addEventListener('blur', () => {
+            appOpened = true;
+            console.log('✅ App opened successfully (window blur)');
+        });
+
+        // Detect page unload (app opened)
+        window.addEventListener('beforeunload', () => {
+            appOpened = true;
+            console.log('✅ App opened successfully (page unload)');
+        });
+
+        // Start the process immediately
+        tryOpenApp();
+    </script>
+</body>
+</html>

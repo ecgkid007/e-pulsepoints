@@ -1,3 +1,10 @@
+// ❌❌❌ ENTIRE FILE ARCHIVED ❌❌❌
+// Weekly Events system removed - events only for exams now
+// See: FIRESTORE_ARCHIVAL_COMPLETE.md
+// Collections 'weeklyEvents', 'userEventProgress' no longer used
+// Date: December 2025
+// ❌❌❌ ENTIRE FILE ARCHIVED ❌❌❌
+
 import { db } from '@/firebase';
 import { 
   doc, 

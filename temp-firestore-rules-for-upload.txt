@@ -1,0 +1,30 @@
+// Temporary Firestore Rules for Combo Offers Upload
+// Copy these rules to Firebase Console temporarily, then revert after upload
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ... (keep all your existing rules)
+    
+    // TEMPORARY: Allow writes to comboOffers for upload
+    // ⚠️ REVERT THIS AFTER UPLOADING! ⚠️
+    match /comboOffers/{offerId} {
+      allow read: if true;  // Public read access
+      allow write, create, update: if true;  // ⚠️ TEMPORARY - REMOVE AFTER UPLOAD
+      allow delete: if request.auth != null && request.auth.token.admin == true;
+    }
+  }
+}
+
+// INSTRUCTIONS:
+// 1. Go to Firebase Console → Firestore → Rules tab
+// 2. Add the comboOffers rule above (replace the existing one)
+// 3. Click "Publish"
+// 4. Run: node upload-combo-offers-to-firestore.cjs
+// 5. After successful upload, REVERT to original rules:
+//    match /comboOffers/{offerId} {
+//      allow read: if true;
+//      allow write, update, delete: if request.auth != null && request.auth.token.admin == true;
+//      allow create: if request.auth != null && request.auth.token.admin == true;
+//    }
+// 6. Click "Publish" again to secure the rules

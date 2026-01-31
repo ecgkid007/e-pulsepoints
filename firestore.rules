@@ -1,4 +1,5 @@
 rules_version = '2';
+// Updated: Allow follower/following count updates
 service cloud.firestore {
   match /databases/{database}/documents {
     // Users can read/write their own user document
@@ -43,9 +44,50 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
+    // User Badges: Users can read/write their own badges, others can read
+    match /userBadges/{userId} {
+      allow read: if true;  // Anyone can see badges (for profile & community display)
+      allow write, create, update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
     // Progress Stats: Users can read/write their own progress statistics
     match /progressStats/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Email Subscriptions: Allow anyone to subscribe, restrict read/delete to admins
+    match /emailSubscriptions/{subscriptionId} {
+      // Anyone can create subscriptions (for guest/anonymous users)
+      allow create: if true;
+      // Only allow reading/updating by admins or the email owner
+      allow read, update: if request.auth != null && 
+        (request.auth.token.admin == true || 
+         request.auth.token.email == resource.data.email);
+      // Only admins can delete
+      allow delete: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // FCM Tokens: Users can read/write their own tokens
+    // Document ID format: {userId}_{platform} or just {userId}
+    match /fcmTokens/{tokenId} {
+      allow read, write: if request.auth != null && (
+        // Match userId exactly
+        request.auth.uid == tokenId ||
+        // Match userId_platform pattern
+        tokenId.matches('^' + request.auth.uid + '_.*')
+      );
+    }
+
+    // Notification Preferences: Users can read/write their own preferences
+    match /notificationPreferences/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // User Notifications: Users can read their own, Cloud Functions can write
+    match /userNotifications/{notificationId} {
+      allow read: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow write: if false; // Only Cloud Functions can write
     }
 
     // User Progress Stats: Users can read/write their own progress statistics
@@ -80,10 +122,20 @@ service cloud.firestore {
       allow create: if request.auth != null;
     }
 
-    // User Notifications: Users can read/write their own notifications
+    // User Notifications: Users can only read their own notifications (Cloud Functions write)
     match /userNotifications/{notificationId} {
+      allow read: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow write: if false;  // Only Cloud Functions can create notifications
+    }
+    
+    // FCM Tokens: Users can read/write their own FCM tokens
+    match /fcmTokens/{tokenId} {
       allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
-      allow create: if request.auth != null;
+    }
+    
+    // Notification Preferences: Users can read/write their own preferences
+    match /notificationPreferences/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
     // Task Submissions: Users can read/write their own submissions
@@ -237,6 +289,388 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == userId;
       // Also allow guest users
       allow read, write: if userId.matches('guest-.*');
+    }
+    
+    // Weekly Goals: Users can read/write their own weekly goals
+    match /weeklyGoals/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Also allow guest users
+      allow read, write: if userId.matches('guest-.*');
+    }
+    
+    // Leaderboard: Public read access, users can write their own entries
+    match /leaderboard/{userId} {
+      allow read: if true;  // Public read for leaderboard display
+      allow write, create, update: if request.auth != null && request.auth.uid == userId;
+      // Also allow guest users to write their own entries
+      allow write, create, update: if userId.matches('guest-.*');
+    }
+    
+    // ========================================
+    // COMMUNITY FEATURES - SOCIAL LEARNING
+    // ========================================
+    
+    // Community Posts: Public read, authenticated users can write their own
+    match /communityPosts/{postId} {
+      allow read: if true;  // Public read access for all users (guests can view)
+      allow create: if request.auth != null;  // Authenticated users can create posts
+      
+      // Allow authenticated users to update likes/comments fields (for like/comment functionality)
+      allow update: if request.auth != null && (
+        // Post owner can update any field
+        resource.data.userId == request.auth.uid ||
+        // Admin can update any field
+        request.auth.token.admin == true ||
+        // Any authenticated user can update likes/likedBy/comments fields
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'likedBy', 'comments'])
+      );
+      
+      allow delete: if request.auth != null && 
+        (resource.data.userId == request.auth.uid || request.auth.token.admin == true);
+    }
+    
+    // Community Comments: Public read, authenticated users can write
+    match /communityComments/{commentId} {
+      allow read: if true;  // Public read access for all users
+      allow create: if request.auth != null;  // Authenticated users can comment
+      allow update, delete: if request.auth != null && 
+        (resource.data.userId == request.auth.uid || request.auth.token.admin == true);
+    }
+    
+    // User Profiles: Public read, users can write their own
+    match /userProfiles/{userId} {
+      allow read: if true;  // Public read access (for viewing other users' profiles)
+      allow create, write: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && (
+        request.auth.uid == userId ||  // Users can update their own profile
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stats']) &&  // Only stats being updated
+         request.resource.data.stats.diff(resource.data.stats).affectedKeys().hasOnly(['followers', 'following']))  // Only followers/following counts
+      );
+    }
+    
+    // User Follows: Users can read all, write their own relationships
+    match /userFollows/{followId} {
+      allow read: if request.auth != null;  // Authenticated users can see follow relationships
+      allow create: if request.auth != null && 
+        request.auth.uid == request.resource.data.followerId;  // Users can follow others
+      allow delete: if request.auth != null && 
+        request.auth.uid == resource.data.followerId;  // Users can unfollow others
+    }
+    
+    // User Notifications: Users can read/write their own notifications
+    match /userNotifications/{notificationId} {
+      allow read, write, delete: if request.auth != null && 
+        resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null;  // System can create notifications
+    }
+    
+    // ========================================
+    // DIGITAL PRODUCTS & SHOP
+    // ========================================
+    
+    // Digital Products: Public read access for all users (including guests)
+    match /digitalProducts/{productId} {
+      allow read: if true;  // Public read access for browsing shop
+      allow write, update, delete: if request.auth != null && 
+        request.auth.token.admin == true;  // Only admins can modify products
+      allow create: if request.auth != null && 
+        request.auth.token.admin == true;  // Only admins can add products
+    }
+    
+    // Combo Offers: Public read access for all users (including guests)
+    match /comboOffers/{offerId} {
+      allow read: if true;  // Public read access for browsing shop
+      allow write, update, delete: if request.auth != null && 
+        request.auth.token.admin == true;  // Only admins can modify offers
+      allow create: if request.auth != null && 
+        request.auth.token.admin == true;  // Only admins can add offers
+    }
+    
+    // User Purchases: Users can read/write their own purchase history
+    match /userPurchases/{purchaseId} {
+      allow read: if request.auth != null && 
+        resource.data.userId == request.auth.uid;  // Users can read their own purchases
+      allow create: if request.auth != null;  // Users can create purchase records
+      allow update: if request.auth != null && 
+        (resource.data.userId == request.auth.uid ||  // Users can update download count
+         request.auth.token.admin == true);  // Admins can update any purchase
+      allow delete: if request.auth != null && 
+        request.auth.token.admin == true;  // Only admins can delete purchases
+    }
+    
+    // ========================================
+    // CONSULTATION & CHAT FEATURES
+    // ========================================
+    
+    // Consultations: Users can read/write their own consultations, cardiologist can read all
+    match /consultations/{consultationId} {
+      allow read: if request.auth != null && 
+        (resource.data.userId == request.auth.uid || 
+         resource.data.cardiologistId == request.auth.uid ||
+         request.auth.token.admin == true);
+      allow create: if request.auth != null;  // Users can book consultations
+      allow update: if request.auth != null && 
+        (resource.data.userId == request.auth.uid || 
+         resource.data.cardiologistId == request.auth.uid ||
+         request.auth.token.admin == true);
+    }
+    
+    // Chats: Participants can read/write
+    match /chats/{chatId} {
+      allow read: if request.auth != null && 
+        request.auth.uid in resource.data.participants;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && 
+        request.auth.uid in resource.data.participants;
+      
+      // Chat Messages: Participants can read, sender can write
+      match /messages/{messageId} {
+        allow read: if request.auth != null && 
+          request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+        allow create: if request.auth != null && 
+          request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+        allow update: if request.auth != null && 
+          (resource.data.senderId == request.auth.uid || 
+           request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants);
+      }
+    }
+
+    // User Downloads: Users can read/write their own downloads
+    match /userDownloads/{downloadId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // ============================================
+    // PREMIUM ECG EXAM SYSTEM
+    // ============================================
+
+    // Exam Events: Public read, authenticated write (for initial setup)
+    match /examEvents/{eventId} {
+      allow read: if true; // Everyone can see active exam events
+      allow write: if request.auth != null; // Authenticated users can create/update events
+    }
+
+    // Exam Questions: Public read (during exam), authenticated write (for initial setup)
+    match /examQuestions/{questionId} {
+      allow read: if true; // Users need to read questions during exam
+      allow write: if request.auth != null; // Authenticated users can upload questions
+    }
+
+    // Exam Sessions: Users can read/write their own sessions
+    match /examSessions/{sessionId} {
+      allow read, write: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+    }
+
+    // Exam Answers: Users can write their own answers, read for review
+    match /examAnswers/{answerId} {
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Exam Results: Public read for leaderboard, users can create/update their own
+    match /examResults/{resultId} {
+      allow read: if true; // Public read for leaderboard display
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Exam Rewards: Users can read their own rewards, admin can write
+    match /examRewards/{rewardId} {
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Exam Leaderboard (denormalized for performance): Public read
+    match /examLeaderboards/{leaderboardId} {
+      allow read: if true; // Public leaderboard
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // ============================================
+    // COMMUNITY ANNOUNCEMENTS SYSTEM
+    // ============================================
+
+    // Community Announcements: Public read (active only), Admin write
+    match /communityAnnouncements/{announcementId} {
+      // Everyone can read active announcements
+      allow read: if resource.data.isActive == true;
+      
+      // Admins can read all (including inactive/drafts)
+      allow read: if request.auth != null && 
+        request.auth.token.email in [
+          'admin@ecgkid.com',
+          'support@ecgkid.com',
+          'rajkalalereddy@gmail.com',
+          'epulsepoints@gmail.com',
+          'ecgkidportal@gmail.com'
+        ];
+      
+      // Authenticated users can update stats fields (for view/click tracking)
+      allow update: if request.auth != null && (
+        // Admins can update any field
+        request.auth.token.email in [
+          'admin@ecgkid.com',
+          'support@ecgkid.com',
+          'rajkalalereddy@gmail.com',
+          'epulsepoints@gmail.com',
+          'ecgkidportal@gmail.com'
+        ] ||
+        // Any authenticated user can update stats fields only
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stats'])
+      );
+      
+      // Only admins can create/delete
+      allow create, delete: if request.auth != null && 
+        request.auth.token.email in [
+          'admin@ecgkid.com',
+          'support@ecgkid.com',
+          'rajkalalereddy@gmail.com',
+          'epulsepoints@gmail.com',
+          'ecgkidportal@gmail.com'
+        ];
+    }
+
+    // User Announcement Interactions: Users can read/write their own
+    match /userAnnouncementInteractions/{interactionId} {
+      // Users can read their own interactions (and query by userId)
+      allow read: if request.auth != null && 
+        (resource.data.userId == request.auth.uid || 
+         request.auth.uid in resource.data.keys());  // Allow reading when querying by userId
+      
+      // Users can list/query their own interactions
+      allow list: if request.auth != null;  // Allow listing for queries
+      
+      // Users can create their own interactions
+      allow create: if request.auth != null && 
+        request.resource.data.userId == request.auth.uid;
+      
+      // Users can update their own interactions
+      allow update: if request.auth != null && 
+        resource.data.userId == request.auth.uid;
+      
+      // Admins can read all interactions for analytics
+      allow read, list: if request.auth != null && 
+        request.auth.token.email in [
+          'admin@ecgkid.com',
+          'support@ecgkid.com',
+          'rajkalalereddy@gmail.com',
+          'epulsepoints@gmail.com',
+          'ecgkidportal@gmail.com'
+        ];
+    }
+
+    // Reels Collection - Metadata Only (No views/likes/comments)
+    match /reels/{reelId} {
+      // Anyone can read published reels
+      allow read: if resource.data.status == 'published';
+      
+      // Admins can create/update/delete reels
+      allow write: if request.auth != null && 
+        request.auth.token.email in [
+          'admin@ecgkid.com',
+          'support@ecgkid.com',
+          'rajkalalereddy@gmail.com',
+          'epulsepoints@gmail.com',
+          'ecgkidportal@gmail.com'
+        ];
+    }
+
+    // User Reel Progress - Track daily watch progress and rewards
+    match /userReelProgress/{userId} {
+      // Users can only read/write their own progress
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Learning Modules: Public read access for all users (including guests)
+    match /learningModules/{moduleId} {
+      allow read: if true;  // Public read access for all users and guests
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // ============================================
+    // QUIZ-INTEGRATED REELS SYSTEM
+    // ============================================
+
+    // Reel Quizzes: Public read access, admin write access
+    match /reelQuizzes/{quizId} {
+      allow read: if true;  // Public read access for all users (including guests)
+      allow write: if request.auth != null && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // User Reel Quiz Responses: Users can read/write their own responses
+    match /userReelQuizResponses/{responseId} {
+      // Users can read their own quiz responses
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      
+      // Users can create their own quiz responses
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      
+      // No updates or deletes (quiz responses are immutable)
+      allow update, delete: if false;
+    }
+
+    // Announcements: Public read access for all users
+    match /announcements/{announcementId} {
+      allow read: if true;  // Public read access for all users
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // User Dismissed Announcements: Users can read/write their own dismissed announcements
+    match /userDismissedAnnouncements/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, write: if userId.matches('guest-.*');  // Allow guest users
+    }
+
+    // Procedure Videos: Public read access for video metadata, authenticated write
+    match /procedureVideos/{videoId} {
+      allow read: if true; // Public read access for all users to see video metadata
+      allow write: if request.auth != null; // Authenticated users can upload videos
+    }
+
+    // ============================================
+    // ICU MODE PURCHASE & PROGRESS SYSTEM
+    // ============================================
+
+    // ICU Progress: Users can read/write their own ICU progress and purchase data
+    match /users/{userId}/icuProgress/{document=**} {
+      // Users can only read/write their own ICU progress
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // ICU Completions: Users can create/read their own completion records
+    match /icuCompletions/{completionId} {
+      // Users can read their own completions (format: userId_procedureId)
+      allow read: if request.auth != null && 
+        completionId.matches('^' + request.auth.uid + '_.*');
+      
+      // Users can create their own completion records
+      allow create: if request.auth != null && 
+        request.resource.data.userId == request.auth.uid;
+      
+      // No updates or deletes (completions are immutable)
+      allow update, delete: if false;
+    }
+
+    // ICU Analytics: Anonymous analytics data (no personal info)
+    match /icuAnalytics/{analyticsId} {
+      // Authenticated users can create analytics records
+      allow create: if request.auth != null;
+      
+      // Only admins can read analytics data
+      allow read: if request.auth != null && 
+        request.auth.token.email in [
+          'admin@ecgkid.com',
+          'support@ecgkid.com',
+          'rajkalalereddy@gmail.com',
+          'epulsepoints@gmail.com',
+          'ecgkidportal@gmail.com'
+        ];
     }
   }
 }

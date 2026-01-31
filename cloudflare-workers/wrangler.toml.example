@@ -1,0 +1,38 @@
+# Cloudflare Worker Configuration for Reels Upload System
+# Documentation: https://developers.cloudflare.com/workers/configuration/
+
+name = "epulsepoints-upload-worker"
+main = "cloudflare-workers/upload-worker-complete.ts"
+compatibility_date = "2024-01-01"
+
+# R2 Bucket Binding
+[[r2_buckets]]
+binding = "REELS_BUCKET"
+bucket_name = "epulsepoints-reels"
+
+# Optional: KV Namespace for Upload Tokens (recommended for production)
+# Uncomment and configure if using KV for token storage
+# [[kv_namespaces]]
+# binding = "UPLOAD_KV"
+# id = "your-kv-namespace-id"
+
+# Environment Variables
+# NOTE: Secrets should be set via CLI, not in this file
+# Example: npx wrangler secret put ADMIN_API_KEY
+[vars]
+# ADMIN_API_KEY should be set via: npx wrangler secret put ADMIN_API_KEY
+# Do NOT commit actual secrets to version control
+
+# Route Configuration
+# This worker will handle requests to upload.ecgkid.com
+route = { pattern = "upload.ecgkid.com/*", zone_name = "ecgkid.com" }
+
+# Deployment Configuration
+[build]
+command = ""
+
+# Development Configuration
+[dev]
+ip = "0.0.0.0"
+port = 8787
+local_protocol = "http"

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Debug PulsePoints</title>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getAuth } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA5Oj-dJL7n0L4kgdKN5OJwNmq28hroxCY",
+      authDomain: "ecgkid-pulsepoint.firebaseapp.com",
+      projectId: "ecgkid-pulsepoint",
+      storageBucket: "ecgkid-pulsepoint.firebasestorage.app",
+      messagingSenderId: "339658399466",
+      appId: "1:339658399466:web:21c45a0f5db8b3e8f5d5c4",
+      measurementId: "G-C3DG0MT5MG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    async function checkPulsePoints() {
+      const user = auth.currentUser;
+      if (!user) {
+        document.getElementById('output').innerHTML = '<p style="color: red;">No user logged in. Please log in to the app first.</p>';
+        return;
+      }
+
+      const userRef = doc(db, 'users', user.uid);
+      const userSnap = await getDoc(userRef);
+
+      if (userSnap.exists()) {
+        const data = userSnap.data();
+        document.getElementById('output').innerHTML = `
+          <h2>User Data for ${user.email}</h2>
+          <pre>${JSON.stringify(data, null, 2)}</pre>
+          <h3>PulsePoints Check:</h3>
+          <p><strong>pulsepoints field exists:</strong> ${data.hasOwnProperty('pulsepoints')}</p>
+          <p><strong>pulsepoints value:</strong> ${data.pulsepoints}</p>
+          <p><strong>pulsepoints type:</strong> ${typeof data.pulsepoints}</p>
+          <button onclick="fixPulsePoints()">Fix PulsePoints (Set to 1)</button>
+        `;
+      } else {
+        document.getElementById('output').innerHTML = '<p style="color: red;">User document not found in Firestore</p>';
+      }
+    }
+
+    window.fixPulsePoints = async function() {
+      const user = auth.currentUser;
+      if (!user) {
+        alert('No user logged in');
+        return;
+      }
+
+      const userRef = doc(db, 'users', user.uid);
+      await updateDoc(userRef, { pulsepoints: 1 });
+      alert('PulsePoints set to 1! Reload the app to see changes.');
+      checkPulsePoints();
+    };
+
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        checkPulsePoints();
+      } else {
+        document.getElementById('output').innerHTML = '<p>Waiting for user to log in...</p>';
+      }
+    });
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    pre {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 PulsePoints Debug Tool</h1>
+  <p>This tool checks your Firebase user document to see if pulsepoints field exists.</p>
+  <div id="output">Loading...</div>
+</body>
+</html>

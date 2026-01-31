@@ -1,5 +1,5 @@
-import { getStorage, ref, uploadBytes, getDownloadURL, listAll, getMetadata } from 'firebase/storage';
-import { getAuth } from 'firebase/auth';
+import { ref, uploadBytes, getDownloadURL, listAll, getMetadata } from 'firebase/storage';
+import { auth, storage } from '@/firebase';
 
 export interface DigitalProduct {
   id: string;
@@ -14,8 +14,6 @@ export interface DigitalProduct {
 }
 
 export class DigitalProductStorageService {
-  private static storage = getStorage();
-
   /**
    * Upload a new digital product to Firebase Storage
    */
@@ -26,7 +24,7 @@ export class DigitalProductStorageService {
     version: string = 'v1'
   ): Promise<{ success: boolean; downloadUrl?: string; message: string }> {
     try {
-      const user = getAuth().currentUser;
+      const user = auth?.currentUser;
       if (!user) {
         return { success: false, message: 'User not authenticated' };
       }
@@ -36,7 +34,7 @@ export class DigitalProductStorageService {
       const filename = `${productId}-${version}.${fileExtension}`;
       
       // Create storage reference
-      const storageRef = ref(this.storage, `digital-products/${category}/${filename}`);
+      const storageRef = ref(storage, `digital-products/${category}/${filename}`);
       
       // Upload file
       console.log(`📤 Uploading ${filename} to Firebase Storage...`);
@@ -70,7 +68,7 @@ export class DigitalProductStorageService {
     filename: string
   ): Promise<{ success: boolean; downloadUrl?: string; message: string }> {
     try {
-      const storageRef = ref(this.storage, `digital-products/${category}/${filename}`);
+      const storageRef = ref(storage, `digital-products/${category}/${filename}`);
       const downloadUrl = await getDownloadURL(storageRef);
       
       return {
@@ -96,7 +94,7 @@ export class DigitalProductStorageService {
     filename: string
   ): Promise<{ success: boolean; metadata?: any; message: string }> {
     try {
-      const storageRef = ref(this.storage, `digital-products/${category}/${filename}`);
+      const storageRef = ref(storage, `digital-products/${category}/${filename}`);
       const metadata = await getMetadata(storageRef);
       
       return {
@@ -126,7 +124,7 @@ export class DigitalProductStorageService {
     category: string
   ): Promise<{ success: boolean; products?: DigitalProduct[]; message: string }> {
     try {
-      const categoryRef = ref(this.storage, `digital-products/${category}`);
+      const categoryRef = ref(storage, `digital-products/${category}`);
       const listResult = await listAll(categoryRef);
       
       const products: DigitalProduct[] = await Promise.all(
@@ -172,7 +170,7 @@ export class DigitalProductStorageService {
     expirationMinutes: number = 60
   ): Promise<{ success: boolean; downloadUrl?: string; expiresAt?: Date; message: string }> {
     try {
-      const storageRef = ref(this.storage, `digital-products/${category}/${filename}`);
+      const storageRef = ref(storage, `digital-products/${category}/${filename}`);
       
       // For Firebase Storage, download URLs don't expire by default
       // But we can track the generation time for our own expiration logic

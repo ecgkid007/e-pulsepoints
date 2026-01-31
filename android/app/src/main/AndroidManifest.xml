@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="true"
@@ -8,6 +9,11 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+
+        <!-- AdMob App ID - Required for AdMob SDK -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-8771007845211506~7713916948"/>
 
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation"
@@ -22,6 +28,82 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Custom scheme deep links - EXPANDED -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                
+                <!-- General -->
+                <data android:scheme="ecgkid" android:host="app" />
+                
+                <!-- Content -->
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/reel" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/lesson" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/module" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/quiz" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/algorithm" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/simulator" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/exam" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/daily-tasks" />
+                
+                <!-- Social -->
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/community" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/profile" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/post" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/announcement" />
+                
+                <!-- Commerce -->
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/product" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/combo" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/shop" />
+                
+                <!-- Achievements & Gamification -->
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/achievement" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/leaderboard" />
+                
+                <!-- Growth -->
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/invite" />
+                <data android:scheme="ecgkid" android:host="app" android:pathPrefix="/download" />
+            </intent-filter>
+
+            <!-- Android App Links - Instagram-style deep linking - EXPANDED -->
+            <!-- Domain: links.ecgkid.com (Cloudflare CNAME to Firebase Hosting) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                
+                <!-- Content -->
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/reel" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/lesson" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/module" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/quiz" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/algorithm" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/simulator" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/exam" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/daily-tasks" />
+                
+                <!-- Social -->
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/community" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/profile" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/post" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/announcement" />
+                
+                <!-- Commerce -->
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/product" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/combo" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/shop" />
+                
+                <!-- Achievements & Gamification -->
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/achievement" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/leaderboard" />
+                
+                <!-- Growth -->
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/invite" />
+                <data android:scheme="https" android:host="links.ecgkid.com" android:pathPrefix="/download" />
+            </intent-filter>
+
         </activity>
 
         <provider
@@ -33,9 +115,43 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!-- Firebase messaging service for push notifications -->
+        <service
+            android:name=".MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Set default notification icon and color -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@mipmap/ic_launcher" />
+        
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/colorPrimary" />
+        
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/default_notification_channel_id" />
+
     </application>
 
     <!-- Permissions -->
-
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Push notification permissions -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+    
+    <!-- Android 13+ notification permission -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    
+    <!-- File system permissions for downloads -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 </manifest>

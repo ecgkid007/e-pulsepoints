@@ -3,8 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { X, Settings, Globe, Palette, Database, Shield, Info } from 'lucide-react';
+import { X, Settings, Shield, Info, Trash2 } from 'lucide-react';
+import { DeleteAccountModal } from './DeleteAccountModal';
 
 interface AppSettingsProps {
   isOpen: boolean;
@@ -12,40 +12,53 @@ interface AppSettingsProps {
 }
 
 interface AppPreferences {
-  theme: 'light' | 'dark' | 'system';
-  language: 'en' | 'es' | 'fr' | 'de';
   animations: boolean;
   dataCollection: boolean;
   crashReporting: boolean;
   autoSync: boolean;
-  offlineMode: boolean;
-  cacheSize: 'small' | 'medium' | 'large';
 }
 
 const AppSettings: React.FC<AppSettingsProps> = ({ isOpen, onClose }) => {
   const [preferences, setPreferences] = useState<AppPreferences>({
-    theme: 'system',
-    language: 'en',
     animations: true,
     dataCollection: true,
     crashReporting: true,
-    autoSync: true,
-    offlineMode: false,
-    cacheSize: 'medium'
+    autoSync: true
   });
+
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   // Load preferences from localStorage
   useEffect(() => {
     const saved = localStorage.getItem('e-pulsepoints-app-preferences');
     if (saved) {
-      setPreferences(JSON.parse(saved));
+      try {
+        const parsedPrefs = JSON.parse(saved);
+        setPreferences({
+          animations: parsedPrefs.animations ?? true,
+          dataCollection: parsedPrefs.dataCollection ?? true,
+          crashReporting: parsedPrefs.crashReporting ?? true,
+          autoSync: parsedPrefs.autoSync ?? true
+        });
+      } catch (error) {
+        console.error('Error loading preferences:', error);
+      }
     }
   }, []);
 
-  // Save preferences to localStorage
+  // Save preferences to localStorage and apply changes
   const savePreferences = (newPrefs: AppPreferences) => {
     setPreferences(newPrefs);
     localStorage.setItem('e-pulsepoints-app-preferences', JSON.stringify(newPrefs));
+    
+    // Apply animations setting immediately
+    if (newPrefs.animations) {
+      document.documentElement.style.setProperty('--animation-duration', '0.2s');
+      document.body.classList.remove('reduce-motion');
+    } else {
+      document.documentElement.style.setProperty('--animation-duration', '0s');
+      document.body.classList.add('reduce-motion');
+    }
   };
 
   const updatePreference = <K extends keyof AppPreferences>(
@@ -63,51 +76,36 @@ const AppSettings: React.FC<AppSettingsProps> = ({ isOpen, onClose }) => {
     }
   };
 
+  const handleAccountDeleted = () => {
+    // Redirect to homepage after account deletion
+    window.location.href = '/';
+  };
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-          <CardTitle className="text-xl font-bold text-blue-600 flex items-center gap-2">
-            <Settings className="w-6 h-6" />
-            App Settings
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-2 sm:p-4">
+      <Card className="w-full max-w-sm sm:max-w-md max-h-[95vh] overflow-y-auto bg-white border shadow-lg">
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 bg-white">
+          <CardTitle className="text-lg sm:text-xl font-bold text-blue-600 flex items-center gap-2">
+            <Settings className="w-5 h-5 sm:w-6 sm:h-6" />
+            <span className="hidden sm:inline">App Settings</span>
+            <span className="sm:hidden">Settings</span>
           </CardTitle>
           <Button variant="ghost" size="sm" onClick={onClose}>
             <X className="w-4 h-4" />
           </Button>
         </CardHeader>
         
-        <CardContent className="space-y-6">
-          {/* Appearance Section */}
+        <CardContent className="space-y-4 bg-white p-3 sm:p-6 pt-0">
+          {/* Data & Privacy Section */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
-              <Palette className="w-5 h-5 text-purple-500" />
-              Appearance
+              <Shield className="w-5 h-5 text-green-500" />
+              Data & Privacy
             </div>
             
-            <div className="space-y-3 ml-7">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="theme" className="text-sm font-medium">
-                  Theme
-                </Label>
-                <Select
-                  value={preferences.theme}
-                  onValueChange={(value: 'light' | 'dark' | 'system') => 
-                    updatePreference('theme', value)
-                  }
-                >
-                  <SelectTrigger className="w-32">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="system">System</SelectItem>
-                    <SelectItem value="light">Light</SelectItem>
-                    <SelectItem value="dark">Dark</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              
+            <div className="ml-7 space-y-3">
               <div className="flex items-center justify-between">
                 <Label htmlFor="animations" className="text-sm font-medium">
                   Enable animations
@@ -118,49 +116,7 @@ const AppSettings: React.FC<AppSettingsProps> = ({ isOpen, onClose }) => {
                   onCheckedChange={(checked) => updatePreference('animations', checked)}
                 />
               </div>
-            </div>
-          </div>
-
-          {/* Language Section */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
-              <Globe className="w-5 h-5 text-blue-500" />
-              Language & Region
-            </div>
-            
-            <div className="ml-7">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="language" className="text-sm font-medium">
-                  Language
-                </Label>
-                <Select
-                  value={preferences.language}
-                  onValueChange={(value: 'en' | 'es' | 'fr' | 'de') => 
-                    updatePreference('language', value)
-                  }
-                >
-                  <SelectTrigger className="w-32">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="en">English</SelectItem>
-                    <SelectItem value="es">Español</SelectItem>
-                    <SelectItem value="fr">Français</SelectItem>
-                    <SelectItem value="de">Deutsch</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-          </div>
-
-          {/* Data & Privacy Section */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
-              <Shield className="w-5 h-5 text-green-500" />
-              Data & Privacy
-            </div>
-            
-            <div className="ml-7 space-y-3">
+              
               <div className="flex items-center justify-between">
                 <Label htmlFor="data-collection" className="text-sm font-medium">
                   Anonymous usage analytics
@@ -196,48 +152,6 @@ const AppSettings: React.FC<AppSettingsProps> = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          {/* Storage Section */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
-              <Database className="w-5 h-5 text-orange-500" />
-              Storage
-            </div>
-            
-            <div className="ml-7 space-y-3">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="offline-mode" className="text-sm font-medium">
-                  Offline mode
-                </Label>
-                <Switch
-                  id="offline-mode"
-                  checked={preferences.offlineMode}
-                  onCheckedChange={(checked) => updatePreference('offlineMode', checked)}
-                />
-              </div>
-              
-              <div className="flex items-center justify-between">
-                <Label htmlFor="cache-size" className="text-sm font-medium">
-                  Cache size
-                </Label>
-                <Select
-                  value={preferences.cacheSize}
-                  onValueChange={(value: 'small' | 'medium' | 'large') => 
-                    updatePreference('cacheSize', value)
-                  }
-                >
-                  <SelectTrigger className="w-32">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="small">Small (50MB)</SelectItem>
-                    <SelectItem value="medium">Medium (200MB)</SelectItem>
-                    <SelectItem value="large">Large (500MB)</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-          </div>
-
           {/* App Info Section */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
@@ -266,13 +180,28 @@ const AppSettings: React.FC<AppSettingsProps> = ({ isOpen, onClose }) => {
             <Button 
               variant="destructive" 
               onClick={clearAppData}
-              className="w-full"
+              className="w-full mb-3"
             >
               Clear All App Data
             </Button>
-            <p className="text-xs text-gray-500 mt-2 text-center">
+            <p className="text-xs text-gray-500 mb-4 text-center">
               This will reset all settings and clear cached data
             </p>
+            
+            {/* Delete Account Section */}
+            <div className="pt-3 border-t border-red-200">
+              <Button 
+                variant="destructive"
+                onClick={() => setShowDeleteModal(true)}
+                className="w-full bg-red-600 hover:bg-red-700 text-white"
+              >
+                <Trash2 className="w-4 h-4 mr-2" />
+                Delete My Account
+              </Button>
+              <p className="text-xs text-red-600 mt-2 text-center">
+                Permanently delete your account and all data
+              </p>
+            </div>
           </div>
 
           {/* Action Buttons */}
@@ -301,6 +230,13 @@ const AppSettings: React.FC<AppSettingsProps> = ({ isOpen, onClose }) => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Delete Account Modal */}
+      <DeleteAccountModal
+        isOpen={showDeleteModal}
+        onClose={() => setShowDeleteModal(false)}
+        onSuccess={handleAccountDeleted}
+      />
     </div>
   );
 };

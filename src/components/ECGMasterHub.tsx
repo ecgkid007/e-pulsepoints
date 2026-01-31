@@ -3,13 +3,14 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import { toast } from '@/components/ui/use-toast';
 import { useGameState } from '@/hooks/useGameState';
 import { getUserAchievements, claimAchievementReward, checkAchievements } from '@/services/achievementService';
 import { getUserProgressStats, updateUserProgressOnLessonComplete } from '@/services/progressService';
 import { handleLessonCompletion } from '@/services/consolidatedProgressService';
 import { useUnifiedNotifications } from '@/hooks/useUnifiedNotifications';
-import { unifiedNotificationService } from '@/services/unifiedNotificationService';
 import { useUISounds } from '@/hooks/useUISounds';
+import { getAllModules } from '@/services/learningModules.ts'; // FORCE TypeScript version - uses sampleModules, not Firestore
 import { 
   BookOpen, 
   Trophy, 
@@ -67,914 +68,10 @@ import {
 import ECGLearningPath from './ECGLearningPath';
 import EnhancedDuolingoLesson from './EnhancedDuolingoLesson';
 import ECGLearningRoadmap from './ECGLearningRoadmap';
-
-// Import the comprehensive sample modules
-import { sampleLearningModules } from '@/data/sampleModules';
-import { optimizedLesson1 } from '@/data/optimized-lesson-1';
-import { optimizedLesson2 } from '@/data/optimized-lesson-2';
-import { optimizedLesson3 } from '@/data/optimized-lesson-3';
-import { optimizedLesson4 } from '@/data/optimized-lesson-4';
-import { optimizedLesson5 } from '@/data/optimized-lesson-5';
-import { optimizedLesson6 } from '@/data/optimized-lesson-6';
-import { optimizedLesson7 } from '@/data/optimized-lesson-7';
-import { optimizedLesson8 } from '@/data/optimized-lesson-8';
-import { optimizedLesson9 } from '@/data/optimized-lesson-9';
-import { optimizedLesson10 } from '@/data/optimized-lesson-10';
-import { optimizedLesson11 } from '@/data/optimized-lesson-11';
-import { optimizedLesson12 } from '@/data/optimized-lesson-12';
-import { optimizedLesson13 } from '@/data/optimized-lesson-13';
-import { optimizedLesson14 } from '@/data/optimized-lesson-14';
-import { optimizedLesson15 } from '@/data/optimized-lesson-15';
-import { optimizedLesson16 } from '@/data/optimized-lesson-16';
-import { optimizedLesson17 } from '@/data/optimized-lesson-17';
-import { optimizedLesson18 } from '@/data/optimized-lesson-18';
-import { optimizedLesson19 } from '@/data/optimized-lesson-19';
-import { optimizedLesson20 } from '@/data/optimized-lesson-20';
-import { optimizedLesson21 } from '@/data/optimized-lesson-21';
-import { optimizedLesson22 } from '@/data/optimized-lesson-22';
-import { optimizedLesson23 } from '@/data/optimized-lesson-23';
-import { optimizedLesson24 } from '@/data/optimized-lesson-24';
-import { optimizedLesson25 } from '@/data/optimized-lesson-25';
-import { optimizedLesson26Comprehensive } from '@/data/optimized-lesson-26';
-import { optimizedLesson27Comprehensive } from '@/data/optimized-lesson-27';
-import { optimizedLesson28 } from '@/data/optimized-lesson-28';
-import { optimizedLesson29 } from '@/data/optimized-lesson-29';
-import { optimizedLesson30 } from '@/data/optimized-lesson-30';
-import { optimizedLesson31 } from '@/data/optimized-lesson-31-6unit';
-import { optimizedLesson32 } from '@/data/optimized-lesson-32';
-import { optimizedLesson33 } from '@/data/optimized-lesson-33';
-import { optimizedLesson34 } from '@/data/optimized-lesson-34';
-// Enhanced 6-Unit Lessons
-import { optimizedLesson33 as optimizedLesson33_6Unit } from '@/data/optimized-lesson-33-6unit';
-import { optimizedLesson34 as optimizedLesson34_6Unit } from '@/data/optimized-lesson-34-6unit';
-import { optimizedLesson35 } from '@/data/optimized-lesson-35';
-import { optimizedLesson36 } from '@/data/optimized-lesson-36';
-import { optimizedLesson37 } from '@/data/optimized-lesson-37';
-import { optimizedLesson37 as optimizedLesson37_6Unit } from '@/data/optimized-lesson-37-6unit';
-import { optimizedLesson38 as optimizedLesson38_6Unit } from '@/data/optimized-lesson-38-6unit';
-import { optimizedLesson39 as optimizedLesson39_6Unit } from '@/data/optimized-lesson-39-6unit';
-import { optimizedLesson40 as optimizedLesson40_6Unit } from '@/data/optimized-lesson-40-6unit';
-import { optimizedLesson41 as optimizedLesson41_6Unit } from '@/data/optimized-lesson-41-6unit';
-import { optimizedLesson42 as optimizedLesson42_6Unit } from '@/data/optimized-lesson-42-6unit';
-import { optimizedLesson43 as optimizedLesson43_6Unit } from '@/data/optimized-lesson-43-6unit';
-import { optimizedLesson38 } from '@/data/optimized-lesson-38';
-import { optimizedLesson39 } from '@/data/optimized-lesson-39';
-import { optimizedLesson39Module4 } from '@/data/optimized-lesson-39-module4';
-import { optimizedLesson40 } from '@/data/optimized-lesson-40';
-import { optimizedLesson41 } from '@/data/optimized-lesson-41';
-import { optimizedLesson42 } from '@/data/optimized-lesson-42';
-import { optimizedLesson43 } from '@/data/optimized-lesson-43';
-import { optimizedLesson44 } from '@/data/optimized-lesson-44';
-import { optimizedLesson45 } from '@/data/optimized-lesson-45';
-import { optimizedLesson46 } from '@/data/optimized-lesson-46';
-import { optimizedLesson47 } from '@/data/optimized-lesson-47';
-import { optimizedLesson48 } from '@/data/optimized-lesson-48';
-import { optimizedLesson49 } from '@/data/optimized-lesson-49';
-import { optimizedLesson50 } from '@/data/optimized-lesson-50';
-import { optimizedLesson51 } from '@/data/optimized-lesson-51';
-import { optimizedLesson52 } from '@/data/optimized-lesson-52';
-import { optimizedLesson53 } from '@/data/optimized-lesson-53';
-import { optimizedLesson54 } from '@/data/optimized-lesson-54';
-import { optimizedLesson55 } from '@/data/optimized-lesson-55';
-import { optimizedLesson56 } from '@/data/optimized-lesson-56';
-import { optimizedLesson57 } from '@/data/optimized-lesson-57';
-import { optimizedLesson58 } from '@/data/optimized-lesson-58';
-import { optimizedLesson59 } from '@/data/optimized-lesson-59';
-import { optimizedLesson60 } from '@/data/optimized-lesson-60';
-import { optimizedLesson61 } from '@/data/optimized-lesson-61';
-import { optimizedLesson62 } from '@/data/optimized-lesson-62';
-import { optimizedLesson63 } from '@/data/optimized-lesson-63';
-import { optimizedLesson64 } from '@/data/optimized-lesson-64';
-import { optimizedLesson65 } from '@/data/optimized-lesson-65';
-import { optimizedLesson66 } from '@/data/optimized-lesson-66';
-import { optimizedLesson67 } from '@/data/optimized-lesson-67';
-import { optimizedLesson68 } from '@/data/optimized-lesson-68';
-import { optimizedLesson69 } from '@/data/optimized-lesson-69-6unit';
-import { optimizedLesson70 } from '@/data/optimized-lesson-70-6unit';
-import { optimizedLesson71 } from '@/data/optimized-lesson-71-6unit';
-import { optimizedLesson72 } from '@/data/optimized-lesson-72-6unit';
-import { optimizedLesson73 } from '@/data/optimized-lesson-73';
-import { optimizedLesson74 } from '@/data/optimized-lesson-74';
-import { optimizedLesson75 } from '@/data/optimized-lesson-75';
-import { optimizedLesson76 } from '@/data/optimized-lesson-76';
-import { optimizedLesson77 } from '@/data/optimized-lesson-77';
-import { optimizedLesson78 } from '@/data/optimized-lesson-78';
-import { optimizedLesson79 } from '@/data/optimized-lesson-79';
-import { optimizedLesson80 } from '@/data/optimized-lesson-80';
-import { optimizedLesson81 } from '@/data/optimized-lesson-81';
-import { optimizedLesson82 } from '@/data/optimized-lesson-82';
-import { optimizedLesson83 } from '@/data/optimized-lesson-83';
-import { optimizedLesson84 } from '@/data/optimized-lesson-84';
-import { LearningModule, Lesson, ModuleProgress } from '@/types/learning';
+import { LearningModule, ModuleProgress } from '@/types/learning';
 import { GameState } from '@/types/game';
 
-// Convert sample modules to full LearningModule format with proper IDs
-const convertToFullModules = (): LearningModule[] => {
-  return sampleLearningModules.map((module, index) => ({
-    ...module,
-    id: `module-${index + 1}`,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-    unlocked: true, // All modules now unlocked by default
-    order: index + 1,
-    tags: ['ecg', 'cardiology', module.category],
-    featured: false,
-    lessons: module.lessons.map((lesson, lessonIndex) => {
-      const lessonId = `module-${index + 1}-lesson-${lessonIndex + 1}`;
-      
-      // Use enhanced lesson for module-1-lesson-1
-      if (lessonId === 'module-1-lesson-1') {
-        console.log('🎯 CREATING OPTIMIZED LESSON for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson1.title,
-          tasksCount: optimizedLesson1.tasks?.length,
-          slidesCount: optimizedLesson1.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson1,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Use enhanced lesson for module-1-lesson-2
-      if (lessonId === 'module-1-lesson-2') {
-        console.log('🎯 CREATING OPTIMIZED LESSON 2 for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson2.title,
-          tasksCount: optimizedLesson2.tasks?.length,
-          slidesCount: optimizedLesson2.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson2,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Use enhanced lesson for module-1-lesson-3
-      if (lessonId === 'module-1-lesson-3') {
-        console.log('🎯 CREATING OPTIMIZED LESSON 3 for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson3.title,
-          tasksCount: optimizedLesson3.tasks?.length,
-          slidesCount: optimizedLesson3.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson3,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Use enhanced lesson for module-1-lesson-4
-      if (lessonId === 'module-1-lesson-4') {
-        console.log('🎯 CREATING OPTIMIZED LESSON 4 for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson4.title,
-          tasksCount: optimizedLesson4.tasks?.length,
-          slidesCount: optimizedLesson4.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson4,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Use enhanced lesson for module-1-lesson-5
-      if (lessonId === 'module-1-lesson-5') {
-        console.log('🎯 CREATING OPTIMIZED LESSON 5 for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson5.title,
-          tasksCount: optimizedLesson5.tasks?.length,
-          slidesCount: optimizedLesson5.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson5,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Use enhanced lesson for module-1-lesson-6
-      if (lessonId === 'module-1-lesson-6') {
-        console.log('🎯 CREATING OPTIMIZED LESSON 6 for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson6.title,
-          tasksCount: optimizedLesson6.tasks?.length,
-          slidesCount: optimizedLesson6.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson6,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Use enhanced lesson for module-1-lesson-7
-      if (lessonId === 'module-1-lesson-7') {
-        console.log('🎯 CREATING OPTIMIZED LESSON 7 for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson7.title,
-          tasksCount: optimizedLesson7.tasks?.length,
-          slidesCount: optimizedLesson7.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson7,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Use enhanced lesson for module-1-lesson-8
-      if (lessonId === 'module-1-lesson-8') {
-        console.log('🎯 CREATING OPTIMIZED LESSON 8 for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson8.title,
-          tasksCount: optimizedLesson8.tasks?.length,
-          slidesCount: optimizedLesson8.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson8,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Use enhanced lesson for module-1-lesson-9
-      if (lessonId === 'module-1-lesson-9') {
-        console.log('🎯 CREATING OPTIMIZED LESSON 9 for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson9.title,
-          tasksCount: optimizedLesson9.tasks?.length,
-          slidesCount: optimizedLesson9.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson9,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Use enhanced lesson for module-1-lesson-10
-      if (lessonId === 'module-1-lesson-10') {
-        console.log('🎯 CREATING OPTIMIZED LESSON 10 for', lessonId, {
-          originalTitle: lesson.title,
-          optimizedTitle: optimizedLesson10.title,
-          tasksCount: optimizedLesson10.tasks?.length,
-          slidesCount: optimizedLesson10.content?.slides?.length
-        });
-        
-        return {
-          ...optimizedLesson10,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Module 2 optimized lessons (lesson-2-1 through lesson-2-10)
-      if (lessonId === 'module-2-lesson-1') {
-        return {
-          ...optimizedLesson11,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-2-lesson-2') {
-        return {
-          ...optimizedLesson12,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-2-lesson-3') {
-        return {
-          ...optimizedLesson13,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-2-lesson-4') {
-        return {
-          ...optimizedLesson14,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-2-lesson-5') {
-        return {
-          ...optimizedLesson15,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-2-lesson-6') {
-        return {
-          ...optimizedLesson16,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-2-lesson-7') {
-        return {
-          ...optimizedLesson17,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-2-lesson-8') {
-        return {
-          ...optimizedLesson18,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-2-lesson-9') {
-        return {
-          ...optimizedLesson19,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-2-lesson-10') {
-        return {
-          ...optimizedLesson20,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Module 3 optimized lessons (lesson-3-1 through lesson-3-8)
-      if (lessonId === 'module-3-lesson-1') {
-        return {
-          ...optimizedLesson21,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-3-lesson-2') {
-        return {
-          ...optimizedLesson22,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-3-lesson-3') {
-        return {
-          ...optimizedLesson23,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-3-lesson-4') {
-        return {
-          ...optimizedLesson24,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-3-lesson-5') {
-        return {
-          ...optimizedLesson25,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-3-lesson-6') {
-        return {
-          ...optimizedLesson26Comprehensive,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-3-lesson-7') {
-        return {
-          ...optimizedLesson27Comprehensive,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-3-lesson-8') {
-        return {
-          ...optimizedLesson28,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Module 4 optimized lessons (lesson-4-1 through lesson-4-8)
-      if (lessonId === 'module-4-lesson-1') {
-        return {
-          ...optimizedLesson69,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-4-lesson-2') {
-        return {
-          ...optimizedLesson70,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-4-lesson-3') {
-        return {
-          ...optimizedLesson71,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-4-lesson-4') {
-        return {
-          ...optimizedLesson72,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-4-lesson-5') {
-        return {
-          ...optimizedLesson73,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-4-lesson-6') {
-        return {
-          ...optimizedLesson74,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-4-lesson-7') {
-        return {
-          ...optimizedLesson75,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-4-lesson-8') {
-        return {
-          ...optimizedLesson76,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Module 5: Ventricular Rhythms - Optimized Lessons 39-44
-      if (lessonId === 'module-5-lesson-1') {
-        return {
-          ...optimizedLesson37_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-5-lesson-2') {
-        return {
-          ...optimizedLesson38_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-5-lesson-3') {
-        return {
-          ...optimizedLesson39_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-5-lesson-4') {
-        return {
-          ...optimizedLesson40_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-5-lesson-5') {
-        return {
-          ...optimizedLesson41_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-5-lesson-6') {
-        return {
-          ...optimizedLesson42_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-5-lesson-7') {
-        return {
-          ...optimizedLesson43_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-5-lesson-8') {
-        return {
-          ...optimizedLesson44,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Module 6 - AV Blocks & Complex Arrhythmias
-      if (lessonId === 'module-6-lesson-1') {
-        return {
-          ...optimizedLesson45,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-6-lesson-2') {
-        return {
-          ...optimizedLesson46,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-6-lesson-3') {
-        return {
-          ...optimizedLesson47,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-6-lesson-4') {
-        return {
-          ...optimizedLesson48,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-6-lesson-5') {
-        return {
-          ...optimizedLesson49,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-6-lesson-6') {
-        return {
-          ...optimizedLesson50,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-6-lesson-7') {
-        return {
-          ...optimizedLesson51,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-6-lesson-8') {
-        return {
-          ...optimizedLesson52,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Module 7 - Emergency Arrhythmias
-      if (lessonId === 'module-7-lesson-1') {
-        return {
-          ...optimizedLesson53,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-7-lesson-2') {
-        return {
-          ...optimizedLesson54,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-7-lesson-3') {
-        return {
-          ...optimizedLesson55,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-7-lesson-4') {
-        return {
-          ...optimizedLesson56,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-7-lesson-5') {
-        return {
-          ...optimizedLesson57,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-7-lesson-6') {
-        return {
-          ...optimizedLesson58,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-7-lesson-7') {
-        return {
-          ...optimizedLesson59,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-7-lesson-8') {
-        return {
-          ...optimizedLesson60,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Module 8: Electrolytes & Medications
-      if (lessonId === 'module-8-lesson-1') {
-        return {
-          ...optimizedLesson61,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-8-lesson-2') {
-        return {
-          ...optimizedLesson62,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-8-lesson-3') {
-        return {
-          ...optimizedLesson63,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-8-lesson-4') {
-        return {
-          ...optimizedLesson64,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-8-lesson-5') {
-        return {
-          ...optimizedLesson65,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-8-lesson-6') {
-        return {
-          ...optimizedLesson66,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-8-lesson-7') {
-        return {
-          ...optimizedLesson67,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-8-lesson-8') {
-        return {
-          ...optimizedLesson68,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Module 9: Junctional Rhythms
-      if (lessonId === 'module-9-lesson-1') {
-        return {
-          ...optimizedLesson30,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-9-lesson-2') {
-        return {
-          ...optimizedLesson31,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-9-lesson-3') {
-        return {
-          ...optimizedLesson32,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-9-lesson-4') {
-        return {
-          ...optimizedLesson33_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-9-lesson-5') {
-        return {
-          ...optimizedLesson34_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-9-lesson-6') {
-        return {
-          ...optimizedLesson35,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-9-lesson-7') {
-        return {
-          ...optimizedLesson36,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-9-lesson-8') {
-        return {
-          ...optimizedLesson37_6Unit,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      // Module 10: Special ECG Patterns & Advanced Topics
-      if (lessonId === 'module-10-lesson-1') {
-        return {
-          ...optimizedLesson77,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-10-lesson-2') {
-        return {
-          ...optimizedLesson78,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-10-lesson-3') {
-        return {
-          ...optimizedLesson79,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-10-lesson-4') {
-        return {
-          ...optimizedLesson80,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-10-lesson-5') {
-        return {
-          ...optimizedLesson81,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-10-lesson-6') {
-        return {
-          ...optimizedLesson82,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-10-lesson-7') {
-        return {
-          ...optimizedLesson83,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-
-      if (lessonId === 'module-10-lesson-8') {
-        return {
-          ...optimizedLesson84,
-          id: lessonId,
-          moduleId: `module-${index + 1}`
-        };
-      }
-      
-      // For other lessons, create a complete lesson with default properties
-      return {
-        ...lesson,
-        id: lessonId,
-        moduleId: `module-${index + 1}`,
-        content: {
-          type: 'mixed' as const,
-          introduction: lesson.description,
-          sections: [],
-          slides: [],
-          summary: `Complete the ${lesson.title} lesson.`,
-          keyPoints: [lesson.title],
-          resources: []
-        },
-        tasks: [],
-        completed: false,
-        attempts: 0,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      };
-    })
-  }));
-};
-
-const comprehensiveModules = convertToFullModules();
-
-interface ECGMasterHubProps {
-  onLessonComplete: (moduleId: string, lessonId: string, score: number, timeSpent: number, perfect?: boolean) => void;
-  onHeartLost: () => void;
-  onBack: () => void;
-  onLessonViewChange?: (isInLessonView: boolean) => void; // New callback for lesson view state
-}
+// All lessons loaded from Firebase - no local imports needed
 
 // Enhanced progress tracking state
 interface ModuleProgressState {
@@ -1014,11 +111,23 @@ interface MasteryPath {
   badge?: string;
 }
 
+// Props interface for ECGMasterHub component
+interface ECGMasterHubProps {
+  onLessonComplete: (moduleId: string, lessonId: string, score: number, earnedXP: number, lessonData?: any) => void;
+  onHeartLost?: () => void;
+  onBack?: () => void;
+  onLessonViewChange?: (isInLesson: boolean) => void;
+  onOpenShop?: () => void;
+  directAccessMode?: boolean;
+}
+
 const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
   onLessonComplete,
   onHeartLost,
   onBack,
-  onLessonViewChange
+  onLessonViewChange,
+  onOpenShop,
+  directAccessMode
 }) => {
   // Use useGameState directly to get all the necessary functions and state
   const { gameState, loadLearningProgress, completeLearningLesson } = useGameState();
@@ -1038,7 +147,10 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
   // New state for Firebase integration
   const [achievements, setAchievements] = useState<any[]>([]);
   const [progressStats, setProgressStats] = useState<any>(null);
-  const [isLoadingData, setIsLoadingData] = useState(false); // Changed from true to false initially
+  const [isLoadingData, setIsLoadingData] = useState(true);
+  
+  // Firebase modules state
+  const [firebaseModules, setFirebaseModules] = useState<LearningModule[]>([]);
   
   // ECG Mastery Paths - structured learning routes
   const masteryPaths: MasteryPath[] = [
@@ -1112,6 +224,37 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
     initializeLearningProgress();
   }, [gameState.isAuthenticated, gameState.user?.id, gameState.isGuestUser, loadLearningProgress, learningProgress]);
 
+  // Load modules from Firebase on component mount
+  useEffect(() => {
+    const loadModules = async () => {
+      setIsLoadingData(true);
+      try {
+        console.log('📚 ECGMasterHub: Loading modules from getAllModules()...');
+        const modules = await getAllModules();
+        console.log('✅ ECGMasterHub: Loaded', modules.length, 'modules');
+        console.log('📊 ECGMasterHub: Module details:');
+        modules.forEach((mod, idx) => {
+          console.log(`  ${idx + 1}. ${mod.title} (${mod.difficulty}) - ${mod.lessons.length} lessons`);
+        });
+        console.log('📋 ECGMasterHub: First module:', modules[0]?.title, '- Lessons:', modules[0]?.lessons?.length);
+        console.log('📊 ECGMasterHub: Difficulty distribution:');
+        const beginner = modules.filter(m => m.difficulty === 'beginner').length;
+        const intermediate = modules.filter(m => m.difficulty === 'intermediate').length;
+        const advanced = modules.filter(m => m.difficulty === 'advanced').length;
+        console.log(`  Beginner: ${beginner}, Intermediate: ${intermediate}, Advanced: ${advanced}`);
+        
+        // Modules from Firebase have lessons embedded, no need for separate query
+        setFirebaseModules(modules);
+      } catch (error) {
+        console.error('❌ Error loading modules:', error);
+        setFirebaseModules([]);
+      } finally {
+        setIsLoadingData(false);
+      }
+    };
+    loadModules();
+  }, []);
+
   // Check for recommended module from assessment and auto-navigate
   useEffect(() => {
     const handleRecommendedModule = async () => {
@@ -1135,15 +278,11 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
         
         // Show success notification
         if (gameState.user?.id) {
-          await unifiedNotificationService.createNotification({
-            userId: gameState.user.id,
-            title: 'Assessment Complete! 🎉',
-            body: `Welcome to Module ${recommendedModule}! This module is recommended based on your assessment performance.`,
-            type: 'progress',
-            actionUrl: `/ecg-master?module=${recommendedModule}`,
-            category: 'success',
-            priority: 'normal'
-          });
+          await createNotification(
+            'Assessment Complete! 🎉',
+            `Welcome to Module ${recommendedModule}! This module is recommended based on your assessment performance.`,
+            'system'
+          );
         }
       }
     };
@@ -1219,8 +358,8 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
   const hearts = progressStats?.hearts || user?.hearts || 5;
   const lessonsThisWeek = progressStats?.lessonsThisWeek || 3;
   
-  // Calculate real progress from comprehensive modules and gameState
-  const totalLessonsAcrossAllModules = comprehensiveModules.reduce((sum, module) => sum + module.lessons.length, 0);
+  // Calculate real progress from Firebase modules and gameState
+  const totalLessonsAcrossAllModules = firebaseModules.reduce((sum, module) => sum + module.lessons.length, 0);
   const completedLessonsAcrossAllModules = Object.values(learningProgress).reduce((sum, progress) => sum + progress.completedLessons, 0);
   
   const totalLessons = progressStats?.totalLessons || user?.totalTasksCompleted || completedLessonsAcrossAllModules;
@@ -1339,7 +478,7 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
       description: 'Complete the ECG Fundamentals module',
       icon: <GraduationCap className="w-6 h-6" />,
       progress: learningProgress['module-1']?.completedLessons || 0,
-      total: comprehensiveModules[0]?.lessons.length || 9,
+      total: firebaseModules[0]?.lessons.length || 9,
       completed: learningProgress['module-1']?.status === 'completed',
       rarity: 'rare' as const,
       reward: { xp: 200, gems: 50 }
@@ -1437,7 +576,7 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
   };
 
   const handleLessonSelect = async (moduleId: string, lessonId: string) => {
-    const module = comprehensiveModules.find(m => m.id === moduleId);
+    const module = firebaseModules.find(m => m.id === moduleId);
     const lesson = module?.lessons.find(l => l.id === lessonId);
     
     if (lesson && module) {
@@ -1451,38 +590,99 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
         breadcrumbs: breadcrumbs.map(b => b.view)
       });
 
-      // 🚨 Debug: Check if this is our optimized lesson
-      if (lessonId === 'module-1-lesson-1') {
-        console.log('🎯 OPTIMIZED LESSON SELECTED!', {
-          title: lesson.title,
-          description: lesson.description,
-          tasksCount: lesson.tasks?.length,
-          hasSlides: lesson.content?.slides?.length,
-          isOptimized: lesson.title?.includes('Heart Anatomy'),
-          fullLesson: lesson
-        });
-      }
-      
       // Check if user has hearts remaining (only for authenticated users)
-      const currentHearts = gameState.user?.hearts || 5;
-      if (!gameState.isGuestUser && currentHearts <= 0) {
-        if (gameState.user?.id) {
-          await unifiedNotificationService.createNotification({
-            userId: gameState.user.id,
+      if (!gameState.isGuestUser && gameState.user?.id) {
+        const { heartManager } = await import('@/services/heartManager');
+        const currentHearts = heartManager.getHearts();
+        const hasHearts = currentHearts > 0;
+        console.log('💖 Heart check for lesson access:', { userId: gameState.user.id, currentHearts, hasHearts });
+        
+        if (!hasHearts) {
+          console.log('❌ Blocking lesson access - no hearts available');
+          toast({
             title: '💔 No Hearts Left!',
-            body: 'Hearts regenerate over time. Take a break and come back later, or practice completed lessons!',
-            type: 'system',
-            actionUrl: '/dashboard',
-            category: 'warning',
-            priority: 'high'
+            description: 'Hearts regenerate after 24 hours. Take a break and come back later, or purchase hearts!',
+            variant: 'destructive',
+            duration: 5000
           });
+          
+          // Also create notification for reminder
+          await createNotification(
+            '💔 No Hearts Left!',
+            'Hearts regenerate after 24 hours. Take a break and come back later, or purchase hearts!',
+            'hearts'
+          );
+          
+          // Open shop if callback available
+          if (onOpenShop) {
+            setTimeout(() => {
+              onOpenShop();
+            }, 2000);
+          }
+          
+          return; // Block lesson access
         }
+        
+        console.log('✅ Hearts available - allowing lesson access');
+      }
+
+      // Load full lesson content from Firebase Hosting JSON files
+      console.log('🔄 Loading full lesson content for:', lessonId);
+      try {
+        // Use lesson ID mapping to get correct file number
+        const { getLessonFileNumber } = await import('@/utils/lessonIdMapping');
+        const lessonNumber = getLessonFileNumber(lessonId);
+        
+        if (!lessonNumber) {
+          console.error('❌ No lesson file mapping found for:', lessonId);
+          toast({
+            title: 'Error',
+            description: 'Lesson file not found',
+            variant: 'destructive'
+          });
+          return;
+        }
+        
+        console.log('📥 Loading lesson JSON for lesson number:', lessonNumber, 'from lesson ID:', lessonId);
+        
+        // Load from Firebase Hosting
+        const jsonUrl = `https://ecgkid-pulsepoint.web.app/data/json/optimized-lesson-${lessonNumber}.json`;
+        const response = await fetch(jsonUrl);
+        
+        if (!response.ok) {
+          throw new Error(`Failed to load lesson: ${response.status} ${response.statusText}`);
+        }
+        
+        const fullLessonData = await response.json();
+        console.log('✅ Loaded full lesson data:', {
+          hasContent: !!fullLessonData.content,
+          hasSlides: !!fullLessonData.content?.slides,
+          slidesCount: fullLessonData.content?.slides?.length,
+          hasTasks: !!fullLessonData.tasks,
+          tasksCount: fullLessonData.tasks?.length
+        });
+        
+        // Merge the metadata from Firebase with the full content from JSON
+        const completeLesson = {
+          ...lesson,
+          ...fullLessonData,
+          id: lessonId, // Keep the original lesson ID
+          moduleId: moduleId // Keep the original module ID
+        };
+        
+        console.log('✅ Setting selected lesson with full content');
+        playClickSound(); // Play click sound when lesson is selected
+        setSelectedLesson(completeLesson);
+        
+      } catch (error) {
+        console.error('❌ Error loading full lesson content:', error);
+        toast({
+          title: 'Error Loading Lesson',
+          description: 'Could not load lesson content. Please try again.',
+          variant: 'destructive'
+        });
         return;
       }
-      
-      console.log('✅ Setting selected lesson:', lesson);
-      playClickSound(); // Play click sound when lesson is selected
-      setSelectedLesson(lesson);
       
       // Ensure we have the proper breadcrumb trail
       // If we're not currently in module-detail view, navigate there first
@@ -1508,17 +708,13 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
         onLessonViewChange(true);
       }
       
-      // Lesson start notification with action URL
-      if (gameState.user?.id) {
-        await unifiedNotificationService.createNotification({
-          userId: gameState.user.id,
-          title: 'Lesson Started',
-          body: `Good luck with "${lesson.title}"! You've got this! 💪`,
-          type: 'system',
-          actionUrl: `/lesson/${moduleId}/${lessonId}`,
-          category: 'info',
-          priority: 'normal'
-        });
+      // Lesson start notification
+      if (gameState.user?.id && !gameState.isGuestUser) {
+        await createNotification(
+          'Lesson Started',
+          `Good luck with "${lesson.title}"! You've got this! 💪`,
+          'lesson'
+        );
       }
     }
   };
@@ -1591,19 +787,15 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
             fastCompletions: updatedStats.fastCompletions || 0
           });
           
-          // Show notifications for newly unlocked achievements with action URLs
+          // Show notifications for newly unlocked achievements
           if (newlyCompletedAchievements && newlyCompletedAchievements.length > 0) {
-            newlyCompletedAchievements.forEach(async (achievementId) => {
-              await unifiedNotificationService.createNotification({
-                userId: gameState.user.id,
-                title: '🏆 Achievement Unlocked!',
-                body: `You've earned a new achievement! Check your achievements to claim your reward.`,
-                type: 'achievement',
-                actionUrl: `/dashboard?tab=achievements&highlight=${achievementId}`,
-                category: 'success',
-                priority: 'high'
-              });
-            });
+            for (const achievementId of newlyCompletedAchievements) {
+              await createNotification(
+                '🏆 Achievement Unlocked!',
+                `You've earned a new achievement! Check your achievements to claim your reward.`,
+                'achievement'
+              );
+            }
             console.log('🎉 New achievements unlocked:', newlyCompletedAchievements);
           }
           
@@ -1641,37 +833,25 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
         window.dispatchEvent(progressUpdateEvent);
         console.log('📢 ECGMasterHub: Progress update event dispatched');
         
-        // Lesson completion notifications with action URLs
+        // Lesson completion notifications
         if (score >= 90) {
-          await unifiedNotificationService.createNotification({
-            userId: gameState.user.id,
-            title: 'Perfect Score! ⭐',
-            body: `Amazing! You scored ${score}% on "${selectedLesson.title}"`,
-            type: 'achievement',
-            actionUrl: `/dashboard?tab=achievements`,
-            category: 'success',
-            priority: 'high'
-          });
+          await createNotification(
+            'Perfect Score! ⭐',
+            `Amazing! You scored ${score}% on "${selectedLesson.title}"`,
+            'achievement'
+          );
         } else if (score >= 80) {
-          await unifiedNotificationService.createNotification({
-            userId: gameState.user.id,
-            title: 'Great Job! 👏',
-            body: `Well done! You scored ${score}% on "${selectedLesson.title}"`,
-            type: 'achievement',
-            actionUrl: `/dashboard?tab=progress`,
-            category: 'success',
-            priority: 'normal'
-          });
+          await createNotification(
+            'Great Job! 👏',
+            `Well done! You scored ${score}% on "${selectedLesson.title}"`,
+            'lesson'
+          );
         } else {
-          await unifiedNotificationService.createNotification({
-            userId: gameState.user.id,
-            title: 'Lesson Completed! 📚',
-            body: `You completed "${selectedLesson.title}" with ${score}%`,
-            type: 'lesson',
-            actionUrl: `/dashboard?tab=progress`,
-            category: 'info',
-            priority: 'normal'
-          });
+          await createNotification(
+            'Lesson Completed! 📚',
+            `You completed "${selectedLesson.title}" with ${score}%`,
+            'lesson'
+          );
         }
         
         // Call parent completion handler with module and lesson IDs
@@ -1703,17 +883,13 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
       } catch (error) {
         console.error('❌ Failed to update lesson progress:', error);
         
-        // Show specific error message with action URL
+        // Show specific error message
         const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
-        await unifiedNotificationService.createNotification({
-          userId: gameState.user.id,
-          title: "Progress Save Error",
-          body: `Failed to save progress: ${errorMessage}. Your lesson completion was recorded but some data may not be updated.`,
-          type: 'system',
-          actionUrl: '/dashboard?tab=support',
-          category: 'error',
-          priority: 'high'
-        });
+        await createNotification(
+          'Progress Save Error',
+          `Failed to save progress: ${errorMessage}. Your lesson completion was recorded but some data may not be updated.`,
+          'system'
+        );
         
         // Still navigate back even on error - user completed the lesson
         navigateBack();
@@ -1727,14 +903,10 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
 
   const handleClaimReward = async (achievementId: string) => {
     if (!user?.id) {
-      await unifiedNotificationService.createNotification({
-        userId: 'guest',
-        title: "Error",
-        body: "Please log in to claim rewards",
-        type: 'system',
-        actionUrl: '/login',
-        category: 'error',
-        priority: 'normal'
+      toast({
+        title: 'Login Required',
+        description: 'Please log in to claim rewards',
+        variant: 'destructive'
       });
       return;
     }
@@ -1745,16 +917,12 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
       // Use the achievement service to claim the reward
       const result = await claimAchievementReward(user.id, achievementId);
       
-      // Achievement reward claim notification with action URL
-      await unifiedNotificationService.createNotification({
-        userId: user.id,
-        title: "Reward Claimed! 🎉",
-        body: `You earned ${result.xp || 0} XP${result.gems ? ` and ${result.gems} gems` : ''}!`,
-        type: 'achievement',
-        actionUrl: '/dashboard?tab=inventory',
-        category: 'success',
-        priority: 'high'
-      });
+      // Achievement reward claim notification
+      await createNotification(
+        'Reward Claimed! 🎉',
+        `You earned ${result.xp || 0} XP${result.gems ? ` and ${result.gems} gems` : ''}!`,
+        'reward'
+      );
       
       // Play reward sound for successful claim
       playRewardSound();
@@ -1764,21 +932,17 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
       
     } catch (error) {
       console.error('❌ Failed to claim reward:', error);
-      await unifiedNotificationService.createNotification({
-        userId: user.id,
-        title: "Error",
-        body: error instanceof Error ? error.message : "Failed to claim reward. Please try again.",
-        type: 'system',
-        actionUrl: '/dashboard?tab=support',
-        category: 'error',
-        priority: 'normal'
+      toast({
+        title: 'Error',
+        description: error instanceof Error ? error.message : 'Failed to claim reward. Please try again.',
+        variant: 'destructive'
       });
     }
   };
 
   // Render Module Detail View
   const renderModuleDetail = () => {
-    const module = comprehensiveModules.find(m => m.id === selectedModule);
+    const module = firebaseModules.find(m => m.id === selectedModule);
     if (!module) return null;
 
     const progress = learningProgress[module.id];
@@ -2027,6 +1191,7 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
             userHearts={hearts}
             onHeartLost={onHeartLost}
             isFullScreen={true}
+            onOpenShop={onOpenShop}
           />
         </div>
       </div>
@@ -2113,16 +1278,18 @@ const ECGMasterHub: React.FC<ECGMasterHubProps> = ({
         </div>
         
         <ECGLearningPath
-          modules={comprehensiveModules}
+          modules={firebaseModules}
           moduleProgress={convertToLegacyProgress(learningProgress)}
           onLessonSelect={handleLessonSelect}
           onModuleSelect={(moduleId) => {
             setSelectedModule(moduleId);
             navigateToView('module-detail', 'Module Details', <BookOpen className="w-4 h-4" />, { moduleId });
           }}
+          onOpenShop={onOpenShop}
           userStreak={currentStreak}
           userXP={user?.xp || 0}
           userLevel={userLevel}
+          userHearts={user?.hearts ?? 5}
         />
       </div>
     );

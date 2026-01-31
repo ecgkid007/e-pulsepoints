@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -43,13 +43,13 @@ export default function LearningModules({ onModuleSelect }: LearningModulesProps
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (gameState.isAuthenticated && !gameState.isGuestUser) {
+    if (gameState.isAuthenticated) {
       loadUserData();
     } else {
       // Load basic module data for guest users
       loadBasicModules();
     }
-  }, [gameState.isAuthenticated, gameState.isGuestUser]);
+  }, [gameState.isAuthenticated]);
 
   const loadUserData = async () => {
     try {
@@ -84,7 +84,7 @@ export default function LearningModules({ onModuleSelect }: LearningModulesProps
       setProgress(progressMap);
       setUserProfile(profile);
     } catch (error) {
-      console.error('❌ Error loading user data:', error);
+      console.error('âŒ Error loading user data:', error);
       setError('Failed to load learning modules. Please try again.');
       toast({
         title: 'Error',
@@ -109,7 +109,7 @@ export default function LearningModules({ onModuleSelect }: LearningModulesProps
 
       setModules(modulesWithUnlockStatus);
     } catch (error) {
-      console.error('❌ Error loading basic modules:', error);
+      console.error('âŒ Error loading basic modules:', error);
       setError('Failed to load learning modules. Please try again.');
     } finally {
       setLoading(false);
@@ -129,12 +129,7 @@ export default function LearningModules({ onModuleSelect }: LearningModulesProps
   };
 
   const handleModuleClick = (module: LearningModule) => {
-    if (gameState.isGuestUser) {
-      toast({
-        title: 'Sign in Required',
-        description: 'Please sign in to access learning modules.',
-        variant: 'default'
-      });
+    );
       return;
     }
 
@@ -235,21 +230,7 @@ export default function LearningModules({ onModuleSelect }: LearningModulesProps
   };
 
   const renderOverviewStats = () => {
-    if (gameState.isGuestUser) {
-      return (
-        <Card className="mb-6">
-          <CardContent className="pt-6">
-            <div className="text-center">
-              <h3 className="text-lg font-semibold mb-2">Welcome to ECG Learning</h3>
-              <p className="text-gray-600 mb-4">
-                Sign in to track your progress and unlock advanced modules
-              </p>
-              <Button>Sign In to Continue</Button>
-            </div>
-          </CardContent>
-        </Card>
-      );
-    }
+    
 
     const totalModules = modules.length;
     const completedModules = Object.values(progress).filter(p => p.status === 'completed').length;
@@ -318,7 +299,7 @@ export default function LearningModules({ onModuleSelect }: LearningModulesProps
   if (error) {
     return (
       <div className="text-center py-12">
-        <div className="text-red-500 mb-4">⚠️ {error}</div>
+        <div className="text-red-500 mb-4">âš ï¸ {error}</div>
         <Button onClick={loadUserData} variant="outline">
           Try Again
         </Button>
@@ -356,3 +337,4 @@ export default function LearningModules({ onModuleSelect }: LearningModulesProps
     </div>
   );
 }
+

@@ -1,3 +1,9 @@
+// ❌❌❌ ENTIRE FILE ARCHIVED ❌❌❌
+// Weekly Events system removed - events only for exams now
+// See: FIRESTORE_ARCHIVAL_COMPLETE.md
+// Collection 'weeklyEvents' no longer used
+// Date: December 2025
+// ❌❌❌ ENTIRE FILE ARCHIVED ❌❌❌
 import { collection, getDocs, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/firebase';
 /**

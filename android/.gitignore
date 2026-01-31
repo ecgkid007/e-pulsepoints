@@ -62,7 +62,8 @@ captures/
 .cxx/
 
 # Google Services (e.g. APIs or Firebase)
-# google-services.json
+# google-services.json is commented out - we NEED this file for Firebase!
+# Do NOT ignore google-services.json - it's required for Firebase initialization
 
 # Freeline
 freeline.py
@@ -99,3 +100,6 @@ app/src/main/assets/public
 app/src/main/assets/capacitor.config.json
 app/src/main/assets/capacitor.plugins.json
 app/src/main/res/xml/config.xml
+
+# IMPORTANT: Explicitly allow google-services.json (required for Firebase)
+!app/google-services.json

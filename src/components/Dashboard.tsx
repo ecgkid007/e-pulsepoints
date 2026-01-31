@@ -87,36 +87,19 @@ const Dashboard: React.FC<DashboardProps> = ({ gameState, onCompleteTask }) => {
             <p className="text-gray-600">Master ECG skills with gamified learning!</p>
           </div>
           <div className="flex items-center justify-center gap-2 mt-2 sm:mt-0">
-            {/* Place EcgRoadmapWidget near the top right (next to where a bell icon would be) */}
+            {/* Roadmap widget - simplified without learningProfile dependencies */}
             <EcgRoadmapWidget
-              currentLesson={gameState.userLearningProfile?.currentLessonId ?
-                (gameState.availableModules?.findIndex(mod => mod.lessons.some(lesson => lesson.id === gameState.userLearningProfile.currentLessonId)) ?? 0) + 1
-                : 1}
-              completedModules={
-                (gameState.userLearningProfile?.completedModules || []).map(
-                  modId => (gameState.availableModules?.findIndex(mod => mod.id === modId) ?? -1) + 1
-                ).filter(n => n > 0)
-              }
-              modules={
-                (gameState.availableModules || []).map((mod, idx) => ({
-                  id: mod.id,
-                  order: idx + 1,
-                  title: mod.title,
-                  color: [
-                    '#43e97b', // green
-                    '#38b6ff', // blue
-                    '#f7b42c', // yellow
-                    '#f357a8', // pink
-                    '#7b2ff2', // purple
-                    '#ffb347', // orange
-                    '#ff6961', // red
-                    '#b993d6'  // lavender
-                  ][idx % 8]
-                }))
-              }
+              currentLesson={1}
+              completedModules={[]}
+              modules={[
+                { id: '1', order: 1, title: 'Module 1', color: '#43e97b' },
+                { id: '2', order: 2, title: 'Module 2', color: '#38b6ff' },
+                { id: '3', order: 3, title: 'Module 3', color: '#f7b42c' },
+                { id: '4', order: 4, title: 'Module 4', color: '#f357a8' },
+                { id: '5', order: 5, title: 'Module 5', color: '#7b2ff2' },
+              ]}
               onModuleNavigate={(moduleId: string) => {
-                // Optionally, navigate to module detail or show a toast
-                alert('Navigate to module: ' + moduleId);
+                console.log('Navigate to module:', moduleId);
               }}
             />
           </div>
@@ -444,9 +427,12 @@ const Dashboard: React.FC<DashboardProps> = ({ gameState, onCompleteTask }) => {
 
           <TabsContent value="profile">
             <Profile 
-              user={user} 
-              dailyTasks={dailyTasks}
-              completedTasks={completedTasks}
+              onClose={() => {}}
+              onNavigate={(path) => {
+                // Handle navigation within dashboard context
+                console.log(`Navigate to: ${path}`);
+                // Could implement tab switching or routing logic here
+              }}
             />
           </TabsContent>
         </Tabs>

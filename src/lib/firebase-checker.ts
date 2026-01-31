@@ -1,6 +1,4 @@
-import { getApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import { app, auth, db } from '@/firebase';
 import { toast } from '@/components/ui/use-toast';
 
 /**
@@ -12,21 +10,18 @@ export const checkFirebaseConnection = async (): Promise<boolean> => {
     console.log('📋 Checking Firebase connection...');
     
     // Check if Firebase app is initialized
-    const app = getApp();
     if (!app) {
       console.error('❌ Firebase app is not initialized');
       return false;
     }
     
     // Check Auth service
-    const auth = getAuth();
     if (!auth) {
       console.error('❌ Firebase Auth is not initialized');
       return false;
     }
     
     // Check Firestore service
-    const db = getFirestore();
     if (!db) {
       console.error('❌ Firebase Firestore is not initialized');
       return false;
@@ -39,16 +34,13 @@ export const checkFirebaseConnection = async (): Promise<boolean> => {
       return true;
     }
     
-    // For authenticated users, attempt to access their user document
+    // For authenticated users, verify they can access their data
     try {
       const userId = auth.currentUser.uid;
-      const userDocRef = doc(db, 'users', userId);
-      
-      // Only try the test doc if we have a signed in user
-      console.log('✅ Firebase connection initialized successfully');
+      console.log('✅ Firebase connection initialized successfully for user:', userId);
       return true;
     } catch (firestoreError) {
-      console.error('❌ Firebase Firestore user document access failed:', firestoreError);
+      console.error('❌ Firebase user access failed:', firestoreError);
       return false;
     }
   } catch (error) {

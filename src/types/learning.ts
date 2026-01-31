@@ -36,6 +36,8 @@ export interface Lesson {
   attempts: number;
   createdAt: string;
   updatedAt: string;
+  isWebOnly?: boolean; // For lessons that require web platform
+  webUrl?: string; // URL for web-only lessons
 }
 
 export interface LessonContent {
@@ -63,7 +65,7 @@ export interface Slide {
   id?: string;
   title: string;
   content?: string | string[]; // Allow both string and string array for content
-  type: 'text' | 'image' | 'diagram' | 'comparison' | 'steps' | 'highlight' | 'question' | 'quiz' | 'audio' | 'video' | 'youtube' | 'flashcard' | 'accordion' | 'tabs';
+  type: 'text' | 'image' | 'diagram' | 'comparison' | 'steps' | 'highlight' | 'question' | 'quiz' | 'audio' | 'video' | 'youtube' | 'flashcard' | 'accordion' | 'tabs' | 'mini-quiz' | 'celebration' | 'fill-blank';
   layout?: 'full' | 'split' | 'centered' | 'sidebar';
   backgroundColor?: string;
   textColor?: string;
@@ -114,14 +116,20 @@ export interface Slide {
   flashcardFront?: string; // Front of flashcard (question/term)
   flashcardBack?: string; // Back of flashcard (answer/definition)
   
+  // Direct flashcard properties (optimized-lesson format)
+  front?: string; // Front of flashcard (question/term) - direct field
+  back?: string; // Back of flashcard (answer/definition) - direct field
+  
   // Enhanced flashcard structure (new - preferred)
   flashcard?: {
     icon: string; // Emoji or icon for the flashcard
     question: string; // The question or term to learn
     answer: string; // The answer or definition
+    hint?: string; // Optional hint for the flashcard
+    imageUrl?: string; // Optional image for visual learning
+    audioUrl?: string; // Optional audio pronunciation
     category?: 'concept' | 'terminology' | 'anatomy' | 'physiology' | 'clinical' | 'procedure';
     difficulty?: 'beginner' | 'intermediate' | 'advanced';
-    imageUrl?: string; // Optional image for visual learning
     tags?: string[]; // Tags for filtering and organization
   };
   

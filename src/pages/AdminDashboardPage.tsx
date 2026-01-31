@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useGameState } from '@/hooks/useGameState';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/firebase';
-import { ArrowLeft, Package2, Bell, Users, BarChart3, Settings } from 'lucide-react';
+import { ArrowLeft, Package2, Bell, Users, BarChart3, Settings, Upload, Database, Video, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import AdminOrderDashboard from '@/components/AdminOrderDashboard';
@@ -144,6 +144,81 @@ const AdminDashboardPage: React.FC = () => {
                 <p className="text-gray-600 mb-4">
                   Welcome, {gameState.user?.username || gameState.user?.email || 'Admin'}! You have full administrative access to E-Pulsepoints.
                 </p>
+
+                {/* Quick Actions */}
+                <div className="mb-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">🚀 Quick Actions</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <Card 
+                      className="cursor-pointer hover:shadow-lg transition-all hover:scale-105 bg-gradient-to-br from-orange-50 to-red-50 border-orange-200"
+                      onClick={() => navigate('/admin/setup')}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center space-x-3">
+                          <div className="p-2 bg-orange-600 rounded-lg">
+                            <Shield className="h-6 w-6 text-white" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-gray-900">Admin Setup</h4>
+                            <p className="text-sm text-gray-600">Configure permissions</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card 
+                      className="cursor-pointer hover:shadow-lg transition-all hover:scale-105 bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200"
+                      onClick={() => navigate('/admin/reels-upload')}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center space-x-3">
+                          <div className="p-2 bg-blue-600 rounded-lg">
+                            <Video className="h-6 w-6 text-white" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-gray-900">Upload Reels</h4>
+                            <p className="text-sm text-gray-600">Add new video content</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card 
+                      className="cursor-pointer hover:shadow-lg transition-all hover:scale-105 bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200"
+                      onClick={() => navigate('/admin/quiz-upload')}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center space-x-3">
+                          <div className="p-2 bg-purple-600 rounded-lg">
+                            <Upload className="h-6 w-6 text-white" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-gray-900">Create Quiz</h4>
+                            <p className="text-sm text-gray-600">Add individual quizzes</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card 
+                      className="cursor-pointer hover:shadow-lg transition-all hover:scale-105 bg-gradient-to-br from-green-50 to-emerald-50 border-green-200"
+                      onClick={() => navigate('/admin/quiz-bulk-upload')}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center space-x-3">
+                          <div className="p-2 bg-green-600 rounded-lg">
+                            <Database className="h-6 w-6 text-white" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-gray-900">Bulk Upload Quizzes</h4>
+                            <p className="text-sm text-gray-600">Upload 60 quizzes at once</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {adminSections.map((section) => {
                     const Icon = section.icon;

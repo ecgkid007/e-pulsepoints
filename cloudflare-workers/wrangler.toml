@@ -1,0 +1,23 @@
+name = "ecgkid-community-upload"
+main = "community-worker-complete.ts"
+compatibility_date = "2024-01-01"
+
+# R2 Bucket Binding
+[[r2_buckets]]
+binding = "COMMUNITY_BUCKET"
+bucket_name = "ecgkid-community"
+
+# KV Namespace Binding
+[[kv_namespaces]]
+binding = "UPLOAD_KV"
+id = "8a9528e27a674a219b7b88623dfa635c"
+
+# D1 Database Binding
+[[d1_databases]]
+binding = "COMMUNITY_DB"
+database_name = "ecgkid-community"
+database_id = "05cd678f-127f-4d7a-a282-9b8b3a874872"
+
+# Environment Variables
+[vars]
+ADMIN_API_KEY = "bcdd725cc84197cf654db34804e4507d666e7cfe6fccb2a0715e67acbfdd7a50"

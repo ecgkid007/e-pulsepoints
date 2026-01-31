@@ -26,7 +26,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_026",
                         "question":  "What is the rhythm classification in this ECG?",
-                        "imageUrl":  "/ecg/medical_accurate/normal_75bpm.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media",
                         "options":  [
                                         "Normal Sinus Rhythm",
                                         "Sinus Tachycardia",
@@ -52,7 +52,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_027",
                         "question":  "What rhythm abnormality is shown in this ECG strip?",
-                        "imageUrl":  "/ecg/medical_accurate/bradycardia_45bpm.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media",
                         "options":  [
                                         "Mild Sinus Bradycardia",
                                         "Severe Sinus Bradycardia",
@@ -78,7 +78,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_028",
                         "question":  "What is the clinical significance of this tachycardia pattern?",
-                        "imageUrl":  "/ecg/medical_accurate/tachycardia_125bpm.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236951842_tachycardia_125bpm.png?alt=media",
                         "options":  [
                                         "Mild elevation requiring monitoring",
                                         "Moderate tachycardia requiring treatment",
@@ -104,7 +104,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_029",
                         "question":  "What is the ventricular response characteristic in this atrial fibrillation?",
-                        "imageUrl":  "/ecg/medical_accurate/atrial_fibrillation_110bpm_4.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media",
                         "options":  [
                                         "Well-controlled ventricular response",
                                         "Moderately fast ventricular response",
@@ -130,7 +130,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_030",
                         "question":  "What is the morphology pattern of this ventricular tachycardia?",
-                        "imageUrl":  "/ecg/medical_accurate/vtach_180bpm.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237013763_vtach_180bpm.png?alt=media",
                         "options":  [
                                         "Monomorphic Ventricular Tachycardia",
                                         "Polymorphic Ventricular Tachycardia",
@@ -156,7 +156,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_031",
                         "question":  "What conduction abnormality is shown in this ECG?",
-                        "imageUrl":  "/ecg/medical_accurate/rbbb_80bpm_2.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237027146_rbbb_80bpm_2.png?alt=media",
                         "options":  [
                                         "Normal conduction",
                                         "Left bundle branch block",
@@ -182,7 +182,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_032",
                         "question":  "What is the characteristic lateral lead pattern in this LBBB?",
-                        "imageUrl":  "/ecg/medical_accurate/lbbb_75bpm_2.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media",
                         "options":  [
                                         "Deep Q waves in I, aVL, V5-V6",
                                         "RSR\u0027 pattern in lateral leads",
@@ -208,7 +208,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_033",
                         "question":  "What AV conduction abnormality is demonstrated in this ECG?",
-                        "imageUrl":  "/ecg/medical_accurate/first_degree_av_block_60bpm_1.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media",
                         "options":  [
                                         "Normal AV conduction",
                                         "First degree AV block",
@@ -234,7 +234,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_034",
                         "question":  "What is the coupling interval characteristic of these PVCs?",
-                        "imageUrl":  "/ecg/medical_accurate/pvc_70bpm_1.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237050116_pvc_70bpm_1.png?alt=media",
                         "options":  [
                                         "Fixed coupling (same interval)",
                                         "Variable coupling (different intervals)",
@@ -260,7 +260,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_035",
                         "question":  "What is the flutter wave to QRS conduction ratio in this atrial flutter?",
-                        "imageUrl":  "/ecg/medical_accurate/atrial_flutter_75bpm_1.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237056861_atrial_flutter_75bpm_1.png?alt=media",
                         "options":  [
                                         "2:1 conduction",
                                         "3:1 conduction",
@@ -286,7 +286,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_036",
                         "question":  "What is the QRS morphology in this supraventricular tachycardia?",
-                        "imageUrl":  "/ecg/medical_accurate/supraventricular_tachycardia_180bpm_2.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media",
                         "options":  [
                                         "Wide QRS complexes",
                                         "Narrow QRS complexes",
@@ -312,7 +312,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_037",
                         "question":  "What is the rate classification for this normal sinus rhythm?",
-                        "imageUrl":  "/ecg/medical_accurate/normal_90bpm.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236910557_normal_90bpm.png?alt=media",
                         "options":  [
                                         "Upper limit of normal sinus rhythm",
                                         "Mild sinus tachycardia",
@@ -338,7 +338,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_038",
                         "question":  "What is the severity classification of this bradycardia?",
-                        "imageUrl":  "/ecg/medical_accurate/bradycardia_50bpm.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media",
                         "options":  [
                                         "Mild bradycardia (50-)",
                                         "Moderate bradycardia (40-)",
@@ -364,7 +364,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_039",
                         "question":  "What is the hemodynamic significance of this tachycardia rate?",
-                        "imageUrl":  "/ecg/medical_accurate/tachycardia_130bpm.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236956325_tachycardia_130bpm.png?alt=media",
                         "options":  [
                                         "Minimal hemodynamic impact",
                                         "Moderate impact on cardiac output",
@@ -390,7 +390,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_040",
                         "question":  "What is the stroke risk implication of this atrial fibrillation rate?",
-                        "imageUrl":  "/ecg/medical_accurate/atrial_fibrillation_95bpm_3.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236979575_atrial_fibrillation_95bpm_3.png?alt=media",
                         "options":  [
                                         "Rate affects stroke risk significantly",
                                         "Rate does not influence stroke risk",
@@ -416,7 +416,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_041",
                         "question":  "What is the prognosis implication of this ventricular tachycardia morphology?",
-                        "imageUrl":  "/ecg/medical_accurate/ventricular_tachycardia_195bpm_4.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236999812_ventricular_tachycardia_195bpm_4.png?alt=media",
                         "options":  [
                                         "Excellent prognosis with medication",
                                         "Good prognosis with ablation",
@@ -442,7 +442,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_042",
                         "question":  "What is the clinical significance of this RBBB pattern at this age?",
-                        "imageUrl":  "/ecg/medical_accurate/rbbb_75bpm.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media",
                         "options":  [
                                         "Always pathological requiring investigation",
                                         "May be congenital or acquired",
@@ -468,7 +468,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_043",
                         "question":  "What is the cardiac resynchronization therapy relevance of this LBBB?",
-                        "imageUrl":  "/ecg/medical_accurate/lbbb_65bpm_1.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237036614_lbbb_65bpm_1.png?alt=media",
                         "options":  [
                                         "Not a CRT candidate",
                                         "Possible CRT candidate if heart failure present",
@@ -494,7 +494,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_044",
                         "question":  "What is the pacemaker indication for this degree of AV block?",
-                        "imageUrl":  "/ecg/medical_accurate/first_degree_av_block_80bpm_3.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237077735_first_degree_av_block_80bpm_3.png?alt=media",
                         "options":  [
                                         "Immediate pacemaker required",
                                         "Pacemaker if symptomatic",
@@ -520,7 +520,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_045",
                         "question":  "What is the frequency significance of these PVCs per minute?",
-                        "imageUrl":  "/ecg/medical_accurate/pvc_85bpm_3.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237054651_pvc_85bpm_3.png?alt=media",
                         "options":  [
                                         "Rare PVCs (\u003c1% burden)",
                                         "Occasional PVCs (1-10% burden)",
@@ -546,7 +546,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_046",
                         "question":  "What is the cardioversion success rate for this atrial flutter pattern?",
-                        "imageUrl":  "/ecg/medical_accurate/atrial_flutter_150bpm_3.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237062115_atrial_flutter_150bpm_3.png?alt=media",
                         "options":  [
                                         "Low success rate (\u003c50%)",
                                         "Moderate success rate (50-80%)",
@@ -572,7 +572,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_047",
                         "question":  "What is the termination strategy for this supraventricular tachycardia?",
-                        "imageUrl":  "/ecg/medical_accurate/supraventricular_tachycardia_200bpm_3.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237071165_supraventricular_tachycardia_200bpm_3.png?alt=media",
                         "options":  [
                                         "Observation only",
                                         "Vagal maneuvers first, then adenosine",
@@ -598,7 +598,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_048",
                         "question":  "What is the exercise tolerance implication of this normal sinus rhythm?",
-                        "imageUrl":  "/ecg/medical_accurate/normal_80bpm.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236908290_normal_80bpm.png?alt=media",
                         "options":  [
                                         "Excellent exercise capacity expected",
                                         "Moderate exercise limitation",
@@ -624,7 +624,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_049",
                         "question":  "What is the monitoring requirement for this bradycardia?",
-                        "imageUrl":  "/ecg/medical_accurate/bradycardia_55bpm_5.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236937622_bradycardia_55bpm_5.png?alt=media",
                         "options":  [
                                         "No monitoring required",
                                         "Routine outpatient monitoring",
@@ -650,7 +650,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_050",
                         "question":  "What is the urgency classification for this tachycardia evaluation?",
-                        "imageUrl":  "/ecg/medical_accurate/tachycardia_115bpm_2.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236949626_tachycardia_115bpm_2.png?alt=media",
                         "options":  [
                                         "Emergent evaluation required",
                                         "Urgent evaluation within hours",
@@ -676,7 +676,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_051",
                         "question":  "Evaluate this ECG rhythm - what do you diagnose?",
-                        "imageUrl":  "/ecg/medical_accurate/sinus_pause.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fsinus_pause_1762619930375.png?alt=media",
                         "options":  [
                                         "Normal Sinus Rhythm",
                                         "Sinus Pause/Arrest",
@@ -702,7 +702,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_052", 
                         "question":  "Recognize the pattern in this ECG strip - what rhythm is present?",
-                        "imageUrl":  "/ecg/medical_accurate/accelerated_junctional.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Faccelerated_junctional_1762619932147.png?alt=media",
                         "options":  [
                                         "Sinus Tachycardia",
                                         "Accelerated Junctional Rhythm",
@@ -728,7 +728,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_053",
                         "question":  "What specific arrhythmia pattern do you identify in this ECG?",
-                        "imageUrl":  "/ecg/medical_accurate/ventricular_trigeminy.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fventricular_trigeminy_1762619932902.png?alt=media",
                         "options":  [
                                         "Ventricular Bigeminy",
                                         "Ventricular Trigeminy", 
@@ -754,7 +754,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_054",
                         "question":  "Diagnose the conduction abnormality shown in this 12-lead ECG:",
-                        "imageUrl":  "/ecg/medical_accurate/left_anterior_fascicular_block.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fleft_anterior_fascicular_block_1762619934693.png?alt=media",
                         "options":  [
                                         "Left Bundle Branch Block",
                                         "Left Anterior Fascicular Block",
@@ -780,7 +780,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_055",
                         "question":  "Evaluate this ECG - what type of heart block is demonstrated?",
-                        "imageUrl":  "/ecg/medical_accurate/second_degree_type2.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fsecond_degree_type2_1762619935404.png?alt=media",
                         "options":  [
                                         "First Degree AV Block",
                                         "Second Degree AV Block Type I",
@@ -806,7 +806,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_056",
                         "question":  "Recognize this arrhythmia - what does the ECG show?",
-                        "imageUrl":  "/ecg/medical_accurate/atrial_flutter_2to1.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237064405_atrial_flutter_2to1.png?alt=media",
                         "options":  [
                                         "Atrial Fibrillation", 
                                         "Atrial Flutter with 2:1 Block",
@@ -832,7 +832,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_057", 
                         "question":  "What is the primary finding in this ECG evaluation?",
-                        "imageUrl":  "/ecg/medical_accurate/prolonged_qt_interval.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fprolonged_qt_interval_1762619937865.png?alt=media",
                         "options":  [
                                         "Normal ECG",
                                         "Prolonged QT Interval",
@@ -858,7 +858,7 @@ const ecgQuizzes2650 = {
                     {
                         "id":  "quiz_058",
                         "question":  "Identify the rhythm disturbance in this ECG strip:",
-                        "imageUrl":  "/ecg/medical_accurate/wandering_pacemaker.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fwandering_pacemaker_1762619939618.png?alt=media",
                         "options":  [
                                         "Normal Sinus Rhythm",
                                         "Wandering Atrial Pacemaker",

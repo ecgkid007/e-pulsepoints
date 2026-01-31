@@ -93,6 +93,7 @@ export interface SimpleDay {
   title: string;
   description: string;
   topic: string;
+  dayImage?: string;
   tasks: SimpleTask[];
   completed?: boolean;
   unlocked?: boolean;

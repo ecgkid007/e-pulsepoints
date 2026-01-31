@@ -35,6 +35,7 @@ import {
 } from 'firebase/storage';
 import { getMessaging, getToken, onMessage, Messaging } from 'firebase/messaging';
 import { getAnalytics, Analytics } from 'firebase/analytics';
+import { getFunctions, Functions } from 'firebase/functions';
 
 // Firebase Configuration with fallback values
 const getFirebaseConfig = () => {
@@ -43,7 +44,7 @@ const getFirebaseConfig = () => {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyDA_jAATsA4_W98bkoACjaWDNI3Lupyb4I",
     authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "ecgkid-pulsepoint.firebaseapp.com",
     projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "ecgkid-pulsepoint",
-    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "ecgkid-pulsepoint.firebasestorage.app",
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "ecgkid-pulsepoint.appspot.com",
     messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "951967187678",
     appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:951967187678:web:2982df3b09e6a64845f84f",
     measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "G-KZ066Y7VDC"
@@ -65,82 +66,150 @@ const getFirebaseConfig = () => {
 };
 
 // Initialize Firebase App
-let app: FirebaseApp;
-let auth: Auth;
-let db: Firestore;
-let storage: FirebaseStorage;
+let app: FirebaseApp | undefined;
+let auth: Auth | undefined;
+let db: Firestore | undefined;
+let storage: FirebaseStorage | undefined;
 let messaging: Messaging | null = null;
 let analytics: Analytics | null = null;
+let functions: Functions | undefined;
+let initializationPromise: Promise<boolean> | null = null;
+let isInitialized = false;
 
-const initializeFirebase = () => {
-  try {
-    // Get or create Firebase app
-    if (getApps().length === 0) {
-      const config = getFirebaseConfig();
-      console.log('🚀 Initializing Firebase with project:', config.projectId);
-      app = initializeApp(config);
-    } else {
-      app = getApp();
-      console.log('♻️ Using existing Firebase app');
-    }
-
-    // Initialize Auth
-    auth = getAuth(app);
-    console.log('🔐 Firebase Auth initialized');
-
-    // Initialize Firestore
-    db = getFirestore(app);
-    console.log('🗄️ Firestore initialized');
-
-    // Initialize Storage
-    storage = getStorage(app);
-    console.log('📦 Firebase Storage initialized');
-
-    // Initialize Messaging (with error handling)
-    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      try {
-        messaging = getMessaging(app);
-        console.log('📬 Firebase Messaging initialized');
-      } catch (error) {
-        console.warn('⚠️ Firebase Messaging not supported:', error);
-        messaging = null;
-      }
-    }
-
-    // Initialize Analytics (with error handling)
-    if (typeof window !== 'undefined') {
-      try {
-        analytics = getAnalytics(app);
-        console.log('📊 Firebase Analytics initialized');
-      } catch (error) {
-        console.warn('⚠️ Firebase Analytics not supported:', error);
-        analytics = null;
-      }
-    }
-
-    console.log('✅ Firebase initialization complete');
-    return true;
-  } catch (error) {
-    console.error('❌ Firebase initialization failed:', error);
-    throw error;
+const initializeFirebase = async (): Promise<boolean> => {
+  // Return existing promise if initialization is in progress
+  if (initializationPromise) {
+    return initializationPromise;
   }
+
+  // Return true if already initialized
+  if (isInitialized) {
+    return true;
+  }
+
+  // Create new initialization promise
+  initializationPromise = (async () => {
+    try {
+      // Get or create Firebase app
+      if (getApps().length === 0) {
+        const config = getFirebaseConfig();
+        console.log('🚀 Initializing Firebase with project:', config.projectId);
+        app = initializeApp(config);
+      } else {
+        app = getApp();
+        console.log('♻️ Using existing Firebase app');
+      }
+
+      // Initialize Auth
+      auth = getAuth(app);
+      console.log('🔐 Firebase Auth initialized');
+
+      // Initialize Firestore
+      db = getFirestore(app);
+      console.log('🗄️ Firestore initialized');
+
+      // Initialize Storage
+      storage = getStorage(app);
+      console.log('📦 Firebase Storage initialized');
+
+      // Initialize Functions
+      functions = getFunctions(app);
+      console.log('⚡ Firebase Functions initialized');
+
+      // Initialize Messaging (with error handling)
+      if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+        try {
+          messaging = getMessaging(app);
+          console.log('📬 Firebase Messaging initialized');
+        } catch (error) {
+          console.warn('⚠️ Firebase Messaging not supported:', error);
+          messaging = null;
+        }
+      }
+
+      // Initialize Analytics (with error handling)
+      if (typeof window !== 'undefined') {
+        try {
+          analytics = getAnalytics(app);
+          console.log('📊 Firebase Analytics initialized');
+        } catch (error) {
+          console.warn('⚠️ Firebase Analytics not supported:', error);
+          analytics = null;
+        }
+      }
+
+      isInitialized = true;
+      console.log('✅ Firebase initialization complete');
+      return true;
+    } catch (error) {
+      console.error('❌ Firebase initialization failed:', error);
+      // Don't throw - allow app to continue with limited functionality
+      isInitialized = false;
+      return false;
+    }
+  })();
+
+  return initializationPromise;
 };
 
-// Initialize Firebase immediately
-initializeFirebase();
-
-// Export initialized services
-export { app, auth, db, storage, messaging, analytics };
-
-// Google Auth Provider
-export const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({
-  prompt: 'select_account'
+// Auto-initialize Firebase on module load (non-blocking)
+initializeFirebase().catch(error => {
+  console.error('❌ Auto-initialization failed:', error);
 });
+
+// Export getter functions that ensure initialization
+export const getFirebaseApp = async (): Promise<FirebaseApp> => {
+  await initializeFirebase();
+  if (!app) throw new Error('Firebase app not initialized');
+  return app;
+};
+
+export const getFirebaseAuth = async (): Promise<Auth> => {
+  await initializeFirebase();
+  if (!auth) throw new Error('Firebase auth not initialized');
+  return auth;
+};
+
+export const getFirebaseDb = async (): Promise<Firestore> => {
+  await initializeFirebase();
+  if (!db) throw new Error('Firebase db not initialized');
+  return db;
+};
+
+export const getFirebaseStorage = async (): Promise<FirebaseStorage> => {
+  await initializeFirebase();
+  if (!storage) throw new Error('Firebase storage not initialized');
+  return storage;
+};
+
+// Also export direct references for synchronous access (may be undefined initially)
+// WARNING: These may be undefined during early app initialization
+export { app, auth, db, storage, messaging, analytics, functions };
+
+// Export initialization function and status
+export { initializeFirebase, isInitialized };
+
+// Google Auth Provider (lazy initialization)
+let googleProvider: GoogleAuthProvider | undefined;
+export const getGoogleProvider = (): GoogleAuthProvider => {
+  if (!googleProvider) {
+    googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({
+      prompt: 'select_account'
+    });
+  }
+  return googleProvider;
+};
 
 // Utility Functions
 export const testFirebaseConnection = async (): Promise<boolean> => {
   try {
+    await initializeFirebase();
+    if (!db) {
+      console.error('❌ Firestore not initialized');
+      return false;
+    }
+    
     console.log('🔄 Testing Firebase connection...');
     
     // Test Firestore connection by accessing the ecgTasks collection (public read)
@@ -174,6 +243,9 @@ export const testFirebaseConnection = async (): Promise<boolean> => {
 // Enhanced User Data Functions
 export const getUserData = async (userId: string) => {
   try {
+    await initializeFirebase();
+    if (!db) throw new Error('Firestore not initialized');
+    
     if (!userId) {
       throw new Error('User ID is required');
     }
@@ -183,7 +255,20 @@ export const getUserData = async (userId: string) => {
     
     if (userSnap.exists()) {
       console.log('📖 User data retrieved successfully');
-      return userSnap.data();
+      const data = userSnap.data();
+      
+      // Migration: Ensure pulsepoints field exists
+      if (data.pulsepoints === undefined || data.pulsepoints === null) {
+        console.log('💎 Migrating user data: Adding pulsepoints field');
+        await updateDoc(userRef, { 
+          pulsepoints: 1,
+          updatedAt: new Date().toISOString()
+        });
+        data.pulsepoints = 1;
+      }
+      
+      console.log('💎 PulsePoints in Firebase:', data.pulsepoints);
+      return data;
     } else {
       console.log('👤 No user document found for:', userId);
       return null;
@@ -204,6 +289,9 @@ export const createUserIfNotExists = async (userId: string, userData: {
   gems?: number;
 }) => {
   try {
+    await initializeFirebase();
+    if (!db) throw new Error('Firestore not initialized');
+    
     if (!userId) {
       throw new Error('User ID is required');
     }
@@ -219,13 +307,16 @@ export const createUserIfNotExists = async (userId: string, userData: {
         totalPoints: userData.totalPoints || 0,
         xp: userData.xp || 0,
         gems: userData.gems || 50,
+        hearts: 5, // 5 free hearts on signup
+        pulsepoints: 1, // Always 1 PulsePoint on first signup
+        consultationCredits: 1, // 1 free consultation credit on signup
         createdAt: new Date().toISOString(),
         lastCompletionDate: null,
         rank: 'Intern'
       };
 
       await setDoc(userRef, newUserData);
-      console.log('👤 New user created successfully');
+      console.log('👤 New user created successfully with 5 hearts, 1 PulsePoint, and 1 consultation credit');
       return newUserData;
     } else {
       console.log('👤 User already exists');
@@ -243,6 +334,9 @@ export const updateUserStreak = async (userId: string, streakData: {
   totalPoints: number;
 }) => {
   try {
+    await initializeFirebase();
+    if (!db) throw new Error('Firestore not initialized');
+    
     if (!userId) {
       throw new Error('User ID is required');
     }
@@ -263,6 +357,7 @@ export const updateUserStreak = async (userId: string, streakData: {
 // Enhanced Authentication Functions
 export const signInWithGoogle = async () => {
   try {
+    await initializeFirebase();
     console.log('🔐 Attempting Google sign-in...');
     
     if (!auth) {
@@ -300,6 +395,7 @@ export const signInWithGoogle = async () => {
 
 export const signInWithEmail = async (email: string, password: string) => {
   try {
+    await initializeFirebase();
     console.log('🔐 Attempting email sign-in...');
     
     if (!auth) {
@@ -323,6 +419,7 @@ export const signInWithEmail = async (email: string, password: string) => {
 
 export const signUpWithEmail = async (email: string, password: string, displayName: string) => {
   try {
+    await initializeFirebase();
     console.log('🔐 Attempting email sign-up...');
     
     if (!auth) {
@@ -353,6 +450,7 @@ export const signUpWithEmail = async (email: string, password: string, displayNa
 
 export const signOutUser = async () => {
   try {
+    await initializeFirebase();
     if (!auth) {
       throw new Error('Firebase Auth not initialized');
     }
@@ -455,6 +553,9 @@ export const onMessageListener = () => {
 
 export const saveFCMToken = async (userId: string, token: string) => {
   try {
+    await initializeFirebase();
+    if (!db) throw new Error('Firestore not initialized');
+    
     if (!userId || !token) {
       throw new Error('User ID and token are required');
     }
@@ -474,8 +575,16 @@ export const saveFCMToken = async (userId: string, token: string) => {
 
 // Auth State Listener
 export const onAuthStateChange = (callback: (user: FirebaseUser | null) => void) => {
+  // Initialize Firebase asynchronously if needed
   if (!auth) {
-    console.error('❌ Firebase Auth not initialized');
+    console.warn('⚠️ Auth not yet initialized, waiting...');
+    initializeFirebase().then(() => {
+      if (auth) {
+        onAuthStateChanged(auth, callback);
+      } else {
+        console.error('❌ Firebase Auth failed to initialize');
+      }
+    });
     return () => {};
   }
 

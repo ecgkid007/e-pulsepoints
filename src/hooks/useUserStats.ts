@@ -10,6 +10,7 @@ export interface UserStats {
   xpProgress: number;
   gems: number;
   gemsProgress: number;
+  pulsepoints: number;
   rank: string;
   rankProgress: number;
   currentStreak: number;
@@ -32,6 +33,7 @@ export const useUserStats = (user: User | null): UserStats | null => {
     // Ensure we have valid numbers for calculations
     const xp = user.xp || 0;
     const gems = user.gems || 0;
+    const pulsepoints = user.pulsepoints || 0;
     const streakCount = user.streakCount || 0;
     const totalTasksCompleted = user.totalTasksCompleted || 0;
 
@@ -87,17 +89,18 @@ export const useUserStats = (user: User | null): UserStats | null => {
       xpProgress,
       gems,
       gemsProgress,
+      pulsepoints,
       rank: user.rank || currentRank,
       rankProgress: Math.max(0, Math.min(100, rankProgress)),
       currentStreak: streakCount,
       longestStreak: Math.max(streakCount, user.longestStreak || 0),
-      hearts: user.hearts || 5,
+      hearts: user.hearts ?? 5, // Use nullish coalescing to ensure live hearts value
       totalTasksCompleted,
       // Additional computed values
       nextLevelXpRequired: xpPerLevel - xpInCurrentLevel,
       progressToNextLevel: xpProgress,
     };
-  }, [user]);
+  }, [user, user?.hearts, user?.pulsepoints]); // Added user?.pulsepoints as explicit dependency
 };
 
 export default useUserStats;

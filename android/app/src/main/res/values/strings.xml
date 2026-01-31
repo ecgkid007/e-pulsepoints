@@ -4,4 +4,8 @@
     <string name="title_activity_main">E-Pulsepoints</string>
     <string name="package_name">com.ecgkid.pulsepoints</string>
     <string name="custom_url_scheme">com.ecgkid.pulsepoints</string>
+    <string name="server_client_id">951967187678-sq7bvgpuh186t3uk4dkcnoek9nm93f5r.apps.googleusercontent.com</string>
+    <string name="default_notification_channel_id">ecgkid_default</string>
+    <string name="default_notification_channel_name">ECGkid Notifications</string>
+    <string name="default_notification_channel_description">Default notifications for ECGkid learning app</string>
 </resources>

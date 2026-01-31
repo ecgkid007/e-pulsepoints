@@ -5,7 +5,6 @@ import {
   ZoomIn, 
   ZoomOut, 
   RotateCw, 
-  Download, 
   X, 
   Maximize2,
   Move,
@@ -18,11 +17,9 @@ interface InteractiveImageViewerProps {
   src: string;
   alt: string;
   className?: string;
-  downloadFileName?: string;
   enableFullscreen?: boolean;
   enableZoom?: boolean;
   enableRotation?: boolean;
-  enableDownload?: boolean;
   maxZoom?: number;
   minZoom?: number;
   onLoad?: () => void;
@@ -35,11 +32,9 @@ const InteractiveImageViewer: React.FC<InteractiveImageViewerProps> = ({
   src,
   alt,
   className = '',
-  downloadFileName,
   enableFullscreen = true,
   enableZoom = true,
   enableRotation = true,
-  enableDownload = true,
   maxZoom = 5,
   minZoom = 0.5,
   onLoad,
@@ -180,26 +175,6 @@ const InteractiveImageViewer: React.FC<InteractiveImageViewerProps> = ({
     setIsDragging(false);
   }, []);
 
-  // Download functionality
-  const handleDownload = useCallback(async () => {
-    if (!enableDownload) return;
-    
-    try {
-      const response = await fetch(src);
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = downloadFileName || `image-${Date.now()}.png`;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-    } catch (error) {
-      console.error('Download failed:', error);
-    }
-  }, [enableDownload, src, downloadFileName]);
-
   // Reset all transformations
   const handleReset = useCallback(() => {
     setZoom(1);
@@ -284,17 +259,6 @@ const InteractiveImageViewer: React.FC<InteractiveImageViewerProps> = ({
       >
         <RefreshCw className="w-4 h-4" />
       </Button>
-      
-      {enableDownload && (
-        <Button
-          size="sm"
-          variant="ghost"
-          className="text-white hover:bg-white/20 p-2 h-auto"
-          onClick={handleDownload}
-        >
-          <Download className="w-4 h-4" />
-        </Button>
-      )}
       
       {enableFullscreen && isFullscreen && (
         <Button

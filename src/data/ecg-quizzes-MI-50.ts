@@ -24,7 +24,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_001",
                         "question":  "What type of myocardial infarction is shown in this ECG?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media",
                         "options":  [
                                         "Anterior Wall MI",
                                         "Inferior Wall MI",
@@ -50,7 +50,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_002",
                         "question":  "Which leads typically show ST elevation in anterior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI3.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media",
                         "options":  [
                                         "II, III, aVF",
                                         "V1, V2, V3, V4",
@@ -75,7 +75,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_003",
                         "question":  "What is the most likely culprit vessel in this MI pattern?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI5.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media",
                         "options":  [
                                         "Right Coronary Artery (RCA)",
                                         "Left Anterior Descending (LAD)",
@@ -100,7 +100,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_004",
                         "question":  "What reciprocal changes would you expect to see with this anterior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI6.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237096075_AMI6.jpg?alt=media",
                         "options":  [
                                         "ST depression in II, III, aVF",
                                         "ST elevation in II, III, aVF",
@@ -125,7 +125,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_005",
                         "question":  "In this anterior MI, what evolutionary change occurs first?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI8.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237098944_AMI8.jpg?alt=media",
                         "options":  [
                                         "Q wave formation",
                                         "ST elevation",
@@ -150,7 +150,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_006",
                         "question":  "What type of MI is demonstrated in this ECG?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/IMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media",
                         "options":  [
                                         "Anterior MI",
                                         "Inferior MI",
@@ -176,7 +176,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_007",
                         "question":  "Which leads show ST elevation in inferior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/IMI4.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media",
                         "options":  [
                                         "V1, V2, V3",
                                         "I, aVL, V5, V6",
@@ -201,7 +201,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_008",
                         "question":  "What reciprocal changes are seen in inferior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/imi (2).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media",
                         "options":  [
                                         "ST depression in I, aVL",
                                         "ST elevation in V1-V4",
@@ -226,7 +226,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_009",
                         "question":  "What complication should you monitor for in inferior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/imi (3).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237114657_imi%20(3).jpg?alt=media",
                         "options":  [
                                         "Ventricular fibrillation",
                                         "AV blocks and bradycardia",
@@ -252,7 +252,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_010",
                         "question":  "Which vessel is most likely occluded in this inferior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/imi (4).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237117208_imi%20(4).jpg?alt=media",
                         "options":  [
                                         "Left Anterior Descending (LAD)",
                                         "Right Coronary Artery (RCA)",
@@ -277,7 +277,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_011",
                         "question":  "What type of MI pattern is shown in this ECG?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Lateral_wall_MI/LMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media",
                         "options":  [
                                         "Anterior MI",
                                         "Inferior MI",
@@ -303,7 +303,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_012",
                         "question":  "Which leads show ST elevation in lateral MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Lateral_wall_MI/lmi.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237146458_lmi.png?alt=media",
                         "options":  [
                                         "II, III, aVF",
                                         "V1, V2, V3, V4",
@@ -328,7 +328,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_013",
                         "question":  "What reciprocal changes are typical in lateral MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Lateral_wall_MI/lmi (2).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media",
                         "options":  [
                                         "ST depression in II, III, aVF",
                                         "ST elevation in V1-V3",
@@ -353,7 +353,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_014",
                         "question":  "Which vessel is most likely occluded in this lateral MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Lateral_wall_MI/lmi (3).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237141339_lmi%20(3).jpg?alt=media",
                         "options":  [
                                         "Right Coronary Artery",
                                         "Left Anterior Descending",
@@ -378,7 +378,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_015",
                         "question":  "What additional leads should be obtained in suspected posterior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Posterior_wall_MI/PMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media",
                         "options":  [
                                         "Right-sided leads (V3R-V6R)",
                                         "Posterior leads (V7-V9)",
@@ -403,7 +403,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_016",
                         "question":  "What are the typical reciprocal changes seen in posterior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Posterior_wall_MI/PMI2.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237151059_PMI2.jpg?alt=media",
                         "options":  [
                                         "ST elevation in V1-V3",
                                         "Tall R waves and ST depression in V1-V3",
@@ -428,7 +428,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_017",
                         "question":  "Which vessel typically causes isolated posterior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Posterior_wall_MI/pmi3.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237154127_pmi3.jpg?alt=media",
                         "options":  [
                                         "Right Coronary Artery",
                                         "Left Anterior Descending",
@@ -454,7 +454,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_018",
                         "question":  "What makes posterior MI challenging to diagnose?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Posterior_wall_MI/PMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media",
                         "options":  [
                                         "No symptoms present",
                                         "No direct posterior leads on standard ECG",
@@ -479,7 +479,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_019",
                         "question":  "What type of extensive MI is shown in this ECG?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterolateral_MI/ANTEROLATERAL.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media",
                         "options":  [
                                         "Anterior MI only",
                                         "Lateral MI only",
@@ -504,7 +504,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_020",
                         "question":  "Which leads show ST elevation in anterolateral MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterolateral_MI/anerolateral.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237106940_anerolateral.jpg?alt=media",
                         "options":  [
                                         "V1-V4 only",
                                         "I, aVL, V5-V6 only",
@@ -529,7 +529,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_021",
                         "question":  "What is the most likely culprit vessel in anterolateral MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterolateral_MI/ANTEROLATERAL.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media",
                         "options":  [
                                         "Right Coronary Artery",
                                         "Proximal Left Anterior Descending",
@@ -554,7 +554,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_022",
                         "question":  "What complications are most concerning in anterolateral MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterolateral_MI/anerolateral.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237106940_anerolateral.jpg?alt=media",
                         "options":  [
                                         "AV blocks",
                                         "Cardiogenic shock and heart failure",
@@ -579,7 +579,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_023",
                         "question":  "What chronic ECG finding is shown in this post-MI ECG?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media",
                         "options":  [
                                         "ST elevation",
                                         "Pathological Q waves",
@@ -605,7 +605,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_024",
                         "question":  "How long do pathological Q waves typically persist after MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_IWMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237164510_Post_IWMI.jpg?alt=media",
                         "options":  [
                                         "Hours to days",
                                         "Weeks to months",
@@ -630,7 +630,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_025",
                         "question":  "What criteria define pathological Q waves?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_LWMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237167440_Post_LWMI.jpg?alt=media",
                         "options":  [
                                         "Any Q wave present",
                                         "Q wave \u003e0.04s width or \u003e25% R wave height",
@@ -656,7 +656,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_026",
                         "question":  "What evolutionary phase of MI is demonstrated here?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI (2).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237156620_Post_AWMI%20(2).jpg?alt=media",
                         "options":  [
                                         "Hyperacute phase",
                                         "Acute phase",
@@ -681,7 +681,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_027",
                         "question":  "In this anterior MI, which coronary territory is affected?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI9.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237104442_AMI9.jpg?alt=media",
                         "options":  [
                                         "Right coronary territory",
                                         "Left anterior descending territory",
@@ -706,7 +706,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_028",
                         "question":  "What is the significance of Q waves in multiple leads?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/ami (2).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237079998_ami%20(2).jpg?alt=media",
                         "options":  [
                                         "Normal variant",
                                         "Large territory MI",
@@ -731,7 +731,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_029",
                         "question":  "What complication should be monitored in extensive anterior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/ami (3).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237082396_ami%20(3).jpg?alt=media",
                         "options":  [
                                         "AV block",
                                         "Left ventricular aneurysm",
@@ -756,7 +756,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_030",
                         "question":  "What leads would show reciprocal changes in this inferior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/imi (5).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237119705_imi%20(5).jpg?alt=media",
                         "options":  [
                                         "V1-V3",
                                         "I, aVL",
@@ -781,7 +781,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_031",
                         "question":  "In right-dominant circulation, which additional structure might be affected in inferior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/imi (6).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237122187_imi%20(6).jpg?alt=media",
                         "options":  [
                                         "Left atrium",
                                         "Right ventricle",
@@ -806,7 +806,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_032",
                         "question":  "How can you assess for RV involvement in inferior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/IMI(2).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237124753_IMI(2).jpg?alt=media",
                         "options":  [
                                         "Posterior leads V7-V9",
                                         "Right-sided leads V3R-V6R",
@@ -831,7 +831,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_033",
                         "question":  "What is the key management difference in RV MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/imi5.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237132006_imi5.jpg?alt=media",
                         "options":  [
                                         "Higher dose aspirin",
                                         "Avoid preload reduction",
@@ -856,7 +856,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_034",
                         "question":  "Which leads are considered \u0027high lateral\u0027 leads?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Lateral_wall_MI/LMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media",
                         "options":  [
                                         "V5, V6",
                                         "I, aVL",
@@ -881,7 +881,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_035",
                         "question":  "What additional territory should be assessed in lateral MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Lateral_wall_MI/lmi.png",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237146458_lmi.png?alt=media",
                         "options":  [
                                         "Right ventricle",
                                         "Posterior wall",
@@ -906,7 +906,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_036",
                         "question":  "What ECG finding suggests posterior wall involvement?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Posterior_wall_MI/PMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media",
                         "options":  [
                                         "Deep Q waves in V1-V2",
                                         "Tall R waves in V1-V2",
@@ -931,7 +931,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_037",
                         "question":  "At what R/S ratio in V1 should you suspect posterior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Posterior_wall_MI/PMI2.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237151059_PMI2.jpg?alt=media",
                         "options":  [
                                         "R/S \u003e 0.5",
                                         "R/S \u003e 1",
@@ -956,7 +956,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_038",
                         "question":  "What is the time course for Q wave development in MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Post_MI_evolved_MI/post_awmi (3).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237159459_post_awmi%20(3).jpg?alt=media",
                         "options":  [
                                         "Minutes",
                                         "Hours to days",
@@ -981,7 +981,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_039",
                         "question":  "What does loss of R wave progression indicate in anterior MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI(7).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237084726_AMI(7).jpg?alt=media",
                         "options":  [
                                         "Normal variant",
                                         "Anterior wall necrosis",
@@ -1006,7 +1006,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_041",
                         "question":  "In this lateral MI, what vessel bifurcation might be involved?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Lateral_wall_MI/lmi (2).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media",
                         "options":  [
                                         "Left main bifurcation",
                                         "LAD-diagonal bifurcation",
@@ -1031,7 +1031,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_042",
                         "question":  "What is the significance of persistent ST elevation months after MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_AWMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media",
                         "options":  [
                                         "Normal healing",
                                         "LV aneurysm formation",
@@ -1056,7 +1056,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_043",
                         "question":  "Which type of MI has the highest risk of cardiogenic shock?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterolateral_MI/ANTEROLATERAL.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media",
                         "options":  [
                                         "Inferior MI",
                                         "Lateral MI",
@@ -1081,7 +1081,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_044",
                         "question":  "What ECG change occurs first in the evolution of STEMI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI9 (2).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237101306_AMI9%20(2).jpg?alt=media",
                         "options":  [
                                         "Q wave formation",
                                         "Hyperacute T waves",
@@ -1106,7 +1106,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_045",
                         "question":  "In posterior MI, what is the typical T wave appearance in V1-V3?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Posterior_wall_MI/pmi3.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237154127_pmi3.jpg?alt=media",
                         "options":  [
                                         "Inverted T waves",
                                         "Tall, upright T waves",
@@ -1131,7 +1131,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_046",
                         "question":  "What is the definition of a STEMI based on ST elevation criteria?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/imi8.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237136757_imi8.jpg?alt=media",
                         "options":  [
                                         "Any ST elevation",
                                         "≥1mm in limb leads, ≥2mm in precordial leads",
@@ -1156,7 +1156,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_047",
                         "question":  "What does the presence of Q waves indicate about MI timing?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Post_MI_evolved_MI/Post_LWMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237167440_Post_LWMI.jpg?alt=media",
                         "options":  [
                                         "Very acute MI (\u003c1 hour)",
                                         "Acute MI (hours to days old)",
@@ -1181,7 +1181,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_048",
                         "question":  "What percentage of the R wave height constitutes a pathological Q wave?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/ami (3).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237082396_ami%20(3).jpg?alt=media",
                         "options":  [
                                         "\u003e10%",
                                         "\u003e15%",
@@ -1206,7 +1206,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_049",
                         "question":  "In which leads would you expect to see changes in a wraparound LAD MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterolateral_MI/anerolateral.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237106940_anerolateral.jpg?alt=media",
                         "options":  [
                                         "V1-V4 only",
                                         "II, III, aVF only",
@@ -1231,7 +1231,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_050",
                         "question":  "What is the most common cause of sudden cardiac death post-MI?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Post_MI_evolved_MI/post_awmi (3).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237159459_post_awmi%20(3).jpg?alt=media",
                         "options":  [
                                         "Cardiogenic shock",
                                         "Ventricular arrhythmias",
@@ -1256,7 +1256,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_051",
                         "question":  "Evaluate this ECG - what acute MI pattern do you recognize?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Posterior_wall_MI/PMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media",
                         "options":  [
                                         "Anterior STEMI",
                                         "Posterior STEMI",
@@ -1282,7 +1282,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_052",
                         "question":  "Recognize the infarct pattern - what does this ECG demonstrate?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Lateral_wall_MI/lmi (2).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media",
                         "options":  [
                                         "High Lateral MI",
                                         "Low Lateral MI",
@@ -1308,7 +1308,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_053",
                         "question":  "Diagnose the MI location from this ECG - what do you see?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterolateral_MI/ANTEROLATERAL.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media",
                         "options":  [
                                         "Isolated Inferior MI",
                                         "Isolated Lateral MI", 
@@ -1334,7 +1334,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_054",
                         "question":  "Evaluate this ECG pattern - what hyperacute changes do you identify?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media",
                         "options":  [
                                         "Normal T waves",
                                         "Hyperacute T waves in V2-V4",
@@ -1360,7 +1360,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_055",
                         "question":  "Recognize the evolved MI pattern - what does this ECG show?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/imi (2).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media",
                         "options":  [
                                         "Acute Inferior MI",
                                         "Old Inferior MI with Q waves",
@@ -1386,7 +1386,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_056",
                         "question":  "What specific MI complication is suggested by this ECG?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Inferior_wall_MI/imi5.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237132006_imi5.jpg?alt=media",
                         "options":  [
                                         "Anterior Extension",
                                         "Right Ventricular Infarction",
@@ -1412,7 +1412,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_057",
                         "question":  "Identify the reperfusion marker in this post-PCI ECG:",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI5.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media",
                         "options":  [
                                         "Persistent ST Elevation",
                                         "ST Resolution (\u003e50%)",
@@ -1438,7 +1438,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_058", 
                         "question":  "Evaluate this ECG - what wellens pattern do you recognize?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI(7).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237084726_AMI(7).jpg?alt=media",
                         "options":  [
                                         "Normal T waves",
                                         "Wellens Type A (Biphasic T waves)",
@@ -1464,7 +1464,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_059",
                         "question":  "Diagnose the territorial extent of this MI from the ECG:",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/AMI6.jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237096075_AMI6.jpg?alt=media",
                         "options":  [
                                         "Limited Anterior MI",
                                         "Extensive Anterior MI",
@@ -1490,7 +1490,7 @@ const ecgQuizzesMI50 = {
                     {
                         "id":  "quiz_mi_060",
                         "question":  "What evolution phase of MI does this ECG represent?",
-                        "imageUrl":  "/ecg/MI_ecg_database/Anterior_wall_MI/ami (3).jpg",
+                        "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237082396_ami%20(3).jpg?alt=media",
                         "options":  [
                                         "Hyperacute Phase",
                                         "Acute Phase with ST elevation",

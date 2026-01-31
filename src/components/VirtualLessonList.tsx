@@ -1,4 +1,4 @@
-import React, { memo, useMemo, useState, useEffect, useRef, useCallback } from 'react';
+﻿import React, { memo, useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle, Play, Lock, Heart } from 'lucide-react';
 import { Lesson } from '@/types/learning';
@@ -39,11 +39,11 @@ const LessonItem = memo(({ lesson, index, onLessonClick, gameState, progress, mo
   // Use proper progression-based unlocking
   const isCompleted = completedLessons >= lessonOrder;
   const isProgressionUnlocked = lessonOrder === 1 || completedLessons >= (lessonOrder - 1);
-  const hasHearts = gameState.isGuestUser || (gameState.user?.hearts || 5) > 0;
-  const isAvailable = isProgressionUnlocked && (gameState.isGuestUser || hasHearts || isCompleted);
+  const hasHearts = (gameState.user?.hearts || 5) > 0;
+  const isAvailable = isProgressionUnlocked && (hasHearts || isCompleted);
   const isNext = completedLessons === lessonOrder - 1 && !isCompleted;
   const isLocked = !isAvailable;
-  const isHeartLocked = isProgressionUnlocked && !gameState.isGuestUser && !hasHearts && !isCompleted;
+  const isHeartLocked = isProgressionUnlocked && !hasHearts && !isCompleted;
   const isProgressLocked = !isProgressionUnlocked;
 
   const handleClick = () => {
@@ -81,10 +81,10 @@ const LessonItem = memo(({ lesson, index, onLessonClick, gameState, progress, mo
             <h4 className="font-bold text-gray-900 mb-1">{lesson.title}</h4>
             <p className="text-gray-600 text-sm mb-2 line-clamp-1">{lesson.description}</p>
             <div className="flex items-center gap-3 text-xs text-gray-500">
-              <span>⏱️ {lesson.estimatedTime} min</span>
-              <span>📖 {lesson.content?.sections?.length || 1} sections</span>
+              <span>â±ï¸ {lesson.estimatedTime} min</span>
+              <span>ðŸ“– {lesson.content?.sections?.length || 1} sections</span>
               {lesson.content?.slides && (
-                <span>🖼️ {lesson.content.slides?.length || 0} slides</span>
+                <span>ðŸ–¼ï¸ {lesson.content.slides?.length || 0} slides</span>
               )}
             </div>
           </div>
@@ -92,7 +92,7 @@ const LessonItem = memo(({ lesson, index, onLessonClick, gameState, progress, mo
           <div className="text-right">
             {isCompleted && (
               <div className="text-green-600 font-bold">
-                ✓ Completed
+                âœ“ Completed
               </div>
             )}
             {isNext && isAvailable && (
@@ -102,12 +102,12 @@ const LessonItem = memo(({ lesson, index, onLessonClick, gameState, progress, mo
             )}
             {isHeartLocked && (
               <Badge className="bg-red-100 text-red-700">
-                💔 No Hearts
+                ðŸ’” No Hearts
               </Badge>
             )}
             {isProgressLocked && (
               <Badge className="bg-gray-100 text-gray-700">
-                🔒 Locked
+                ðŸ”’ Locked
               </Badge>
             )}
             {!isCompleted && !isNext && isAvailable && (

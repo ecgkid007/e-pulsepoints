@@ -1,12 +1,11 @@
 // Firebase messaging service worker for background notifications
-// Version 1.2.0 - Enhanced notification handling
+// Version 2.0.0 - Clean push notification system
 
-// Import Firebase libraries
+// Import Firebase libraries (v9.15.0)
 importScripts('https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/9.15.0/firebase-messaging-compat.js');
 
-// Log service worker start
-console.log('ECG Learning App Firebase Service Worker Started');
+console.log('🚀 ECGKid PulsePoints Service Worker Started (v2.0.0)');
 
 // Initialize Firebase in the service worker
 const firebaseConfig = {
@@ -23,199 +22,130 @@ firebase.initializeApp(firebaseConfig);
 // Retrieve an instance of Firebase Messaging
 const messaging = firebase.messaging();
 
+// Notification icon mapping by type
+const NOTIFICATION_ICONS = {
+  achievement: { icon: '🏆', color: '#F59E0B', image: '/images/notifications/algorithm-hero.png' },
+  lesson: { icon: '📚', color: '#3B82F6', image: '/images/notifications/algorithm-hero.png' },
+  reminder: { icon: '⏰', color: '#8B5CF6', image: '/images/notifications/daily-tasks-gems.png' },
+  streak: { icon: '🔥', color: '#EF4444', image: '/images/notifications/events-celebration.png' },
+  reward: { icon: '🎁', color: '#10B981', image: '/images/notifications/daily-tasks-gems.png' },
+  system: { icon: '📢', color: '#6366F1', image: '/images/notifications/events-celebration.png' },
+  leaderboard: { icon: '👑', color: '#FBBF24', image: '/images/notifications/events-celebration.png' },
+  hearts: { icon: '❤️', color: '#EC4899', image: '/images/notifications/events-celebration.png' },
+  default: { icon: '🔔', color: '#3B82F6', image: '/images/notifications/algorithm-hero.png' }
+};
+
 // Handle background messages
 messaging.onBackgroundMessage((payload) => {
-  console.log('Received background message:', payload);
+  console.log('📬 Background notification received:', payload);
 
-  // Get notification data
-  const data = payload.data || {};
-  const notificationType = data.type || 'default';
+  const { notification, data } = payload;
+  const notificationType = data?.type || 'default';
+  const iconData = NOTIFICATION_ICONS[notificationType] || NOTIFICATION_ICONS.default;
   
-  // Default notification assets
-  let iconPath = '/notification-assets/notification-icon.png';
-  let badgePath = '/notification-assets/notification-badge.png';
-  
-  // Set fallback paths for icons in case the PNGs don't exist
-  const iconFallback = '/notification-assets/notification-icon-fallback.svg';
-  const badgeFallback = '/notification-assets/notification-badge-fallback.svg';
-  
-  // Customize notification based on type
-  switch(notificationType) {
-    case 'achievement':
-    case 'reminder':
-    case 'progress':
-    case 'streak':
-    case 'system':
-      // Use the same notification icon for all types until custom icons are created
-      iconPath = '/notification-assets/notification-icon.png';
-      break;
-  }
-  
-  // Create unique tag for notification to prevent duplicates
-  const notificationTag = `ecg-notification-${Date.now()}`;
-  
-  // Prepare notification
-  const notificationTitle = payload.notification?.title || 'ECG Learning App';
+  // Build notification options
+  const notificationTitle = notification?.title || data?.title || 'ECGKid Notification';
   const notificationOptions = {
-    body: payload.notification?.body || 'You have a new notification',
-    icon: iconPath,
-    badge: badgePath,
-    tag: notificationTag,
-    data: payload.data,
-    renotify: true, // Always notify even if using same tag
-    requireInteraction: true, // Keep notification until user interacts with it
-    vibrate: [200, 100, 200], // Vibration pattern
-    timestamp: Date.now(),
-    actions: [
-      {
-        action: 'open',
-        title: 'Open',
-        icon: '/notification-assets/open-icon.png'
-      },
-      {
-        action: 'dismiss',
-        title: 'Dismiss',
-        icon: '/notification-assets/close-icon.png'
-      }
-    ]
+    body: notification?.body || data?.body || '',
+    icon: '/notification-assets/notification-icon.png',
+    badge: '/notification-assets/notification-badge.png',
+    image: notification?.image || data?.imageUrl || iconData.image,
+    tag: notificationType,
+    requireInteraction: data?.priority === 'high',
+    vibrate: [200, 100, 200],
+    data: {
+      url: data?.actionUrl || '/',
+      notificationId: data?.notificationId,
+      type: notificationType,
+      timestamp: Date.now()
+    },
+    actions: []
   };
 
+  // Add action buttons based on type
+  if (notificationType === 'achievement') {
+    notificationOptions.actions.push({
+      action: 'view',
+      title: '🏆 View Achievement'
+    });
+  } else if (notificationType === 'lesson') {
+    notificationOptions.actions.push({
+      action: 'continue',
+      title: '📚 Continue Learning'
+    });
+  } else if (notificationType === 'reminder') {
+    notificationOptions.actions.push({
+      action: 'practice',
+      title: '✓ Practice Now'
+    });
+  } else if (notificationType === 'streak') {
+    notificationOptions.actions.push({
+      action: 'maintain',
+      title: '🔥 Keep Streak'
+    });
+  } else if (notificationType === 'hearts') {
+    notificationOptions.actions.push({
+      action: 'play',
+      title: '❤️ Use Hearts'
+    });
+  }
+
+  // Always add dismiss action
+  notificationOptions.actions.push({
+    action: 'dismiss',
+    title: 'Dismiss'
+  });
+
+  // Show the notification
   return self.registration.showNotification(notificationTitle, notificationOptions);
 });
 
 // Handle notification clicks
 self.addEventListener('notificationclick', (event) => {
-  console.log('Notification clicked:', event);
-  
-  // Get notification data
-  const notification = event.notification;
-  const data = notification.data || {};
-  const action = event.action;
-  
-  // Close the notification
-  notification.close();
+  console.log('👆 Notification clicked:', event.action);
 
-  // Return early if dismiss action
-  if (action === 'dismiss') {
-    console.log('User dismissed notification');
+  event.notification.close();
+
+  const data = event.notification.data;
+  let targetUrl = data.url || '/';
+
+  // Handle action button clicks
+  if (event.action === 'view' || event.action === 'continue' || event.action === 'practice' || event.action === 'maintain' || event.action === 'play') {
+    // Navigate to specific URL based on notification type
+    if (data.type === 'achievement') {
+      targetUrl = '/achievements';
+    } else if (data.type === 'lesson') {
+      targetUrl = '/learn';
+    } else if (data.type === 'reminder') {
+      targetUrl = '/learn';
+    } else if (data.type === 'streak') {
+      targetUrl = '/profile';
+    } else if (data.type === 'hearts') {
+      targetUrl = '/learn';
+    } else if (data.type === 'leaderboard') {
+      targetUrl = '/leaderboard';
+    }
+  } else if (event.action === 'dismiss') {
+    // Just close, don't navigate
     return;
   }
 
-  // Handle different notification types and determine target URL
-  let url = '/';
-
-  try {
-    if (data) {
-      // Process actionUrl first if it exists
-      if (data.actionUrl) {
-        url = data.actionUrl;
-      } 
-      // Then fall back to type-based URLs
-      else {
-        switch(data.type) {
-          case 'achievement':
-            url = '/?tab=profile&section=achievements';
-            break;
-          case 'progress':
-            url = '/?tab=dashboard&section=progress';
-            break;
-          case 'streak':
-            url = '/?tab=dashboard&section=stats';
-            break;
-          case 'reminder':
-            url = '/?tab=learn';
-            break;
-          case 'lesson':
-            if (data.lessonId) {
-              url = `/lesson/${data.lessonId}`;
-            } else {
-              url = '/?tab=learn';
-            }
-            break;
-          case 'module':
-            if (data.moduleId) {
-              url = `/module/${data.moduleId}`;
-            } else {
-              url = '/?tab=learn';
-            }
-            break;
-        }
-      }
-
-      // Add notification tracking parameter
-      url = addParamToUrl(url, 'notif', 'true');
-      
-      // Add notification type parameter if available
-      if (data.type) {
-        url = addParamToUrl(url, 'notifType', data.type);
-      }
-      
-      // Add timestamp parameter
-      url = addParamToUrl(url, 'notifTime', Date.now().toString());
-    }
-  } catch (error) {
-    console.error('Error processing notification URL:', error);
-    // Use default URL if there's an error
-    url = '/';
-  }
-
-  // Open the app at the appropriate URL
+  // Open the app
   event.waitUntil(
-    clients.matchAll({ 
-      type: 'window',
-      includeUncontrolled: true 
-    }).then((clientList) => {
-      // Try to find an existing window/tab
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      // Check if app is already open
       for (const client of clientList) {
-        const clientUrl = new URL(client.url);
-        const targetUrl = new URL(url, self.location.origin);
-        
-        // If the app is already open at any URL
-        if (clientUrl.origin === targetUrl.origin && 'focus' in client) {
-          // Focus the client
-          client.focus()
-            .then((focusedClient) => {
-              // Navigate to the specific page if different from current
-              if (clientUrl.pathname !== targetUrl.pathname || 
-                  clientUrl.search !== targetUrl.search) {
-                return focusedClient.navigate(url);
-              }
-            })
-            .catch(err => console.error('Error focusing client:', err));
-          return;
+        if (client.url.includes(targetUrl) && 'focus' in client) {
+          return client.focus();
         }
       }
-      
-      // If no existing client, open a new window
+
+      // Open new window if app not open
       if (clients.openWindow) {
-        return clients.openWindow(url);
+        return clients.openWindow(targetUrl);
       }
-    }).catch(error => {
-      console.error('Error handling notification click:', error);
     })
   );
 });
 
-// Helper function to add parameters to URL
-function addParamToUrl(url, param, value) {
-  const urlObj = new URL(url, self.location.origin);
-  urlObj.searchParams.set(param, value);
-  return urlObj.pathname + urlObj.search;
-}
-
-// Handle notification close events
-self.addEventListener('notificationclose', (event) => {
-  console.log('Notification closed without clicking:', event.notification);
-});
-
-// Service worker installation
-self.addEventListener('install', (event) => {
-  console.log('Service Worker installing...');
-  self.skipWaiting();
-});
-
-// Service worker activation
-self.addEventListener('activate', (event) => {
-  console.log('Service Worker activated');
-  return self.clients.claim();
-});
+console.log('✅ Service Worker fully initialized');

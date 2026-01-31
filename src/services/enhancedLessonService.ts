@@ -3,8 +3,8 @@ import { Lesson } from '@/types/learning';
 import { enableIndexedDbPersistence } from 'firebase/firestore';
 import { db } from '../firebase';
 
-// ⚡ EXTERNAL LOADING: Replace dynamic imports with external API loader  
-import { externalLessonLoader } from './externalLessonLoader';
+// ⚡ EXTERNAL LOADING: Removed external loader import
+// import { externalLessonLoader } from './externalLessonLoader';
 
 
 
@@ -102,27 +102,13 @@ export class EnhancedLessonService {
         }
       }
       
-      // ⚡ EXTERNAL LOADING: Use external API loader instead of dynamic imports
-      console.log(`🌐 Loading lesson from external API: ${lessonId}...`);
-      const externalLesson = await externalLessonLoader.loadLesson(lessonId);
-      
-      if (externalLesson) {
-        console.log(`✅ Loaded lesson ${lessonId} from external API`);
-        // Cache external lesson for consistency
-        lessonCache.set(lessonId, externalLesson);
-        return externalLesson;
-      }
-      
-      console.error(`❌ Lesson ${lessonId} not found in Firebase or locally`);
+      // ⚡ EXTERNAL LOADING: REMOVED FALLBACK
+      // User requested strict Firebase-only loading with no fallbacks
+      console.error(`❌ Lesson ${lessonId} not found in Firebase. Strict mode enabled - no fallback.`);
       return null;
       
     } catch (error) {
       console.error(`❌ Critical error loading lesson ${lessonId}:`, error);
-      
-      // ⚡ EXTERNAL LOADING: Emergency fallback is not needed - external API is the primary source
-      console.warn(`⚠️ External API failed, lesson ${lessonId} unavailable`);
-      return null;
-      
       return null;
     }
   }
@@ -173,61 +159,8 @@ export class EnhancedLessonService {
         }
       }
       
-      // ⚡ EXTERNAL LOADING: Generate lesson list for external API loading
-      console.log(`🌐 Generating lesson list for module ${moduleId}...`);
-      
-      // Get available lesson IDs for this module from external loader
-      const allAvailableLessons = externalLessonLoader.getAvailableLessons();
-      const moduleLessonIds = allAvailableLessons.filter(lessonId => 
-        lessonId.startsWith(moduleId + '-lesson-')
-      );
-      
-      if (moduleLessonIds.length > 0) {
-        console.log(`✅ Found ${moduleLessonIds.length} lessons for module ${moduleId}`);
-        
-        // Create lightweight lesson metadata (don't load full content yet)
-        const moduleLessons: Lesson[] = [];
-        for (let i = 0; i < moduleLessonIds.length; i++) {
-          const lessonId = moduleLessonIds[i];
-          const lessonNumber = parseInt(lessonId.match(/lesson-(\d+)$/)?.[1] || '0');
-          
-          // Create minimal lesson metadata
-          const lessonMetadata: Lesson = {
-            id: lessonId,
-            moduleId: moduleId,
-            title: `ECG Lesson ${lessonNumber}`,
-            description: `Comprehensive ECG training lesson ${lessonNumber}`,
-            order: lessonNumber,
-            estimatedTime: 30,
-            content: {
-              type: 'mixed',
-              introduction: '',
-              sections: [],
-              slides: [],
-              summary: '',
-              keyPoints: [],
-              resources: []
-            },
-            tasks: [],
-            completed: false,
-            attempts: 0,
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString()
-          };
-          
-          moduleLessons.push(lessonMetadata);
-        }
-        
-        // Sort by lesson order
-        moduleLessons.sort((a, b) => a.order - b.order);
-        
-        // Cache the lesson metadata (not full content)
-        moduleCache.set(moduleId, moduleLessons);
-        
-        return moduleLessons;
-      }
-      
-      console.error(`❌ No lessons found for module ${moduleId}`);
+      // ⚡ STRICT MODE: No fallback to external loader
+      console.warn(`⚠️ Firebase module fetch failed for ${moduleId}. Strict mode enabled - returning empty.`);
       return [];
       
     } catch (error) {
@@ -239,40 +172,17 @@ export class EnhancedLessonService {
         return moduleCache.get(moduleId)!;
       }
       
-      // ⚡ DYNAMIC IMPORTS: Final fallback - return empty array
-      console.warn(`🚨 No lessons available for module ${moduleId} - all sources exhausted`);
       return [];
     }
   }
   
   /**
    * Preload critical lessons for better performance
+   * DISABLED: User requested dynamic loading only
    */
   static async preloadCriticalLessons(): Promise<void> {
-    const criticalModules = ['module-1', 'module-2', 'module-3'];
-    
-    console.log('🚀 Preloading critical lessons...');
-    
-    // First ensure Firebase connection is checked
-    await this.checkFirebaseConnection();
-    
-    for (const moduleId of criticalModules) {
-      try {
-        const lessons = await this.getLessonsByModule(moduleId);
-        console.log(`✅ Preloaded ${lessons.length} lessons for ${moduleId}`);
-        
-        // Preload first lesson of each module individually
-        if (lessons.length > 0) {
-          const firstLesson = lessons[0];
-          await this.getLesson(firstLesson.id);
-        }
-        
-      } catch (error) {
-        console.error(`❌ Failed to preload lessons for ${moduleId}:`, error);
-      }
-    }
-    
-    console.log('🎉 Critical lesson preloading completed');
+    console.log('🚫 Preloading disabled to ensure dynamic loading');
+    return;
   }
   
   /**

@@ -43,7 +43,7 @@ export const initializeOneSignal = async (userEmail: string): Promise<void> => {
             notifyButton: {
               enable: false,
             },
-            subdomainName: window.location.hostname === 'ecgkid.com' ? undefined : null,
+            subdomainName: window.location.hostname.includes('ecgkid') ? undefined : null,
             promptOptions: {
               slidedown: {
                 prompts: [

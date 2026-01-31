@@ -14,10 +14,7 @@ import CircularProgress from './CircularProgress';
 import { Gem, Star, Flame, TrendingUp } from 'lucide-react';
 import { ProfileBadgeDisplay } from './ProfileBadgeDisplay';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { useUnifiedNotifications } from '@/hooks/useUnifiedNotifications';
 import { useRewardSound } from '@/hooks/useRewardSound';
-import { unifiedNotificationService } from '@/services/unifiedNotificationService';
-
 interface DashboardContentProps {
   gameState: GameState;
   onCompleteTask: (taskId: string, isCorrect: boolean) => void;
@@ -30,7 +27,6 @@ const DashboardContent: React.FC<DashboardContentProps> = ({ gameState, onComple
   const totalTasks = dailyTasks.length || 1;
   const progressPercentage = (completedTasks / totalTasks) * 100;
   const allTasksComplete = completedTasks === totalTasks;
-  const { refreshNotifications } = useUnifiedNotifications();
   const { playRewardSound } = useRewardSound();
   const [isLoadingTasks, setIsLoadingTasks] = useState(dailyTasks.length === 0);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -96,7 +92,6 @@ const DashboardContent: React.FC<DashboardContentProps> = ({ gameState, onComple
       
       // 🎯 DUOLINGO-STYLE: Track daily goal completion for reminder system
       if (user?.id) {
-        unifiedNotificationService.trackDailyGoalCompletion(user.id);
         
         console.log('✅ All tasks completed, notifications handled by unified service');
       }

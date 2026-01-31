@@ -19,3 +19,17 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+# ==================== AdMob ProGuard Rules ====================
+# Keep all AdMob classes to prevent R8 from stripping them in release builds
+
+-keep class com.google.android.gms.ads.** { *; }
+-keep class com.google.ads.** { *; }
+-dontwarn com.google.android.gms.ads.**
+
+# Keep Capacitor AdMob plugin classes
+-keep class com.capacitor.community.admob.** { *; }
+-keepclassmembers class com.capacitor.community.admob.** { *; }
+
+# Keep AdMob interfaces and callbacks
+-keep interface com.google.android.gms.ads.** { *; }
+-keep class com.google.android.gms.ads.initialization.** { *; }

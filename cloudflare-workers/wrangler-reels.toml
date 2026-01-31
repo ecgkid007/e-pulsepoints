@@ -1,0 +1,26 @@
+# Cloudflare Worker Configuration for Reels Upload System
+# Deploy with: wrangler deploy --config wrangler-reels.toml
+
+name = "ecgkid-reels-upload"
+main = "upload-worker-complete.ts"
+compatibility_date = "2024-01-01"
+
+# R2 Bucket Binding for Reels Videos
+[[r2_buckets]]
+binding = "REELS_BUCKET"
+bucket_name = "epulsepoints-reels"
+
+# KV Namespace for Upload Token Management
+[[kv_namespaces]]
+binding = "UPLOAD_KV"
+id = "8a9528e27a674a219b7b88623dfa635c"
+
+# Environment Variables
+[vars]
+ADMIN_API_KEY = "bcdd725cc84197cf654db34804e4507d666e7cfe6fccb2a0715e67acbfdd7a50"
+
+# Custom Domain Route (if configured in Cloudflare)
+# Uncomment when upload.ecgkid.com is set up
+# [[routes]]
+# pattern = "upload.ecgkid.com/*"
+# custom_domain = true

@@ -49,23 +49,22 @@ export const GEM_PACKS = [
 class BillingService {
     isInitialized = false;
     async initialize() {
+        // RevenueCat is already initialized in App.tsx via RevenueCatProvider
+        // This method now just confirms initialization and sets user ID if needed
+        if (this.isInitialized) {
+            console.log('✅ BillingService already initialized');
+            return true;
+        }
         try {
-            // Configure RevenueCat with debug logging
-            await Purchases.setLogLevel({ level: LOG_LEVEL.DEBUG });
-            // TODO: Replace with your actual RevenueCat API key
-            // Get this from RevenueCat dashboard at https://app.revenuecat.com/
-            const apiKey = 'rcat_YOUR_API_KEY_HERE';
-            await Purchases.configure({
-                apiKey,
-                appUserID: null // RevenueCat will generate anonymous ID
-            });
+            console.log('🚀 BillingService: Verifying RevenueCat initialization...');
+            
             // Set user ID if authenticated
             const user = getAuth().currentUser;
             if (user) {
                 await Purchases.logIn({ appUserID: user.uid });
             }
             this.isInitialized = true;
-            console.log('✅ RevenueCat initialized successfully');
+            console.log('✅ BillingService ready');
             return true;
         }
         catch (error) {
@@ -74,6 +73,10 @@ class BillingService {
         }
     }
     async purchaseGemPack(productId) {
+        // Platform check: skip RevenueCat on web
+        if (typeof window !== 'undefined' && window.navigator && window.navigator.product === 'Gecko') {
+            return { success: false, message: 'In-app purchases are only available in the mobile app. Download from Google Play or App Store.' };
+        }
         try {
             if (!this.isInitialized) {
                 const initialized = await this.initialize();

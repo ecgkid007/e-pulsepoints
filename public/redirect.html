@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opening ECGKid PulsePoints...</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: white;
+    }
+    
+    .container {
+      text-align: center;
+      padding: 2rem;
+      max-width: 500px;
+    }
+    
+    .logo {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 2rem;
+      background: white;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    h1 {
+      font-size: 28px;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    
+    p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 2rem auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .btn {
+      display: inline-block;
+      background: white;
+      color: #667eea;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      margin-top: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    
+    .small-text {
+      font-size: 13px;
+      opacity: 0.7;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">📱</div>
+    <h1>Opening ECGKid PulsePoints...</h1>
+    <p id="message">Attempting to open in the app...</p>
+    <div class="spinner" id="spinner"></div>
+    <div id="fallback" style="display: none;">
+      <p>App not installed? Get it from Google Play Store!</p>
+      <a href="https://play.google.com/store/apps/details?id=com.ecgkid.pulsepoints" class="btn">
+        📱 Download App
+      </a>
+      <p class="small-text">Or continue in browser</p>
+    </div>
+  </div>
+
+  <script>
+    // Get the path from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const path = urlParams.get('path') || '/';
+    const fullUrl = window.location.origin + path;
+    
+    console.log('🔗 Deep link redirect:', { path, fullUrl });
+    
+    // Try to open the app with deep link
+    const appScheme = 'ecgkid://' + path.replace(/^\//, '');
+    const httpsUrl = 'https://ecgkid-pulsepoint.web.app' + path;
+    
+    // Attempt to open app
+    let startTime = Date.now();
+    let hasOpened = false;
+    
+    // Try app scheme first
+    window.location.href = appScheme;
+    
+    // After short delay, try HTTPS URL (App Links)
+    setTimeout(() => {
+      if (!hasOpened) {
+        window.location.href = httpsUrl;
+      }
+    }, 500);
+    
+    // Detect if app opened
+    const detectAppOpen = () => {
+      const elapsed = Date.now() - startTime;
+      
+      // If more than 2 seconds passed, likely app opened
+      if (elapsed > 2000) {
+        hasOpened = true;
+        document.getElementById('message').textContent = 'App opened successfully! ✓';
+        document.getElementById('spinner').style.display = 'none';
+      }
+    };
+    
+    // Check visibility change (app opening will hide page)
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        hasOpened = true;
+        clearTimeout(fallbackTimer);
+      }
+    });
+    
+    // Show fallback after 3 seconds if app didn't open
+    const fallbackTimer = setTimeout(() => {
+      if (!hasOpened) {
+        // Redirect to Play Store
+        document.getElementById('spinner').style.display = 'none';
+        document.getElementById('message').textContent = 'App not found on your device';
+        document.getElementById('fallback').style.display = 'block';
+        
+        // Auto-redirect to Play Store after 2 more seconds
+        setTimeout(() => {
+          window.location.href = 'https://play.google.com/store/apps/details?id=com.ecgkid.pulsepoints';
+        }, 2000);
+      }
+    }, 3000);
+    
+    // Detect every 100ms
+    const interval = setInterval(detectAppOpen, 100);
+    setTimeout(() => clearInterval(interval), 3000);
+  </script>
+</body>
+</html>

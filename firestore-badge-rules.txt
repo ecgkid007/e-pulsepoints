@@ -1,0 +1,19 @@
+/**
+ * Add these rules to firestore.rules
+ * 
+ * Location: After existing rules for users, lessons, etc.
+ */
+
+// User badges (read/write own badges only)
+match /userBadges/{userId} {
+  allow read: if request.auth != null && request.auth.uid == userId;
+  allow write: if request.auth != null && 
+               request.auth.uid == userId &&
+               request.resource.data.userId == userId; // Ensure userId matches
+  
+  // Allow creation with proper structure
+  allow create: if request.auth != null &&
+                request.auth.uid == userId &&
+                request.resource.data.keys().hasAll(['userId', 'unlockedBadges', 'progress']) &&
+                request.resource.data.userId == userId;
+}

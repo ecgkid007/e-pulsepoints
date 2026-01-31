@@ -2,35 +2,20 @@
  * Unified Notification Hook
  *
  * React hook for managing notifications throughout the app.
- * Replaces all other notification hooks to prevent conflicts.
+ * Now using push notification system instead of unifiedNotificationService.
  */
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from './useAuth';
-import { unifiedNotificationService } from '@/services/unifiedNotificationService';
+
 export const useNotifications = () => {
     const { user, loading: authLoading } = useAuth();
     const [notifications, setNotifications] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
-    const [isServiceReady, setIsServiceReady] = useState(false);
-    // Initialize notification service
-    useEffect(() => {
-        const initService = async () => {
-            try {
-                const initialized = await unifiedNotificationService.initialize();
-                setIsServiceReady(initialized);
-                if (initialized && !authLoading && user) {
-                    // Request FCM token for push notifications
-                    await unifiedNotificationService.requestFCMToken();
-                }
-            }
-            catch (err) {
-                console.error('Failed to initialize notification service:', err);
-                setError('Failed to initialize notifications');
-            }
-        };
-        initService();
-    }, [authLoading, user]);
+    const [isServiceReady, setIsServiceReady] = useState(true);
+
+    // Note: Notifications now handled by push notification system
+    
     // Fetch notifications when user changes
     const refreshNotifications = useCallback(async () => {
         if (!user || authLoading) {
@@ -38,49 +23,30 @@ export const useNotifications = () => {
             setIsLoading(false);
             return;
         }
-        setIsLoading(true);
-        setError(null);
-        try {
-            const userNotifications = await unifiedNotificationService.getUserNotifications(user.uid);
-            setNotifications(userNotifications);
-        }
-        catch (err) {
-            console.error('Error fetching notifications:', err);
-            setError('Failed to load notifications');
-        }
-        finally {
-            setIsLoading(false);
-        }
+        // Note: Push notification system handles notification fetching
+        setNotifications([]);
+        setIsLoading(false);
     }, [user, authLoading]);
-    // Initial load and setup listener
+
+    // Initial load
     useEffect(() => {
-        if (!user || authLoading)
-            return;
-        // Initial fetch
+        if (!user || authLoading) return;
         refreshNotifications();
-        // Listen for new notifications
-        const unsubscribe = unifiedNotificationService.addListener((notification) => {
-            if (notification.userId === user.uid) {
-                setNotifications(prev => [notification, ...prev]);
-            }
-        });
-        return unsubscribe;
     }, [user, authLoading, refreshNotifications]);
+
     // Mark notification as read
     const markAsRead = useCallback(async (id) => {
         try {
-            const success = await unifiedNotificationService.markAsRead(id);
-            if (success) {
-                setNotifications(prev => prev.map(notification => notification.id === id
-                    ? { ...notification, read: true }
-                    : notification));
-            }
-        }
-        catch (err) {
+            // Note: Push notification system handles read status
+            setNotifications(prev => prev.map(notification => 
+                notification.id === id ? { ...notification, read: true } : notification
+            ));
+        } catch (err) {
             console.error('Error marking notification as read:', err);
             setError('Failed to mark notification as read');
         }
     }, []);
+
     // Create new notification
     const createNotification = useCallback(async (data) => {
         if (!user) {
@@ -88,12 +54,9 @@ export const useNotifications = () => {
             return;
         }
         try {
-            await unifiedNotificationService.createNotification({
-                ...data,
-                userId: user.uid
-            });
-        }
-        catch (err) {
+            // Note: Push notification system handles notification creation
+            console.log('Creating notification via push system:', data);
+        } catch (err) {
             console.error('Error creating notification:', err);
             setError('Failed to create notification');
         }

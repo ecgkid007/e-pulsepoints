@@ -1,0 +1,24 @@
+name = "reels-upload-worker"
+main = "cloudflare-workers/upload-worker-complete.ts"
+compatibility_date = "2024-01-01"
+
+# R2 Bucket Binding
+[[r2_buckets]]
+binding = "REELS_BUCKET"
+bucket_name = "epulsepoints-reels"
+
+# Environment Variables (secrets set via wrangler secret put)
+# ADMIN_API_KEY = "bcdd725cc84197cf654db34804e4507d666e7cfe6fccb2a0715e67acbfdd7a50"
+
+# Optional: KV Namespace for token storage (if needed)
+# [[kv_namespaces]]
+# binding = "UPLOAD_KV"
+# id = "your-kv-namespace-id"
+
+# Routes (configure after deploying)
+routes = [
+  { pattern = "upload.ecgkid.com/*", zone_name = "ecgkid.com" }
+]
+
+# CORS Configuration (handled in Worker code)
+# Workers automatically handle CORS headers in responses

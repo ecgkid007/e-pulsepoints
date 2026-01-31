@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,15 +7,24 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { toast } from '@/components/ui/use-toast';
 import { useGameState } from '@/hooks/useGameState';
+import { useAuth } from '@/hooks/useAuth';
 import { useUserStats } from '@/hooks/useUserStats';
 import OnboardingErrorBoundary from './OnboardingErrorBoundary';
 import { CompactProfileBadge } from './ProfileBadgeDisplay';
 import { useUnifiedNotifications } from '@/hooks/useUnifiedNotifications';
+import { useDailyTasks } from '@/hooks/useDailyTasks';
+import { useRewardStore } from '@/stores/rewardStore';
+import { communityService } from '@/services/communityService';
 import HeartShop from './HeartShop';
+import HeartRestoredPopup from './HeartRestoredPopup';
 import AdminOrderDashboard from './AdminOrderDashboard';
+import RewardPopup from './RewardPopup';
+import AppSettings from './AppSettings';
+import ICUModeScreen from './ICUModeScreen';
+import ICUProcedureViewer from './ICUProcedureViewer';
+import { TASK_COMPLETED_EVENT, type TaskCompletedDetail } from '@/hooks/useTaskProgress';
 import { cn } from '@/lib/utils';
 import { 
-  CheckSquare,
   BarChart3,
   User,
   Trophy,
@@ -28,6 +37,7 @@ import {
   Bell,
   Menu,
   X,
+  Download,
   BookOpen,
   Calendar,
   TrendingUp,
@@ -51,37 +61,193 @@ import {
   FileText,
   Package2,
   Activity,
-  ShoppingBag
+  ShoppingBag,
+  ShoppingCart,
+  Users,
+  AlertTriangle,
+  Video
 } from 'lucide-react';
+
+// Import Heroicons for filled/solid variants in bottom navigation
+import { 
+  HomeIcon as HomeIconSolid,
+  BookOpenIcon as BookOpenIconSolid,
+  HeartIcon as HeartIconSolid,
+  BeakerIcon as BeakerIconSolid,
+  UserGroupIcon as UserGroupIconSolid
+} from '@heroicons/react/24/solid';
 
 // Import existing components
 import { DailyTasksScreen } from './daily-tasks/DailyTasksScreen';
-import ECGMasterHub from './OptimizedECGMasterHub';
-import UnifiedNotificationComponent from './UnifiedNotificationComponent';
+import { PremiumExamHub } from './PremiumExam/PremiumExamHub';
+// import EAnalyzer from './EAnalyzer'; // Removed - feature not available in this version
+import Community from './Community';
+// import UserProfile from './UserProfile';  // Commented out - using new Profile component instead
+
 import EPulsepointsHome from './EPulsepointsHome';
-import NotificationSettings from './NotificationSettings';
-import Profile from './Profile';
-import ProgressComponent from './ProgressComponent';
-import LockedProfile from './LockedProfile';
+import DownloadsComponent from './DownloadsComponent';
 import ResourcesModal from './ResourcesModal';
 import LoginForm from './LoginForm';
-import EventsMain from './Events/EventsMain';
 import AlgorithmsDashboard from './Algorithms/AlgorithmsDashboard';
 import ECGSimulator from './ECGSimulator';
+import Profile from './Profile';
+import ECGMasterHub from './ECGMasterHub';
+import ReelsFeed from './reels/ReelsFeed';
+import AdminReelsUpload from './admin/AdminReelsUpload';
+// import MusicIntegration from './MusicIntegration';
+// import DuolingoSoundManager from './DuolingoSoundManager';
 import { ShopModal } from './ShopModal';
+import NotificationCenterModal from './NotificationCenterModal';
+import { NotificationSettings } from './NotificationSettings';
+import FloatingStatsBadge from './FloatingStatsBadge';
 import { androidRecoveryManager } from '@/utils/AndroidRecoveryManager';
+import ComboBanner from './ComboBanner';
+import TaskCompletionNotification from './TaskCompletionNotification';
+import SecondaryDrawer from './SecondaryDrawer';
+import FAQPage from './FAQPage';
+import { useLocation } from 'react-router-dom';
+import { DeepLinkService } from '@/services/deepLinkService';
+// import UserProfile from './UserProfile';
 
-type ActiveTab = 'home' | 'daily-tasks' | 'learn' | 'algorithms' | 'progress' | 'profile' | 'events' | 'ecg-simulator';
+type ActiveTab = 'home' | 'daily-tasks' | 'learn' | 'algorithms' | 'ecg-simulator' | 'ecg-analyzer' | 'e-analyzer' | 'icu-mode' | 'admin-panel' | 'downloads' | 'faq' | 'community' | 'reels';
 
 const MainDuolingoLayout: React.FC = () => {
+  // Get location state for deep link handling
+  const location = useLocation();
+  const deepLinkState = location.state as { tab?: string; reelId?: string } | null;
+  
   // All useState hooks first
-  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(
+    deepLinkState?.tab === 'reels' ? 'reels' : 'home'
+  );
+  
+  // Handle deep link URL parameters on mount and after login
+  useEffect(() => {
+    const handleDeepLinkParams = () => {
+      const params = DeepLinkService.parseCurrentURL();
+      console.log('🔗 Checking URL parameters:', params);
+      
+      // Handle tab parameter
+      if (params.tab) {
+        console.log('📍 Setting tab from URL:', params.tab);
+        setActiveTab(params.tab as ActiveTab);
+      }
+      
+      // Handle lesson parameter
+      if (params.lesson) {
+        const lessonNum = parseInt(params.lesson);
+        if (DeepLinkService.isValidLessonNumber(lessonNum)) {
+          console.log('📚 Opening lesson from deep link:', lessonNum);
+          setActiveTab('learn');
+          // Trigger lesson open after a short delay to ensure tab is set
+          setTimeout(() => {
+            const event = new CustomEvent('openLesson', { detail: { lessonNumber: lessonNum } });
+            window.dispatchEvent(event);
+          }, 100);
+        }
+      }
+      
+      // Handle module parameter
+      if (params.module) {
+        console.log('📖 Opening module from deep link:', params.module);
+        setActiveTab('learn');
+        setTimeout(() => {
+          const event = new CustomEvent('openModule', { detail: { moduleId: params.module } });
+          window.dispatchEvent(event);
+        }, 100);
+      }
+      
+      // Handle algorithm parameter
+      if (params.algorithm) {
+        console.log('🔄 Opening algorithm from deep link:', params.algorithm);
+        setActiveTab('algorithms');
+        setTimeout(() => {
+          const event = new CustomEvent('openAlgorithm', { detail: { algorithmName: params.algorithm } });
+          window.dispatchEvent(event);
+        }, 100);
+      }
+      
+      // Handle quiz parameter
+      if (params.quiz) {
+        console.log('📝 Opening quiz from deep link:', params.quiz);
+        setActiveTab('ecg-simulator');
+        setTimeout(() => {
+          const event = new CustomEvent('openQuiz', { detail: { quizId: params.quiz } });
+          window.dispatchEvent(event);
+        }, 100);
+      }
+      
+      // Handle shop parameter
+      if (params.shop === 'true' || params.product || params.combo) {
+        console.log('🛒 Opening shop from deep link');
+        setShowShopModal(true);
+      }
+      
+      // Handle referral code
+      if (params.referral) {
+        console.log('🎁 Referral code detected:', params.referral);
+        // Store referral code for later processing
+        localStorage.setItem('pendingReferral', params.referral);
+      }
+    };
+    
+    // Check URL params on mount
+    handleDeepLinkParams();
+  }, []); // Run once on mount
+  
+  // 🔔 NOTIFICATION NAVIGATION - Listen for Android custom events
+  useEffect(() => {
+    const handleNavigationEvent = (event: Event) => {
+      const customEvent = event as CustomEvent<{ target: string; data?: any }>;
+      const { target, data } = customEvent.detail;
+      
+      console.log('📱 Navigation event received from Android:', { target, data });
+      
+      // Map notification targets to tabs
+      const tabMapping: Record<string, ActiveTab> = {
+        'learn': 'learn',
+        'home': 'home',
+        'daily-tasks': 'daily-tasks',
+        'tasks': 'daily-tasks',
+        'shop': 'home', // Shop is a modal, navigate to home and open it
+        'profile': 'home', // Profile is a modal
+        'algorithms': 'algorithms',
+        'ecg-simulator': 'ecg-simulator',
+        'simulator': 'ecg-simulator',
+        'community': 'community',
+        'reels': 'reels',
+        'downloads': 'downloads',
+        'faq': 'faq'
+      };
+      
+      const mappedTab = tabMapping[target.toLowerCase()];
+      if (mappedTab) {
+        console.log('✅ Navigating to tab:', mappedTab);
+        setActiveTab(mappedTab);
+        
+        // Handle special cases (modals)
+        if (target === 'shop') {
+          setShowShopModal(true);
+        } else if (target === 'profile') {
+          setShowProfile(true);
+        }
+      } else {
+        console.warn('⚠️ Unknown navigation target:', target);
+      }
+    };
+    
+    window.addEventListener('appNavigate', handleNavigationEvent);
+    return () => window.removeEventListener('appNavigate', handleNavigationEvent);
+  }, []);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [showSecondaryDrawer, setShowSecondaryDrawer] = useState(false);
   const [showResourcesModal, setShowResourcesModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isInAlgorithmInteractiveView, setIsInAlgorithmInteractiveView] = useState(false);
   const [isInLessonView, setIsInLessonView] = useState(false); // Track full-screen lesson state
-  const [isInEventsView, setIsInEventsView] = useState(false); // Track full-screen events state
+  const [isInModuleView, setIsInModuleView] = useState(false); // Track algorithm module view state
   const [showOnboarding, setShowOnboarding] = useState(() => {
     // Check if user has seen onboarding before
     return !localStorage.getItem('ecg-onboarding-completed');
@@ -90,10 +256,45 @@ const MainDuolingoLayout: React.FC = () => {
   const [showLoginForm, setShowLoginForm] = useState(false);
   const [showNotificationCenter, setShowNotificationCenter] = useState(false);
   const [showNotificationSettings, setShowNotificationSettings] = useState(false);
+  const [showAppSettings, setShowAppSettings] = useState(false);
   const [showOrderDashboard, setShowOrderDashboard] = useState(false);
   const [showShopModal, setShowShopModal] = useState(false);
+  
+  // ICU Mode state
+  const [showProcedureViewer, setShowProcedureViewer] = useState(false);
+  const [selectedProcedureId, setSelectedProcedureId] = useState<number | null>(null);
+  const [showPremiumExam, setShowPremiumExam] = useState(false);
+  const [communityPostCount, setCommunityPostCount] = useState<number>(0);
+  const [taskCompletionNotif, setTaskCompletionNotif] = useState<{ show: boolean; taskTitle?: string; taskIcon?: string; gems: number; xp: number }>({
+    show: false,
+    taskTitle: '',
+    taskIcon: '✅',
+    gems: 0,
+    xp: 0
+  });
+  
+  // Direct access mode for ECGMasterHub navigation
+  const [directAccessMode, setDirectAccessMode] = useState<'active-module' | 'browse-modules' | null>(null);
+
+  // Subscribe to community post count
+  useEffect(() => {
+    const unsubscribe = communityService.subscribeToPostCount((count) => {
+      setCommunityPostCount(count);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  // Handle deep link navigation to reels from shared links
+  useEffect(() => {
+    if (deepLinkState?.tab === 'reels') {
+      console.log('📱 Opening reels from deep link, reelId:', deepLinkState.reelId);
+      setActiveTab('reels');
+    }
+  }, [deepLinkState]);
 
   // Custom hooks after all useState calls
+  const { user: authUser, loading: authLoading } = useAuth();
   const { 
     gameState, 
     login, 
@@ -111,11 +312,65 @@ const MainDuolingoLayout: React.FC = () => {
     hideHeartShop,
     handleHeartPurchaseSuccess,
     handleShopPurchase,
+    // Heart restored popup
+    showHeartRestoredPopup,
+    hideHeartRestoredPopup,
     // Pulsepoints
     usePulsepoint
   } = useGameState();
   
   const { notifications, unreadCount: unreadNotifications } = useUnifiedNotifications();
+
+  // Use new daily tasks system
+  const { tasks: dailyTasksList, progress: taskProgress } = useDailyTasks();
+  
+  // Global reward popup management
+  const currentReward = useRewardStore(state => state.currentReward);
+  const clearCurrentReward = useRewardStore(state => state.clearCurrentReward);
+
+  // Listen for task completion notifications
+  useEffect(() => {
+    const handleTaskCompleted = (event: CustomEvent<TaskCompletedDetail>) => {
+      console.log('📬 Task completion event received:', event.detail);
+      
+      // Map task type to icon
+      const iconMap: Record<string, string> = {
+        quiz: '📝',
+        'boost-mode': '🚀',
+        'learn-mode': '📚',
+        lesson: '📖',
+        algorithm: '🔄',
+        'digital-product': '🛒',
+        event: '🎉',
+        streak: '🔥',
+        default: '✅'
+      };
+      
+      const taskIcon = iconMap[event.detail.taskType || 'default'] || iconMap.default;
+      
+      setTaskCompletionNotif({
+        show: true,
+        taskTitle: event.detail.taskName || 'Task Completed',
+        taskIcon: taskIcon,
+        gems: event.detail.gems || 0,
+        xp: event.detail.xp || 0
+      });
+    };
+
+    const handleShowLoginForm = () => {
+      console.log('🔐 Show login form event received from reels');
+      setShowLoginForm(true);
+    };
+
+    console.log('👂 Registering task completion and login form event listeners');
+    window.addEventListener(TASK_COMPLETED_EVENT as any, handleTaskCompleted);
+    window.addEventListener('show-login-form', handleShowLoginForm);
+    return () => {
+      console.log('🔇 Removing task completion and login form event listeners');
+      window.removeEventListener(TASK_COMPLETED_EVENT as any, handleTaskCompleted);
+      window.removeEventListener('show-login-form', handleShowLoginForm);
+    };
+  }, []);
 
   // Use centralized user stats for consistency across all components
   const userStats = useUserStats(gameState.user);
@@ -142,15 +397,18 @@ const MainDuolingoLayout: React.FC = () => {
 
   const stats = userStats || defaultStats;
 
-  // Navigation items for bottom tabs
+  // Navigation items for bottom tabs - Updated with Community instead of Events
+  // Using both outline (lucide) and solid (heroicons) variants for active state
   const navItems = [
-    { id: 'home', label: 'Home', icon: HomeIcon },
-    { id: 'learn', label: 'Learn', icon: GraduationCap },
-    { id: 'algorithms', label: 'Algorithms', icon: HeartPulse },
-    { id: 'daily-tasks', label: 'Tasks', icon: Target },
-    { id: 'ecg-simulator', label: 'Simulator', icon: Activity },
-    { id: 'events', label: 'Events', icon: Trophy },
+    { id: 'home', label: 'Home', icon: HomeIcon, iconSolid: HomeIconSolid },
+    { id: 'learn', label: 'Learn', icon: BookOpen, iconSolid: BookOpenIconSolid },
+    { id: 'reels', label: 'Watch', icon: Play, iconSolid: Play, isNew: true, isSpecial: true },
+    { id: 'ecg-simulator', label: 'Simulator', icon: HeartPulse, iconSolid: HeartIconSolid, isHot: true },
+    { id: 'icu-mode', label: 'ICU Mode', icon: Stethoscope, iconSolid: Stethoscope },
   ];
+
+  // ICU Mode available via side menu for admin users
+  const icuModeNavItem = { id: 'icu-mode', label: 'ICU Mode', icon: Stethoscope, iconSolid: Stethoscope };
 
   // Check admin status
   useEffect(() => {
@@ -169,40 +427,50 @@ const MainDuolingoLayout: React.FC = () => {
     if (gameState.isAuthenticated && gameState.user?.id) {
       const checkAdminStatus = async () => {
         try {
-          // Get Firebase auth instance first to verify user is actually logged in
+          // Use announcement service to check admin status
+          const { announcementService } = await import('@/services/announcementService');
           const { auth } = await import('@/firebase');
+          
           if (!auth.currentUser) {
             console.log('⚠️ Skipping admin check - user not authenticated with Firebase');
             return;
           }
           
-          const { db } = await import('@/firebase');
-          const { doc, getDoc } = await import('firebase/firestore');
-          const userRef = doc(db, 'users', gameState.user!.id);
-          const userDoc = await getDoc(userRef);
+          const userEmail = auth.currentUser.email || gameState.user?.email || '';
+          const userId = auth.currentUser.uid || gameState.user?.id || '';
           
-          if (userDoc.exists() && userDoc.data().isAdmin === true) {
-            setIsAdmin(true);
-          }
+          const isAdminUser = announcementService.isAdminUser(userId, userEmail);
+          console.log('🔐 Admin check:', { userId, userEmail, isAdmin: isAdminUser });
+          
+          setIsAdmin(isAdminUser);
         } catch (error) {
           console.error('Error checking admin status:', error);
-          // Don't show error toast for permission issues during development
-          if (!window.location.hostname.includes('localhost')) {
-            toast({
-              title: "Authentication Required",
-              description: "Please sign in to access admin features",
-              variant: "default"
-            });
-          }
         }
       };
       checkAdminStatus();
     }
   }, [gameState.isAuthenticated, gameState.user?.id]);
 
-  // Track when Events view is active for fullscreen experience
+  // CRITICAL FIX: Reset all fullscreen states when activeTab changes
+  // This ensures header and bottom nav reappear when navigating back to normal tabs
   useEffect(() => {
-    setIsInEventsView(activeTab === 'events');
+    console.log('🔄 Tab changed to:', activeTab, '- Resetting fullscreen states');
+    
+    // Only reset states if NOT in special fullscreen tabs
+    if (activeTab !== 'ecg-simulator' && activeTab !== 'community') {
+      if (isInLessonView) {
+        console.log('✅ Resetting isInLessonView to false');
+        setIsInLessonView(false);
+      }
+      if (isInModuleView) {
+        console.log('✅ Resetting isInModuleView to false');
+        setIsInModuleView(false);
+      }
+      if (isInAlgorithmInteractiveView) {
+        console.log('✅ Resetting isInAlgorithmInteractiveView to false');
+        setIsInAlgorithmInteractiveView(false);
+      }
+    }
   }, [activeTab]);
 
   // Handle task completion with Duolingo-style feedback
@@ -229,24 +497,23 @@ const MainDuolingoLayout: React.FC = () => {
           }, 1500);
         }
       } else {
-        // Lose a heart for incorrect answer
-        if (loseHeart) {
-          loseHeart();
-        }
+        // Heart deduction is now handled by EnhancedDuolingoLesson component
+        // via onHeartLost callback - no need to call loseHeart() here
+        // This prevents duplicate heart deduction
         
-        // Encouraging failure feedback with heart context
-        const remainingHearts = Math.max(0, (gameState.user?.hearts || 5) - 1);
+        // Just show encouraging feedback
+        const remainingHearts = Math.max(0, (gameState.user?.hearts ?? 0));
         
-        if (remainingHearts <= 0) {
+        if (remainingHearts <= 1) {
           toast({
-            title: "💔 No Hearts Left!",
-            description: "Hearts will regenerate over time. Take a break and review the material!",
+            title: "💔 Low on Hearts!",
+            description: "Be careful - hearts regenerate every 24 hours!",
             variant: "destructive",
             duration: 5000,
           });
         } else {
           toast({
-            title: `💔 Heart Lost! (${remainingHearts} remaining)`,
+            title: "Keep Trying!",
             description: "Don't worry - every mistake is a step toward mastery!",
             variant: "destructive",
             duration: 3000,
@@ -281,33 +548,75 @@ const MainDuolingoLayout: React.FC = () => {
     }
   }, [gameState.isAuthenticated, gameState.user?.id, gameState.user?.onboardingCompleted]);
 
-  // Handle hardware back button for internal navigation
+  // Debug: Monitor showPremiumExam state changes
+  useEffect(() => {
+    console.log('👀 showPremiumExam state changed:', showPremiumExam);
+    if (showPremiumExam) {
+      console.log('✅ Premium Exam should now be visible!');
+    }
+  }, [showPremiumExam]);
+
+  // Reset directAccessMode when activeTab changes (except for learn tab)
+  useEffect(() => {
+    if (activeTab !== 'learn') {
+      setDirectAccessMode(null);
+    }
+  }, [activeTab]);
+
+  // Handle hardware back button for internal navigation ONLY
+  // Global handler in App.tsx handles app exit on home tab
   useEffect(() => {
     let backButtonListener: any;
 
     const setupInternalBackHandler = async () => {
       if (Capacitor.isNativePlatform()) {
         backButtonListener = await CapacitorApp.addListener('backButton', () => {
-          // Handle internal app navigation based on current state
+          console.log('🔙 [MainLayout] Back button - states:', {
+            isInLessonView,
+            isInModuleView,
+            isInAlgorithmInteractiveView,
+            activeTab
+          });
+          
+          // INTERNAL NAVIGATION PRIORITY (handles deep states first)
+          // These states consume the back event and prevent propagation to App.tsx
           if (isInLessonView) {
-            // Exit lesson view
+            console.log('🔙 Exiting lesson view → home');
             setIsInLessonView(false);
-            setActiveTab('learn');
-          } else if (isInEventsView) {
-            // Exit events view
-            setIsInEventsView(false);
-            setActiveTab('learn');
-          } else if (activeTab === 'ecg-simulator') {
-            // Exit ECG simulator
-            setActiveTab('learn');
-          } else if (showNotificationSettings) {
-            // Close notification settings
-            setShowNotificationSettings(false);
-          } else if (activeTab !== 'learn') {
-            // Go back to main learn tab
-            setActiveTab('learn');
+            setActiveTab('home');
+            // Event consumed - App.tsx handler won't fire
+            return;
           }
-          // If already on main learn tab, let the global handler deal with it
+          
+          if (isInModuleView) {
+            console.log('🔙 Exiting algorithm module → algorithms tab');
+            setIsInModuleView(false);
+            setActiveTab('algorithms');
+            return;
+          }
+          
+          if (isInAlgorithmInteractiveView) {
+            console.log('🔙 Exiting algorithm interactive → algorithms tab');
+            setIsInAlgorithmInteractiveView(false);
+            setActiveTab('algorithms');
+            return;
+          }
+          
+          if (activeTab === 'ecg-simulator') {
+            console.log('🔙 Exiting ECG simulator → home');
+            setActiveTab('home');
+            return;
+          }
+          
+          if (activeTab !== 'home') {
+            console.log('🔙 Going back to home tab from:', activeTab);
+            setActiveTab('home');
+            return;
+          }
+          
+          // If already on home tab AND no deep state active,
+          // let the event propagate to App.tsx for double-back-to-exit logic
+          console.log('🔙 On home tab - letting App.tsx handle exit logic');
         });
       }
     };
@@ -319,7 +628,7 @@ const MainDuolingoLayout: React.FC = () => {
         backButtonListener.remove();
       }
     };
-  }, [isInLessonView, isInEventsView, activeTab, showNotificationSettings]);
+  }, [isInLessonView, isInModuleView, isInAlgorithmInteractiveView, activeTab]);
 
   // Show onboarding if user is new or hasn't completed professional onboarding
   // Removed AdvancedOnboarding component - skip onboarding for now
@@ -334,12 +643,30 @@ const MainDuolingoLayout: React.FC = () => {
   }
 
   // Show login form after onboarding or if returning user hasn't authenticated OR if explicitly requested
+  // But wait for auth to initialize to prevent flash
+  if (authLoading) {
+    // Show loading state while Firebase auth initializes
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-gray-600 font-medium">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+  
   if ((!gameState.isAuthenticated && !gameState.isGuestUser && (showLoginForm || !showOnboarding)) || 
       (gameState.isGuestUser && showLoginForm)) {
     console.log('🔐 MainDuolingoLayout - Showing login form');
     console.log('🔐 Auth status:', gameState.isAuthenticated);
     console.log('🔐 Guest status:', gameState.isGuestUser);
     console.log('🔐 Show login form:', showLoginForm);
+    
+    // Store current URL for post-login redirect
+    if (showLoginForm && window.location.search) {
+      DeepLinkService.storeDeepLinkDestination(window.location.href);
+    }
     
     return <LoginForm 
       onLogin={async (username, email) => {
@@ -357,6 +684,31 @@ const MainDuolingoLayout: React.FC = () => {
             console.error('Error applying stored onboarding data:', error);
           }
         }
+        
+        // Check for pending deep link and redirect
+        const pendingUrl = DeepLinkService.retrieveDeepLinkDestination();
+        if (pendingUrl) {
+          console.log('✅ Redirecting to deep link destination:', pendingUrl);
+          // Extract and apply URL parameters
+          const params = DeepLinkService.parseCurrentURL();
+          if (params.tab) setActiveTab(params.tab as ActiveTab);
+          if (params.lesson) {
+            const lessonNum = parseInt(params.lesson);
+            setActiveTab('learn');
+            setTimeout(() => {
+              const event = new CustomEvent('openLesson', { detail: { lessonNumber: lessonNum } });
+              window.dispatchEvent(event);
+            }, 100);
+          }
+          if (params.algorithm) {
+            setActiveTab('algorithms');
+            setTimeout(() => {
+              const event = new CustomEvent('openAlgorithm', { detail: { algorithmName: params.algorithm } });
+              window.dispatchEvent(event);
+            }, 100);
+          }
+        }
+        
         setShowLoginForm(false); // Hide login form after successful login
       }} 
       onSkipLogin={() => {
@@ -369,28 +721,62 @@ const MainDuolingoLayout: React.FC = () => {
 
   // Handle notification clicks with navigation
   const handleNotificationClick = (notification: any) => {
+    console.log('🔔 Notification clicked in layout:', notification);
+    
     if (notification.actionUrl) {
-      switch (notification.actionUrl) {
+      let targetUrl = notification.actionUrl;
+      
+      // Parse /dashboard URLs to extract tab parameter
+      if (targetUrl.includes('/dashboard')) {
+        const urlParams = new URLSearchParams(targetUrl.split('?')[1] || '');
+        const tab = urlParams.get('tab');
+        if (tab) {
+          console.log('📍 Navigating to tab from dashboard URL:', tab);
+          setActiveTab(tab as any);
+          return;
+        }
+      }
+      
+      // Handle direct path navigation
+      switch (targetUrl) {
         case '/learn':
           setActiveTab('learn');
           break;
-        case '/progress':
-          setActiveTab('progress');
-          break;
         case '/profile':
-          setShowProfileModal(true);
-          break;
-        case '/achievements':
-          // Navigate to achievements section in profile or progress
-          setActiveTab('progress');
+          setShowProfile(true);
           break;
         case '/daily-tasks':
           setActiveTab('daily-tasks');
           break;
+        case '/shop':
+          setShowShopModal(true);
+          break;
+        case '/algorithms':
+          setActiveTab('algorithms');
+          break;
+        case '/ecg-simulator':
+          setActiveTab('ecg-simulator');
+          break;
+        case '/community':
+          setActiveTab('community');
+          break;
         default:
           // Handle external URLs
-          if (notification.actionUrl.startsWith('http')) {
-            window.open(notification.actionUrl, '_blank');
+          if (targetUrl.startsWith('http')) {
+            window.open(targetUrl, '_blank');
+          } else {
+            // Try to match tab name from URL path
+            const tabMatch = targetUrl.match(/\/([^/?]+)/);
+            if (tabMatch && tabMatch[1]) {
+              const tabName = tabMatch[1];
+              const validTabs = ['home', 'learn', 'progress', 'daily-tasks', 'shop', 'algorithms', 'ecg-simulator', 'community'];
+              if (validTabs.includes(tabName)) {
+                console.log('📍 Navigating to tab from path:', tabName);
+                setActiveTab(tabName as any);
+              } else {
+                console.warn('⚠️ Invalid tab name:', tabName);
+              }
+            }
           }
           break;
       }
@@ -406,85 +792,50 @@ const MainDuolingoLayout: React.FC = () => {
             <EPulsepointsHome 
               gameState={gameState}
               totalModules={10}
+              onOpenShop={() => setShowShopModal(true)}
+              onShowLogin={() => setShowLoginForm(true)}
               onNavigate={(view) => {
                 if (view === 'roadmap') {
+                  // Direct navigation to active module
+                  console.log('🎯 Setting directAccessMode to active-module for roadmap navigation');
+                  setDirectAccessMode('active-module');
                   setActiveTab('learn');
-                } else if (view === 'stats') {
-                  setActiveTab('progress');
-                } else if (view === 'achievements') {
-                  setActiveTab('progress');
+                } else if (view === 'reels') {
+                  setActiveTab('reels');
                 } else if (view === 'practice') {
                   setActiveTab('ecg-simulator');
                 } else if (view === 'algorithms') {
                   setActiveTab('algorithms');
+                } else if (view === 'community') {
+                  setActiveTab('community');
+                } else if (view === 'events') {
+                  // Events not implemented yet - navigate to community
+                  setActiveTab('community');
+                } else if (view === 'e-analyzer') {
+                  setActiveTab('ecg-analyzer'); // Changed from 'e-analyzer' to 'ecg-analyzer' which exists in type
+                } else if (view === 'premium-exam') {
+                  setShowPremiumExam(true);
+                } else if (view === 'icu-mode') {
+                  setActiveTab('icu-mode');
                 }
               }}
-              onBack={() => setActiveTab('learn')}
+              onBack={() => setActiveTab('home')}
             />
           </div>
         );
       case 'learn':
         return (
-          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
+          <div className="animate-in fade-in slide-in-from-bottom duration-500">
             <ECGMasterHub 
-              onLessonComplete={async (moduleId: string, lessonId: string, score: number, timeSpent: number, perfect?: boolean) => {
-                console.log('📚 ECG Master lesson completed:', { moduleId, lessonId, score, timeSpent, perfect });
-                
-                // Save progress to Firebase using useGameState
-                if (completeLearningLesson) {
-                  try {
-                    await completeLearningLesson(moduleId, lessonId, score, timeSpent, perfect || false);
-                    console.log('✅ Lesson progress saved successfully');
-                  } catch (error) {
-                    console.error('❌ Failed to save lesson progress:', error);
-                  }
-                } else {
-                  console.warn('⚠️ completeLearningLesson function not available');
-                }
-                
-                // Duolingo-style lesson completion feedback with enhanced animations
-                if (perfect || score >= 95) {
-                  toast({
-                    title: "Perfect! 🌟",
-                    description: `Flawless performance! You scored ${score}% in ${Math.round(timeSpent / 60)} minutes.`,
-                    duration: 4000,
-                  });
-                } else if (score >= 85) {
-                  toast({
-                    title: "Excellent Work! 🎉",
-                    description: `Great job! You scored ${score}% - you're really getting the hang of this!`,
-                    duration: 3000,
-                  });
-                } else if (score >= 70) {
-                  toast({
-                    title: "Good Progress! 👍",
-                    description: `Nice work! You scored ${score}% - keep practicing to improve further!`,
-                    duration: 3000,
-                  });
-                } else {
-                  toast({
-                    title: "Keep Learning! 📚",
-                    description: `You scored ${score}% - review the material and try again. You've got this!`,
-                    variant: "destructive",
-                    duration: 3000,
-                  });
-                }
+              onLessonComplete={completeLearningLesson}
+              onHeartLost={loseHeart}
+              onBack={() => {
+                setActiveTab('home');
+                setDirectAccessMode(null); // Reset direct access mode
               }}
-              onHeartLost={() => {
-                if (loseHeart) {
-                  loseHeart();
-                }
-                toast({
-                  title: "Oops! 💔",
-                  description: "Take your time and think it through!",
-                  variant: "destructive",
-                  duration: 2000,
-                });
-              }}
-              onBack={() => setActiveTab('learn')}
-              onLessonViewChange={(isInLesson) => setIsInLessonView(isInLesson)}
-              onNavigateToProgress={() => setActiveTab('progress')}
-              onNavigateToSimulator={() => setActiveTab('ecg-simulator')}
+              onLessonViewChange={setIsInLessonView}
+              onOpenShop={showHeartShop}
+              directAccessMode={!!directAccessMode}
             />
           </div>
         );
@@ -492,38 +843,113 @@ const MainDuolingoLayout: React.FC = () => {
       case 'daily-tasks':
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
-            <DailyTasksScreen onNavigate={(target) => setActiveTab(target as any)} />
+            <DailyTasksScreen 
+              onNavigate={(target) => {
+                // Remove leading slash and convert to ActiveTab
+                const cleanTarget = target.startsWith('/') ? target.slice(1) : target;
+                console.log(`🎯 MainDuolingoLayout navigation: ${target} → ${cleanTarget}`);
+                setActiveTab(cleanTarget as ActiveTab);
+              }} 
+              onShowLogin={() => setShowLoginForm(true)}
+            />
           </div>
         );
 
-      case 'progress':
+      case 'faq':
         return (
           <div className="animate-in fade-in slide-in-from-bottom duration-500">
-            <ProgressComponent />
-          </div>
-        );
-
-      case 'events':
-        return (
-          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
-            <EventsMain 
-              onShowLogin={() => setShowLoginForm(true)}
-              onBack={() => setActiveTab('learn')}
-            />
+            <FAQPage onBack={() => setActiveTab('home')} />
           </div>
         );
 
       case 'algorithms':
         return (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
-            <AlgorithmsDashboard onShowLogin={() => setShowLoginForm(true)} />
+            <AlgorithmsDashboard 
+              onShowLogin={() => setShowLoginForm(true)}
+              onBack={() => setActiveTab('home')}
+              onInteractiveViewChange={setIsInAlgorithmInteractiveView}
+            />
           </div>
         );
 
       case 'ecg-simulator':
         return (
-          <div className="animate-in fade-in slide-in-from-bottom duration-500">
-            <ECGSimulator onBack={() => setActiveTab('learn')} />
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
+            <ECGSimulator 
+              onBack={() => setActiveTab('home')}
+              onOpenShop={() => setShowShopModal(true)}
+              onNavigatePremiumExam={() => setShowPremiumExam(true)}
+            />
+          </div>
+        );
+
+      case 'ecg-analyzer':
+        return (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
+            {/* <EAnalyzer /> - Feature removed for this version */}
+            <div className="p-8 text-center text-gray-500">
+              <h3 className="text-lg font-semibold mb-2">E-Analyzer Coming Soon!</h3>
+              <p>This feature will be available in the next version.</p>
+            </div>
+          </div>
+        );
+
+      case 'community':
+        return (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
+            <Community onBack={() => setActiveTab('home')} />
+          </div>
+        );
+
+      case 'icu-mode':
+        return (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
+            {showProcedureViewer ? (
+              <ICUProcedureViewer
+                procedureId={selectedProcedureId!}
+                onBack={() => setShowProcedureViewer(false)}
+                onComplete={() => {
+                  setShowProcedureViewer(false);
+                  // Add reward using the reward store
+                  const { addReward } = useRewardStore.getState();
+                  addReward('xp', 200, 'lesson', gameState.user?.xp || 0);
+                }}
+              />
+            ) : (
+              <ICUModeScreen
+                onBack={() => setActiveTab('home')}
+                onNavigate={(tab) => setActiveTab(tab as ActiveTab)}
+                onOpenProcedure={(procedureId) => {
+                  setSelectedProcedureId(procedureId);
+                  setShowProcedureViewer(true);
+                }}
+              />
+            )}
+          </div>
+        );
+
+      case 'reels':
+        return (
+          <div className="h-screen w-full overflow-hidden">
+            <ReelsFeed onNavigate={(tab) => setActiveTab(tab as any)} />
+          </div>
+        );
+
+      case 'downloads':
+        return (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
+            <DownloadsComponent 
+              onBack={() => setActiveTab('home')} 
+              onOpenShop={() => setShowShopModal(true)}
+            />
+          </div>
+        );
+
+      case 'admin-panel':
+        return (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom duration-500">
+            <AdminOrderDashboard />
           </div>
         );
 
@@ -533,38 +959,85 @@ const MainDuolingoLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50/30">
-      {/* Header - Hidden during lesson view, events view, and ECG simulator */}
-      {!isInLessonView && !isInEventsView && activeTab !== 'ecg-simulator' && (
+    <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row">
+      {/* Floating Stats Badge - Hidden on reels to prevent overlap */}
+      <FloatingStatsBadge hideOnReels={activeTab === 'reels'} />
+      {/* Mobile Header */}
+      {/* Header - Hidden during lesson view, community, ECG simulator, reels, and algorithm module view */}
+      {!isInLessonView && !isInModuleView && activeTab !== 'community' && activeTab !== 'ecg-simulator' && activeTab !== 'reels' && !isInAlgorithmInteractiveView && (
         <header className="bg-white/95 backdrop-blur-md shadow-sm border-b sticky top-0 z-40">
-          <div className="px-3 py-2 md:px-4 md:py-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1.5 group">
-                  <div className="p-1 rounded-lg bg-gradient-to-br from-green-400 to-emerald-500">
-                    <Stethoscope className="w-4 h-4 md:w-5 md:h-5 text-white" />
+          <div className="px-4 py-2.5 md:px-6 md:py-3">
+            <div className="flex items-center justify-between w-full">
+              <div className="flex items-center gap-2 md:gap-3">
+                {/* Sliders Menu Button - Left Side */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowSecondaryDrawer(true)}
+                  className="p-1.5 md:p-2 hover:bg-purple-50 rounded-lg transition-colors"
+                >
+                  <Sliders className="w-4 h-4 md:w-5 md:h-5 text-purple-600" />
+                </Button>
+                
+                {/* App Name/Logo - Clickable */}
+                <button 
+                  onClick={() => setShowSecondaryDrawer(true)}
+                  className="flex items-center gap-1.5 group flex-shrink-0 hover:opacity-80 transition-opacity"
+                >
+                  <div className="relative">
+                    <img 
+                      src="/logo.png" 
+                      alt="E-Pulsepoints" 
+                      className="w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-lg transition-transform group-hover:scale-110"
+                    />
                   </div>
-                  <h1 className="text-lg md:text-xl font-bold text-gray-900">E-Pulsepoints</h1>
-                </div>
+                  <span className="text-sm md:text-base font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent hidden xs:block">
+                    E-pulsepoints
+                  </span>
+                </button>
+                
                 {stats.currentStreak > 0 && (
-                  <div className="flex items-center gap-1 bg-gradient-to-r from-orange-100 to-amber-100 px-2 py-1 md:px-3 md:py-1.5 rounded-full border border-orange-200">
+                  <div className="hidden sm:flex items-center gap-1 bg-gradient-to-r from-orange-100 to-amber-100 px-2 py-1 md:px-3 md:py-1.5 rounded-full border border-orange-200">
                     <Flame className="w-3 h-3 md:w-4 md:h-4 text-orange-500" />
                     <span className="text-xs md:text-sm font-bold text-orange-700">{stats.currentStreak}</span>
                   </div>
                 )}
               </div>
               
-              <div className="flex items-center gap-1.5 md:gap-3">
-                {/* Progress Button */}
+              <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2.5 flex-shrink-0">
+                {/* Community Button - Header Right */}
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => setActiveTab('progress')}
-                  className="relative group hover:bg-blue-50 p-1.5 md:p-2"
+                  onClick={() => setActiveTab('community')}
+                  className="flex items-center gap-1.5 py-1.5 px-2 md:px-3 rounded-lg transition-all text-gray-600 hover:text-purple-700 hover:bg-purple-50"
                 >
-                  <div className="flex items-center gap-1">
-                    <BarChart3 className="w-4 h-4 md:w-5 md:h-5 text-blue-600" />
-                    <CompactProfileBadge userRank={(stats.rank as any) || 'ECGKid Intern'} className="scale-75 hidden sm:block" />
+                  <Users className="w-4 h-4" />
+                  <span className="text-sm font-medium hidden sm:block">Community</span>
+                  {communityPostCount > 0 && (
+                    <Badge className="h-5 px-1.5 text-xs bg-purple-600 text-white hover:bg-purple-600">
+                      {communityPostCount > 9 ? '9+' : communityPostCount}
+                    </Badge>
+                  )}
+                </Button>
+
+                {/* Algorithms Button */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setActiveTab('algorithms')}
+                  className={cn(
+                    "relative group p-1.5 sm:p-2 md:p-2.5 h-auto rounded-xl transition-all flex-shrink-0",
+                    activeTab === 'algorithms' 
+                      ? "bg-gradient-to-br from-indigo-50 to-blue-50"
+                      : "hover:bg-indigo-50"
+                  )}
+                >
+                  <div className="flex items-center gap-0.5 sm:gap-1">
+                    <Stethoscope className={cn(
+                      "w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7",
+                      activeTab === 'algorithms' ? "text-indigo-600" : "text-indigo-500"
+                    )} />
                   </div>
                 </Button>
                 
@@ -574,7 +1047,7 @@ const MainDuolingoLayout: React.FC = () => {
                   size="sm"
                   onClick={() => setActiveTab('daily-tasks')}
                   className={cn(
-                    "relative group p-1.5 md:p-2",
+                    "relative group p-1.5 sm:p-2 md:p-2.5 h-auto rounded-xl transition-all flex-shrink-0",
                     activeTab === 'daily-tasks' 
                       ? "bg-gradient-to-br from-orange-50 to-amber-50"
                       : "hover:bg-orange-50"
@@ -582,34 +1055,58 @@ const MainDuolingoLayout: React.FC = () => {
                 >
                   <div className="relative">
                     <Target className={cn(
-                      "w-4 h-4 md:w-5 md:h-5",
+                      "w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7",
                       activeTab === 'daily-tasks' ? "text-orange-600" : "text-orange-500"
                     )} />
-                    {/* Hot badge for uncompleted tasks */}
-                    {(gameState.completedTasks || 0) < (gameState.dailyTasks?.length || 5) && (
-                      <div className="absolute -top-1 -right-1">
-                        <Flame className="w-3 h-3 text-orange-500 animate-pulse" />
-                      </div>
-                    )}
-                    {/* Checkmark for all tasks completed */}
-                    {(gameState.completedTasks || 0) >= (gameState.dailyTasks?.length || 5) && (
-                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full flex items-center justify-center">
-                        <CheckSquare className="w-2 h-2 text-white" />
-                      </div>
-                    )}
+                    {/* Task completion count badge - using new task system */}
+                    {(() => {
+                      const completed = taskProgress?.tasksCompleted || 0;
+                      const total = dailyTasksList?.length || 5;
+                      const remaining = total - completed;
+                      
+                      // Only show badge if there are remaining tasks
+                      if (remaining > 0) {
+                        return (
+                          <div className="absolute -top-2 -right-2 min-w-[28px] h-5 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+                            <span className="text-[9px] font-bold text-white px-1.5">{remaining}/{total}</span>
+                          </div>
+                        );
+                      }
+                      return null; // Hide badge when all tasks completed
+                    })()}
                   </div>
                 </Button>
-                
-                <UnifiedNotificationComponent showBell={true} maxVisible={5} className="relative" />
+
+
+                {/* Premium ECG Exam Button */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    console.log('🎓 Premium Exam header button clicked!');
+                    console.log('📊 showPremiumExam before:', showPremiumExam);
+                    setShowPremiumExam(true);
+                    console.log('📊 setShowPremiumExam(true) called');
+                  }}
+                  className="relative group p-1.5 sm:p-2 md:p-2.5 h-auto bg-gradient-to-r from-purple-500/10 to-blue-500/10 hover:from-purple-500/20 hover:to-blue-500/20 border border-purple-200 rounded-xl transition-all flex-shrink-0"
+                >
+                  <div className="relative">
+                    <Crown className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-purple-600" />
+                    {/* Live Badge */}
+                    <div className="absolute -top-1 -right-1">
+                      <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
+                    </div>
+                  </div>
+                </Button>
 
                 {/* Shop Button */}
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => setShowShopModal(true)}
-                  className="relative group hover:bg-purple-50 p-1.5 md:p-2"
+                  className="relative group hover:bg-purple-50 p-1.5 sm:p-2 md:p-2.5 h-auto rounded-xl transition-all flex-shrink-0"
                 >
-                  <ShoppingBag className="w-4 h-4 md:w-5 md:h-5 text-purple-600" />
+                  <ShoppingCart className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-purple-600" />
                 </Button>
 
                 {/* Mobile Menu Button */}
@@ -617,9 +1114,9 @@ const MainDuolingoLayout: React.FC = () => {
                   variant="ghost"
                   size="sm"
                   onClick={() => setShowMobileMenu(true)}
-                  className="md:hidden p-1.5"
+                  className="lg:hidden p-1.5 sm:p-2 h-auto rounded-xl"
                 >
-                  <Menu className="w-5 h-5 text-gray-700" />
+                  <Menu className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-gray-700" />
                 </Button>
               </div>
             </div>
@@ -629,26 +1126,27 @@ const MainDuolingoLayout: React.FC = () => {
 
       {/* Main Content */}
       <main className={`${
-        isInLessonView || isInEventsView || activeTab === 'ecg-simulator'
+        isInLessonView || isInModuleView || activeTab === 'ecg-simulator' || activeTab === 'reels' || isInAlgorithmInteractiveView
           ? '' 
-          : 'px-3 py-2 md:px-4 md:py-4 pb-20 md:pb-4'
+          : 'pb-20 md:pb-4'
       }`}>
         <div className="w-full">
           {renderMainContent()}
         </div>
       </main>
 
-      {/* Bottom Navigation - Hidden during lesson view, events view, and ECG simulator */}
-      {!isInLessonView && !isInEventsView && activeTab !== 'ecg-simulator' && (
+      {/* Bottom Navigation - Hidden during lesson view, ECG simulator, reels, and algorithm interactive view */}
+      {!isInLessonView && !isInModuleView && activeTab !== 'ecg-simulator' && activeTab !== 'reels' && !isInAlgorithmInteractiveView && (
         <nav className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-gray-200/80 z-30 shadow-lg">
           <div className="px-2">
-            <div className="flex items-center justify-around py-1.5">
+            <div className="flex items-center justify-around py-2">
               {navItems.map((item) => {
-                const Icon = item.icon;
                 const isActive = activeTab === item.id;
-                const isDailyTasks = item.id === 'daily-tasks';
-                const completedTasksCount = gameState.completedTasks || 0;
-                const totalTasksCount = gameState.dailyTasks?.length || 5;
+                const isCommunity = item.id === 'community';
+                const isSimulator = item.id === 'ecg-simulator';
+                const isWatch = item.id === 'reels';
+                // Use solid icon variant when active, outline when inactive
+                const Icon = isActive && item.iconSolid ? item.iconSolid : item.icon;
                 
                 return (
                   <Button
@@ -656,10 +1154,24 @@ const MainDuolingoLayout: React.FC = () => {
                     variant="ghost"
                     size="sm"
                     onClick={() => {
+                      console.log('🎯 Bottom nav clicked:', item.id);
+                      // Reset all fullscreen states when navigating via bottom nav
+                      setIsInLessonView(false);
+                      setIsInModuleView(false);
+                      setIsInAlgorithmInteractiveView(false);
+                      
+                      // Handle Learn tab with browse-modules mode
+                      if (item.id === 'learn') {
+                        console.log('🎯 Setting directAccessMode to browse-modules for Learn tab');
+                        setDirectAccessMode('browse-modules');
+                      } else {
+                        setDirectAccessMode(null);
+                      }
+                      
                       setActiveTab(item.id as ActiveTab);
                     }}
                     className={cn(
-                      "flex-1 flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl relative",
+                      "flex-1 flex flex-col items-center gap-1 py-3 px-1 rounded-xl relative min-h-[60px] transition-all duration-200 ease-out",
                       isActive
                         ? "text-green-600 bg-gradient-to-br from-green-50 to-emerald-50"
                         : "text-gray-600 hover:text-gray-900 hover:bg-gray-50/80"
@@ -667,26 +1179,36 @@ const MainDuolingoLayout: React.FC = () => {
                   >
                     <div className="relative">
                       <div className={cn(
-                        "p-1 rounded-lg",
+                        "p-1.5 rounded-full transition-all duration-200 ease-out",
                         isActive 
                           ? "bg-gradient-to-br from-green-100 to-emerald-100" 
                           : ""
                       )}>
-                        <Icon className="w-4 h-4 md:w-5 md:h-5" />
+                        <Icon className="w-6 h-6 md:w-7 md:h-7 transition-all duration-200 ease-out" />
                       </div>
-                      {/* Hot notification badge for incomplete tasks */}
-                      {isDailyTasks && completedTasksCount < totalTasksCount && (
-                        <div className="absolute -top-1 -right-1">
+                      
+                      {/* Fire overlay for Simulator (hot item) */}
+                      {isSimulator && (
+                        <div className="absolute -top-0.5 -right-0.5">
+                          <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
+                        </div>
+                      )}
+                      
+                      {/* Community post count badge */}
+                      {isCommunity && communityPostCount > 0 && (
+                        <div className="absolute -top-2 -right-2">
                           <div className="relative">
-                            <Flame className="w-4 h-4 text-orange-500 animate-pulse" />
-                            <div className="absolute inset-0 bg-orange-400 blur-sm opacity-50 animate-pulse" />
+                            <div className="bg-gradient-to-br from-purple-500 to-pink-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center shadow-lg animate-pulse">
+                              {communityPostCount > 10 ? '10+' : communityPostCount}
+                            </div>
                           </div>
                         </div>
                       )}
-                      {/* All tasks completed badge */}
-                      {isDailyTasks && completedTasksCount === totalTasksCount && (
-                        <div className="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center shadow-lg">
-                          <CheckSquare className="w-2.5 h-2.5 text-white" />
+                      
+                      {/* LIVE indicator for Reels (red dot only) */}
+                      {isWatch && (
+                        <div className="absolute -top-0.5 -right-0.5">
+                          <div className="w-2.5 h-2.5 bg-red-600 rounded-full shadow-lg animate-pulse" />
                         </div>
                       )}
                     </div>
@@ -697,7 +1219,12 @@ const MainDuolingoLayout: React.FC = () => {
                     
                     {/* Active indicator */}
                     {isActive && (
-                      <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-6 h-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-t-full" />
+                      <div className={cn(
+                        "absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-1 rounded-t-full",
+                        isWatch
+                          ? "bg-white/60"
+                          : "bg-gradient-to-r from-green-500 to-emerald-500"
+                      )} />
                     )}
                   </Button>
                 );
@@ -756,10 +1283,11 @@ const MainDuolingoLayout: React.FC = () => {
               </div>
 
               {/* Quick Stats Grid */}
-              <div className="grid grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-5 gap-1">
                 {[
-                  { icon: Heart, value: stats.hearts, color: 'red', label: 'Hearts' },
+                  { icon: Heart, value: gameState.user?.hearts ?? 5, color: 'red', label: 'Hearts' },
                   { icon: Diamond, value: stats.gems, color: 'blue', label: 'Gems' },
+                  { icon: Zap, value: Math.max(0, gameState.user?.pulsepoints ?? 0), color: 'purple', label: 'PulsePoints' },
                   { icon: Flame, value: stats.currentStreak, color: 'orange', label: 'Streak' },
                   { icon: Star, value: stats.level, color: 'yellow', label: 'Level' }
                 ].map((stat) => {
@@ -789,23 +1317,23 @@ const MainDuolingoLayout: React.FC = () => {
                     <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
                     Main
                   </h4>
-                  <div className="space-y-0.5">
+                  <div className="space-y-2">
                     <Button
                       variant="ghost"
-                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'home' ? 'bg-blue-50 text-blue-700' : ''}`}
+                      className={`w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all ${activeTab === 'home' ? 'bg-gradient-to-r from-blue-50 to-cyan-50 text-blue-700 shadow-sm' : 'hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100'}`}
                       onClick={() => { setActiveTab('home'); setShowMobileMenu(false); }}
                     >
-                      <HomeIcon className={`w-4 h-4 ${activeTab === 'home' ? 'text-blue-600' : 'text-gray-600'}`} />
-                      <span className="flex-1 text-left text-sm font-medium">Home</span>
+                      <HomeIcon className={`w-6 h-6 ${activeTab === 'home' ? 'text-blue-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-base font-medium">Home</span>
                     </Button>
                     
                     <Button
                       variant="ghost"
-                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'learn' ? 'bg-blue-50 text-blue-700' : ''}`}
+                      className={`w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all ${activeTab === 'learn' ? 'bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 shadow-sm' : 'hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100'}`}
                       onClick={() => { setActiveTab('learn'); setShowMobileMenu(false); }}
                     >
-                      <BookOpen className={`w-4 h-4 ${activeTab === 'learn' ? 'text-blue-600' : 'text-gray-600'}`} />
-                      <span className="flex-1 text-left text-sm font-medium">Learn</span>
+                      <BookOpen className={`w-6 h-6 ${activeTab === 'learn' ? 'text-blue-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-base font-medium">Learn</span>
                       <Badge className="text-xs px-1.5 py-0 bg-blue-100 text-blue-700 border-0">
                         8 Modules
                       </Badge>
@@ -813,23 +1341,14 @@ const MainDuolingoLayout: React.FC = () => {
                     
                     <Button
                       variant="ghost"
-                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'daily-tasks' ? 'bg-orange-50 text-orange-700' : ''}`}
+                      className={`w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all ${activeTab === 'daily-tasks' ? 'bg-gradient-to-r from-orange-50 to-amber-50 text-orange-700 shadow-sm' : 'hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100'}`}
                       onClick={() => { setActiveTab('daily-tasks'); setShowMobileMenu(false); }}
                     >
-                      <Target className={`w-4 h-4 ${activeTab === 'daily-tasks' ? 'text-orange-600' : 'text-gray-600'}`} />
-                      <span className="flex-1 text-left text-sm font-medium">Daily Tasks</span>
+                      <Target className={`w-6 h-6 ${activeTab === 'daily-tasks' ? 'text-orange-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-base font-medium">Daily Tasks</span>
                       <Badge className="text-xs px-1.5 py-0 bg-orange-100 text-orange-700 border-0">
-                        {gameState.completedTasks || 0}/{gameState.dailyTasks?.length || 5}
+                        {taskProgress?.tasksCompleted || 0}/{dailyTasksList?.length || 5}
                       </Badge>
-                    </Button>
-                    
-                    <Button
-                      variant="ghost"
-                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'progress' ? 'bg-purple-50 text-purple-700' : ''}`}
-                      onClick={() => { setActiveTab('progress'); setShowMobileMenu(false); }}
-                    >
-                      <BarChart3 className={`w-4 h-4 ${activeTab === 'progress' ? 'text-purple-600' : 'text-gray-600'}`} />
-                      <span className="flex-1 text-left text-sm font-medium">Progress & Stats</span>
                     </Button>
                   </div>
                 </div>
@@ -840,14 +1359,36 @@ const MainDuolingoLayout: React.FC = () => {
                     <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
                     Practice & Tools
                   </h4>
-                  <div className="space-y-0.5">
+                  <div className="space-y-2">
                     <Button
                       variant="ghost"
-                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'ecg-simulator' ? 'bg-green-50 text-green-700' : ''}`}
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 border-2 border-purple-300 hover:from-purple-200 hover:to-blue-200 hover:shadow-md transition-all transform hover:scale-[1.02]"
+                      onClick={() => {
+                        console.log('🎓 Premium Exam mobile button clicked!');
+                        console.log('📊 showPremiumExam before:', showPremiumExam);
+                        console.log('📊 showMobileMenu before:', showMobileMenu);
+                        setShowPremiumExam(true);
+                        setShowMobileMenu(false);
+                        console.log('📊 State updates called');
+                      }}
+                    >
+                      <Crown className="w-6 h-6 text-purple-600" />
+                      <span className="flex-1 text-left text-base font-bold">Premium ECG Exam</span>
+                      <div className="flex items-center gap-1">
+                        <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                        <Badge className="text-xs px-1.5 py-0 bg-gradient-to-r from-purple-500 to-blue-500 text-white border-0">
+                          LIVE
+                        </Badge>
+                      </div>
+                    </Button>
+                    
+                    <Button
+                      variant="ghost"
+                      className={`w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all ${activeTab === 'ecg-simulator' ? 'bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 shadow-sm' : 'hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100'}`}
                       onClick={() => { setActiveTab('ecg-simulator'); setShowMobileMenu(false); }}
                     >
-                      <Activity className={`w-4 h-4 ${activeTab === 'ecg-simulator' ? 'text-green-600' : 'text-gray-600'}`} />
-                      <span className="flex-1 text-left text-sm font-medium">ECG Simulator</span>
+                      <Activity className={`w-6 h-6 ${activeTab === 'ecg-simulator' ? 'text-green-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-base font-medium">ECG Simulator</span>
                       <Badge className="text-xs px-1.5 py-0 bg-green-100 text-green-700 border-0">
                         Practice
                       </Badge>
@@ -855,11 +1396,11 @@ const MainDuolingoLayout: React.FC = () => {
                     
                     <Button
                       variant="ghost"
-                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'algorithms' ? 'bg-indigo-50 text-indigo-700' : ''}`}
+                      className={`w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all ${activeTab === 'algorithms' ? 'bg-gradient-to-r from-indigo-50 to-blue-50 text-indigo-700 shadow-sm' : 'hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100'}`}
                       onClick={() => { setActiveTab('algorithms'); setShowMobileMenu(false); }}
                     >
-                      <HeartPulse className={`w-4 h-4 ${activeTab === 'algorithms' ? 'text-indigo-600' : 'text-gray-600'}`} />
-                      <span className="flex-1 text-left text-sm font-medium">ACLS Algorithms</span>
+                      <HeartPulse className={`w-6 h-6 ${activeTab === 'algorithms' ? 'text-indigo-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-base font-medium">ACLS Algorithms</span>
                       <Badge className="text-xs px-1.5 py-0 bg-indigo-100 text-indigo-700 border-0">
                         New
                       </Badge>
@@ -870,29 +1411,93 @@ const MainDuolingoLayout: React.FC = () => {
                 {/* Community & Events */}
                 <div>
                   <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
-                    <div className="w-1.5 h-1.5 bg-pink-500 rounded-full"></div>
-                    Community
+                    <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
+                    ICU Mode
                   </h4>
-                  <div className="space-y-0.5">
+                  <div className="space-y-2">
                     <Button
                       variant="ghost"
-                      className={`w-full justify-start gap-2 py-2.5 h-auto ${activeTab === 'events' ? 'bg-pink-50 text-pink-700' : ''}`}
-                      onClick={() => { setActiveTab('events'); setShowMobileMenu(false); }}
+                      className={`w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all ${activeTab === 'community' ? 'bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 shadow-sm' : 'hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100'}`}
+                      onClick={() => { setActiveTab('community'); setShowMobileMenu(false); }}
                     >
-                      <Calendar className={`w-4 h-4 ${activeTab === 'events' ? 'text-pink-600' : 'text-gray-600'}`} />
-                      <span className="flex-1 text-left text-sm font-medium">Events & Challenges</span>
-                      <Badge className="text-xs px-1.5 py-0 bg-pink-100 text-pink-700 border-0">
-                        Live
+                      <Stethoscope className={`w-6 h-6 ${activeTab === 'community' ? 'text-blue-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-base font-medium">ICU Procedures</span>
+                      <Badge className="text-xs px-1.5 py-0 bg-blue-100 text-blue-700 border-0">
+                        Critical
+                      </Badge>
+                    </Button>
+                    
+                    {/* Admin: Create Announcement */}
+                    {isAdmin && (
+                      <Button
+                        variant="ghost"
+                        className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all bg-gradient-to-r from-purple-50 to-indigo-50 hover:from-purple-100 hover:to-indigo-100 border border-purple-200"
+                        onClick={() => { 
+                          window.location.href = '/admin/announcements';
+                          setShowMobileMenu(false); 
+                        }}
+                      >
+                        <Bell className="w-6 h-6 text-purple-600" />
+                        <span className="flex-1 text-left text-base font-medium text-purple-700">Create Announcement</span>
+                        <Badge className="text-xs px-1.5 py-0 bg-purple-100 text-purple-700 border-0">
+                          Admin
+                        </Badge>
+                      </Button>
+                    )}
+                    
+                    {/* Admin: Procedure Videos */}
+                    {isAdmin && (
+                      <Button
+                        variant="ghost"
+                        className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all bg-gradient-to-r from-blue-50 to-cyan-50 hover:from-blue-100 hover:to-cyan-100 border border-blue-200"
+                        onClick={() => { 
+                          window.location.href = '/admin/procedure-videos';
+                          setShowMobileMenu(false); 
+                        }}
+                      >
+                        <Video className="w-6 h-6 text-blue-600" />
+                        <span className="flex-1 text-left text-base font-medium text-blue-700">Procedure Videos</span>
+                        <Badge className="text-xs px-1.5 py-0 bg-blue-100 text-blue-700 border-0">
+                          Admin
+                        </Badge>
+                      </Button>
+                    )}
+
+                    {/* Community Feed */}
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 border border-purple-200"
+                      onClick={() => { 
+                        setActiveTab('community'); 
+                        setShowMobileMenu(false); 
+                      }}
+                    >
+                      <Users className="w-6 h-6 text-purple-600" />
+                      <span className="flex-1 text-left text-base font-medium text-purple-700">Community</span>
+                      <Badge className="text-xs px-1.5 py-0 bg-purple-100 text-purple-700 border-0">
+                        Social
                       </Badge>
                     </Button>
                     
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2.5 h-auto"
-                      onClick={() => { setShowProfileModal(true); setShowMobileMenu(false); }}
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-pink-50 hover:to-purple-50 transition-all"
+                      onClick={() => { setShowProfile(true); setShowMobileMenu(false); }}
                     >
-                      <Trophy className="w-4 h-4 text-yellow-600" />
-                      <span className="flex-1 text-left text-sm font-medium">Achievements</span>
+                      <UserCircle className="w-6 h-6 text-gray-600" />
+                      <span className="flex-1 text-left text-base font-medium">My Profile</span>
+                      <Badge className="text-xs px-1.5 py-0 bg-pink-100 text-pink-700 border-0">
+                        You
+                      </Badge>
+                    </Button>
+                    
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-yellow-50 hover:to-orange-50 transition-all"
+                      onClick={() => { setShowProfile(true); setShowMobileMenu(false); }}
+                    >
+                      <Trophy className="w-6 h-6 text-yellow-600" />
+                      <span className="flex-1 text-left text-base font-medium">Achievements</span>
                       <Badge className="text-xs px-1.5 py-0 bg-yellow-100 text-yellow-700 border-0">
                         {gameState.user?.achievements?.length || 0}
                       </Badge>
@@ -906,18 +1511,30 @@ const MainDuolingoLayout: React.FC = () => {
                     <div className="w-1.5 h-1.5 bg-purple-500 rounded-full"></div>
                     Store
                   </h4>
-                  <div className="space-y-0.5">
+                  <div className="space-y-2">
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2.5 h-auto hover:bg-purple-50"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 transition-all"
                       onClick={() => { setShowShopModal(true); setShowMobileMenu(false); }}
                     >
-                      <ShoppingBag className="w-4 h-4 text-purple-600" />
-                      <span className="flex-1 text-left text-sm font-medium">Shop</span>
+                      <ShoppingBag className="w-6 h-6 text-purple-600" />
+                      <span className="flex-1 text-left text-base font-medium">Shop</span>
                       <div className="flex items-center gap-1">
-                        <Heart className="w-3 h-3 text-red-500" />
-                        <Diamond className="w-3 h-3 text-blue-500" />
+                        <Heart className="w-4 h-4 text-red-500" />
+                        <Diamond className="w-4 h-4 text-blue-500" />
                       </div>
+                    </Button>
+                    
+                    <Button
+                      variant="ghost"
+                      className={`w-full justify-start gap-3 py-3.5 h-auto rounded-xl transition-all ${activeTab === 'downloads' ? 'bg-gradient-to-r from-purple-50 to-indigo-50 text-purple-700 shadow-sm' : 'hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100'}`}
+                      onClick={() => { setActiveTab('downloads'); setShowMobileMenu(false); }}
+                    >
+                      <Download className={`w-6 h-6 ${activeTab === 'downloads' ? 'text-purple-600' : 'text-gray-600'}`} />
+                      <span className="flex-1 text-left text-base font-medium">My Downloads</span>
+                      <Badge className="text-xs px-1.5 py-0 bg-purple-100 text-purple-700 border-0">
+                        Library
+                      </Badge>
                     </Button>
                   </div>
                 </div>
@@ -931,23 +1548,23 @@ const MainDuolingoLayout: React.FC = () => {
                     <div className="w-1.5 h-1.5 bg-gray-500 rounded-full"></div>
                     Account
                   </h4>
-                  <div className="space-y-0.5">
+                  <div className="space-y-2">
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2.5 h-auto"
-                      onClick={() => { setShowProfileModal(true); setShowMobileMenu(false); }}
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 transition-all"
+                      onClick={() => { setShowProfile(true); setShowMobileMenu(false); }}
                     >
-                      <UserCircle className="w-4 h-4 text-gray-600" />
-                      <span className="flex-1 text-left text-sm">Profile Settings</span>
+                      <UserCircle className="w-6 h-6 text-gray-600" />
+                      <span className="flex-1 text-left text-base">Profile Settings</span>
                     </Button>
                     
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 transition-all"
                       onClick={() => { setShowNotificationCenter(true); setShowMobileMenu(false); }}
                     >
-                      <Bell className="w-4 h-4 text-gray-600" />
-                      <span className="flex-1 text-left text-sm">Notifications</span>
+                      <Bell className="w-6 h-6 text-gray-600" />
+                      <span className="flex-1 text-left text-base">Notifications</span>
                       {unreadNotifications > 0 && (
                         <span className="text-xs px-1.5 py-0.5 rounded-full bg-red-500 text-white font-medium">
                           {unreadNotifications}
@@ -957,28 +1574,69 @@ const MainDuolingoLayout: React.FC = () => {
                     
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 transition-all"
                       onClick={() => { setShowNotificationSettings(true); setShowMobileMenu(false); }}
                     >
-                      <Settings className="w-4 h-4 text-gray-600" />
-                      <span className="flex-1 text-left text-sm">Notification Settings</span>
+                      <Settings className="w-6 h-6 text-gray-600" />
+                      <span className="flex-1 text-left text-base">Notification Settings</span>
+                    </Button>
+                    
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 transition-all"
+                      onClick={() => { setShowAppSettings(true); setShowMobileMenu(false); }}
+                    >
+                      <Settings className="w-6 h-6 text-gray-600" />
+                      <span className="flex-1 text-left text-base">App Settings</span>
                     </Button>
                     
                     {isAdmin && (
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-start gap-2 py-2.5 h-auto bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700 hover:from-green-100 hover:to-emerald-100"
-                        onClick={() => {
-                          setShowOrderDashboard(true);
-                          setShowMobileMenu(false);
-                        }}
-                      >
-                        <Package2 className="w-4 h-4 text-green-600" />
-                        <span className="flex-1 text-left text-sm font-medium">Order Management</span>
-                        <Badge className="text-xs px-1.5 py-0 bg-green-600 text-white border-0">
-                          Admin
-                        </Badge>
-                      </Button>
+                      <>
+                        <Button
+                          variant="ghost"
+                          className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl bg-gradient-to-r from-blue-50 to-purple-50 border-2 border-blue-300 text-blue-700 hover:from-blue-100 hover:to-purple-100 hover:shadow-md transition-all transform hover:scale-[1.02]"
+                          onClick={() => {
+                            window.location.href = '/admin/announcements';
+                            setShowMobileMenu(false);
+                          }}
+                        >
+                          <Bell className="w-6 h-6 text-blue-600" />
+                          <span className="flex-1 text-left text-base font-medium">Announcement Manager</span>
+                          <Badge className="text-xs px-1.5 py-0 bg-blue-600 text-white border-0">
+                            Admin
+                          </Badge>
+                        </Button>
+
+                        <Button
+                          variant="ghost"
+                          className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-300 text-green-700 hover:from-green-100 hover:to-emerald-100 hover:shadow-md transition-all transform hover:scale-[1.02]"
+                          onClick={() => {
+                            setShowOrderDashboard(true);
+                            setShowMobileMenu(false);
+                          }}
+                        >
+                          <Package2 className="w-6 h-6 text-green-600" />
+                          <span className="flex-1 text-left text-base font-medium">Order Management</span>
+                          <Badge className="text-xs px-1.5 py-0 bg-green-600 text-white border-0">
+                            Admin
+                          </Badge>
+                        </Button>
+
+                        <Button
+                          variant="ghost"
+                          className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl bg-gradient-to-r from-pink-50 to-rose-50 border-2 border-pink-300 text-pink-700 hover:from-pink-100 hover:to-rose-100 hover:shadow-md transition-all transform hover:scale-[1.02]"
+                          onClick={() => {
+                            setShowMobileMenu(false);
+                            window.location.href = '/admin/reels-upload';
+                          }}
+                        >
+                          <Camera className="w-6 h-6 text-pink-600" />
+                          <span className="flex-1 text-left text-base font-medium">Reels Upload</span>
+                          <Badge className="text-xs px-1.5 py-0 bg-pink-600 text-white border-0">
+                            Admin
+                          </Badge>
+                        </Button>
+                      </>
                     )}
                   </div>
                 </div>
@@ -989,41 +1647,53 @@ const MainDuolingoLayout: React.FC = () => {
                     <div className="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
                     Help & Legal
                   </h4>
-                  <div className="space-y-0.5">
+                  <div className="space-y-2">
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 transition-all"
                       onClick={() => {
                         setShowMobileMenu(false);
                         window.location.href = '/help-support.html';
                       }}
                     >
-                      <HelpCircle className="w-4 h-4 text-gray-600" />
-                      <span className="flex-1 text-left text-sm">Help & Support</span>
+                      <HelpCircle className="w-6 h-6 text-gray-600" />
+                      <span className="flex-1 text-left text-base">Help & Support</span>
                     </Button>
                     
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 transition-all"
                       onClick={() => {
                         setShowMobileMenu(false);
                         window.location.href = '/privacy-policy.html';
                       }}
                     >
-                      <Shield className="w-4 h-4 text-gray-600" />
-                      <span className="flex-1 text-left text-sm">Privacy Policy</span>
+                      <Shield className="w-6 h-6 text-gray-600" />
+                      <span className="flex-1 text-left text-base">Privacy Policy</span>
                     </Button>
                     
                     <Button
                       variant="ghost"
-                      className="w-full justify-start gap-2 py-2.5 h-auto"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-gray-100 transition-all"
                       onClick={() => {
                         setShowMobileMenu(false);
                         window.location.href = '/terms-of-service.html';
                       }}
                     >
-                      <FileText className="w-4 h-4 text-gray-600" />
-                      <span className="flex-1 text-left text-sm">Terms of Service</span>
+                      <FileText className="w-6 h-6 text-gray-600" />
+                      <span className="flex-1 text-left text-base">Terms of Service</span>
+                    </Button>
+                    
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl hover:bg-gradient-to-r hover:from-amber-50 hover:to-orange-50 transition-all"
+                      onClick={() => {
+                        setShowMobileMenu(false);
+                        window.location.href = '/medical-disclaimer.html';
+                      }}
+                    >
+                      <AlertTriangle className="w-6 h-6 text-amber-600" />
+                      <span className="flex-1 text-left text-base">Medical Disclaimer</span>
                     </Button>
                   </div>
                 </div>
@@ -1032,7 +1702,7 @@ const MainDuolingoLayout: React.FC = () => {
                 <div className="pt-2">
                   <Button
                     variant="ghost"
-                    className="w-full justify-start gap-2 py-2.5 h-auto text-red-600 hover:text-red-700 hover:bg-red-50 border border-red-200"
+                    className="w-full justify-start gap-3 py-3.5 h-auto rounded-xl text-red-600 hover:text-red-700 hover:bg-gradient-to-r hover:from-red-50 hover:to-pink-50 border-2 border-red-200 transition-all transform hover:scale-[1.02]"
                     onClick={async () => {
                       if (confirm('Are you sure you want to logout?')) {
                         try {
@@ -1049,8 +1719,8 @@ const MainDuolingoLayout: React.FC = () => {
                       }
                     }}
                   >
-                    <LogOut className="w-4 h-4" />
-                    <span className="flex-1 text-left text-sm font-medium">Logout</span>
+                    <LogOut className="w-6 h-6" />
+                    <span className="flex-1 text-left text-base font-medium">Logout</span>
                   </Button>
                 </div>
               </div>
@@ -1059,90 +1729,37 @@ const MainDuolingoLayout: React.FC = () => {
         </div>
       )}
 
-      {/* Profile Modal */}
-      {showProfileModal && (
-        <div className="fixed inset-0 z-50">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowProfileModal(false)} />
-          <div className="absolute inset-3 bg-white rounded-2xl shadow-2xl overflow-hidden">
-            <div className="h-full flex flex-col">
-              <div className="flex items-center justify-between p-3 border-b bg-gradient-to-r from-blue-50 to-indigo-50">
-                <h3 className="text-lg font-bold text-gray-900">Profile</h3>
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  onClick={() => setShowProfileModal(false)}
-                  className="hover:bg-gray-100 p-1"
-                >
-                  <X className="w-5 h-5" />
-                </Button>
-              </div>
-              <div className="flex-1 overflow-auto p-3">
-                {gameState.isGuestUser ? (
-                  <LockedProfile 
-                    onSignIn={() => {
-                      setShowProfileModal(false);
-                      window.location.reload();
-                    }}
-                  />
-                ) : (
-                  <Profile 
-                    user={gameState.user!}
-                    dailyTasks={gameState.dailyTasks}
-                    completedTasks={gameState.completedTasks}
-                  />
-                )}
-              </div>
-            </div>
-          </div>
+      {/* Full-screen Profile */}
+      {showProfile && (
+        <div className="fixed inset-0 z-50 bg-white">
+          <Profile 
+            onClose={() => setShowProfile(false)} 
+            onNavigate={(path) => {
+              setShowProfile(false);
+              setActiveTab(path as any);
+            }}
+          />
         </div>
       )}
 
       {/* Notification Center Modal */}
       {showNotificationCenter && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowNotificationCenter(false)} />
-          <div className="absolute inset-3 bg-white rounded-2xl shadow-2xl overflow-hidden">
-            <div className="h-full flex flex-col">
-              <div className="flex items-center justify-between p-3 border-b bg-gradient-to-r from-blue-50 to-indigo-50">
-                <div className="flex items-center gap-2">
-                  <Bell className="w-4 h-4 text-blue-600" />
-                  <h3 className="text-lg font-bold text-gray-900">Notifications</h3>
-                  {unreadNotifications > 0 && (
-                    <Badge variant="destructive" className="ml-2">
-                      {unreadNotifications}
-                    </Badge>
-                  )}
-                </div>
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  onClick={() => setShowNotificationCenter(false)}
-                  className="hover:bg-gray-100 p-1"
-                >
-                  <X className="w-5 h-5" />
-                </Button>
-              </div>
-              <div className="flex-1 overflow-auto p-3">
-                <UnifiedNotificationComponent 
-                  showBell={false} 
-                  maxVisible={20} 
-                  className="w-full" 
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+        <NotificationCenterModal 
+          isOpen={showNotificationCenter}
+          onClose={() => setShowNotificationCenter(false)}
+          userId={gameState.user?.id}
+        />
       )}
 
       {/* Notification Settings Modal */}
-      {showNotificationSettings && gameState.user && (
+      {showNotificationSettings && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowNotificationSettings(false)} />
-          <div className="absolute inset-3 bg-white rounded-2xl shadow-2xl overflow-hidden">
+          <div className="relative w-full max-w-2xl max-h-[90vh] bg-white rounded-2xl shadow-2xl overflow-hidden">
             <div className="h-full flex flex-col">
-              <div className="flex items-center justify-between p-3 border-b bg-gradient-to-r from-blue-50 to-indigo-50">
+              <div className="flex items-center justify-between p-4 border-b bg-gradient-to-r from-blue-50 to-indigo-50">
                 <div className="flex items-center gap-2">
-                  <Settings className="w-4 h-4 text-gray-600" />
+                  <Settings className="w-5 h-5 text-blue-600" />
                   <h3 className="text-lg font-bold text-gray-900">Notification Settings</h3>
                 </div>
                 <Button 
@@ -1154,16 +1771,15 @@ const MainDuolingoLayout: React.FC = () => {
                   <X className="w-5 h-5" />
                 </Button>
               </div>
-              <div className="flex-1 overflow-auto p-3">
-                <NotificationSettings 
-                  userId={gameState.user.id}
-                  className="w-full"
-                />
+              <div className="flex-1 overflow-auto p-4">
+                <NotificationSettings />
               </div>
             </div>
           </div>
         </div>
       )}
+
+
 
       {/* Resources Modal */}
       <ResourcesModal 
@@ -1176,6 +1792,20 @@ const MainDuolingoLayout: React.FC = () => {
         isOpen={gameState.showHeartShop || false}
         onClose={hideHeartShop}
         onPurchaseSuccess={handleHeartPurchaseSuccess}
+      />
+
+      {/* Premium ECG Exam Hub */}
+      {showPremiumExam && (
+        <PremiumExamHub 
+          onClose={() => setShowPremiumExam(false)} 
+          onShowLogin={() => setShowLoginForm(true)}
+        />
+      )}
+
+      {/* Heart Restored Popup */}
+      <HeartRestoredPopup
+        isOpen={showHeartRestoredPopup || false}
+        onClose={hideHeartRestoredPopup}
       />
 
       {/* Admin Order Dashboard Modal */}
@@ -1198,10 +1828,11 @@ const MainDuolingoLayout: React.FC = () => {
         <ShopModal
           isOpen={showShopModal}
           onClose={() => setShowShopModal(false)}
+          userId={gameState.user.id}
           userStats={{
             gems: gameState.user.gems || 0,
             xp: gameState.user.xp || 0,
-            hearts: stats.hearts || 0,
+            hearts: gameState.user.hearts ?? 0,
             pulsepoints: gameState.user.pulsepoints || 0
           }}
           onPurchase={async (itemId, currency, cost, reward) => {
@@ -1218,6 +1849,92 @@ const MainDuolingoLayout: React.FC = () => {
           }}
         />
       )}
+
+      {/* Global Reward Popup - Shows rewards from any activity */}
+      {currentReward && (
+        <RewardPopup
+          reward={currentReward}
+          onComplete={clearCurrentReward}
+          currentXP={gameState.user?.xp}
+          currentGems={gameState.user?.gems}
+          currentHearts={gameState.user?.hearts}
+          currentPulsePoints={gameState.user?.pulsepoints}
+        />
+      )}
+
+      {/* ECG Simulator doesn't show bottom nav or floating stats */}
+      <FloatingStatsBadge hideOnReels={activeTab === 'reels'} />
+      
+      {/* App Settings Modal */}
+      <AppSettings
+        isOpen={showAppSettings}
+        onClose={() => setShowAppSettings(false)}
+      />
+
+      {/* Task Completion Notification - Sliding animation from right */}
+      <TaskCompletionNotification
+        show={taskCompletionNotif.show}
+        taskTitle={taskCompletionNotif.taskTitle}
+        taskIcon={taskCompletionNotif.taskIcon}
+        gems={taskCompletionNotif.gems}
+        xp={taskCompletionNotif.xp}
+        onClose={() => setTaskCompletionNotif({ show: false, taskTitle: '', taskIcon: '✅', gems: 0, xp: 0 })}
+        onClick={() => {
+          console.log('🎯 Task notification clicked - navigating to daily-tasks');
+          setActiveTab('daily-tasks');
+        }}
+      />
+
+      {/* Secondary Drawer Menu */}
+      <SecondaryDrawer
+        isOpen={showSecondaryDrawer}
+        onClose={() => setShowSecondaryDrawer(false)}
+        onNavigateToProfile={() => {
+          setShowProfile(true);
+          setShowSecondaryDrawer(false);
+        }}
+        onDeleteAccount={async () => {
+          const confirmDelete = window.confirm(
+            'Are you sure you want to delete your account? This action cannot be undone and will permanently delete all your progress, achievements, and data.'
+          );
+          if (confirmDelete) {
+            try {
+              const { auth, db } = await import('@/firebase');
+              const { deleteUser } = await import('firebase/auth');
+              const { doc, deleteDoc } = await import('firebase/firestore');
+              
+              const user = auth.currentUser;
+              if (user) {
+                await deleteDoc(doc(db, 'users', user.uid));
+                await deleteUser(user);
+                
+                logout();
+                toast({
+                  title: 'Account Deleted',
+                  description: 'Your account has been permanently deleted.',
+                  duration: 5000
+                });
+                
+                setShowSecondaryDrawer(false);
+                setActiveTab('home');
+              }
+            } catch (error) {
+              console.error('Error deleting account:', error);
+              toast({
+                title: 'Error',
+                description: 'Failed to delete account. Please try again or contact support.',
+                variant: 'destructive'
+              });
+            }
+          }
+        }}
+        onNavigateToFAQ={() => {
+          setActiveTab('faq');
+          setShowSecondaryDrawer(false);
+        }}
+        userName={gameState.user?.displayName || gameState.user?.username || 'Doctor'}
+        userEmail={gameState.user?.email}
+      />
 
     </div>
   );

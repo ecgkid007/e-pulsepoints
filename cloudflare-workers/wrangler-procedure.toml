@@ -1,0 +1,24 @@
+# Wrangler configuration for ICU Procedure Video Upload Worker
+# Deploy with: wrangler deploy -c wrangler-procedure.toml
+
+name = "procedure-video-upload"
+main = "procedure-upload-worker.ts"
+compatibility_date = "2024-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+# R2 Bucket Binding for Procedure Videos
+[[r2_buckets]]
+binding = "PROCEDURE_VIDEOS_BUCKET"
+bucket_name = "ecgkid-procedure-videos"
+
+# KV Namespace Binding (shared with existing)
+[[kv_namespaces]]
+binding = "UPLOAD_KV"
+id = "8a9528e27a674a219b7b88623dfa635c"
+
+# Environment Variables
+[vars]
+ENVIRONMENT = "production"
+
+# Secrets (set via: wrangler secret put ADMIN_API_KEY -c wrangler-procedure.toml)
+# ADMIN_API_KEY - Admin authentication key for uploads

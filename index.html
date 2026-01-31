@@ -12,8 +12,8 @@
     <title>E-Pulsepoints</title>
     <meta name="description" content="A gamified app to master ECG skills with daily tasks, earning points and badges as you advance." />
     <meta name="author" content="E-Pulsepoints Team" />
-    <link rel="icon" type="image/png" href="/ecgkid_logo.png" />
-    <link rel="apple-touch-icon" href="/ecgkid_logo.png" />
+    <link rel="icon" type="image/png" href="/images/mascots/heart_mascot.png" />
+    <link rel="apple-touch-icon" href="/images/mascots/heart_mascot.png" />
     <link rel="manifest" href="/manifest.json" />
     
     <!-- Android PWA Icons -->
@@ -26,33 +26,37 @@
     <link rel="icon" type="image/png" sizes="384x384" href="/icon-384x384.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512x512.png" />
 
-    <meta property="og:title" content="E-Pulsepoints" />
-    <meta property="og:description" content="A gamified app to master ECG skills with daily tasks, earning points and badges as you advance." />
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="E-Pulsepoints - Master ECG Skills" />
+    <meta property="og:description" content="Join the community of ECG learners! Master cardiac rhythms with gamified learning, daily tasks, and earn badges as you advance." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og.jpg" />
-
+    <meta property="og:url" content="https://ecgkid-pulsepoint.web.app" />
+    <meta property="og:image" content="https://ecgkid-pulsepoint.web.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="E-Pulsepoints ECG Learning Platform" />
+    <meta property="og:site_name" content="E-Pulsepoints" />
+    <meta property="og:locale" content="en_US" />
+    
+    <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Famous_AI" />
-    <meta name="twitter:image" content="/og.jpg" />
+    <meta name="twitter:creator" content="@Famous_AI" />
+    <meta name="twitter:title" content="E-Pulsepoints - Master ECG Skills" />
+    <meta name="twitter:description" content="Join the community of ECG learners! Master cardiac rhythms with gamified learning." />
+    <meta name="twitter:image" content="https://ecgkid-pulsepoint.web.app/og.jpg" />
+    <meta name="twitter:image:alt" content="E-Pulsepoints ECG Learning Platform" />
     
-    <!-- OneSignal SDK -->
-    <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+    <!-- Additional Meta Tags for Better Sharing -->
+    <meta property="fb:app_id" content="YOUR_FACEBOOK_APP_ID" />
+    <link rel="canonical" href="https://ecgkid-pulsepoint.web.app" />
+    
+    <!-- OneSignal SDK - DISABLED due to domain restrictions -->
+    <!-- OneSignal is configured for ecgkid.com, not ecgkid-pulsepoint.web.app -->
+    <!-- Error: "This web push config can only be used on https://ecgkid.com" -->
+    <!-- TODO: Reconfigure OneSignal for ecgkid-pulsepoint.web.app or use custom domain -->
     <script>
-      // Skip OneSignal on localhost to prevent config errors
-      if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-        window.OneSignal = window.OneSignal || [];
-        OneSignal.push(function() {
-          OneSignal.init({
-            appId: "924669b3-369b-4eaa-a14c-f4f8f694a5b3",
-            allowLocalhostAsSecureOrigin: true,
-            notifyButton: {
-              enable: true,
-            },
-          });
-        });
-      } else {
-        console.log('🚧 OneSignal disabled on localhost to prevent config errors');
-      }
+      console.log('⚠️ OneSignal disabled - domain mismatch (configured for ecgkid.com)');
     </script>
   </head>
 

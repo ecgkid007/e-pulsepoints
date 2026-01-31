@@ -103,7 +103,7 @@ export const sampleLearningModules: (Omit<LearningModule, 'id' | 'createdAt' | '
     title: "Sinus Rhythms & Atrial Rhythms",
     description: "Master sinus rhythms and common atrial arrhythmias",
     category: 'arrhythmias',
-    difficulty: 'intermediate',
+    difficulty: 'beginner',
     estimatedTime: 450, // 10 lessons × 45 min avg
     prerequisites: ['ECG Fundamentals'],
     lessons: [
@@ -195,7 +195,7 @@ export const sampleLearningModules: (Omit<LearningModule, 'id' | 'createdAt' | '
     title: "Atrial Arrhythmias",
     description: "Advanced atrial arrhythmias including AFib, Flutter, and SVT",
     category: 'arrhythmias',
-    difficulty: 'intermediate',
+    difficulty: 'beginner',
     estimatedTime: 360, // 8 lessons × 45 min avg
     prerequisites: ['Sinus Rhythms & Atrial Rhythms'],
     lessons: [
@@ -347,7 +347,7 @@ export const sampleLearningModules: (Omit<LearningModule, 'id' | 'createdAt' | '
     title: "Ventricular Rhythms",
     description: "Critical ventricular rhythms and emergency recognition",
     category: 'arrhythmias',
-    difficulty: 'advanced',
+    difficulty: 'intermediate',
     estimatedTime: 360, // 8 lessons × 45 min avg
     prerequisites: ['STEMI & NSTEMI'],
     lessons: [
@@ -423,7 +423,7 @@ export const sampleLearningModules: (Omit<LearningModule, 'id' | 'createdAt' | '
     title: "AV Blocks & Complex Arrhythmias",
     description: "Master AV blocks and complex arrhythmia patterns",
     category: 'arrhythmias',
-    difficulty: 'advanced',
+    difficulty: 'intermediate',
     estimatedTime: 360, // 8 lessons × 45 min avg
     prerequisites: ['Ventricular Rhythms'],
     lessons: [
@@ -499,7 +499,7 @@ export const sampleLearningModules: (Omit<LearningModule, 'id' | 'createdAt' | '
     title: "Emergency Arrhythmias",
     description: "Life-threatening arrhythmias and ACLS protocols",
     category: 'arrhythmias',
-    difficulty: 'advanced',
+    difficulty: 'intermediate',
     estimatedTime: 360, // 8 lessons × 45 min avg
     prerequisites: ['AV Blocks & Complex Arrhythmias'],
     lessons: [

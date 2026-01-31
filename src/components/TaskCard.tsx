@@ -55,8 +55,8 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onComplete, modalMode, onClos
 
   const handleSubmit = () => {
     if (task.type === 'flashcard') {
-      // Play reward sound for flashcard completion
-      playRewardSound();
+      // Play correct sound for flashcard flip
+      playCorrectSound();
       onComplete(task.id, true);
       setMotivation('Great! Keep going.');
       
@@ -78,8 +78,6 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onComplete, modalMode, onClos
         setMotivation('Nice! Keep it up!');
         // Play correct answer sound
         playCorrectSound();
-        // Play reward sound for correct answer
-        playRewardSound();
       } else {
         setMotivation('Keep trying! Review the explanation.');
         // Play error sound for wrong answer
@@ -278,22 +276,25 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onComplete, modalMode, onClos
     );
   }
 
+  // Hooks must be at top level - moved outside conditionals
+  const [progress, setProgress] = useState(0);
+  const [watched, setWatched] = useState(false);
+  
+  useEffect(() => {
+    if (modalMode && task.type === 'video' && !watched && progress < 100) {
+      const duration = task.videoDuration || 60;
+      const interval = setInterval(() => {
+        setProgress((p) => {
+          if (p >= 100) return 100;
+          return p + 100 / duration;
+        });
+      }, 1000);
+      return () => clearInterval(interval);
+    }
+  }, [modalMode, task.type, watched, progress, task.videoDuration]);
+
   if (modalMode && task.type === 'video') {
     // Video modal with progress bar and CTA
-    const [progress, setProgress] = useState(0);
-    const [watched, setWatched] = useState(false);
-    useEffect(() => {
-      if (!watched && progress < 100) {
-        const duration = task.videoDuration || 60;
-        const interval = setInterval(() => {
-          setProgress((p) => {
-            if (p >= 100) return 100;
-            return p + 100 / duration;
-          });
-        }, 1000);
-        return () => clearInterval(interval);
-      }
-    }, [watched, progress, task.videoDuration]);
     return (
       <div className="w-full min-h-0 flex flex-col p-3 sm:p-4 max-h-full overflow-hidden">
         <div className="flex items-center justify-between mb-3 flex-shrink-0">

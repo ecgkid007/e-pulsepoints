@@ -11,7 +11,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_001",
       "question": "What is the rhythm pattern shown in this ECG strip?",
-      "imageUrl": "/ecg/medical_accurate/normal_75bpm.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media",
       "options": [
         "Normal Sinus Rhythm",
         "Sinus Bradycardia", 
@@ -32,7 +32,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_002", 
       "question": "What type of rhythm abnormality is shown in this ECG?",
-      "imageUrl": "/ecg/medical_accurate/bradycardia_45bpm.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media",
       "options": [
         "Normal Sinus Rhythm",
         "Sinus Bradycardia",
@@ -53,7 +53,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_003",
       "question": "What rhythm pattern is demonstrated in this ECG?",
-      "imageUrl": "/ecg/medical_accurate/tachycardia_125bpm.png", 
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236951842_tachycardia_125bpm.png?alt=media", 
       "options": [
         "Normal Sinus Rhythm",
         "Sinus Tachycardia",
@@ -74,7 +74,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_004",
       "question": "Analyze this ECG rhythm and select the correct diagnosis:",
-      "imageUrl": "/ecg/medical_accurate/atrial_fibrillation_110bpm_4.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media",
       "options": [
         "Normal Sinus Rhythm",
         "Atrial Fibrillation", 
@@ -95,7 +95,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_005",
       "question": "What is the most likely diagnosis for this wide-complex tachycardia?",
-      "imageUrl": "/ecg/medical_accurate/vtach_180bpm.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237013763_vtach_180bpm.png?alt=media",
       "options": [
         "Sinus Tachycardia",
         "Supraventricular Tachycardia",
@@ -116,7 +116,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_006",
       "question": "What conduction abnormality is shown in this ECG?",
-      "imageUrl": "/ecg/medical_accurate/rbbb_80bpm_2.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237027146_rbbb_80bpm_2.png?alt=media",
       "options": [
         "Normal Conduction",
         "Right Bundle Branch Block",
@@ -137,7 +137,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_007",
       "question": "Identify the bundle branch block pattern in this ECG:",
-      "imageUrl": "/ecg/medical_accurate/lbbb_75bpm_2.png", 
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media", 
       "options": [
         "Right Bundle Branch Block",
         "Left Bundle Branch Block",
@@ -158,7 +158,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_008",
       "question": "What AV conduction abnormality is present in this ECG?",
-      "imageUrl": "/ecg/medical_accurate/first_degree_av_block_70bpm_2.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237075551_first_degree_av_block_70bpm_2.png?alt=media",
       "options": [
         "Normal AV Conduction", 
         "First Degree AV Block",
@@ -179,7 +179,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_009",
       "question": "What type of premature complex is shown in this rhythm strip?",
-      "imageUrl": "/ecg/medical_accurate/pvc_78bpm_2.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237052427_pvc_78bpm_2.png?alt=media",
       "options": [
         "Premature Atrial Complex (PAC)",
         "Premature Ventricular Complex (PVC)",
@@ -200,7 +200,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_010",
       "question": "What atrial arrhythmia is demonstrated in this ECG?",
-      "imageUrl": "/ecg/medical_accurate/atrial_flutter_100bpm_2.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237059969_atrial_flutter_100bpm_2.png?alt=media",
       "options": [
         "Atrial Fibrillation",
         "Atrial Flutter",
@@ -221,7 +221,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_011",
       "question": "Identify the supraventricular arrhythmia in this ECG:",
-      "imageUrl": "/ecg/medical_accurate/supraventricular_tachycardia_180bpm_2.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media",
       "options": [
         "Sinus Tachycardia", 
         "Atrial Flutter",
@@ -242,7 +242,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_012",
       "question": "What is the ventricular rate and rhythm type in this ECG?",
-      "imageUrl": "/ecg/medical_accurate/normal_60bpm.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236903840_normal_60bpm.png?alt=media",
       "options": [
         "Normal Sinus Rhythm",
         "Sinus Bradycardia", 
@@ -263,7 +263,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_014",
       "question": "What irregularity pattern is shown in this atrial fibrillation ECG?",
-      "imageUrl": "/ecg/medical_accurate/atrial_fibrillation_85bpm_2.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236977377_atrial_fibrillation_85bpm_2.png?alt=media",
       "options": [
         "Regularly Irregular", 
         "Irregularly Irregular",
@@ -284,7 +284,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_015",
       "question": "What is the significance of the QRS width in this ventricular arrhythmia?",
-      "imageUrl": "/ecg/medical_accurate/vtach_200bpm.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237018237_vtach_200bpm.png?alt=media",
       "options": [
         "Narrow QRS suggests SVT",
         "Wide QRS confirms Ventricular Tachycardia", 
@@ -305,7 +305,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_016",
       "question": "What conduction pattern is demonstrated in leads V1-V2?",
-      "imageUrl": "/ecg/medical_accurate/rbbb_95bpm_4.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237034435_rbbb_95bpm_4.png?alt=media",
       "options": [
         "Normal R Wave Progression",
         "RSR' Pattern (RBBB)",
@@ -326,7 +326,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_017",
       "question": "What is the characteristic feature of this left bundle branch block?",
-      "imageUrl": "/ecg/medical_accurate/lbbb_85bpm.png", 
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237043317_lbbb_85bpm.png?alt=media", 
       "options": [
         "Narrow QRS Complexes",
         "Broad Monophasic R Waves in Lateral Leads",
@@ -347,7 +347,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_019",
       "question": "How would you classify these premature complexes based on their morphology?",
-      "imageUrl": "/ecg/medical_accurate/pvc_85bpm_3.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237054651_pvc_85bpm_3.png?alt=media",
       "options": [
         "Narrow Complex Premature Beats",
         "Wide Complex Ventricular Ectopy",
@@ -368,7 +368,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_020",
       "question": "What is the atrial rate in this flutter pattern?",
-      "imageUrl": "/ecg/medical_accurate/atrial_flutter_150bpm_3.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237062115_atrial_flutter_150bpm_3.png?alt=media",
       "options": [
         "150 BPM", 
         "300 BPM",
@@ -389,7 +389,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_021",
       "question": "What makes this supraventricular tachycardia concerning?",
-      "imageUrl": "/ecg/medical_accurate/supraventricular_tachycardia_200bpm_3.png", 
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237071165_supraventricular_tachycardia_200bpm_3.png?alt=media", 
       "options": [
         "Irregular Rhythm",
         "Very Fast Rate (200 BPM)",
@@ -410,7 +410,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_024",
       "question": "What is the ventricular response pattern in this atrial fibrillation?",
-      "imageUrl": "/ecg/medical_accurate/atrial_fibrillation_140bpm_7.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236988556_atrial_fibrillation_140bpm_7.png?alt=media",
       "options": [
         "Controlled Ventricular Response",
         "Rapid Ventricular Response", 
@@ -431,7 +431,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_025",
       "question": "What is the most concerning feature of this ventricular tachycardia?",
-      "imageUrl": "/ecg/medical_accurate/vtach_210bpm.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237020511_vtach_210bpm.png?alt=media",
       "options": [
         "Wide QRS Complexes",
         "Extremely High Rate (210 BPM)",
@@ -452,7 +452,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_026",
       "question": "Evaluate this ECG strip - what rhythm do you recognize?",
-      "imageUrl": "/ecg/medical_accurate/pacs_irregular.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fpacs_irregular_1762619887872.png?alt=media",
       "options": [
         "Normal Sinus Rhythm with PACs",
         "Atrial Fibrillation",
@@ -473,7 +473,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_027",
       "question": "Recognize the rhythm pattern in this ECG - what is your diagnosis?",
-      "imageUrl": "/ecg/medical_accurate/junctional_escape.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fjunctional_escape_1762619889697.png?alt=media",
       "options": [
         "Junctional Escape Rhythm",
         "Idioventricular Rhythm",
@@ -494,7 +494,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_028", 
       "question": "Diagnose the rhythm abnormality shown in this ECG trace:",
-      "imageUrl": "/ecg/medical_accurate/complete_heart_block.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fcomplete_heart_block_1762619890352.png?alt=media",
       "options": [
         "First Degree AV Block",
         "Second Degree AV Block Type I",
@@ -515,7 +515,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_029",
       "question": "Evaluate this ECG - what specific type of tachycardia is present?",
-      "imageUrl": "/ecg/medical_accurate/svt_narrow_complex.png", 
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fsvt_narrow_complex_1762619892282.png?alt=media", 
       "options": [
         "Sinus Tachycardia",
         "Atrial Flutter",
@@ -536,7 +536,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_030",
       "question": "Identify the conduction abnormality in this 12-lead ECG:",
-      "imageUrl": "/ecg/medical_accurate/rbbb_complete.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Frbbb_complete_1762619894124.png?alt=media",
       "options": [
         "Left Bundle Branch Block",
         "Right Bundle Branch Block", 
@@ -557,7 +557,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_031",
       "question": "What is the primary rhythm disturbance in this ECG recording?",
-      "imageUrl": "/ecg/medical_accurate/torsades_de_pointes.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Ftorsades_de_pointes_1762619895952.png?alt=media",
       "options": [
         "Ventricular Tachycardia",
         "Torsades de Pointes",
@@ -578,7 +578,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_032",
       "question": "Recognize the arrhythmia pattern - what does this ECG demonstrate?",
-      "imageUrl": "/ecg/medical_accurate/multifocal_atrial_tach.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmultifocal_atrial_tach_1762619898285.png?alt=media",
       "options": [
         "Atrial Fibrillation",
         "Atrial Flutter", 
@@ -599,7 +599,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_033",
       "question": "Evaluate this rhythm strip - what conduction pattern do you observe?",
-      "imageUrl": "/ecg/medical_accurate/second_degree_type1.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fsecond_degree_type1_1762619900113.png?alt=media",
       "options": [
         "Normal Sinus Rhythm",
         "First Degree AV Block",
@@ -620,7 +620,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_034", 
       "question": "Diagnose the rhythm - what abnormality is shown in this ECG?",
-      "imageUrl": "/ecg/medical_accurate/ventricular_bigeminy.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fventricular_bigeminy_1762619900898.png?alt=media",
       "options": [
         "Normal Sinus Rhythm",
         "Ventricular Bigeminy",
@@ -641,7 +641,7 @@ const ecgQuizzes25 = {
     {
       "id": "quiz_035",
       "question": "What is the most likely diagnosis for this wide-complex irregular rhythm?",
-      "imageUrl": "/ecg/medical_accurate/afib_with_aberrancy.png",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fafib_with_aberrancy_1762619903014.png?alt=media",
       "options": [
         "Ventricular Tachycardia",
         "Atrial Fibrillation with Aberrant Conduction", 

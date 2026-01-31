@@ -1,13 +1,15 @@
 export interface User {
   id: string;
   username: string;
+  displayName?: string;
   email?: string;
   xp: number;
   gems: number;
   hearts: number; // Lives for quiz attempts (max 5)
   heartsLastRestored?: string; // ISO timestamp of last restoration
-  pulsepoints: number; // Premium currency (restore hearts + 1000 gems, buy digital products)
+  pulsepoints: number; // Premium currency (1 PP = ₹49 = 5 hearts + 500 gems, XP earned only)
   pulsepointsHistory?: Record<string, any>; // Transaction history
+  consultationCredits?: number; // Free consultation credits (1 credit = 1 free consultation)
   streak: number;
   streakCount?: number;
   totalPoints?: number;
@@ -48,6 +50,15 @@ export interface User {
   recommendedModule?: number;
   learningGoals?: string;
   dailyGoal?: string;
+  
+  // ECG Analyzer credits system
+  ecgCredits?: number; // Free ECG analysis credits (default: 5)
+  ecgCreditsUsed?: number; // Total credits used
+  ecgAnalysisHistory?: ECGAnalysisRecord[]; // History of analyses
+  
+  // ECG Analyzer credits
+  freeAnalysisCount?: number; // Free analyses used (max 5)
+  paidAnalysisCount?: number; // Paid analyses remaining
   studySchedule?: string;
   onboardingCompleted?: boolean;
   onboardingCompletedDate?: string;
@@ -58,6 +69,16 @@ export interface User {
   lessonsPerfected?: number;
   modulesCompleted?: number;
   learningLevel?: number;
+  
+  // Reviewer and Premium Access Flags (for Play Store review)
+  isReviewer?: boolean; // Play Store reviewer account
+  hasUnlimitedAccess?: boolean; // Unlimited premium features
+  premiumFeatures?: {
+    unlimitedHearts?: boolean;
+    unlimitedPulsepoints?: boolean;
+    premiumContent?: boolean;
+    ecgAnalysis?: boolean;
+  };
 }
 
 export type Rank = 'E-Pulsepoints Intern' | 'E-Pulsepoints Resident' | 'ECG Cadet' | 'Rhythm Specialist' | 'Wave Virtuoso' | 'ECG Grandmaster' | 'Cardiac Supreme';
@@ -88,7 +109,7 @@ export interface Task {
 export interface DailyTask {
   id: string;
   title: string;
-  type: 'quiz' | 'flashcard' | 'case' | 'rhythm' | 'lead-match' | 'video';
+  type: 'quiz' | 'flashcard' | 'case' | 'rhythm' | 'lead-match' | 'video' | 'community';
   question: string;
   options?: string[];
   correctAnswer?: number | string; // Allow both types
@@ -141,6 +162,21 @@ export interface GameState {
   currentLearningLesson?: string;
   // Heart shop state
   showHeartShop?: boolean;
+}
+
+// ECG Analysis Record for user history
+export interface ECGAnalysisRecord {
+  id: string;
+  timestamp: string;
+  fileName: string;
+  diagnoses: {
+    diagnosis: string;
+    probability: number;
+    summary: string;
+  }[];
+  confidence: number;
+  processingTime: number;
+  creditsUsed: number;
 }
 
 export const RANK_THRESHOLDS: { rank: Rank; xpRequired: number; gemCost: number }[] = [

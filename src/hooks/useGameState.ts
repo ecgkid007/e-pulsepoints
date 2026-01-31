@@ -3,17 +3,18 @@ import { User, DailyTask, GameState, RANK_THRESHOLDS } from '@/types/game';
 import { toast } from '@/components/ui/use-toast';
 // Firestore tasks service
 import { fetchAllActiveTasks, selectDailyTasks, updateTaskUsage, FirestoreTask } from '@/services/firestore-tasks';
-import { checkAchievements, updateUserActivity } from '@/services/achievements';
+import { checkAchievements } from '@/services/achievements'; // ❌ Removed: updateUserActivity (archived)
 import { auth, db, getUserData, createUserIfNotExists, updateUserStreak } from "@/firebase";
 import { doc, setDoc, getDoc, onSnapshot, collection, query, where, updateDoc } from "firebase/firestore";
-import { unifiedNotificationService } from '@/services/unifiedNotificationService';
 import { useRewardSound } from './useRewardSound';
+import { UserService } from '@/services/userService';
+import { useRewardStore } from '@/stores/rewardStore';
 
 // Curated daily tasks with verified Firebase URLs
 import curatedDailyTasks from '@/data/curated-daily-tasks.json';
 
 // Valid task types and difficulties
-const validTaskTypes = ['quiz', 'flashcard', 'case', 'rhythm', 'lead-match', 'video'] as const;
+const validTaskTypes = ['quiz', 'flashcard', 'case', 'rhythm', 'lead-match', 'video', 'community'] as const;
 type ValidTaskType = typeof validTaskTypes[number];
 
 const validDifficulties = ['easy', 'medium', 'hard'] as const;
@@ -26,6 +27,40 @@ const isValidTaskType = (type: string): type is ValidTaskType => {
 const isValidDifficulty = (difficulty: string): difficulty is ValidDifficulty => {
   return validDifficulties.includes(difficulty as ValidDifficulty);
 };
+
+// Return type for useGameState hook
+export interface UseGameStateReturn {
+  gameState: GameState;
+  login: (username: string, email?: string) => Promise<void>;
+  logout: () => Promise<void>;
+  skipLogin: () => void;
+  completeTask: (taskId: string, isCorrect: boolean) => Promise<void>;
+  refreshUserStatsImmediately: () => Promise<void>;
+  refreshDailyTasks: () => Promise<void>;
+  updateUserOnboardingData: (data: any) => Promise<void>;
+  loadLearningProgress: () => Promise<void>;
+  completeLearningLesson: (moduleId: string, lessonId: string, score: number, timeSpent: number, perfect?: boolean) => Promise<void>;
+  completeLesson: (lessonId: string, moduleId: string, score: number, timeSpent: number, isFirstAttempt: boolean) => Promise<void>;
+  checkAndUnlockNextLesson: (moduleId: string, lessonId: string) => Promise<void>;
+  refreshModuleProgress: (moduleId: string) => Promise<void>;
+  updateLearningProgressInState: (moduleId: string, progressData: any) => void;
+  loseHeart: () => Promise<void>;
+  showHeartShop: () => void;
+  hideHeartShop: () => void;
+  handleHeartPurchaseSuccess: (heartsReceived: number) => Promise<void>;
+  showHeartRestoredPopup: boolean;
+  hideHeartRestoredPopup: () => void;
+  addXP: (amount: number, source?: string, moduleId?: number) => Promise<void>;
+  addGems: (amount: number, source?: string) => Promise<void>;
+  spendGems: (amount: number, reason?: string) => Promise<boolean>;
+  addHearts: (amount: number, reason?: string) => Promise<void>;
+  addPulsePoints: (amount: number, source?: string) => Promise<void>;
+  handleShopPurchase: (itemId: string, currency: string, cost: number, reward: any) => Promise<void>;
+  usePulsepoint: () => Promise<void>;
+  useECGCredit: (analysisRecord: any) => Promise<{ success: boolean; remainingCredits: number }>;
+  purchaseECGCredits: (creditsToAdd: number, cost: number) => Promise<{ success: boolean; newCredits: number }>;
+  initializeECGCredits: () => Promise<void>;
+}
 
 const getRankFromXP = (xp: number): User['rank'] => {
   // Find the highest rank the user qualifies for
@@ -54,7 +89,7 @@ const selectCuratedDailyTasks = (count: number = 5): any[] => {
   return shuffled.slice(0, count);
 };
 
-export const useGameState = () => {
+export const useGameState = (): UseGameStateReturn => {
   // Initialize all state variables first to maintain consistent hook order
   const [gameState, setGameState] = useState<GameState>({
     user: null,
@@ -70,9 +105,86 @@ export const useGameState = () => {
   });
   
   const [lastRefreshTime, setLastRefreshTime] = useState<number>(Date.now());
+  const [showHeartRestoredPopup, setShowHeartRestoredPopup] = useState<boolean>(false);
+  const [lastHeartRegenCheck, setLastHeartRegenCheck] = useState<string | null>(null);
   
   // Custom hooks after all useState calls
   const { playRewardSound } = useRewardSound();
+
+  // Listen for reviewer access granted event
+  useEffect(() => {
+    const handleReviewerAccess = (event: CustomEvent) => {
+      console.log('🏆 Reviewer access detected in useGameState:', event.detail);
+      
+      // Apply reviewer premium features immediately
+      setGameState(prevState => ({
+        ...prevState,
+        user: prevState.user ? {
+          ...prevState.user,
+          hearts: 5, // Start with 5 hearts (no auto-regen)
+          gems: 99999, // Unlimited gems
+          pulsepoints: 99999, // Unlimited pulsepoints
+          xp: 999999, // Unlimited XP
+          streak: 999,
+          consultationCredits: 999,
+          ecgCredits: 999,
+          paidAnalysisCount: 999,
+          freeAnalysisCount: 999,
+          totalPoints: 999999,
+          currentStreak: 999,
+          longestStreak: 999,
+          modulesCompleted: 999,
+          lessonsPerfected: 999,
+          achievements: ['ALL'],
+          badges: [{ id: 'reviewer', name: 'Reviewer', description: 'Play Store Reviewer', icon: '⭐', rarity: 'legendary' }],
+          // Add reviewer flags for premium feature detection
+          isReviewer: true,
+          hasUnlimitedAccess: true,
+          premiumFeatures: {
+            unlimitedHearts: true,
+            unlimitedPulsepoints: true,
+            premiumContent: true,
+            ecgAnalysis: true
+          }
+        } : null
+      }));
+      
+      // Show notification about reviewer access
+      toast({
+        title: '🏆 Reviewer Access Granted',
+        description: 'All premium features have been unlocked for testing.',
+        duration: 5000,
+      });
+      
+      console.log('✅ Reviewer premium access applied to game state');
+    };
+
+    window.addEventListener('reviewerAccessGranted', handleReviewerAccess as EventListener);
+    
+    return () => {
+      window.removeEventListener('reviewerAccessGranted', handleReviewerAccess as EventListener);
+    };
+  }, []);
+
+  // Check for reviewer status on user authentication
+  useEffect(() => {
+    if (gameState.user?.email === 'epulsepoints@gmail.com') {
+      console.log('🏆 Reviewer email detected in game state - applying premium access');
+      
+      // Trigger reviewer access for existing reviewer account
+      const reviewerEvent = new CustomEvent('reviewerAccessGranted', {
+        detail: {
+          unlimitedHearts: true,
+          unlimitedPulsepoints: true,
+          premiumContent: true,
+          ecgAnalysis: true,
+          timestamp: Date.now()
+        }
+      });
+      
+      window.dispatchEvent(reviewerEvent);
+    }
+  }, [gameState.user?.email]);
 
   // Fetch daily tasks from Firestore with video prioritization
   const fetchDailyTasksFromFirestore = useCallback(async (): Promise<DailyTask[]> => {
@@ -214,7 +326,9 @@ export const useGameState = () => {
             learningStreak: userData.learningStreak || 0,
             lessonsPerfected: userData.lessonsPerfected || 0,
             modulesCompleted: userData.modulesCompleted || 0,
-            hearts: userData.hearts || 5,
+            hearts: userData.hearts ?? 5,
+            pulsepoints: userData.pulsepoints !== undefined ? userData.pulsepoints : 1, // Default to 1 PP for users without field
+            consultationCredits: userData.consultationCredits || 0,
             learningLevel: userData.learningLevel || 1,
             // New onboarding professional data
             professionCategory: userData.professionCategory,
@@ -229,6 +343,7 @@ export const useGameState = () => {
             onboardingCompletedDate: userData.onboardingCompletedDate
           };
           console.log('✅ User data loaded from Firebase');
+          console.log('💎 PulsePoints loaded:', user.pulsepoints);
         } else {
           // Create new user document if doesn't exist
           await setDoc(userRef, {
@@ -236,6 +351,7 @@ export const useGameState = () => {
             email: userEmail,
             xp: user.xp,
             gems: user.gems,
+            pulsepoints: 1, // Always 1 PulsePoint on first signup
             streak: user.streak,
             streakCount: user.streakCount,
             totalPoints: user.totalPoints,
@@ -255,18 +371,42 @@ export const useGameState = () => {
             lessonsPerfected: 0,
             modulesCompleted: 0,
             hearts: 5,
-            pulsepoints: 0,
             learningLevel: 1
           });
           console.log('✅ New user created in Firebase');
         }
         
-        // Update last login date
-        await setDoc(userRef, {
+        // Update last login date and ensure pulsepoints field exists
+        const updates: any = {
           lastLoginDate: new Date().toDateString(),
           username,
           email: userEmail
-        }, { merge: true });
+        };
+        
+        // Backfill pulsepoints if missing (for users created before this field existed)
+        if (userSnap.exists()) {
+          const userData = userSnap.data();
+          if (userData.pulsepoints === undefined || userData.pulsepoints === null) {
+            updates.pulsepoints = 1;
+            user.pulsepoints = 1; // Update local user object too
+            console.log('💎 Backfilled missing pulsepoints field with value: 1');
+          }
+        }
+        
+        await setDoc(userRef, updates, { merge: true });
+
+        // Check if this is the reviewer account and grant unlimited currencies
+        if (userEmail === 'epulsepoints@gmail.com' && user?.id) {
+          console.log('🏆 Reviewer account detected - granting unlimited currencies');
+          try {
+            await UserService.grantReviewerCurrencies(user.id);
+            console.log('✅ Reviewer currencies granted and stored in Firebase');
+          } catch (error) {
+            console.error('❌ Failed to grant reviewer currencies:', error);
+          }
+        } else if (userEmail === 'epulsepoints@gmail.com') {
+          console.warn('⚠️ Reviewer account detected but no userId available yet');
+        }
 
       } catch (error) {
         console.error('❌ Failed to load/save user data:', error);
@@ -299,6 +439,16 @@ export const useGameState = () => {
           
           const completedCount = updatedTasks.filter(t => t.completed).length;
           
+          console.log('💎 Setting user in gameState with pulsepoints:', user.pulsepoints);
+          console.log('🔍 DEBUG - Full user object being set:', {
+            id: user.id,
+            email: user.email,
+            pulsepoints: user.pulsepoints,
+            gems: user.gems,
+            hearts: user.hearts,
+            xp: user.xp
+          });
+          
           setGameState(prev => ({
             ...prev,
             user,
@@ -311,33 +461,8 @@ export const useGameState = () => {
           
           console.log(`✅ Loaded ${completedCount} completed tasks from Firebase`);
 
-          // 🎯 DUOLINGO-STYLE: Send comprehensive login notifications
-          try {
-            // Welcome back notification with actual task progress
-            await unifiedNotificationService.sendLoginWelcomeNotification(user.id, {
-              completedTasks: completedCount,
-              totalTasks: 5,
-              currentStreak: user.currentStreak || 0
-            });
-
-            // Send new events notification for returning users
-            if (user.totalTasksCompleted > 0) {
-              await unifiedNotificationService.sendNewEventsNotification(user.id, 2);
-            }
-
-            // Send progress encouragement if user has incomplete tasks
-            if (completedCount > 0 && completedCount < 5) {
-              await unifiedNotificationService.sendProgressEncouragementNotification(user.id, {
-                completedTasks: completedCount,
-                currentStreak: user.currentStreak || 0,
-                totalTasksCompleted: user.totalTasksCompleted || 0
-              });
-            }
-
-            console.log('🎯 Login notifications sent successfully for returning user');
-          } catch (error) {
-            console.error('❌ Failed to send login notifications:', error);
-          }
+          // Login notifications disabled - pulsepoints debugging
+          console.log('🎯 Login complete - notifications skipped for debugging');
 
           return;
         }
@@ -356,34 +481,8 @@ export const useGameState = () => {
       todayDate: new Date().toDateString(),
     }));
 
-    // 🎯 DUOLINGO-STYLE: Send comprehensive login notifications
-    try {
-      // Welcome back notification with task progress
-      const completedToday = fetchedTasks.filter(t => t.completed).length;
-      await unifiedNotificationService.sendLoginWelcomeNotification(user.id, {
-        completedTasks: completedToday,
-        totalTasks: 5,
-        currentStreak: user.currentStreak || 0
-      });
-
-      // Send new events notification (you can customize this based on actual events)
-      if (!isGuestUser && user.totalTasksCompleted > 0) {
-        await unifiedNotificationService.sendNewEventsNotification(user.id, 2);
-      }
-
-      // Send progress encouragement if user has some progress
-      if (completedToday > 0 && completedToday < 5) {
-        await unifiedNotificationService.sendProgressEncouragementNotification(user.id, {
-          completedTasks: completedToday,
-          currentStreak: user.currentStreak || 0,
-          totalTasksCompleted: user.totalTasksCompleted || 0
-        });
-      }
-
-      console.log('🎯 Login notifications sent successfully');
-    } catch (error) {
-      console.error('❌ Failed to send login notifications:', error);
-    }
+    // Login notifications disabled - pulsepoints debugging
+    console.log('🎯 Login complete - notifications skipped for debugging');
   }, [fetchDailyTasksFromFirestore]);
 
   const skipLogin = useCallback(async () => {
@@ -427,7 +526,7 @@ export const useGameState = () => {
         const lastCompletion = userData.lastCompletionDate;
         
         let newStreak = 1;
-        let currentStreak = userData.currentStreak || 0;
+        const currentStreak = userData.currentStreak || 0;
         let streakBroken = false;
         
         if (lastCompletion) {
@@ -456,6 +555,7 @@ export const useGameState = () => {
           longestStreak: Math.max(userData.longestStreak || 0, newStreak),
           lastCompletionDate: today,
           streakCount: newStreak, // Keep for compatibility
+          pulsepoints: userData.pulsepoints || 0
         }, { merge: true });
 
         // Create streak notifications with throttling
@@ -466,12 +566,6 @@ export const useGameState = () => {
             const lastStreakBrokenNotification = localStorage.getItem(streakBrokenKey);
             
             if (!lastStreakBrokenNotification) {
-              await unifiedNotificationService.createNotification({
-                userId,
-                title: '💔 Streak Lost',
-                body: `Your ${currentStreak}-day streak has ended. Start a new one today!`,
-                type: 'reminder'
-              });
               localStorage.setItem(streakBrokenKey, 'sent');
             }
           } else if (newStreak > currentStreak && newStreak > 1) {
@@ -481,12 +575,6 @@ export const useGameState = () => {
               const lastMilestoneNotification = localStorage.getItem(milestoneKey);
               
               if (!lastMilestoneNotification) {
-                await unifiedNotificationService.createNotification({
-                  userId,
-                  title: `🔥 ${newStreak}-Day Streak!`,
-                  body: `Amazing! You're on fire with your learning consistency!`,
-                  type: 'celebration'
-                });
                 localStorage.setItem(milestoneKey, 'sent');
               }
             }
@@ -575,6 +663,7 @@ export const useGameState = () => {
         await setDoc(userRef, {
           xp: updatedUser.xp,
           gems: updatedUser.gems,
+          pulsepoints: updatedUser.pulsepoints || 0,
           rank: updatedUser.rank,
           totalTasksCompleted: updatedUser.totalTasksCompleted,
           videosWatched: updatedUser.videosWatched,
@@ -620,14 +709,16 @@ export const useGameState = () => {
         try {
           const task = gameState.dailyTasks.find(t => t.id === taskId);
           const taskType = task?.type;
-          const mappedType = taskType === 'case' || taskType === 'rhythm' || taskType === 'lead-match' ? 'quiz' : taskType || 'task';
           
-          await updateUserActivity(userId, {
-            type: mappedType as 'quiz' | 'flashcard' | 'video' | 'task',
-            taskId,
-            points: task?.points || 0,
-            correct: isCorrect
-          });
+          // ❌ ARCHIVED: userActivity tracking removed (moved to Cloudflare)
+          // const mappedType = taskType === 'case' || taskType === 'rhythm' || taskType === 'lead-match' ? 'quiz' : 
+          //                   taskType === 'community' ? 'task' : taskType || 'task';
+          // await updateUserActivity(userId, {
+          //   type: mappedType as 'quiz' | 'flashcard' | 'video' | 'task',
+          //   taskId,
+          //   points: task?.points || 0,
+          //   correct: isCorrect
+          // });
           
           await checkAchievements(userId, updatedUser);
           console.log('✅ Achievements checked and updated');
@@ -646,11 +737,6 @@ export const useGameState = () => {
             const dailyTasksRemaining = 5 - currentDailyTasks;
             
             if (dailyTasksRemaining > 0 && currentDailyTasks > 0) {
-              await unifiedNotificationService.sendProgressEncouragementNotification(userId, {
-                completedTasks: currentDailyTasks,
-                currentStreak: updatedUser.currentStreak || 0,
-                totalTasksCompleted: totalCompleted
-              });
             }
             
             // All daily tasks completed - send notification only once per day
@@ -659,18 +745,9 @@ export const useGameState = () => {
               const lastDailyCompleteNotification = localStorage.getItem(dailyCompleteKey);
               
               if (!lastDailyCompleteNotification) {
-                await unifiedNotificationService.createNotification({
-                  userId,
-                  title: '🎉 Daily Goals Complete!',
-                  body: 'Amazing work! You\'ve completed all daily tasks. New weekly events are now unlocked!',
-                  type: 'celebration',
-                  actionUrl: '/dashboard?tab=events',
-                  data: { milestone: 'daily_complete', date: new Date().toDateString() }
-                });
                 localStorage.setItem(dailyCompleteKey, 'sent');
                 
                 // Also send new events unlocked notification (already throttled in service)
-                await unifiedNotificationService.sendNewEventsNotification(userId, 1);
               }
             }
           }
@@ -745,6 +822,15 @@ export const useGameState = () => {
         localStorage.removeItem('ecg-guest-mode');
         localStorage.removeItem('ecg-guest-id');
         
+        // Grant default badge to new authenticated users
+        try {
+          const { grantDefaultBadge } = await import('@/services/badgeService');
+          await grantDefaultBadge(user.uid);
+          console.log('✅ Default badge check completed for user:', user.uid);
+        } catch (error) {
+          console.error('Error granting default badge:', error);
+        }
+        
         // Auto-login if user is authenticated but game state isn't set
         if (!gameState.isAuthenticated) {
           const userRef = doc(db, "users", user.uid);
@@ -782,6 +868,89 @@ export const useGameState = () => {
 
     return () => unsubscribe();
   }, [gameState.isAuthenticated, login]);
+
+  // Real-time user data listener for live currency updates
+  useEffect(() => {
+    let userDataUnsubscribe: (() => void) | null = null;
+
+    if (auth.currentUser && gameState.isAuthenticated && !gameState.isGuestUser) {
+      const userRef = doc(db, 'users', auth.currentUser.uid);
+      
+      console.log('🔄 Setting up real-time user data listener...');
+      
+      userDataUnsubscribe = onSnapshot(userRef, (docSnapshot) => {
+        if (docSnapshot.exists()) {
+          const userData = docSnapshot.data();
+          console.log('⚡ Real-time Firebase update received:', { 
+            hearts: userData.hearts, 
+            gems: userData.gems, 
+            pulsepoints: userData.pulsepoints, 
+            xp: userData.xp,
+            lastHeartReset: userData.lastHeartReset,
+            lastHeartLossTime: userData.lastHeartLossTime
+          });
+          
+          // Update state with Firebase data
+          setGameState(prev => {
+            // CRITICAL: Log if hearts are being increased (potential regeneration bug)
+            const currentLocalHearts = prev.user?.hearts;
+            if (currentLocalHearts !== undefined && userData.hearts > currentLocalHearts) {
+              console.warn('⚠️ HEARTS INCREASED FROM FIREBASE:', currentLocalHearts, '→', userData.hearts);
+              console.warn('⚠️ This may indicate unwanted regeneration!');
+            }
+            
+            const newPulsepoints = userData.pulsepoints !== undefined ? userData.pulsepoints : (prev.user?.pulsepoints ?? 0);
+            console.log('🔍 DEBUG - Before setState:', {
+              'userData.pulsepoints': userData.pulsepoints,
+              'prev.user.pulsepoints': prev.user?.pulsepoints,
+              'calculated newPulsepoints': newPulsepoints,
+              'isReviewer': prev.user?.email === 'epulsepoints@gmail.com'
+            });
+
+            const updatedUser = prev.user ? {
+              ...prev.user,
+              hearts: userData.hearts ?? prev.user.hearts,
+              gems: userData.gems ?? prev.user.gems,
+              pulsepoints: newPulsepoints,
+              xp: userData.xp ?? prev.user.xp,
+              streakCount: userData.streakCount ?? prev.user.streakCount,
+              rank: userData.rank ?? prev.user.rank,
+              lastUpdated: userData.lastUpdated,
+              // Apply reviewer override for gems/xp only (NOT hearts)
+              ...(prev.user.email === 'epulsepoints@gmail.com' ? {
+                gems: 99999,
+                pulsepoints: 99999,
+                xp: 999999,
+                consultationCredits: 999,
+                ecgCredits: 999
+              } : {})
+            } : null;
+
+            console.log('🔍 DEBUG - After setState:', {
+              'updatedUser.pulsepoints': updatedUser?.pulsepoints,
+              'full updatedUser': updatedUser
+            });
+
+            console.log('💎 After update - PulsePoints in state:', prev.user?.pulsepoints, '→', userData.pulsepoints);
+
+            return {
+              ...prev,
+              user: updatedUser
+            };
+          });
+        }
+      }, (error) => {
+        console.error('❌ Real-time user data listener error:', error);
+      });
+    }
+
+    return () => {
+      if (userDataUnsubscribe) {
+        console.log('🔇 Cleaning up real-time user data listener');
+        userDataUnsubscribe();
+      }
+    };
+  }, [gameState.isAuthenticated, gameState.isGuestUser, auth.currentUser?.uid]);
 
   useEffect(() => {
     const currentTodayDate = new Date().toDateString();
@@ -884,20 +1053,49 @@ export const useGameState = () => {
 
     try {
       console.log('⚡ Refreshing user stats immediately...');
-      
       // Refresh user data
       const userData = await getUserData(auth.currentUser.uid);
       if (userData) {
+        let patchedUser = { ...userData, id: auth.currentUser!.uid };
+        // Reviewer override: always max out stats
+        if (userData.email === 'epulsepoints@gmail.com') {
+          patchedUser = {
+            ...userData,
+            id: auth.currentUser!.uid,
+            // DO NOT SET HEARTS HERE - respect Firebase value
+            gems: 99999,
+            pulsepoints: 99999,
+            xp: 999999,
+            streak: 999,
+            consultationCredits: 999,
+            ecgCredits: 999,
+            paidAnalysisCount: 999,
+            freeAnalysisCount: 999,
+            totalPoints: 999999,
+            currentStreak: 999,
+            longestStreak: 999,
+            modulesCompleted: 999,
+            lessonsPerfected: 999,
+            achievements: ['ALL'],
+            badges: [{ id: 'reviewer', name: 'Reviewer', description: 'Play Store Reviewer', icon: '⭐', rarity: 'legendary' }],
+            isReviewer: true,
+            hasUnlimitedAccess: true,
+            premiumFeatures: {
+              unlimitedHearts: false,
+              unlimitedPulsepoints: true,
+              premiumContent: true,
+              ecgAnalysis: true
+            }
+          } as User;
+        }
         setGameState(prev => ({
           ...prev,
           user: {
             ...prev.user,
-            ...userData,
-            id: auth.currentUser!.uid
+            ...patchedUser
           } as User
         }));
       }
-
       console.log('✅ User stats refreshed immediately');
     } catch (error) {
       console.error('❌ Error refreshing user stats:', error);
@@ -1074,7 +1272,7 @@ export const useGameState = () => {
           ...prev.user,
           xp: (prev.user.xp || 0) + earnedXP,
           gems: (prev.user.gems || 0) + earnedGems,
-          hearts: Math.max(0, Math.min(5, (prev.user.hearts || 5) + heartsChange)),
+          hearts: Math.max(0, Math.min(5, (prev.user.hearts ?? 0) + heartsChange)),
           rank: getRankFromXP((prev.user.xp || 0) + earnedXP)
         } : null;
         
@@ -1173,7 +1371,7 @@ export const useGameState = () => {
             ...prev.user,
             xp: prev.user.xp + progressionResult.rewards.xp,
             gems: prev.user.gems + progressionResult.rewards.gems,
-            hearts: Math.max(0, Math.min(5, (prev.user.hearts || 5) + heartsChange)),
+            hearts: Math.max(0, Math.min(5, (prev.user.hearts ?? 0) + heartsChange)),
             totalLearningTime: (prev.user.totalLearningTime || 0) + timeSpent,
             lessonsPerfected: perfect ? (prev.user.lessonsPerfected || 0) + 1 : (prev.user.lessonsPerfected || 0)
           } : null;
@@ -1258,7 +1456,7 @@ export const useGameState = () => {
               ...prev.user,
               xp: prev.user.xp + totalXP,
               gems: prev.user.gems + gemsEarned,
-              hearts: Math.max(0, Math.min(5, (prev.user.hearts || 5) + heartsChange)),
+              hearts: Math.max(0, Math.min(5, (prev.user.hearts ?? 0) + heartsChange)),
               totalLearningTime: (prev.user.totalLearningTime || 0) + timeSpent,
               lessonsPerfected: perfect ? (prev.user.lessonsPerfected || 0) + 1 : (prev.user.lessonsPerfected || 0)
             } : null
@@ -1296,7 +1494,7 @@ export const useGameState = () => {
       };
 
       // Check if we should unlock next module
-      let updatedModules = {
+      const updatedModules = {
         ...existingData.modules,
         [moduleId]: updatedModuleProgress
       };
@@ -1352,7 +1550,7 @@ export const useGameState = () => {
         gems: (gameState.user?.gems || 0) + gemsEarned,
         totalLearningTime: (gameState.user?.totalLearningTime || 0) + timeSpent,
         lessonsPerfected: perfect ? (gameState.user?.lessonsPerfected || 0) + 1 : (gameState.user?.lessonsPerfected || 0),
-        hearts: Math.max(0, Math.min(5, (gameState.user?.hearts || 5) + heartsChange)),
+        hearts: Math.max(0, Math.min(5, (gameState.user?.hearts ?? 0) + heartsChange)),
         lastUpdated: new Date().toISOString()
       }, { merge: true });
       console.log('✅ User stats saved successfully');
@@ -1369,7 +1567,7 @@ export const useGameState = () => {
           ...prev.user,
           xp: prev.user.xp + totalXP,
           gems: prev.user.gems + gemsEarned,
-          hearts: Math.max(0, Math.min(5, (prev.user.hearts || 5) + heartsChange)),
+          hearts: Math.max(0, Math.min(5, (prev.user.hearts ?? 0) + heartsChange)),
           totalLearningTime: (prev.user.totalLearningTime || 0) + timeSpent,
           lessonsPerfected: perfect ? (prev.user.lessonsPerfected || 0) + 1 : (prev.user.lessonsPerfected || 0)
         } : null
@@ -1398,13 +1596,6 @@ export const useGameState = () => {
 
       // Create achievement notifications
       if (perfect) {
-        await unifiedNotificationService.createNotification({
-          userId,
-          title: '⭐ Perfect Lesson!',
-          body: `You completed the lesson with a perfect score! +${bonusXP} bonus XP earned.`,
-          type: 'achievement',
-          data: { type: 'perfect_lesson', moduleId, lessonId, score }
-        });
       }
 
       // Play reward sound
@@ -1470,12 +1661,7 @@ export const useGameState = () => {
         const totalXP = baseXP + bonusXP;
         const gemsEarned = perfect ? 2 : 1;
 
-        let heartsChange = 0;
-        if (perfect) {
-          heartsChange = 1;
-        } else if (score < 60) {
-          heartsChange = -1;
-        }
+        // No heart changes on lesson completion
 
         return {
           ...prev,
@@ -1485,7 +1671,6 @@ export const useGameState = () => {
             ...prev.user,
             xp: prev.user.xp + totalXP,
             gems: prev.user.gems + gemsEarned,
-            hearts: Math.max(0, Math.min(5, (prev.user.hearts || 5) + heartsChange)),
             totalLearningTime: (prev.user.totalLearningTime || 0) + timeSpent,
             lessonsPerfected: perfect ? (prev.user.lessonsPerfected || 0) + 1 : (prev.user.lessonsPerfected || 0)
           } : null
@@ -1517,70 +1702,22 @@ export const useGameState = () => {
   }, [loadLearningProgress]);
 
   const loseHeart = useCallback(async () => {
-    if (gameState.isGuestUser) {
-      // Handle heart loss for guest users
-      setGameState(prev => ({
-        ...prev,
-        user: prev.user ? {
-          ...prev.user,
-          hearts: Math.max(0, (prev.user.hearts || 5) - 1)
-        } : null
-      }));
-      
-      const currentHearts = Math.max(0, (gameState.user?.hearts || 5) - 1);
-      
-      if (currentHearts <= 0) {
-        // Show heart shop when hearts reach 0
-        setGameState(prev => ({
-          ...prev,
-          showHeartShop: true
-        }));
-        
-        toast({
-          title: '💔 No Hearts Left!',
-          description: 'Purchase hearts to continue immediately, or wait for them to regenerate!',
-          variant: 'destructive',
-        });
-      } else {
-        toast({
-          title: '💔 Heart Lost!',
-          description: `${currentHearts} hearts remaining. Keep trying!`,
-          variant: 'destructive',
-        });
-      }
-      
+    console.log('💔 loseHeart called - delegating to heartManager');
+    
+    if (!gameState.user?.id) {
+      console.error('❌ No user ID for heart loss');
       return;
     }
-    
-    if (!auth.currentUser) return;
 
     try {
-      const userId = auth.currentUser.uid;
-      const userRef = doc(db, "users", userId);
-
-      const newHearts = Math.max(0, (gameState.user?.hearts || 5) - 1);
-
-      setGameState(prev => ({
-        ...prev,
-        user: prev.user ? {
-          ...prev.user,
-          hearts: newHearts
-        } : null
-      }));
-
-      await setDoc(userRef, {
-        hearts: newHearts,
-        lastHeartLossTime: new Date().toISOString(),
-        lastUpdated: new Date().toISOString()
-      }, { merge: true });
-
+      const { heartManager } = await import('@/services/heartManager');
+      const newHearts = await heartManager.loseHeart(
+        gameState.user.id,
+        gameState.isGuestUser
+      );
+      
+      // Show appropriate toast (event system handles shop modal)
       if (newHearts <= 0) {
-        // Show heart shop when hearts reach 0
-        setGameState(prev => ({
-          ...prev,
-          showHeartShop: true
-        }));
-        
         toast({
           title: '💔 No Hearts Left!',
           description: 'Purchase hearts to continue immediately, or wait for them to regenerate!',
@@ -1593,95 +1730,91 @@ export const useGameState = () => {
           variant: 'destructive',
         });
       }
-
-      console.log('💔 Heart lost and saved to Firebase');
     } catch (error) {
       console.error('❌ Failed to lose heart:', error);
     }
   }, [gameState.user, gameState.isGuestUser]);
 
-  // Heart regeneration logic - regenerate 1 heart every 30 minutes
-  const regenerateHearts = useCallback(async () => {
-    if (!gameState.user || gameState.user.hearts >= 5) return;
-    
-    if (gameState.isGuestUser) {
-      // For guest users, just update local state
-      const lastHeartLossTime = localStorage.getItem('ecg-last-heart-loss');
-      if (lastHeartLossTime) {
-        const timeSinceLastLoss = Date.now() - parseInt(lastHeartLossTime);
-        const heartsToRegenerate = Math.floor(timeSinceLastLoss / (30 * 60 * 1000)); // 30 minutes per heart
-        
-        if (heartsToRegenerate > 0) {
-          setGameState(prev => ({
-            ...prev,
-            user: prev.user ? {
-              ...prev.user,
-              hearts: Math.min(5, (prev.user.hearts || 0) + heartsToRegenerate)
-            } : null
-          }));
-          
-          localStorage.setItem('ecg-last-heart-loss', (Date.now() - (timeSinceLastLoss % (30 * 60 * 1000))).toString());
-        }
-      }
-      return;
-    }
-    
-    if (!auth.currentUser) return;
-
-    try {
-      const userId = auth.currentUser.uid;
-      const userRef = doc(db, "users", userId);
-      const userSnap = await getDoc(userRef);
-      
-      if (userSnap.exists()) {
-        const userData = userSnap.data();
-        const lastHeartLossTime = userData.lastHeartLossTime;
-        
-        if (lastHeartLossTime) {
-          const timeSinceLastLoss = Date.now() - new Date(lastHeartLossTime).getTime();
-          const heartsToRegenerate = Math.floor(timeSinceLastLoss / (30 * 60 * 1000)); // 30 minutes per heart
-          
-          if (heartsToRegenerate > 0) {
-            const newHearts = Math.min(5, (userData.hearts || 0) + heartsToRegenerate);
-            
-            setGameState(prev => ({
-              ...prev,
-              user: prev.user ? {
-                ...prev.user,
-                hearts: newHearts
-              } : null
-            }));
-
-            await setDoc(userRef, {
-              hearts: newHearts,
-              lastHeartLossTime: newHearts >= 5 ? null : lastHeartLossTime, // Clear if full hearts
-              lastUpdated: new Date().toISOString()
-            }, { merge: true });
-
-            if (newHearts > (userData.hearts || 0)) {
-              toast({
-                title: '� Hearts Regenerated!',
-                description: `You now have ${newHearts} hearts. Ready to continue learning?`,
-                variant: 'default',
-              });
-            }
-          }
-        }
-      }
-    } catch (error) {
-      console.error('❌ Failed to regenerate hearts:', error);
-    }
-  }, [gameState.user, gameState.isGuestUser]);
-
-  // Check for heart regeneration every minute
+  // ========================================
+  // HEART MANAGER INTEGRATION
+  // ========================================
+  // Initialize hearts from Firebase/localStorage ONCE at app launch
+  // Force re-init when user ID changes (login/logout)
   useEffect(() => {
-    const heartRegenInterval = setInterval(regenerateHearts, 60000); // Check every minute
+    const initHearts = async () => {
+      if (gameState.user?.id) {
+        console.log('💖 Initializing hearts for user:', {
+          userId: gameState.user.id.substring(0, 8) + '...',
+          isGuest: gameState.isGuestUser
+        });
+        
+        const { heartManager } = await import('@/services/heartManager');
+        
+        // Force re-initialization on user change (e.g., login/logout)
+        const forceReinit = true;
+        
+        // Initialize hearts from storage
+        await heartManager.initializeHearts(
+          gameState.user.id,
+          gameState.isGuestUser,
+          forceReinit
+        );
+        
+        // Check midnight regeneration ONCE at launch
+        const regenerated = await heartManager.checkMidnightRegen(
+          gameState.user.id,
+          gameState.isGuestUser
+        );
+        
+        if (regenerated) {
+          console.log('🎉 Hearts regenerated at midnight!');
+          setShowHeartRestoredPopup(true);
+          setTimeout(() => setShowHeartRestoredPopup(false), 5000);
+        }
+        
+        console.log('✅ Heart initialization complete');
+      } else {
+        console.log('ℹ️ No user ID, skipping heart initialization');
+      }
+    };
     
-    // Run initial check
-    regenerateHearts();
+    initHearts();
+  }, [gameState.user?.id, gameState.isGuestUser]); // Only runs when user ID changes (login/logout)
+
+  // Subscribe to heart manager events
+  useEffect(() => {
+    const setupHeartListeners = async () => {
+      const { heartManager } = await import('@/services/heartManager');
+      
+      const handleHeartsUpdate = (count: number) => {
+        setGameState(prev => ({
+          ...prev,
+          user: prev.user ? { ...prev.user, hearts: count } : null
+        }));
+      };
+      
+      const handleHeartsZero = () => {
+        setGameState(prev => ({ ...prev, showHeartShop: true }));
+      };
+      
+      const handleHeartsRegen = () => {
+        setShowHeartRestoredPopup(true);
+        setTimeout(() => setShowHeartRestoredPopup(false), 5000);
+      };
+      
+      heartManager.on('heartsUpdated', handleHeartsUpdate);
+      heartManager.on('heartsZero', handleHeartsZero);
+      heartManager.on('heartsRegenerated', handleHeartsRegen);
+      
+      return () => {
+        heartManager.off('heartsUpdated', handleHeartsUpdate);
+        heartManager.off('heartsZero', handleHeartsZero);
+        heartManager.off('heartsRegenerated', handleHeartsRegen);
+      };
+    };
     
-    return () => clearInterval(heartRegenInterval);
-  }, [regenerateHearts]);
+    setupHeartListeners();
+  }, []);
 
   // Load learning progress when user is authenticated
   useEffect(() => {
@@ -1793,7 +1926,16 @@ export const useGameState = () => {
     try {
       console.log('🚪 Logging out user...');
       
-      // First clear local state immediately
+      // Reset HeartManager first
+      try {
+        const { heartManager } = await import('@/services/heartManager');
+        heartManager.reset();
+        console.log('✅ HeartManager reset complete');
+      } catch (error) {
+        console.error('❌ Failed to reset HeartManager:', error);
+      }
+      
+      // Then clear local state
       setGameState(prev => ({
         ...prev,
         isAuthenticated: false,
@@ -1810,24 +1952,41 @@ export const useGameState = () => {
       }));
       
       // Clear all localStorage items
-      localStorage.removeItem('ecg-guest-mode');
-      localStorage.removeItem('ecg-guest-id');
-      localStorage.removeItem('ecg-user-data');
-      localStorage.removeItem('gameState');
+      const itemsToClear = [
+        'ecg-guest-mode',
+        'ecg-guest-id',
+        'ecg-user-data',
+        'gameState',
+        'ecg-guest-hearts',
+        'ecg-last-heart-reset'
+      ];
+      
+      itemsToClear.forEach(item => {
+        try {
+          localStorage.removeItem(item);
+        } catch (e) {
+          console.warn(`Failed to remove ${item}:`, e);
+        }
+      });
+      
+      console.log('✅ LocalStorage cleared');
       
       // Sign out from Firebase
       const { signOutUser } = await import('@/firebase');
       await signOutUser();
       
-      console.log('✅ Logout completed');
+      console.log('✅ Logout completed successfully');
       
       // Force a page reload to ensure clean state
       setTimeout(() => {
+        console.log('🔄 Reloading page for clean state...');
         window.location.reload();
       }, 100);
       
     } catch (error) {
       console.error('❌ Error during logout:', error);
+      console.error('Stack trace:', error instanceof Error ? error.stack : 'No stack trace');
+      throw error; // Re-throw to allow UI to handle
     }
   }, []);
 
@@ -1896,12 +2055,6 @@ export const useGameState = () => {
         // Create welcome notification in background (non-blocking)
         setTimeout(async () => {
           try {
-            await unifiedNotificationService.createNotification({
-              userId,
-              title: `Welcome, ${onboardingData.professionRole}!`,
-              body: `Your personalized ECG learning journey starts with Module ${onboardingData.recommendedModule}. Goal: ${onboardingData.learningGoals}`,
-              type: 'progress'
-            });
           } catch (notifError) {
             console.warn('⚠️ Failed to create welcome notification (non-critical):', notifError);
           }
@@ -1974,7 +2127,8 @@ export const useGameState = () => {
     }
 
     try {
-      const newXP = gameState.user.xp + amount;
+      const previousXP = gameState.user.xp || 0;
+      const newXP = Math.max(0, previousXP + amount);
       setGameState(prev => ({
         ...prev,
         user: prev.user ? { ...prev.user, xp: newXP } : prev.user
@@ -1983,8 +2137,15 @@ export const useGameState = () => {
       // Update Firebase if authenticated
       if (auth.currentUser && !gameState.isGuestUser) {
         const userRef = doc(db, 'users', auth.currentUser.uid);
-        await updateDoc(userRef, { xp: newXP });
+        await updateDoc(userRef, { 
+          xp: newXP, 
+          pulsepoints: Math.max(0, gameState.user.pulsepoints || 0),
+          updatedAt: new Date().toISOString()
+        });
       }
+
+      // Trigger reward popup (XP popups are disabled in rewardStore by default)
+      useRewardStore.getState().addReward('xp', amount, reason, previousXP);
 
       console.log(`✅ Added ${amount} XP${reason ? ` (${reason})` : ''}`);
     } catch (error) {
@@ -2000,7 +2161,8 @@ export const useGameState = () => {
     }
 
     try {
-      const newGems = gameState.user.gems + amount;
+      const previousGems = gameState.user.gems || 0;
+      const newGems = Math.max(0, previousGems + amount);
       setGameState(prev => ({
         ...prev,
         user: prev.user ? { ...prev.user, gems: newGems } : prev.user
@@ -2009,12 +2171,107 @@ export const useGameState = () => {
       // Update Firebase if authenticated
       if (auth.currentUser && !gameState.isGuestUser) {
         const userRef = doc(db, 'users', auth.currentUser.uid);
-        await updateDoc(userRef, { gems: newGems });
+        await updateDoc(userRef, { 
+          gems: newGems, 
+          pulsepoints: Math.max(0, gameState.user.pulsepoints || 0),
+          updatedAt: new Date().toISOString()
+        });
       }
+
+      // Trigger reward popup for gems
+      useRewardStore.getState().addReward('gems', amount, reason, previousGems);
 
       console.log(`✅ Added ${amount} gems${reason ? ` (${reason})` : ''}`);
     } catch (error) {
       console.error('❌ Error adding gems:', error);
+    }
+  }, [gameState.user, gameState.isGuestUser]);
+
+  // Spend gems (deduct from user balance)
+  const spendGems = useCallback(async (amount: number, reason?: string): Promise<boolean> => {
+    if (!gameState.user) {
+      console.warn('⚠️ Cannot spend gems: No user logged in');
+      return false;
+    }
+
+    if (gameState.user.gems < amount) {
+      console.warn(`⚠️ Insufficient gems: Need ${amount}, have ${gameState.user.gems}`);
+      return false;
+    }
+
+    try {
+      const newGems = gameState.user.gems - amount;
+      setGameState(prev => ({
+        ...prev,
+        user: prev.user ? { ...prev.user, gems: newGems } : prev.user
+      }));
+
+      // Update Firebase if authenticated
+      if (auth.currentUser && !gameState.isGuestUser) {
+        const userRef = doc(db, 'users', auth.currentUser.uid);
+        await updateDoc(userRef, { 
+          gems: newGems,
+          updatedAt: new Date().toISOString()
+        });
+      }
+
+      console.log(`✅ Spent ${amount} gems${reason ? ` (${reason})` : ''} - Remaining: ${newGems}`);
+      return true;
+    } catch (error) {
+      console.error('❌ Error spending gems:', error);
+      return false;
+    }
+  }, [gameState.user, gameState.isGuestUser]);
+
+  const addHearts = useCallback(async (amount: number, reason?: string) => {
+    if (!gameState.user?.id) {
+      console.warn('⚠️ Cannot add hearts: No user ID');
+      return;
+    }
+
+    try {
+      const { heartManager } = await import('@/services/heartManager');
+      await heartManager.addHearts(
+        amount,
+        gameState.user.id,
+        gameState.isGuestUser,
+        reason
+      );
+      // Event system handles UI updates
+    } catch (error) {
+      console.error('❌ Error adding hearts:', error);
+    }
+  }, [gameState.user, gameState.isGuestUser]);
+
+  const addPulsePoints = useCallback(async (amount: number, reason?: string) => {
+    if (!gameState.user) {
+      console.warn('⚠️ Cannot add pulsepoints: No user logged in');
+      return;
+    }
+
+    try {
+      const previousPulsePoints = gameState.user.pulsepoints || 0;
+      const newPulsePoints = Math.max(0, previousPulsePoints + amount);
+      setGameState(prev => ({
+        ...prev,
+        user: prev.user ? { ...prev.user, pulsepoints: newPulsePoints } : prev.user
+      }));
+
+      // Update Firebase if authenticated
+      if (auth.currentUser && !gameState.isGuestUser) {
+        const userRef = doc(db, 'users', auth.currentUser.uid);
+        await updateDoc(userRef, { 
+          pulsepoints: newPulsePoints,
+          updatedAt: new Date().toISOString()
+        });
+      }
+
+      // Trigger reward popup for pulsepoints
+      useRewardStore.getState().addReward('pulsepoints', amount, reason, previousPulsePoints);
+
+      console.log(`✅ Added ${amount} pulsepoints${reason ? ` (${reason})` : ''} - new total: ${newPulsePoints}`);
+    } catch (error) {
+      console.error('❌ Error adding pulsepoints:', error);
     }
   }, [gameState.user, gameState.isGuestUser]);
 
@@ -2045,33 +2302,48 @@ export const useGameState = () => {
           return;
         }
 
-        // Import hearts service dynamically
-        const { purchaseHeartsWithGems, MAX_HEARTS } = await import('@/services/hearts.service');
-        const result = await purchaseHeartsWithGems(gameState.user.id, currentGems);
+        console.log('💎 Purchasing hearts with gems:', { cost, currentGems, heartsToAdd: reward.quantity });
 
-        if (result.success) {
-          // Update user state with new values
-          setGameState(prev => ({
-            ...prev,
-            user: prev.user ? {
-              ...prev.user,
-              hearts: result.newHearts,
-              gems: result.newGems
-            } : null
-          }));
+        // Use HeartManager for heart operations
+        const { heartManager } = await import('@/services/heartManager');
+        
+        // Deduct gems FIRST (before adding hearts)
+        const newGems = currentGems - cost;
+        const userRef = doc(db, 'users', gameState.user.id);
+        await updateDoc(userRef, {
+          gems: newGems,
+          lastUpdated: new Date().toISOString(),
+        });
 
-          toast({
-            title: '💖 Hearts Purchased!',
-            description: `You now have ${result.newHearts}/${MAX_HEARTS} hearts!`,
-            variant: 'default',
-          });
-        } else {
-          toast({
-            title: 'Purchase Failed',
-            description: result.error || 'Unable to complete purchase',
-            variant: 'destructive',
-          });
-        }
+        // Add hearts via HeartManager (syncs to Firebase + emits events)
+        const newHeartCount = await heartManager.addHearts(
+          reward.quantity || 5,
+          gameState.user.id,
+          gameState.isGuestUser,
+          `Purchased with ${cost} gems`
+        );
+
+        console.log('✅ Heart purchase complete:', { newGems, newHeartCount });
+
+        // Update local state with new gems (hearts update via event system)
+        setGameState(prev => ({
+          ...prev,
+          user: prev.user ? {
+            ...prev.user,
+            gems: newGems,
+            hearts: newHeartCount // Update hearts too for immediate sync
+          } : null
+        }));
+
+        toast({
+          title: '💖 Hearts Purchased!',
+          description: `You now have ${newHeartCount}/5 hearts! Gems: ${newGems}`,
+          variant: 'default',
+        });
+
+        // Refresh stats to ensure Firebase sync
+        await refreshUserStats();
+        
         return;
       }
 
@@ -2084,6 +2356,8 @@ export const useGameState = () => {
           updates.gems = Math.max(0, gameState.user.gems - cost);
         } else if (currency === 'xp' && gameState.user.xp) {
           updates.xp = Math.max(0, gameState.user.xp - cost);
+        } else if (currency === 'pulsepoints' && gameState.user.pulsepoints) {
+          updates.pulsepoints = Math.max(0, gameState.user.pulsepoints - cost);
         }
 
         // Add reward
@@ -2092,12 +2366,22 @@ export const useGameState = () => {
         } else if (reward.type === 'xp') {
           updates.xp = (updates.xp ?? gameState.user.xp ?? 0) + reward.amount;
         } else if (reward.type === 'hearts') {
-          updates.hearts = Math.min(5, (gameState.user.hearts || 5) + reward.amount);
+          updates.hearts = Math.min(5, (gameState.user.hearts ?? 0) + reward.amount);
+        } else if (reward.type === 'pulsepoints') {
+          updates.pulsepoints = (updates.pulsepoints ?? gameState.user.pulsepoints ?? 0) + reward.amount;
+          console.log(`✅ Adding ${reward.amount} pulsepoints - new total: ${updates.pulsepoints}`);
         }
 
         // Update Firebase
         if (Object.keys(updates).length > 0) {
-          await updateDoc(doc(db, 'users', gameState.user.id), updates);
+          // Always include pulsepoints in updates to ensure it's not lost
+          const firebaseUpdates = {
+            ...updates,
+            pulsepoints: updates.pulsepoints !== undefined ? updates.pulsepoints : (gameState.user.pulsepoints || 0),
+            updatedAt: new Date().toISOString()
+          };
+          await updateDoc(doc(db, 'users', gameState.user.id), firebaseUpdates);
+          console.log('💎 Firebase update:', firebaseUpdates);
           
           setGameState(prev => ({
             ...prev,
@@ -2127,9 +2411,10 @@ export const useGameState = () => {
       throw new Error('User not authenticated');
     }
 
-    const { usePulsepointForRewards } = await import('@/services/pulsepoints.service');
+    // Import service function properly without hook
+    const pulsepointService = await import('@/services/pulsepoints.service');
     
-    const result = await usePulsepointForRewards(
+    const result = await pulsepointService.usePulsepointForRewards(
       gameState.user.id,
       gameState.user.hearts || 0,
       gameState.user.gems || 0
@@ -2151,6 +2436,130 @@ export const useGameState = () => {
     }
   }, [gameState.user]);
 
+  // ECG Credit Management Functions
+  const initializeECGCredits = useCallback(async () => {
+    if (!gameState.user?.id) return;
+    
+    try {
+      const userRef = doc(db, 'users', gameState.user.id);
+      const userDoc = await getDoc(userRef);
+      
+      if (userDoc.exists()) {
+        const userData = userDoc.data();
+        if (userData.ecgCredits === undefined) {
+          // Initialize with 5 free credits for new users
+          try {
+            await updateDoc(userRef, {
+              ecgCredits: 5,
+              ecgCreditsUsed: 0,
+              ecgAnalysisHistory: [],
+              pulsepoints: gameState.user.pulsepoints || 0,
+              updatedAt: new Date().toISOString()
+            });
+          } catch (updateError: any) {
+            // If Firestore update fails (permissions/offline), just set locally
+            console.warn('Could not update ECG credits in Firestore, setting locally:', updateError.message);
+          }
+          
+          setGameState(prev => ({
+            ...prev,
+            user: prev.user ? {
+              ...prev.user,
+              ecgCredits: 5,
+              ecgCreditsUsed: 0,
+              ecgAnalysisHistory: []
+            } : null
+          }));
+        }
+      }
+    } catch (error: any) {
+      console.warn('Error initializing ECG credits (non-critical):', error.message);
+    }
+  }, [gameState.user?.id]);
+
+  const useECGCredit = useCallback(async (analysisRecord: import('@/types/game').ECGAnalysisRecord) => {
+    if (!gameState.user?.id) {
+      throw new Error('User not authenticated');
+    }
+    
+    const currentCredits = gameState.user.ecgCredits || 0;
+    if (currentCredits <= 0) {
+      throw new Error('No ECG credits remaining');
+    }
+    
+    try {
+      const userRef = doc(db, 'users', gameState.user.id);
+      const newCredits = currentCredits - 1;
+      const newUsed = (gameState.user.ecgCreditsUsed || 0) + 1;
+      const history = [...(gameState.user.ecgAnalysisHistory || []), analysisRecord];
+      
+      await updateDoc(userRef, {
+        ecgCredits: newCredits,
+        ecgCreditsUsed: newUsed,
+        ecgAnalysisHistory: history
+      });
+      
+      setGameState(prev => ({
+        ...prev,
+        user: prev.user ? {
+          ...prev.user,
+          ecgCredits: newCredits,
+          ecgCreditsUsed: newUsed,
+          ecgAnalysisHistory: history
+        } : null
+      }));
+      
+      return { success: true, remainingCredits: newCredits };
+    } catch (error) {
+      console.error('Error using ECG credit:', error);
+      throw error;
+    }
+  }, [gameState.user]);
+
+  const purchaseECGCredits = useCallback(async (creditsToAdd: number, cost: number) => {
+    if (!gameState.user?.id) {
+      throw new Error('User not authenticated');
+    }
+    
+    try {
+      // For now, we'll add credits without payment processing
+      // In production, this would integrate with payment gateway
+      const userRef = doc(db, 'users', gameState.user.id);
+      const currentCredits = gameState.user.ecgCredits || 0;
+      const newCredits = currentCredits + creditsToAdd;
+      
+      await updateDoc(userRef, {
+        ecgCredits: newCredits,
+        pulsepoints: gameState.user.pulsepoints
+      });
+      
+      setGameState(prev => ({
+        ...prev,
+        user: prev.user ? {
+          ...prev.user,
+          ecgCredits: newCredits
+        } : null
+      }));
+      
+      toast({
+        title: "Credits Purchased!",
+        description: `Added ${creditsToAdd} ECG analysis credits to your account.`,
+      });
+      
+      return { success: true, newCredits };
+    } catch (error) {
+      console.error('Error purchasing ECG credits:', error);
+      throw error;
+    }
+  }, [gameState.user]);
+
+  // Initialize ECG credits for authenticated users
+  useEffect(() => {
+    if (gameState.user?.id && gameState.user.ecgCredits === undefined) {
+      initializeECGCredits();
+    }
+  }, [gameState.user?.id, initializeECGCredits]);
+
   return { 
     gameState, 
     login, 
@@ -2163,21 +2572,30 @@ export const useGameState = () => {
     // Learning functions
     loadLearningProgress,
     completeLearningLesson,
-    completeLesson, // Alias for LessonViewer
+    completeLesson: completeLearningLesson, // Updated alias
     checkAndUnlockNextLesson, // For LessonViewer
     refreshModuleProgress, // For LessonViewer
     updateLearningProgressInState,
     loseHeart,
-    regenerateHearts,
     // Heart shop functions
     showHeartShop,
     hideHeartShop,
     handleHeartPurchaseSuccess,
+    // Heart restored popup
+    showHeartRestoredPopup,
+    hideHeartRestoredPopup: () => setShowHeartRestoredPopup(false),
     // Legacy compatibility functions
     addXP,
     addGems,
+    spendGems,
+    addHearts,
+    addPulsePoints,
     handleShopPurchase,
     // Pulsepoints
-    usePulsepoint
+    usePulsepoint,
+    // ECG Credits
+    useECGCredit,
+    purchaseECGCredits,
+    initializeECGCredits
   };
 };

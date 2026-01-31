@@ -1,6 +1,5 @@
-import { getAuth } from 'firebase/auth';
 import { doc, collection, addDoc, getDocs, updateDoc, query, where, orderBy, limit, startAfter, Timestamp } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db, auth } from '../firebase';
 
 // Order and download interfaces
 export interface ShippingAddress {
@@ -70,7 +69,7 @@ export class OrderManagementService {
     shippingAddress: ShippingAddress
   ): Promise<{ success: boolean; orderId?: string; message: string }> {
     try {
-      const user = getAuth().currentUser;
+      const user = auth.currentUser;
       if (!user) {
         return { success: false, message: 'User not authenticated' };
       }
@@ -132,7 +131,7 @@ export class OrderManagementService {
     downloadUrl: string
   ): Promise<{ success: boolean; downloadId?: string; message: string }> {
     try {
-      const user = getAuth().currentUser;
+      const user = auth.currentUser;
       if (!user) {
         return { success: false, message: 'User not authenticated' };
       }
@@ -175,7 +174,7 @@ export class OrderManagementService {
    */
   static async getUserOrders(userId?: string): Promise<Order[]> {
     try {
-      const user = getAuth().currentUser;
+      const user = auth.currentUser;
       const targetUserId = userId || user?.uid;
       
       if (!targetUserId) {
@@ -214,7 +213,7 @@ export class OrderManagementService {
    */
   static async getUserDownloads(userId?: string): Promise<DownloadHistory[]> {
     try {
-      const user = getAuth().currentUser;
+      const user = auth.currentUser;
       const targetUserId = userId || user?.uid;
       
       if (!targetUserId) {

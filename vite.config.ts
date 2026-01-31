@@ -17,8 +17,6 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    // Minify for production with esbuild (faster than terser)
-    minify: mode === 'production' ? 'esbuild' : false,
     // Generate source maps only for development
     sourcemap: mode === 'development',
     // Increase chunk size limit for large apps
@@ -30,43 +28,23 @@ export default defineConfig(({ mode }) => ({
     // Optimize rollup options for better chunking
     rollupOptions: {
       output: {
-        // Better chunk naming for cache optimization
         chunkFileNames: 'assets/js/[name]-[hash].js',
         entryFileNames: 'assets/js/[name]-[hash].js',
         assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
-        // Manual chunks for better code splitting
-        manualChunks: (id) => {
-          // React core
-          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
-            return 'react-core';
-          }
-          // Firebase
-          if (id.includes('firebase/')) {
+        manualChunks(id) {
+          // Group all Firebase modules into a single chunk to fix initialization errors
+          if (id.includes('firebase') || id.includes('@firebase')) {
             return 'firebase';
           }
-          // Framer Motion
-          if (id.includes('framer-motion')) {
-            return 'framer-motion';
+          
+          // React ecosystem - simplified
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) {
+            return 'react-vendor';
           }
-          // Radix UI
-          if (id.includes('@radix-ui/')) {
-            return 'radix-ui';
-          }
-          // Lucide icons
-          if (id.includes('lucide-react')) {
-            return 'lucide-icons';
-          }
-          // Lottie animations
-          if (id.includes('lottie') || id.includes('@lottiefiles')) {
-            return 'lottie';
-          }
-          // Chart libraries
-          if (id.includes('recharts')) {
-            return 'charts';
-          }
-          // Other large dependencies
-          if (id.includes('node_modules/')) {
-            return 'vendor';
+
+          // UI libraries that might use forwardRef
+          if (id.includes('lucide-react') || id.includes('@radix-ui') || id.includes('class-variance-authority')) {
+            return 'ui-vendor';
           }
         }
       }
@@ -75,12 +53,8 @@ export default defineConfig(({ mode }) => ({
     reportCompressedSize: true,
     // Set a reasonable target for mobile
     assetsInlineLimit: 4096, // 4kb
-  },
-  // Environment variables
-  define: {
-    '__DEV__': mode === 'development',
-    // Define global variables to avoid issues
-    global: 'globalThis'
+    // Use esbuild for fast minification
+    minify: mode === 'production' ? 'esbuild' : false,
   },
   // Optimize dependencies
   optimizeDeps: {

@@ -207,39 +207,16 @@ const ECGLearningRoadmap: React.FC<ECGLearningRoadmapProps> = ({
   }, []);
 
   return (
-    <div className="w-full space-y-8">
+    <div className="w-full space-y-6">
       {/* Section Header - Conditionally render */}
       {!hideHeader && (
-        <div className="text-center space-y-4 animate-fade-in mb-8">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">
+        <div className="text-center space-y-2 animate-fade-in mb-6">
+          <h2 className="text-2xl md:text-3xl font-black bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
             ECG Learning Journey
           </h2>
+          <p className="text-sm text-gray-600">Master ECG interpretation step by step</p>
         </div>
       )}
-
-      {/* Learning Path Progress Overview */}
-      <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200 mb-8">
-        <CardContent className="p-4 sm:p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h3 className="text-lg font-semibold text-gray-800">Journey Progress</h3>
-              <p className="text-sm text-gray-600">
-                {Object.values(userProgress).filter(p => p >= 100).length} of {modules.length} modules mastered
-              </p>
-            </div>
-            <div className="text-right">
-              <div className="text-2xl font-bold text-blue-600">
-                {Math.round(Object.values(userProgress).reduce((acc, val) => acc + val, 0) / modules.length)}%
-              </div>
-              <div className="text-xs text-gray-500">Complete</div>
-            </div>
-          </div>
-          <Progress 
-            value={Object.values(userProgress).reduce((acc, val) => acc + val, 0) / modules.length} 
-            className="h-2"
-          />
-        </CardContent>
-      </Card>
 
       {/* Duolingo-Style Learning Map */}
       <div className="relative w-full max-w-4xl mx-auto px-4 sm:px-8">
@@ -372,59 +349,63 @@ const ECGLearningRoadmap: React.FC<ECGLearningRoadmapProps> = ({
 
                   {/* Module Info Card */}
                   <div className={`absolute top-full mt-4 left-1/2 transform -translate-x-1/2 sm:${isEven ? 'left-full sm:ml-4 sm:translate-x-0' : 'right-full sm:mr-4 sm:translate-x-0'} sm:top-1/2 sm:transform sm:-translate-y-1/2 transition-all duration-300 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto z-20`}>
-                    <Card className="w-72 sm:w-64 bg-white shadow-xl border-2 border-blue-100">
-                      <CardContent className="p-4">
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <h4 className="font-bold text-gray-800 text-sm">{module.title}</h4>
-                            <Badge className={`text-xs ${getDifficultyColor(module.difficulty)}`}>
-                              {module.difficulty}
-                            </Badge>
-                          </div>
-                          
-                          <p className="text-xs text-gray-600 line-clamp-2">
-                            {module.description}
-                          </p>
-                          
-                          <div className="flex justify-between text-xs text-gray-500">
-                            <span>{module.lessons} lessons</span>
-                            <span>{module.estimatedTime}</span>
-                          </div>
+                    <div className="w-72 sm:w-80 bg-white/95 backdrop-blur-xl shadow-2xl rounded-2xl border-2 border-indigo-100 p-5">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h4 className="font-black text-gray-900 text-base">{module.title}</h4>
+                          <Badge className={`text-xs font-semibold ${getDifficultyColor(module.difficulty)}`}>
+                            {module.difficulty}
+                          </Badge>
+                        </div>
+                        
+                        <p className="text-sm text-gray-600">
+                          {module.description}
+                        </p>
+                        
+                        <div className="flex items-center gap-4 text-sm text-gray-600 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl px-3 py-2">
+                          <span className="flex items-center gap-1">
+                            <Activity className="w-4 h-4 text-indigo-500" />
+                            {module.lessons} lessons
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Target className="w-4 h-4 text-purple-500" />
+                            {module.estimatedTime}
+                          </span>
+                        </div>
 
-                          {module.isUnlocked && (
-                            <div className="space-y-1">
-                              <div className="flex justify-between text-xs">
-                                <span className="text-gray-600">Progress</span>
-                                <span className="text-blue-600 font-medium">{module.progress}%</span>
-                              </div>
-                              <Progress value={module.progress} className="h-1.5" />
+                        {module.isUnlocked && (
+                          <div className="space-y-2 pt-2 border-t border-gray-200">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-700 font-medium">Progress</span>
+                              <span className="text-indigo-600 font-bold">{module.progress}%</span>
                             </div>
+                            <Progress value={module.progress} className="h-2.5" />
+                          </div>
                           )}
 
                           {/* Action Indicator */}
                           <div className="pt-2 text-center">
-                            <div className={`text-xs font-medium px-2 py-1 rounded ${
-                              isCompleted ? 'bg-green-100 text-green-700' :
-                              isInProgress ? 'bg-blue-100 text-blue-700' :
-                              isNext ? 'bg-yellow-100 text-yellow-700' :
-                              isLocked ? 'bg-gray-100 text-gray-500' :
-                              'bg-blue-50 text-blue-600'
+                            <div className={`text-sm font-bold px-3 py-2 rounded-xl shadow-sm ${
+                              isCompleted ? 'bg-gradient-to-r from-green-400 to-emerald-500 text-white' :
+                              isInProgress ? 'bg-gradient-to-r from-blue-400 to-indigo-500 text-white' :
+                              isNext ? 'bg-gradient-to-r from-yellow-400 to-amber-500 text-white' :
+                              isLocked ? 'bg-gray-200 text-gray-600' :
+                              'bg-gradient-to-r from-indigo-400 to-purple-500 text-white'
                             }`}>
                               {isCompleted ? '✓ Completed' :
-                               isInProgress ? '📚 Continue' :
+                               isInProgress ? '📚 Continue Learning' :
                                isNext ? '⭐ Start Here' :
                                isLocked ? '🔒 Locked' :
-                               '🚀 Available'}
+                               '🚀 Start Now'}
                             </div>
                           </div>
                         </div>
-                      </CardContent>
-                    </Card>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
         </div>
 
         {/* Journey Complete Badge */}
@@ -441,17 +422,15 @@ const ECGLearningRoadmap: React.FC<ECGLearningRoadmapProps> = ({
       </div>
 
       {/* Journey Tips */}
-      <Card className="bg-gradient-to-r from-amber-50 to-yellow-50 border-amber-200">
-        <CardContent className="p-4 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <Sparkles className="w-5 h-5 text-amber-500" />
-            <h3 className="font-semibold text-amber-800">Journey Guide</h3>
-          </div>
-          <p className="text-sm text-amber-700">
-            Follow the winding path to ECG mastery! Complete each module with 70% or higher to unlock the next stage. Hover over modules to see details.
-          </p>
-        </CardContent>
-      </Card>
+      <div className="bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 rounded-2xl p-5 md:p-6 border-2 border-amber-200 shadow-md">
+        <div className="flex items-center justify-center gap-2 mb-3">
+          <Sparkles className="w-6 h-6 text-amber-500" />
+          <h3 className="text-lg font-black text-amber-900">Journey Guide</h3>
+        </div>
+        <p className="text-sm md:text-base text-amber-800 text-center">
+          Follow the winding path to ECG mastery! Complete each module with 70% or higher to unlock the next stage. Hover over modules to see details.
+        </p>
+      </div>
     </div>
   );
 };

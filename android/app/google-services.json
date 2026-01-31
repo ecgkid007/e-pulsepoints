@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "951967187678",
+    "project_id": "ecgkid-pulsepoint",
+    "storage_bucket": "ecgkid-pulsepoint.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:951967187678:android:80fc3ddf0b7ceb0c45f84f",
+        "android_client_info": {
+          "package_name": "com.ecgkid.pulsepoints"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "951967187678-rslug7uive4c4eqf2thbn3oa2j7cma66.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ecgkid.pulsepoints",
+            "certificate_hash": "59d507f0f5cc835f888cb01334b37b4330ba7d0f"
+          }
+        },
+        {
+          "client_id": "951967187678-sq7bvgpuh186t3uk4dkcnoek9nm93f5r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyByVnZmO7AVt2jW7Ad9gNAWj36jglmu6jc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "951967187678-sq7bvgpuh186t3uk4dkcnoek9nm93f5r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

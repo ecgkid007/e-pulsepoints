@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -92,7 +92,7 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
 
   // Real-time progress sync
   useEffect(() => {
-    if (!auth.currentUser || gameState.isGuestUser) return;
+    if (!auth.currentUser) return;
     const userId = auth.currentUser.uid;
     const progressDocRef = firestoreDoc(db, 'learningProgress', `${userId}_${moduleId}`);
     const unsubscribe = onSnapshot(progressDocRef, (docSnap) => {
@@ -104,10 +104,10 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
         setProgress(null);
       }
     }, (error) => {
-      console.error('❌ Error in real-time progress listener:', error);
+      console.error('âŒ Error in real-time progress listener:', error);
     });
     return () => unsubscribe();
-  }, [moduleId, gameState.isGuestUser, gameState.isAuthenticated, auth.currentUser]);
+  }, [moduleId, gameState.isAuthenticated, auth.currentUser]);
 
   // Check module lock status when data loads
   useEffect(() => {
@@ -115,7 +115,6 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
       moduleData?.module &&
       moduleData.allModules &&
       gameState.isAuthenticated &&
-      !gameState.isGuestUser &&
       auth.currentUser
     ) {
       isModuleUnlocked(moduleId, auth.currentUser.uid, moduleData.allModules).then((unlocked) => {
@@ -124,7 +123,7 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
     } else {
       setIsModuleLocked(false);
     }
-  }, [moduleData, gameState.isAuthenticated, gameState.isGuestUser, moduleId, auth.currentUser]);
+  }, [moduleData, gameState.isAuthenticated, moduleId, auth.currentUser]);
 
   // Optionally, refetch on refreshTrigger
   useEffect(() => {
@@ -143,15 +142,6 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
   }, [moduleError]);
 
   const handleStartModule = async () => {
-    if (gameState.isGuestUser) {
-      toast({
-        title: 'Sign in Required',
-        description: 'Please sign in to start learning modules.',
-        variant: 'default'
-      });
-      return;
-    }
-
     if (isModuleLocked) {
       toast({
         title: 'Module Locked',
@@ -177,7 +167,7 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
         onLessonSelect(lessons[0]);
       }
     } catch (error) {
-      console.error('❌ Error starting module:', error);
+      console.error('âŒ Error starting module:', error);
       toast({
         title: 'Error',
         description: 'Failed to start module. Please try again.',
@@ -187,20 +177,11 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
   };
 
   const handleLessonClick = (lesson: Lesson) => {
-    if (gameState.isGuestUser) {
-      toast({
-        title: 'Sign in Required',
-        description: 'Please sign in to access lessons.',
-        variant: 'default'
-      });
-      return;
-    }
-
     // Check if user has hearts remaining
     const currentHearts = gameState.user?.hearts || 5;
     if (currentHearts <= 0) {
       toast({
-        title: '💔 No Hearts Left!',
+        title: 'ðŸ’” No Hearts Left!',
         description: 'Hearts regenerate over time. Take a break and come back later, or practice completed lessons!',
         variant: 'destructive',
         duration: 5000,
@@ -236,17 +217,17 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
     const isProgressionUnlocked = (lesson.order === 1 || (progress?.completedLessons && progress.completedLessons >= (lesson.order - 1))) && !isModuleLocked;
     
     // A lesson is accessible if progression allows it AND user has hearts (or is guest) AND not completed
-    const isAccessible = isProgressionUnlocked && (gameState.isGuestUser || hasHearts || isCompleted);
+    const isAccessible = isProgressionUnlocked && (hasHearts || isCompleted);
     
     // Different types of locks
-    const isProgressLocked = !isProgressionUnlocked && !gameState.isGuestUser;
-    const isHeartLocked = isProgressionUnlocked && !gameState.isGuestUser && !hasHearts && !isCompleted;
+    const isProgressLocked = !isProgressionUnlocked;
+    const isHeartLocked = isProgressionUnlocked && !hasHearts && !isCompleted;
     const isLocked = isProgressLocked || isHeartLocked;
     
     const isRecommended = isAccessible && !isCompleted && 
       (lesson.order === 1 || (progress?.completedLessons && progress.completedLessons >= (lesson.order - 1)));
 
-    console.log(`🎓 Lesson "${lesson.title}" (Order: ${lesson.order}):`, {
+    console.log(`ðŸŽ“ Lesson "${lesson.title}" (Order: ${lesson.order}):`, {
       isCompleted,
       isAccessible,
       isProgressLocked,
@@ -385,7 +366,7 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
   if (error || !moduleData?.module) {
     return (
       <div className="text-center py-12">
-        <div className="text-red-500 mb-4">⚠️ {error || 'Module not found'}</div>
+        <div className="text-red-500 mb-4">âš ï¸ {error || 'Module not found'}</div>
         <Button onClick={onBack} variant="outline">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Modules
@@ -400,7 +381,7 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
   const hasStarted = progress !== null;
 
   // Debug logging
-  console.log('📊 ModuleDetail Progress Debug:', {
+  console.log('ðŸ“Š ModuleDetail Progress Debug:', {
     moduleId,
     progress,
     completionPercentage,
@@ -411,23 +392,23 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
   });
 
   return (
-    <div className="min-h-screen h-full w-full overflow-y-auto bg-white relative safe-area-pb px-4 sm:px-0">
-      <div className="max-w-4xl mx-auto space-y-6 px-0 sm:px-0">
+    <div className="min-h-screen h-full w-full overflow-y-auto overflow-x-hidden bg-white relative safe-area-pb px-4 sm:px-0">
+      <div className="max-w-4xl mx-auto space-y-6 px-0 sm:px-0 min-w-0">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 mb-4 pt-2">
-          <Button onClick={onBack} variant="ghost" className="self-start">
+        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 mb-4 pt-2 min-w-0">
+          <Button onClick={onBack} variant="ghost" className="self-start flex-shrink-0">
             <ArrowLeft className="w-5 h-5" />
           </Button>
-          <h2 className="text-xl font-bold flex-1 text-center sm:text-left mobile-text-lg">Module Details</h2>
+          <h2 className="text-xl font-bold flex-1 text-center sm:text-left mobile-text-lg truncate min-w-0">Module Details</h2>
         </div>
         
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
-            <h1 className="text-2xl font-bold mb-2">{moduleData.module.title}</h1>
-            <p className="text-gray-600 mb-4">{moduleData.module.description}</p>
+        <div className="flex items-start justify-between min-w-0">
+          <div className="flex-1 min-w-0">
+            <h1 className="text-2xl font-bold mb-2 break-words">{moduleData.module.title}</h1>
+            <p className="text-gray-600 mb-4 break-words">{moduleData.module.description}</p>
             
-            <div className="flex items-center space-x-4 mb-4">
-              <Badge className={`${
+            <div className="flex items-center flex-wrap gap-2 mb-4 max-w-full">
+              <Badge className={`flex-shrink-0 ${
                 moduleData.module.difficulty === 'beginner' ? 'bg-green-100 text-green-800' :
                 moduleData.module.difficulty === 'intermediate' ? 'bg-yellow-100 text-yellow-800' :
                 'bg-red-100 text-red-800'
@@ -435,18 +416,18 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
                 {moduleData.module.difficulty}
               </Badge>
               
-              <Badge variant="outline">
+              <Badge variant="outline" className="flex-shrink-0">
                 {moduleData.module.category}
               </Badge>
               
-              <div className="flex items-center space-x-1">
+              <div className="flex items-center gap-1 flex-shrink-0">
                 <Clock className="w-4 h-4 text-gray-500" />
-                <span className="text-sm text-gray-600">{moduleData.module.estimatedTime} min</span>
+                <span className="text-sm text-gray-600 whitespace-nowrap">{moduleData.module.estimatedTime} min</span>
               </div>
             </div>
           </div>
           
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2 flex-shrink-0">
             {isModuleLocked && (
               <Badge className="bg-gray-500 text-white">
                 <Lock className="w-3 h-3 mr-1" />
@@ -469,12 +450,12 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
         
         {/* Progress Bar */}
         {hasStarted && (
-          <div className="mb-4">
-            <div className="flex justify-between text-sm mb-1">
-              <span>Progress</span>
-              <span>{completionPercentage}% ({progress?.completedLessons || 0}/{lessons.length} lessons)</span>
+          <div className="mb-4 min-w-0 w-full">
+            <div className="flex justify-between text-sm mb-1 min-w-0">
+              <span className="flex-shrink-0">Progress</span>
+              <span className="flex-shrink-0">{completionPercentage}% ({progress?.completedLessons || 0}/{lessons.length} lessons)</span>
             </div>
-            <Progress value={completionPercentage} className="h-2" />
+            <Progress value={completionPercentage} className="h-2 w-full" />
           </div>
         )}
         
@@ -483,7 +464,7 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
           <Button 
             onClick={handleStartModule}
             className="w-full sm:w-auto"
-            disabled={gameState.isGuestUser || isModuleLocked}
+            disabled={isModuleLocked}
           >
             {isModuleLocked ? (
               <>
@@ -542,7 +523,7 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
             </div>
             {isModuleLocked && (
               <p className="text-xs text-orange-600 mt-2">
-                💡 Complete the prerequisite modules to unlock this content.
+                ðŸ’¡ Complete the prerequisite modules to unlock this content.
               </p>
             )}
           </CardContent>
@@ -563,7 +544,7 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
           {/* Progress Overview */}
           {progress && (
             <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border border-blue-200">
-              <h4 className="font-semibold text-blue-800 mb-3">📊 Your Progress</h4>
+              <h4 className="font-semibold text-blue-800 mb-3">ðŸ“Š Your Progress</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div className="text-center">
                   <div className="text-lg font-bold text-green-600">
@@ -657,3 +638,5 @@ export default function ModuleDetail({ moduleId, onBack, onLessonSelect, refresh
     </div>
   );
 }
+
+

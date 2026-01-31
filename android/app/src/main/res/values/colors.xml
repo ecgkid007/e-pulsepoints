@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary brand color -->
+    <color name="colorPrimary">#3B82F6</color>
+    <color name="colorPrimaryVariant">#1D4ED8</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    
+    <!-- Secondary brand color -->
+    <color name="colorSecondary">#10B981</color>
+    <color name="colorSecondaryVariant">#059669</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    
+    <!-- Background colors -->
+    <color name="colorBackground">#F9FAFB</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorError">#EF4444</color>
+    
+    <!-- Text colors -->
+    <color name="colorOnBackground">#111827</color>
+    <color name="colorOnSurface">#111827</color>
+    <color name="colorOnError">#FFFFFF</color>
+</resources>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { 
@@ -66,12 +66,12 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
   const generateSteps = () => {
     const steps = [];
     
-    console.log('🔍 Lesson Debug Info:');
-    console.log('📖 Lesson Title:', lesson.title);
-    console.log('📋 Lesson ID:', lesson.id);
-    console.log('🎯 Lesson Content:', lesson.content);
-    console.log('📚 Content Slides:', lesson.content?.slides);
-    console.log('🎮 Tasks:', lesson.tasks);
+    console.log('ðŸ” Lesson Debug Info:');
+    console.log('ðŸ“– Lesson Title:', lesson.title);
+    console.log('ðŸ“‹ Lesson ID:', lesson.id);
+    console.log('ðŸŽ¯ Lesson Content:', lesson.content);
+    console.log('ðŸ“š Content Slides:', lesson.content?.slides);
+    console.log('ðŸŽ® Tasks:', lesson.tasks);
     
     // Add lesson introduction
     steps.push({
@@ -84,7 +84,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
     
     // First, add content slides if they exist
     if (lesson.content?.slides && Array.isArray(lesson.content.slides)) {
-      console.log('📖 Adding', lesson.content.slides.length, 'content slides');
+      console.log('ðŸ“– Adding', lesson.content.slides.length, 'content slides');
       lesson.content.slides.forEach((slide, index) => {
         console.log(`  Slide ${index + 1}:`, slide.title, '(ID:', slide.id, 'Type:', slide.type, ')');
         
@@ -116,12 +116,12 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
         steps.push(step);
       });
     } else {
-      console.log('❌ No content slides found or slides is not an array');
+      console.log('âŒ No content slides found or slides is not an array');
     }
     
     // Then add lesson tasks as interactive steps (with multiple steps per task)
     if (lesson.tasks) {
-      console.log('🎯 Adding', lesson.tasks.length, 'interactive tasks');
+      console.log('ðŸŽ¯ Adding', lesson.tasks.length, 'interactive tasks');
       lesson.tasks.forEach((task, index) => {
         console.log(`  Task ${index + 1}:`, task.id, 'Type:', task.type, 'Content keys:', Object.keys(task.content || {}));
         
@@ -136,11 +136,11 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
         
         // 2. Add audio/listening step if available
         if (task.audio?.mainNarration?.transcript) {
-          console.log(`    → Audio listening step for task ${task.id}`);
+          console.log(`    â†’ Audio listening step for task ${task.id}`);
           steps.push({
             id: `${task.id}-listening`,
             type: 'content' as const,
-            title: `🎧 Audio Lesson: ${task.type?.charAt(0).toUpperCase() + task.type?.slice(1) || 'Listen'} Narration`,
+            title: `ðŸŽ§ Audio Lesson: ${task.type?.charAt(0).toUpperCase() + task.type?.slice(1) || 'Listen'} Narration`,
             content: task.audio.mainNarration.transcript,
             imageUrl: task.images?.mainImage,
             hint: 'Listen carefully to the audio content'
@@ -152,7 +152,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
           
           if ('question' in task.content) {
             // Quiz task - has question and options
-            console.log(`    → Quiz task: ${task.content.question}`);
+            console.log(`    â†’ Quiz task: ${task.content.question}`);
             steps.push({
               id: `${task.id}-quiz`,
               type: 'quiz' as const,
@@ -166,7 +166,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
             
           } else if ('front' in task.content && 'back' in task.content) {
             // Flashcard task - has front and back
-            console.log(`    → Flashcard task: ${task.content.front}`);
+            console.log(`    â†’ Flashcard task: ${task.content.front}`);
             steps.push({
               id: `${task.id}-flashcard`,
               type: 'content' as const,
@@ -177,11 +177,11 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
             
           } else if ('videoUrl' in task.content || task.type === 'video') {
             // Video task - has videoUrl and description
-            console.log(`    → Video task: ${task.content.videoTitle || task.content.title || 'Video'}`);
+            console.log(`    â†’ Video task: ${task.content.videoTitle || task.content.title || 'Video'}`);
             steps.push({
               id: `${task.id}-video`,
               type: 'content' as const,
-              title: `🎥 ${task.content.videoTitle || task.content.title || 'Learning Video'}`,
+              title: `ðŸŽ¥ ${task.content.videoTitle || task.content.title || 'Learning Video'}`,
               content: task.content.videoDescription || task.content.description || 'Watch this educational video to learn more.',
               imageUrl: task.images?.mainImage,
               hint: task.content.completionRequirement
@@ -189,7 +189,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
             
           } else if ('questions' in task.content && Array.isArray(task.content.questions)) {
             // Final assessment with multiple questions
-            console.log(`    → Final assessment with ${task.content.questions.length} questions`);
+            console.log(`    â†’ Final assessment with ${task.content.questions.length} questions`);
             
             // Add assessment intro
             steps.push({
@@ -202,7 +202,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
             
             // Add each question as a separate step
             task.content.questions.forEach((question, qIndex) => {
-              console.log(`      → Assessment question ${qIndex + 1}: ${question.question}`);
+              console.log(`      â†’ Assessment question ${qIndex + 1}: ${question.question}`);
               steps.push({
                 id: `${task.id}-question-${qIndex + 1}`,
                 type: 'quiz' as const,
@@ -217,7 +217,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
             
           } else {
             // General content task - try to extract meaningful content
-            console.log(`    → General content task`);
+            console.log(`    â†’ General content task`);
             const contentText = task.content.description || 
                                (task.content as any).audioTranscript || 
                                task.content.title ||
@@ -233,7 +233,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
           
         } else if (task.content && typeof task.content === 'string') {
           // Simple content string
-          console.log(`    → Simple string content task`);
+          console.log(`    â†’ Simple string content task`);
           steps.push({
             id: `${task.id}-simple`,
             type: 'content' as const,
@@ -244,7 +244,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
           
         } else {
           // Fallback - create basic content step
-          console.log(`    → Fallback content task`);
+          console.log(`    â†’ Fallback content task`);
           steps.push({
             id: `${task.id}-fallback`,
             type: 'content' as const,
@@ -255,11 +255,11 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
         }
       });
     } else {
-      console.log('❌ No tasks found');
+      console.log('âŒ No tasks found');
     }
 
-    console.log('📚 Total steps generated:', steps.length);
-    console.log('🗂️ Steps:', steps.map(s => ({ id: s.id, type: s.type, title: s.title })));
+    console.log('ðŸ“š Total steps generated:', steps.length);
+    console.log('ðŸ—‚ï¸ Steps:', steps.map(s => ({ id: s.id, type: s.type, title: s.title })));
     return steps;
   };
 
@@ -323,17 +323,17 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
   };
 
   const handleCompletionContinue = async () => {
-    console.log('🎯 MemoryOptimizedECGLesson: Starting lesson completion process');
+    console.log('ðŸŽ¯ MemoryOptimizedECGLesson: Starting lesson completion process');
     setShowCompletionPopup(false);
     
     // Check achievements after lesson completion
-    if (gameState.isAuthenticated && !gameState.isGuestUser && gameState.user?.id) {
+    if (gameState.isAuthenticated && gameState.user?.id) {
       try {
-        console.log('🔍 MemoryOptimizedECGLesson: Checking achievements for authenticated user', gameState.user.id);
+        console.log('ðŸ” MemoryOptimizedECGLesson: Checking achievements for authenticated user', gameState.user.id);
         
         // Get current user stats first
         const currentStats = await getUserProgressStats(gameState.user.id);
-        console.log('📊 MemoryOptimizedECGLesson: Current stats before lesson:', currentStats);
+        console.log('ðŸ“Š MemoryOptimizedECGLesson: Current stats before lesson:', currentStats);
         
         // Calculate new stats after this lesson
         const isFirstLesson = (currentStats?.totalLessons || 0) === 0;
@@ -348,24 +348,24 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
           fastCompletions: (currentStats?.fastCompletions || 0) + (isFastCompletion ? 1 : 0)
         };
         
-        console.log('📈 MemoryOptimizedECGLesson: New stats to check:', newStats);
+        console.log('ðŸ“ˆ MemoryOptimizedECGLesson: New stats to check:', newStats);
 
         // Check for achievement unlocks
         const newlyCompleted = await checkAchievements(gameState.user.id, newStats);
         
         if (newlyCompleted.length > 0) {
-          console.log('🎉 New achievements unlocked:', newlyCompleted);
+          console.log('ðŸŽ‰ New achievements unlocked:', newlyCompleted);
         } else {
-          console.log('ℹ️ No new achievements unlocked');
+          console.log('â„¹ï¸ No new achievements unlocked');
         }
       } catch (error) {
-        console.error('❌ Failed to check achievements:', error);
+        console.error('âŒ Failed to check achievements:', error);
       }
     } else {
-      console.log('👤 MemoryOptimizedECGLesson: Guest user or not authenticated, skipping achievement check');
+      console.log('ðŸ‘¤ MemoryOptimizedECGLesson: Guest user or not authenticated, skipping achievement check');
     }
     
-    console.log('✅ MemoryOptimizedECGLesson: Calling onComplete with score:', lessonScore, 'time:', lessonTimeSpent);
+    console.log('âœ… MemoryOptimizedECGLesson: Calling onComplete with score:', lessonScore, 'time:', lessonTimeSpent);
     onComplete(lessonScore, lessonTimeSpent);
   };
 
@@ -626,12 +626,12 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
                     <div className="mb-2 p-2 bg-gradient-to-r from-blue-50 to-indigo-100 rounded-lg border border-blue-200">
                       <div className="flex items-center justify-center">
                         <span className="text-xs font-semibold text-blue-700">
-                          {currentStepData.id.includes('unit1') && '🎯 Unit 1: Heart Foundation'}
-                          {currentStepData.id.includes('unit2') && '🎯 Unit 2: Heart Chambers'}
-                          {currentStepData.id.includes('unit3') && '🎯 Unit 3: Heart Valves'}
-                          {currentStepData.id.includes('unit4') && '🎯 Unit 4: Coronary System'}
-                          {currentStepData.id.includes('unit5') && '🎯 Unit 5: Electrical System'}
-                          {currentStepData.id.includes('unit6') && '🎯 Unit 6: Heart Sounds'}
+                          {currentStepData.id.includes('unit1') && 'ðŸŽ¯ Unit 1: Heart Foundation'}
+                          {currentStepData.id.includes('unit2') && 'ðŸŽ¯ Unit 2: Heart Chambers'}
+                          {currentStepData.id.includes('unit3') && 'ðŸŽ¯ Unit 3: Heart Valves'}
+                          {currentStepData.id.includes('unit4') && 'ðŸŽ¯ Unit 4: Coronary System'}
+                          {currentStepData.id.includes('unit5') && 'ðŸŽ¯ Unit 5: Electrical System'}
+                          {currentStepData.id.includes('unit6') && 'ðŸŽ¯ Unit 6: Heart Sounds'}
                         </span>
                       </div>
                     </div>
@@ -683,7 +683,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
                         </svg>
                       </div>
                       <div className="flex-1">
-                        <h3 className={`font-semibold text-gray-800 ${isFullScreen ? 'text-xl' : 'text-lg'}`}>🎵 Audio Lesson</h3>
+                        <h3 className={`font-semibold text-gray-800 ${isFullScreen ? 'text-xl' : 'text-lg'}`}>ðŸŽµ Audio Lesson</h3>
                         <p className={`${isFullScreen ? 'text-base' : 'text-sm'} text-gray-600`}>Listen carefully to learn about heart sounds</p>
                       </div>
                     </div>
@@ -703,7 +703,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
                         Your browser does not support the audio element.
                       </audio>
                       <div className={`mt-3 ${isFullScreen ? 'text-sm' : 'text-xs'} text-gray-500 text-center`}>
-                        🎧 Use headphones for the best learning experience
+                        ðŸŽ§ Use headphones for the best learning experience
                       </div>
                     </div>
                   </div>
@@ -719,7 +719,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
                         </svg>
                       </div>
                       <div className="flex-1">
-                        <h3 className={`font-semibold text-gray-800 ${isFullScreen ? 'text-xl' : 'text-lg'}`}>🎥 Video Lesson</h3>
+                        <h3 className={`font-semibold text-gray-800 ${isFullScreen ? 'text-xl' : 'text-lg'}`}>ðŸŽ¥ Video Lesson</h3>
                         <p className={`${isFullScreen ? 'text-base' : 'text-sm'} text-gray-600`}>Watch this educational video to understand better</p>
                       </div>
                     </div>
@@ -737,7 +737,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
                         Your browser does not support the video element.
                       </video>
                       <div className={`mt-3 ${isFullScreen ? 'text-sm' : 'text-xs'} text-gray-500 text-center`}>
-                        📱 Tap to play video • Use fullscreen for better viewing
+                        ðŸ“± Tap to play video â€¢ Use fullscreen for better viewing
                       </div>
                     </div>
                   </div>
@@ -753,7 +753,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
                         </svg>
                       </div>
                       <div className="flex-1">
-                        <h3 className={`font-semibold text-gray-800 ${isFullScreen ? 'text-xl' : 'text-lg'}`}>📺 YouTube Educational Video</h3>
+                        <h3 className={`font-semibold text-gray-800 ${isFullScreen ? 'text-xl' : 'text-lg'}`}>ðŸ“º YouTube Educational Video</h3>
                         <p className={`${isFullScreen ? 'text-base' : 'text-sm'} text-gray-600`}>Watch this comprehensive educational content</p>
                       </div>
                     </div>
@@ -769,7 +769,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
                         />
                       </div>
                       <div className={`mt-3 ${isFullScreen ? 'text-sm' : 'text-xs'} text-gray-500 text-center`}>
-                        🎬 Watch in fullscreen for the best experience
+                        ðŸŽ¬ Watch in fullscreen for the best experience
                       </div>
                     </div>
                   </div>
@@ -782,7 +782,7 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
                   {currentStepData.hint && (
                     <div className={`mt-3 ${isFullScreen ? 'p-4' : 'p-2'} bg-blue-50 border-l-4 border-blue-400 rounded-r-lg`}>
                       <p className={`${isFullScreen ? 'text-base' : 'text-sm'} text-blue-800 italic`}>
-                        💡 {currentStepData.hint}
+                        ðŸ’¡ {currentStepData.hint}
                       </p>
                     </div>
                   )}
@@ -870,13 +870,13 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
       {isFullScreen && showSwipeHint && steps.length > 1 && (
         <div className={`md:hidden ${styles.swipeIndicator}`}>
           <div className="flex items-center gap-2">
-            <span className="text-lg">👈</span>
+            <span className="text-lg">ðŸ‘ˆ</span>
             <span className="text-xs font-medium">Swipe to navigate</span>
-            <span className="text-lg">👉</span>
+            <span className="text-lg">ðŸ‘‰</span>
           </div>
           <div className="text-xs opacity-75 mt-1">
             {currentStep > 0 ? 'Previous' : ''} 
-            {currentStep > 0 && currentStep < steps.length - 1 ? ' • ' : ''}
+            {currentStep > 0 && currentStep < steps.length - 1 ? ' â€¢ ' : ''}
             {currentStep < steps.length - 1 ? 'Next' : ''}
           </div>
         </div>
@@ -1005,9 +1005,9 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
       {/* Keyboard shortcuts help overlay - only in fullscreen */}
       {isFullScreen && showKeyboardHelp && (
         <div className="fixed top-20 right-4 z-60 bg-black/80 text-white p-4 rounded-lg backdrop-blur-sm max-w-xs">
-          <h4 className="font-bold text-sm mb-2">⌨️ Keyboard Shortcuts</h4>
+          <h4 className="font-bold text-sm mb-2">âŒ¨ï¸ Keyboard Shortcuts</h4>
           <div className="text-xs space-y-1">
-            <div><kbd className="bg-gray-700 px-1 rounded">←→</kbd> Navigate</div>
+            <div><kbd className="bg-gray-700 px-1 rounded">â†â†’</kbd> Navigate</div>
             <div><kbd className="bg-gray-700 px-1 rounded">Space</kbd> Continue/Submit</div>
             <div><kbd className="bg-gray-700 px-1 rounded">1-5</kbd> Select Quiz Answer</div>
             <div><kbd className="bg-gray-700 px-1 rounded">Esc</kbd> Exit Fullscreen</div>
@@ -1034,3 +1034,4 @@ const MemoryOptimizedECGLesson: React.FC<MemoryOptimizedECGLessonProps> = ({
 };
 
 export default MemoryOptimizedECGLesson;
+

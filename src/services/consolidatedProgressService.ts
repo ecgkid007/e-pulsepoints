@@ -1,5 +1,6 @@
 import { db } from '@/firebase';
 import { doc, getDoc, setDoc, updateDoc, increment, serverTimestamp } from 'firebase/firestore';
+import { pushNotificationService } from '@/services/pushNotificationService';
 
 export interface LessonCompletionData {
   moduleId: string;
@@ -19,11 +20,9 @@ export const handleLessonCompletion = async (data: LessonCompletionData): Promis
   try {
     console.log('🎯 ConsolidatedProgressService: Starting lesson completion update', data);
     
-    // Calculate rewards
-    const baseXP = score >= 95 ? 75 : score >= 80 ? 50 : score >= 70 ? 30 : 20;
-    const bonusXP = perfect ? 25 : 0;
-    const totalXP = baseXP + bonusXP;
-    const gems = score >= 95 ? 10 : score >= 80 ? 5 : score >= 70 ? 3 : 1;
+    // Fixed rewards for unit completion (first time: 100 gems, repeats: tracked but no additional gems)
+    const totalXP = 25;
+    const gems = 100; // 100 gems for completing each unit
     
     console.log('💎 Calculated rewards:', { totalXP, gems, perfect });
     
@@ -37,6 +36,54 @@ export const handleLessonCompletion = async (data: LessonCompletionData): Promis
     
     await Promise.all(updatePromises);
     console.log('✅ All progress updates completed successfully');
+    
+    // Update daily task progress for lesson completion
+    try {
+      const { updateTaskProgress } = await import('@/services/daily-tasks.service');
+      await updateTaskProgress({
+        userId,
+        type: 'lesson_completed',
+        timestamp: new Date(),
+        context: {
+          lessonId,
+          moduleId,
+          score,
+          timeSpent
+        }
+      });
+      console.log('✅ Daily task progress updated');
+    } catch (taskError) {
+      console.warn('⚠️ Failed to update daily task (non-critical):', taskError);
+    }
+    
+    // Send lesson completion notification with canonical deep link
+    try {
+      const { CanonicalLinkService } = await import('@/services/canonicalLinkService');
+      const notificationUrl = lessonId 
+        ? CanonicalLinkService.buildDirectLink('/lesson', { id: lessonId })
+        : CanonicalLinkService.buildDirectLink('/learn');
+      
+      await pushNotificationService.sendNotification({
+        userId,
+        type: 'lesson',
+        title: '🎉 Unit Complete!',
+        body: `You earned 25 XP and 100 gems! ${perfect ? 'Perfect score! 🌟' : ''}`,
+        imageUrl: '/images/notifications/algorithm-hero.png',
+        data: { 
+          lessonId, 
+          moduleId, 
+          score, 
+          xp: totalXP, 
+          gems,
+          perfect 
+        },
+        priority: perfect ? 'high' : 'normal',
+        actionUrl: notificationUrl
+      });
+    } catch (notifError) {
+      // Don't fail lesson completion if notification fails
+      console.warn('⚠️ Failed to send notification:', notifError);
+    }
     
   } catch (error) {
     console.error('❌ Failed to update lesson progress:', error);
@@ -71,6 +118,38 @@ const updateUserDocument = async (userId: string, xp: number, gems: number, perf
   });
   
   console.log('✅ User document updated:', { xp, gems, perfect, newStreak, longestStreak });
+  
+  // Also update gameState hook to sync immediately (prevent stale data)
+  try {
+    const { useGameState } = await import('@/hooks/useGameState');
+    const { refreshUser } = useGameState.getState();
+    await refreshUser?.();
+    console.log('✅ GameState refreshed with new XP and gems');
+  } catch (error) {
+    console.warn('⚠️ Failed to refresh gameState (non-critical):', error);
+  }
+  
+  // Send streak milestone notification
+  if (newStreak % 7 === 0 || newStreak === 1 || newStreak === 3) {
+    try {
+      const { CanonicalLinkService } = await import('@/services/canonicalLinkService');
+      const progressUrl = CanonicalLinkService.buildDirectLink('/progress', {});
+      
+      await pushNotificationService.sendNotification({
+        userId,
+        type: 'streak',
+        title: `🔥 ${newStreak}-Day Streak!`,
+        body: `Amazing! You've maintained your streak for ${newStreak} days. Keep it up!`,
+        imageUrl: '/images/notifications/events-celebration.png',
+        data: { streakDays: newStreak, longestStreak },
+        priority: newStreak >= 7 ? 'high' : 'normal',
+        badge: newStreak,
+        actionUrl: progressUrl
+      });
+    } catch (notifError) {
+      console.warn('⚠️ Failed to send streak notification:', notifError);
+    }
+  }
 };
 
 /**

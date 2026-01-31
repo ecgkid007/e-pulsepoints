@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -55,13 +55,13 @@ export default function LearningModules({ onBack, onModuleSelect }: LearningModu
 
   const handleImportSampleData = async () => {
     try {
-      console.log('🔄 Starting sample data import...');
+      console.log('ðŸ”„ Starting sample data import...');
       console.log('Authentication status:', gameState.isAuthenticated);
-      console.log('Is guest user:', gameState.isGuestUser);
+      console.log('Is guest user:');
       console.log('Auth user:', auth.currentUser?.uid);
       
       await importSampleModules();
-      console.log('✅ Sample data import completed');
+      console.log('âœ… Sample data import completed');
       setShowSampleDataButton(false);
       loadModules(); // Reload modules
       toast({
@@ -69,7 +69,7 @@ export default function LearningModules({ onBack, onModuleSelect }: LearningModu
         description: "Sample learning modules imported successfully!",
       });
     } catch (error) {
-      console.error('❌ Error importing sample data:', error);
+      console.error('âŒ Error importing sample data:', error);
       toast({
         title: "Error", 
         description: `Failed to import sample modules: ${error instanceof Error ? error.message : 'Unknown error'}`,
@@ -84,7 +84,7 @@ export default function LearningModules({ onBack, onModuleSelect }: LearningModu
       let modulesData = await getAllModules();
       
       // Apply unlocking logic for authenticated users
-      if (gameState.isAuthenticated && !gameState.isGuestUser && auth.currentUser) {
+      if (gameState.isAuthenticated && auth.currentUser) {
         modulesData = await getUnlockedModulesForUser(auth.currentUser.uid, modulesData);
       } else {
         // For guest users, show all modules as unlocked but with limited functionality
@@ -94,7 +94,7 @@ export default function LearningModules({ onBack, onModuleSelect }: LearningModu
       setModules(modulesData);
 
       // Load progress for authenticated users
-      if (gameState.isAuthenticated && !gameState.isGuestUser && auth.currentUser) {
+      if (gameState.isAuthenticated && auth.currentUser) {
         const progressPromises = modulesData.map(async (module) => {
           const progress = await getUserModuleProgress(auth.currentUser!.uid, module.id);
           return { moduleId: module.id, progress };
@@ -109,7 +109,7 @@ export default function LearningModules({ onBack, onModuleSelect }: LearningModu
         setModuleProgress(progressMap);
       }
     } catch (error) {
-      console.error('❌ Error loading modules:', error);
+      console.error('âŒ Error loading modules:', error);
     } finally {
       setLoading(false);
     }
@@ -141,7 +141,7 @@ export default function LearningModules({ onBack, onModuleSelect }: LearningModu
     const completionPercentage = getCompletionPercentage(module.id);
     const isCompleted = status === 'completed';
     const isInProgress = status === 'in-progress';
-    const isLocked = !module.unlocked && !gameState.isGuestUser;
+    const isLocked = !module.unlocked;
     const gradientClass = gradientClasses[idx % gradientClasses.length];
 
     return (
@@ -255,3 +255,4 @@ export default function LearningModules({ onBack, onModuleSelect }: LearningModu
     </div>
   );
 }
+

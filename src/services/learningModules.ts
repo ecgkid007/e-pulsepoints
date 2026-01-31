@@ -28,6 +28,15 @@ import { sampleLearningModules } from '@/data/sampleModules';
 import { cache } from '@/utils/cache';
 import { EnhancedLessonService } from './enhancedLessonService';
 
+// DEBUG: Verify import immediately
+console.log('🔍 DEBUG: sampleLearningModules import check:', {
+  isArray: Array.isArray(sampleLearningModules),
+  length: sampleLearningModules?.length,
+  firstModuleTitle: sampleLearningModules?.[0]?.title,
+  firstModuleLessons: sampleLearningModules?.[0]?.lessons?.length,
+  allModuleTitles: sampleLearningModules?.map(m => m.title)
+});
+
 const COLLECTIONS = {
   MODULES: 'learningModules',
   LESSONS: 'lessons',
@@ -138,37 +147,30 @@ export async function createModule(moduleData: Omit<LearningModule, 'id' | 'crea
 }
 
 export async function getAllModules(): Promise<LearningModule[]> {
-  try {
-    // First try to get modules from Firestore
-    const modulesRef = collection(db, COLLECTIONS.MODULES);
-    const q = query(modulesRef, orderBy('order'), orderBy('createdAt'));
-    const snapshot = await getDocs(q);
-    
-    const firestoreModules = snapshot.docs.map(doc => ({
-      ...doc.data(),
-      id: doc.id
-    })) as LearningModule[];
-    
-    // If we have modules in Firestore, return them
-    if (firestoreModules.length > 0) {
-      console.log(`✅ Fetched ${firestoreModules.length} modules from Firestore`);
-      return firestoreModules;
-    }
-    
-    // If no modules in Firestore, return sample modules with generated IDs
-    console.log('📚 No modules in Firestore, returning sample modules');
-    const now = new Date().toISOString();
-    const modulesWithIds = sampleLearningModules.map((moduleData, index) => {
-      const moduleId = `sample-module-${index + 1}`;
-      const module: LearningModule = {
-        ...moduleData,
-        id: moduleId,
-        featured: false,
-        unlocked: index === 0, // First module unlocked by default
-        order: index + 1,
-        tags: ['ecg', 'cardiology', moduleData.category],
-        lessons: moduleData.lessons.map(lesson => ({
+  // FORCE REFRESH - Using sampleModules ONLY, no Firestore query
+  console.log('🔥 FORCE: Building 10-module structure from sampleModules.ts');
+  console.log('🔥 FORCE: This should show 84 lessons total');
+  
+  const now = new Date().toISOString();
+  
+  const modulesWithIds = sampleLearningModules.map((moduleData, index) => {
+    const moduleId = `module-${index + 1}`;
+    const module: LearningModule = {
+      ...moduleData,
+      id: moduleId,
+      featured: false,
+      unlocked: true, // All modules unlocked
+      order: index + 1,
+      tags: ['ecg', 'cardiology', moduleData.category],
+      lessons: moduleData.lessons.map(lesson => {
+        // Extract global lesson number from lesson ID
+        // Format: 'module-1-lesson-1' -> lesson number 1
+        const lessonMatch = lesson.id.match(/lesson-(\d+)/);
+        const lessonNumber = lessonMatch ? parseInt(lessonMatch[1]) : lesson.order;
+        
+        return {
           ...lesson,
+          order: lessonNumber, // Global lesson number (1-84)
           content: {
             type: 'mixed' as const,
             introduction: '',
@@ -176,73 +178,43 @@ export async function getAllModules(): Promise<LearningModule[]> {
             summary: '',
             keyPoints: [],
             resources: []
+            // Full content will be loaded from Firebase Hosting when lesson is opened
           },
           tasks: [],
           completed: false,
           attempts: 0,
           createdAt: now,
           updatedAt: now
-        })),
-        createdAt: now,
-        updatedAt: now
-      };
-      
-      // Update lesson module IDs
-      module.lessons.forEach(lesson => {
-        lesson.moduleId = moduleId;
-      });
-      
-      return module;
+        };
+      }),
+      createdAt: now,
+      updatedAt: now
+    };
+    
+    // Update lesson module IDs
+    module.lessons.forEach(lesson => {
+      lesson.moduleId = moduleId;
     });
     
-    console.log(`✅ Generated ${modulesWithIds.length} sample modules`);
-    return modulesWithIds;
-    
-  } catch (error) {
-    console.error('❌ Error fetching modules, falling back to sample data:', error);
-    
-    // Fallback to sample modules if Firestore fails
-    const now = new Date().toISOString();
-    const modulesWithIds = sampleLearningModules.map((moduleData, index) => {
-      const moduleId = `sample-module-${index + 1}`;
-      const module: LearningModule = {
-        ...moduleData,
-        id: moduleId,
-        featured: false,
-        unlocked: index === 0, // First module unlocked by default
-        order: index + 1,
-        tags: ['ecg', 'cardiology', moduleData.category],
-        lessons: moduleData.lessons.map(lesson => ({
-          ...lesson,
-          content: {
-            type: 'mixed' as const,
-            introduction: '',
-            sections: [],
-            summary: '',
-            keyPoints: [],
-            resources: []
-          },
-          tasks: [],
-          completed: false,
-          attempts: 0,
-          createdAt: now,
-          updatedAt: now
-        })),
-        createdAt: now,
-        updatedAt: now
-      };
-      
-      // Update lesson module IDs
-      module.lessons.forEach(lesson => {
-        lesson.moduleId = moduleId;
-      });
-      
-      return module;
-    });
-    
-    console.log(`✅ Using ${modulesWithIds.length} sample modules as fallback`);
-    return modulesWithIds;
+    return module;
+  });
+  
+  // Verify we have all 84 lessons
+  const totalLessons = modulesWithIds.reduce((sum, m) => sum + m.lessons.length, 0);
+  console.log(`✅ Generated ${modulesWithIds.length} modules with ${totalLessons} total lessons`);
+  console.log('📊 Module breakdown:', modulesWithIds.map(m => `${m.title}: ${m.lessons.length} lessons`));
+  
+  if (totalLessons !== 84) {
+    console.warn(`⚠️ Expected 84 lessons but got ${totalLessons}`);
+    console.warn('⚠️ Lesson distribution:', modulesWithIds.map((m, i) => ({
+      module: i + 1,
+      title: m.title,
+      lessons: m.lessons.length,
+      lessonIds: m.lessons.map(l => l.id)
+    })));
   }
+  
+  return modulesWithIds;
 }
 
 export async function getModulesByCategory(category: ModuleCategory): Promise<LearningModule[]> {

@@ -1,34 +1,49 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { ArrowLeft, Play, RotateCcw, Award, Clock, Zap, Target, Heart, Activity, Pause, BookOpen, Brain, Trophy, Stethoscope, Waves, AlertTriangle, Shuffle, TrendingUp, AlertCircle, Check, X, CheckCircle, Rocket, GitBranch, Video, ChevronDown } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { ArrowLeft, Play, RotateCcw, Award, Clock, Zap, Target, Heart, Activity, Pause, BookOpen, Brain, Trophy, Stethoscope, Waves, AlertTriangle, Shuffle, TrendingUp, AlertCircle, Check, X, CheckCircle, Rocket, GitBranch, Video, ChevronDown, Crown, Gem, ZoomIn, ZoomOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { toast } from '@/components/ui/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
-import SimpleImageViewer from '@/components/SimpleImageViewer';
 import { useUISounds } from '@/hooks/useUISounds';
 import MedicalAnimation from '@/components/MedicalAnimation';
 import { useTaskProgress } from '@/hooks/useTaskProgress';
+import { useGameState } from '@/hooks/useGameState';
+import HeartShop from './HeartShop';
+import HeartRestoredPopup from './HeartRestoredPopup';
+import ComboBanner from './ComboBanner';
+import PremiumExamCTA from './PremiumExamCTA';
+import ECGImageZoomViewer from './ECGImageZoomViewer';
+import { useInterstitialAd } from '@/hooks/useInterstitialAd';
 
 // Import Firebase quiz service
 import firebaseQuizService from '@/services/firebaseQuizService';
 // Import video-quiz modules
 import VIDEO_QUIZ_MODULES, { VideoQuizModule } from '@/data/videoQuizModules';
+// Import ECG image mapping for Firebase Storage URLs
+import { getECGImageUrl } from '@/utils/ecgImageMapping';
+// Import local quiz data for first 50 questions in Flash/Boost modes
+import { LOCAL_ECG_QUIZZES, LocalECGQuiz, getLocalQuizzesByMode, hasLocalQuizzesRemaining } from '@/data/localECGQuizzes';
+// Import image path utilities
+import { getECGImagePath, createFallbackImageUrl } from '@/utils/imagePathUtils';
 
 interface ECGSimulatorProps {
   onBack: () => void;
+  onOpenShop?: () => void;
+  onNavigatePremiumExam?: () => void;
 }
 
 // ECG question interface - Enhanced to match comprehensive quiz structure
 interface ECGQuestion {
   id: string;
   question: string;              // Quiz question text (required)
-  imageUrl: string;              // Static ECG image path
+  imageUrl?: string;             // Static ECG image path (Firebase)
+  imagePath?: string;            // Local image path (for local quizzes)
   correctAnswer: string;
   options: string[];
   explanation: string;
-  difficulty: 'easy' | 'medium' | 'hard';
+  difficulty: 'easy' | 'medium' | 'hard' | 'intermediate' | 'advanced'; // Extended difficulty levels
   category?: string;             // Optional for compatibility
   tags?: string[];               // Additional tags for categorization
   heartRate?: number;            // Heart rate for the ECG
@@ -36,7 +51,11 @@ interface ECGQuestion {
     mechanism?: string;
     clinical_significance?: string;
     management?: string;
-  };
+  } | string;                    // Support both object and string formats
+  timeLimit?: number;            // Time limit for the question
+  points?: number;               // Points awarded for correct answer
+  source?: string;               // Source of the quiz (local or firebase)
+  mode?: string;                 // Quiz mode (flash, boost, etc.)
 }
 
 // Game modes - Enhanced with unlimited challenge mode using static medical images
@@ -86,6 +105,24 @@ const GAME_MODES = {
 // Firebase quiz cache - will be populated on component mount
 let COMPREHENSIVE_QUIZ_DATABASE: ECGQuestion[] = [];
 
+// Question counters for Flash and Boost modes
+let flashModeQuestionCount = 0;
+let boostModeQuestionCount = 0;
+
+// Shuffled local quiz arrays (randomized on each mode start)
+let shuffledFlashQuizzes: any[] = [];
+let shuffledBoostQuizzes: any[] = [];
+
+// Fisher-Yates shuffle algorithm for randomizing quiz order
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
+
 // ECG Categories
 // Category interface for better typing
 interface ECGCategory {
@@ -120,149 +157,149 @@ const hasVideo = (category: any): category is ECGCategory & { video: NonNullable
 const ECG_IMAGE_LIBRARY = {
   // Removed PTB-XL references to prevent path issues and placeholder images
   normal_sinus: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236901176_normal_sinus_100bpm_5.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236903840_normal_60bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236906074_normal_70bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236908290_normal_80bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236910557_normal_90bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236913057_normal_100bpm.png?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236894776_normal_sinus_85bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236898429_normal_sinus_95bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236901176_normal_sinus_100bpm_5.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236903840_normal_60bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236906074_normal_70bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236908290_normal_80bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236910557_normal_90bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236913057_normal_100bpm.png?alt=media'
   ],
   bradycardia: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236918491_bradycardia_35bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236921135_bradycardia_40bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236923591_bradycardia_42bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236928326_bradycardia_48bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236933038_bradycardia_52bpm_4.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236935314_bradycardia_55bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236937622_bradycardia_55bpm_5.png?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236918491_bradycardia_35bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236921135_bradycardia_40bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236923591_bradycardia_42bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236928326_bradycardia_48bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236933038_bradycardia_52bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236935314_bradycardia_55bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236937622_bradycardia_55bpm_5.png?alt=media'
   ],
   tachycardia: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236939858_tachycardia_105bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236942060_tachycardia_105bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236944641_tachycardia_110bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236946793_tachycardia_115bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236949626_tachycardia_115bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236951842_tachycardia_125bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236954061_tachycardia_125bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236956325_tachycardia_130bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236958594_tachycardia_135bpm_4.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236960860_tachycardia_140bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236965364_tachycardia_150bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236967646_tachycardia_155bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236969924_tachycardia_155bpm_6.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236939858_tachycardia_105bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236942060_tachycardia_105bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236944641_tachycardia_110bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236946793_tachycardia_115bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236949626_tachycardia_115bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236951842_tachycardia_125bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236954061_tachycardia_125bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236956325_tachycardia_130bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236958594_tachycardia_135bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236960860_tachycardia_140bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236965364_tachycardia_150bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236967646_tachycardia_155bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236969924_tachycardia_155bpm_6.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media'
   ],
   atrial_fibrillation: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236975116_atrial_fibrillation_70bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236977377_atrial_fibrillation_85bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236979575_atrial_fibrillation_95bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236984077_atrial_fibrillation_120bpm_5.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236986251_atrial_fibrillation_130bpm_6.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236988556_atrial_fibrillation_140bpm_7.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236975116_atrial_fibrillation_70bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236977377_atrial_fibrillation_85bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236979575_atrial_fibrillation_95bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236984077_atrial_fibrillation_120bpm_5.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236986251_atrial_fibrillation_130bpm_6.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236988556_atrial_fibrillation_140bpm_7.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media'
   ],
   ventricular_tachycardia: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236993023_ventricular_tachycardia_150bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236995263_ventricular_tachycardia_165bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236997578_ventricular_tachycardia_180bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236999812_ventricular_tachycardia_195bpm_4.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237002031_ventricular_tachycardia_210bpm_5.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237004279_ventricular_tachycardia_225bpm_6.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237006522_vtach_150bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237008765_vtach_160bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237010968_vtach_170bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237013763_vtach_180bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237016030_vtach_190bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237018237_vtach_200bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237020511_vtach_210bpm.png?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236993023_ventricular_tachycardia_150bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236995263_ventricular_tachycardia_165bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236997578_ventricular_tachycardia_180bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236999812_ventricular_tachycardia_195bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237002031_ventricular_tachycardia_210bpm_5.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237004279_ventricular_tachycardia_225bpm_6.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237006522_vtach_150bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237008765_vtach_160bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237010968_vtach_170bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237013763_vtach_180bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237016030_vtach_190bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237018237_vtach_200bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237020511_vtach_210bpm.png?alt=media'
   ],
   bundle_branch_blocks: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237022733_rbbb_70bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237027146_rbbb_80bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237029332_rbbb_90bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237032216_rbbb_90bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237034435_rbbb_95bpm_4.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237036614_lbbb_65bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237038898_lbbb_70bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237043317_lbbb_85bpm.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237045561_lbbb_85bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237047865_lbbb_90bpm_4.png?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237022733_rbbb_70bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237027146_rbbb_80bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237029332_rbbb_90bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237032216_rbbb_90bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237034435_rbbb_95bpm_4.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237036614_lbbb_65bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237038898_lbbb_70bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237043317_lbbb_85bpm.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237045561_lbbb_85bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237047865_lbbb_90bpm_4.png?alt=media'
   ],
   other_rhythms: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237050116_pvc_70bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237052427_pvc_78bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237054651_pvc_85bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237056861_atrial_flutter_75bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237059969_atrial_flutter_100bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237062115_atrial_flutter_150bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237064405_atrial_flutter_2to1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237066631_supraventricular_tachycardia_160bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237071165_supraventricular_tachycardia_200bpm_3.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237075551_first_degree_av_block_70bpm_2.png?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237077735_first_degree_av_block_80bpm_3.png?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237050116_pvc_70bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237052427_pvc_78bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237054651_pvc_85bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237056861_atrial_flutter_75bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237059969_atrial_flutter_100bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237062115_atrial_flutter_150bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237064405_atrial_flutter_2to1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237066631_supraventricular_tachycardia_160bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237071165_supraventricular_tachycardia_200bpm_3.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237075551_first_degree_av_block_70bpm_2.png?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237077735_first_degree_av_block_80bpm_3.png?alt=media'
   ],
   
   // MI ECG Database - Comprehensive Myocardial Infarction patterns
   mi_anterior: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237079998_ami%20(2).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237082396_ami%20(3).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237084726_AMI(7).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237096075_AMI6.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237098944_AMI8.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237101306_AMI9%20(2).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237104442_AMI9.jpg?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237079998_ami%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237082396_ami%20(3).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237084726_AMI(7).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237096075_AMI6.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237098944_AMI8.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237101306_AMI9%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237104442_AMI9.jpg?alt=media'
   ],
   mi_anterolateral: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237106940_anerolateral.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237106940_anerolateral.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media'
   ],
   mi_inferior: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237114657_imi%20(3).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237117208_imi%20(4).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237119705_imi%20(5).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237122187_imi%20(6).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237124753_IMI(2).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237132006_imi5.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237134358_imi6.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237136757_imi8.jpg?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237114657_imi%20(3).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237117208_imi%20(4).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237119705_imi%20(5).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237122187_imi%20(6).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237124753_IMI(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237132006_imi5.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237134358_imi6.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237136757_imi8.jpg?alt=media'
   ],
   mi_lateral: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237141339_lmi%20(3).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237146458_lmi.png?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237141339_lmi%20(3).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237146458_lmi.png?alt=media'
   ],
   mi_posterior: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237151059_PMI2.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237154127_pmi3.jpg?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237151059_PMI2.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237154127_pmi3.jpg?alt=media'
   ],
   mi_evolved: [
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237156620_Post_AWMI%20(2).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237159459_post_awmi%20(3).jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237164510_Post_IWMI.jpg?alt=media',
-    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237167440_Post_LWMI.jpg?alt=media'
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237156620_Post_AWMI%20(2).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237159459_post_awmi%20(3).jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237164510_Post_IWMI.jpg?alt=media',
+    'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237167440_Post_LWMI.jpg?alt=media'
   ]
 };
 
@@ -270,88 +307,286 @@ const ECG_IMAGE_LIBRARY = {
 // Temporary placeholder - removed non-existent image references
 
 // Generate NEET PG style ECG question for Boost Mode using comprehensive database
+// Generate Boost Mode question - Local images first (50 questions), then Firebase  
 const generateBoostModeQuestion = (id: string): ECGQuestion => {
-  // Primary: Use comprehensive quiz database with NEET PG style filtering
-  const mediumHardQuizzes = COMPREHENSIVE_QUIZ_DATABASE.filter(quiz => 
-    quiz.difficulty === 'medium' || quiz.difficulty === 'hard'
+  console.log('🚀 BOOST MODE: generateBoostModeQuestion called with ID:', id);
+  console.log('🚀 BOOST MODE: Current question count:', boostModeQuestionCount);
+  
+  // First 50 questions: Use local images from best_ecg_images
+  if (hasLocalQuizzesRemaining('boost', boostModeQuestionCount)) {
+    console.log('📁 BOOST MODE: Using LOCAL best_ecg_images (question', boostModeQuestionCount + 1, 'of 50)');
+    
+    // Initialize shuffled quizzes on first question
+    if (boostModeQuestionCount === 0) {
+      const localQuizzes = getLocalQuizzesByMode('boost');
+      shuffledBoostQuizzes = shuffleArray(localQuizzes);
+      console.log('🎲 BOOST MODE: Shuffled', shuffledBoostQuizzes.length, 'local quizzes');
+    }
+    
+    const localQuiz = shuffledBoostQuizzes[boostModeQuestionCount];
+    
+    if (localQuiz) {
+      boostModeQuestionCount++;
+      console.log('📁 BOOST MODE: Generated local quiz:', localQuiz.id, 'with image:', localQuiz.imagePath);
+      
+      return {
+        id: id || localQuiz.id,
+        question: localQuiz.question,
+        imagePath: localQuiz.imagePath,
+        imageUrl: localQuiz.imagePath, // Ensure compatibility with existing code
+        correctAnswer: localQuiz.correctAnswer,
+        options: localQuiz.options,
+        explanation: localQuiz.explanation,
+        difficulty: localQuiz.difficulty as 'easy' | 'medium' | 'hard',
+        category: localQuiz.category,
+        timeLimit: localQuiz.timeLimit,
+        points: localQuiz.points,
+        source: localQuiz.source,
+        medicalContext: localQuiz.medicalContext
+      };
+    }
+  }
+  
+  // After 50 questions: Use Firebase quizzes
+  console.log('🔥 BOOST MODE: Switching to FIREBASE quizzes (question', boostModeQuestionCount + 1, ')');
+  console.log('🚀 BOOST MODE: Total quizzes in database:', COMPREHENSIVE_QUIZ_DATABASE.length);
+  
+  const boostQuizzes = COMPREHENSIVE_QUIZ_DATABASE.filter(quiz => 
+    (quiz as any).mode === 'boost'
   );
   
-  if (mediumHardQuizzes.length > 0) {
-    const randomQuiz = mediumHardQuizzes[Math.floor(Math.random() * mediumHardQuizzes.length)];
+  console.log(`🚀 BOOST MODE: Found ${boostQuizzes.length} firebase boost quizzes`);
+  
+  if (boostQuizzes.length > 0) {
+    // Try to find a quiz that hasn't been used yet
+    // Note: usedQuizIds will be checked in the component when quiz is answered
+    const randomQuiz = boostQuizzes[Math.floor(Math.random() * boostQuizzes.length)];
+    console.log('🚀 BOOST MODE: Using Firebase quiz:', randomQuiz.id);
+    boostModeQuestionCount++;
     return {
       ...randomQuiz,
-      id: id || randomQuiz.id,
-      // Enhance for NEET PG style - focus on clinical significance
-      question: randomQuiz.question || `What is the most likely diagnosis for this ECG finding?`
+      id: id || randomQuiz.id
     };
   }
   
-  // Secondary fallback: Use verified image library (medical_accurate + MI database)
-  const verifiedCategories = Object.keys(ECG_IMAGE_LIBRARY).filter(key => 
-    !key.startsWith('ptbxl_') // Exclude PTB-XL, use only verified images
-  );
+  console.log('⚠️ No Boost quizzes found, using fallback');
+  boostModeQuestionCount++;
   
-  const selectedCategory = verifiedCategories[Math.floor(Math.random() * verifiedCategories.length)];
-  const categoryImages = ECG_IMAGE_LIBRARY[selectedCategory as keyof typeof ECG_IMAGE_LIBRARY];
-  const selectedImage = categoryImages[Math.floor(Math.random() * categoryImages.length)];
-  
-  // Enhanced diagnostic labels for NEET PG style
-  const diagnosticLabels = {
-    'normal_sinus': 'Normal Sinus Rhythm',
-    'bradycardia': 'Sinus Bradycardia',
-    'tachycardia': 'Sinus Tachycardia', 
-    'atrial_fibrillation': 'Atrial Fibrillation',
-    'ventricular_tachycardia': 'Ventricular Tachycardia',
-    'bundle_branch_blocks': 'Bundle Branch Block',
-    'other_rhythms': 'Atrial Flutter',
-    'mi_anterior': 'Anterior Wall STEMI',
-    'mi_anterolateral': 'Anterolateral STEMI', 
-    'mi_inferior': 'Inferior Wall STEMI',
-    'mi_lateral': 'Lateral Wall STEMI',
-    'mi_posterior': 'Posterior Wall STEMI',
-    'mi_evolved': 'Post-MI Changes'
-  };
-  
-  const correctAnswer = diagnosticLabels[selectedCategory as keyof typeof diagnosticLabels] || 'Abnormal ECG';
-  
-  // Create NEET PG style challenging options
-  const allOptions = Object.values(diagnosticLabels);
-  const incorrectOptions = allOptions.filter(option => option !== correctAnswer);
-  const shuffledIncorrect = incorrectOptions.sort(() => Math.random() - 0.5).slice(0, 3);
-  const options = [correctAnswer, ...shuffledIncorrect].sort(() => Math.random() - 0.5);
-  
+  // Fallback question
   return {
     id,
-    imageUrl: selectedImage,
     question: 'What is the most likely ECG diagnosis?',
-    correctAnswer,
-    options,
-    explanation: `This ECG shows ${correctAnswer}. Focus on key diagnostic features for rapid recognition.`,
-    difficulty: 'hard',
-    category: selectedCategory,
-    tags: ['boost-mode', 'neet-pg', 'clinical']
+    imageUrl: '/ecg/best_ecg_images/afib-rvr.png',
+    correctAnswer: 'Atrial Fibrillation',
+    options: ['Atrial Fibrillation', 'Normal Sinus Rhythm', 'Sinus Tachycardia', 'Ventricular Tachycardia'],
+    explanation: 'This ECG shows irregular rhythm characteristic of atrial fibrillation.',
+    difficulty: 'medium',
+    category: 'arrhythmia'
   };
 };
 
-// Image preloading utility for better performance
-const preloadImage = (src: string): Promise<void> => {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve();
-    img.onerror = () => reject();
-    img.src = src;
-  });
-};
+// Generate quiz from local images for first 50 questions
+// Note: This function is currently unused - local quiz generation handled differently
+/* const generateLocalImageQuiz = (mode: 'flash' | 'boost', questionNumber: number): ECGQuestion => {
+  console.log(`📁 LOCAL: Generating ${mode} mode quiz #${questionNumber} from local images`);
+  
+  const images = mode === 'flash' ? BEST_ECG_IMAGES : MI_ECG_DATABASE;
+  const imageIndex = questionNumber % images.length;
+  const selectedImage = images[imageIndex];
+  
+  console.log(`📁 LOCAL: Selected image: ${selectedImage}`);
+  
+  if (mode === 'flash') {
+    // Flash mode questions - quick recognition
+    const flashQuestions = [
+      {
+        question: "What is the heart rate?",
+        options: ["60-80 bpm", "80-100 bpm", "100-120 bpm", ">120 bpm"],
+        correctAnswer: "60-80 bpm",
+        explanation: "Normal sinus rhythm typically ranges 60-100 bpm."
+      },
+      {
+        question: "Identify the rhythm:",
+        options: ["Normal Sinus", "Atrial Fib", "V-Tach", "Heart Block"],
+        correctAnswer: "Normal Sinus",
+        explanation: "Regular P waves with consistent PR intervals indicate normal sinus rhythm."
+      },
+      {
+        question: "QRS duration assessment:",
+        options: ["Normal (<120ms)", "Wide (>120ms)", "Cannot assess", "Variable"],
+        correctAnswer: "Normal (<120ms)",
+        explanation: "Normal QRS duration is less than 120 milliseconds."
+      },
+      {
+        question: "Is immediate intervention needed?",
+        options: ["No - stable rhythm", "Yes - unstable", "Monitor closely", "Unclear"],
+        correctAnswer: "No - stable rhythm",
+        explanation: "Stable rhythms require monitoring but no immediate intervention."
+      },
+      {
+        question: "Primary ECG finding:",
+        options: ["Normal ECG", "ST elevation", "ST depression", "T wave inversion"],
+        correctAnswer: "Normal ECG",
+        explanation: "This ECG shows normal findings without acute changes."
+      }
+    ];
+    
+    const questionTemplate = flashQuestions[questionNumber % flashQuestions.length];
+    
+    return {
+      id: `local_flash_${questionNumber}`,
+      question: questionTemplate.question,
+      imageUrl: selectedImage,
+      options: questionTemplate.options,
+      correctAnswer: questionTemplate.correctAnswer,
+      explanation: questionTemplate.explanation,
+      difficulty: 'medium' as const,
+      category: 'flash_local',
+      tags: ['flash', 'local', 'rapid_analysis'],
+      medicalContext: {
+        mechanism: 'Rapid ECG pattern recognition using local optimized images',
+        clinical_significance: 'Quick decision making in emergency settings',
+        management: 'Immediate assessment and triage'
+      }
+    };
+  } else {
+    // Boost mode questions - comprehensive analysis
+    const boostQuestions = [
+      {
+        question: "Comprehensive MI Analysis: What type of myocardial infarction is shown and what is the most appropriate immediate management?",
+        options: [
+          "Anterior STEMI → Emergency PCI within 90 minutes",
+          "Inferior STEMI → Thrombolysis if PCI unavailable", 
+          "NSTEMI → Medical management and risk stratification",
+          "Unstable angina → Observation and stress testing"
+        ],
+        correctAnswer: "Anterior STEMI → Emergency PCI within 90 minutes",
+        explanation: "ST elevation in anterior leads indicates STEMI requiring immediate reperfusion therapy."
+      },
+      {
+        question: "Advanced ECG Interpretation: Analyze the lead pattern and predict the culprit vessel and potential complications:",
+        options: [
+          "LAD occlusion → Risk of cardiogenic shock and arrhythmias",
+          "RCA occlusion → Risk of bradycardia and heart blocks",
+          "LCX occlusion → Risk of mitral regurgitation",
+          "Multi-vessel disease → Risk of complete heart failure"
+        ],
+        correctAnswer: "LAD occlusion → Risk of cardiogenic shock and arrhythmias",
+        explanation: "Anterior MI typically involves LAD and carries higher risk of mechanical complications."
+      },
+      {
+        question: "Clinical Integration: Given this ECG pattern, what additional diagnostic workup is most appropriate?",
+        options: [
+          "Serial troponins + Echo + Chest X-ray",
+          "Stress test + Holter monitor",
+          "CT angiography + D-dimer",
+          "Basic metabolic panel only"
+        ],
+        correctAnswer: "Serial troponins + Echo + Chest X-ray",
+        explanation: "Acute MI requires troponin confirmation, echo for wall motion, and CXR for complications."
+      },
+      {
+        question: "Treatment Strategy: What is the optimal pharmacological approach for this presentation?",
+        options: [
+          "Dual antiplatelet + Statin + ACE inhibitor + Beta-blocker",
+          "Anticoagulation + Nitrates only",
+          "Calcium channel blocker + Diuretic",
+          "Observation without medication"
+        ],
+        correctAnswer: "Dual antiplatelet + Statin + ACE inhibitor + Beta-blocker",
+        explanation: "STEMI requires comprehensive medical therapy in addition to reperfusion."
+      },
+      {
+        question: "Prognosis Assessment: What factors determine long-term outcomes in this case?",
+        options: [
+          "Time to reperfusion + LV function + Completeness of revascularization",
+          "Age + Gender only",
+          "Blood pressure control only",
+          "Cholesterol levels only"
+        ],
+        correctAnswer: "Time to reperfusion + LV function + Completeness of revascularization",
+        explanation: "Multiple factors influence MI outcomes, with reperfusion timing being critical."
+      }
+    ];
+    
+    const questionTemplate = boostQuestions[questionNumber % boostQuestions.length];
+    
+    return {
+      id: `local_boost_${questionNumber}`,
+      question: questionTemplate.question,
+      imageUrl: selectedImage,
+      options: questionTemplate.options,
+      correctAnswer: questionTemplate.correctAnswer,
+      explanation: questionTemplate.explanation,
+      difficulty: 'hard' as const,
+      category: 'boost_local',
+      tags: ['boost', 'local', 'comprehensive_analysis'],
+      medicalContext: {
+        mechanism: 'Comprehensive ECG analysis with clinical integration using local MI database',
+        clinical_significance: 'Advanced clinical reasoning and decision making',
+        management: 'Systematic approach considering multiple clinical factors'
+      }
+    };
+  }
+}; */
 
-// Enhanced Flash Mode question generator - Uses Firebase quiz database
+// Enhanced Flash Mode question generator - Local images first (50 questions), then Firebase
 const generateFlashModeQuestion = (id: string): ECGQuestion => {
+  console.log('⚡ FLASH MODE: generateFlashModeQuestion called with ID:', id);
+  console.log('⚡ FLASH MODE: Current question count:', flashModeQuestionCount);
+  
+  // First 50 questions: Use local images from best_ecg_images
+  if (hasLocalQuizzesRemaining('flash', flashModeQuestionCount)) {
+    console.log('📁 FLASH MODE: Using LOCAL best_ecg_images (question', flashModeQuestionCount + 1, 'of 50)');
+    
+    // Initialize shuffled quizzes on first question
+    if (flashModeQuestionCount === 0) {
+      const localQuizzes = getLocalQuizzesByMode('flash');
+      shuffledFlashQuizzes = shuffleArray(localQuizzes);
+      console.log('🎲 FLASH MODE: Shuffled', shuffledFlashQuizzes.length, 'local quizzes');
+    }
+    
+    const localQuiz = shuffledFlashQuizzes[flashModeQuestionCount];
+    
+    if (localQuiz) {
+      flashModeQuestionCount++;
+      console.log('📁 FLASH MODE: Generated local quiz:', localQuiz.id, 'with image:', localQuiz.imagePath);
+      
+      return {
+        id: id || localQuiz.id,
+        question: localQuiz.question,
+        imagePath: localQuiz.imagePath,
+        imageUrl: localQuiz.imagePath, // Ensure compatibility with existing code
+        correctAnswer: localQuiz.correctAnswer,
+        options: localQuiz.options,
+        explanation: localQuiz.explanation,
+        difficulty: localQuiz.difficulty as 'easy' | 'medium' | 'hard',
+        category: localQuiz.category,
+        timeLimit: localQuiz.timeLimit,
+        points: localQuiz.points,
+        source: localQuiz.source,
+        medicalContext: localQuiz.medicalContext
+      };
+    }
+  }
+  
+  // After 50 questions: Use Firebase quizzes
+  console.log('🔥 FLASH MODE: Switching to FIREBASE quizzes (question', flashModeQuestionCount + 1, ')');
+  console.log('⚡ FLASH MODE: Total quizzes in database:', COMPREHENSIVE_QUIZ_DATABASE.length);
+  
   // Use Flash Mode quizzes from Firebase (filter by flash tag)
   const flashQuizzes = COMPREHENSIVE_QUIZ_DATABASE.filter(quiz => 
-    quiz.tags?.includes('flash_mode') || quiz.category === 'flash_mode'
+    (quiz as any).mode === 'flash' || quiz.tags?.includes('flash') || quiz.category === 'flash'
   );
   
+  console.log(`⚡ Found ${flashQuizzes.length} Flash Mode quizzes in database`);
+  
   if (flashQuizzes.length > 0) {
+    // Try to find a quiz that hasn't been used yet
+    // Note: usedQuizIds will be checked in the component when quiz is answered
     const randomQuiz = flashQuizzes[Math.floor(Math.random() * flashQuizzes.length)];
+    console.log('⚡ Using Firebase Flash quiz:', randomQuiz.id, '- Image:', randomQuiz.imageUrl?.substring(0, 80));
+    flashModeQuestionCount++;
     return {
       id: id || randomQuiz.id,
       question: randomQuiz.question,
@@ -366,78 +601,82 @@ const generateFlashModeQuestion = (id: string): ECGQuestion => {
     };
   }
   
-  // Use only MI ECG database and medical_accurate folder (exclude PTB-XL)
-  const flashModeCategories = Object.keys(ECG_IMAGE_LIBRARY).filter(category => 
-    !category.startsWith('ptbxl_') // Exclude all PTB-XL categories
-  );
-  const selectedCategory = flashModeCategories[Math.floor(Math.random() * flashModeCategories.length)];
-  const categoryImages = ECG_IMAGE_LIBRARY[selectedCategory as keyof typeof ECG_IMAGE_LIBRARY];
-  const selectedImage = categoryImages[Math.floor(Math.random() * categoryImages.length)];
+  console.log('⚠️ No Flash quizzes found, using fallback');
+  flashModeQuestionCount++;
   
-  // Enhanced diagnostic options for Flash Mode (MI + medical_accurate only)
-  const diagnosticLabels = {
-    'normal_sinus': 'Normal Sinus Rhythm',
-    'bradycardia': 'Sinus Bradycardia',
-    'tachycardia': 'Sinus Tachycardia',
-    'atrial_fibrillation': 'Atrial Fibrillation',
-    'ventricular_tachycardia': 'Ventricular Tachycardia',
-    'bundle_branch_blocks': 'Bundle Branch Block',
-    'other_rhythms': 'Atrial Flutter',
-    // MI Database Categories - Primary focus for Flash Mode
-    'mi_anterior': 'Anterior Wall STEMI',
-    'mi_anterolateral': 'Anterolateral STEMI',
-    'mi_inferior': 'Inferior Wall STEMI',
-    'mi_lateral': 'Lateral Wall STEMI',
-    'mi_posterior': 'Posterior Wall STEMI',
-    'mi_evolved': 'Post-MI Changes'
-  };
-  
-  const correctAnswer = diagnosticLabels[selectedCategory as keyof typeof diagnosticLabels] || 'Abnormal ECG';
-  
-  // Create challenging options for Flash Mode
-  const allOptions = Object.values(diagnosticLabels);
-  const incorrectOptions = allOptions.filter(option => option !== correctAnswer);
-  const shuffledIncorrect = incorrectOptions.sort(() => Math.random() - 0.5).slice(0, 3);
-  const options = [correctAnswer, ...shuffledIncorrect].sort(() => Math.random() - 0.5);
-  
-  // Enhanced explanations for Flash Mode (MI + medical_accurate focus)
-  const explanations = {
-    'mi_anterior': 'ST elevation in leads V1-V4 indicates anterior wall STEMI. Look for reciprocal changes in inferior leads.',
-    'mi_inferior': 'ST elevation in leads II, III, aVF indicates inferior wall STEMI. Check for posterior involvement.',
-    'mi_lateral': 'ST elevation in leads I, aVL, V5-V6 indicates lateral wall STEMI. Often involves circumflex artery.',
-    'mi_anterolateral': 'ST elevation in anterior and lateral leads indicates extensive anterolateral STEMI.',
-    'mi_posterior': 'Tall R waves in V1-V2 with ST depression suggests posterior wall STEMI.',
-    'mi_evolved': 'Q waves and T-wave inversions indicate previous myocardial infarction with healing changes.',
-    'normal_sinus': 'Regular P waves with consistent PR interval and normal QRS duration. Rate 60-100 bpm.',
-    'bradycardia': 'Sinus rhythm with rate <60 bpm. May be physiologic in athletes or pathologic.',
-    'tachycardia': 'Sinus rhythm with rate >100 bpm. Evaluate for underlying causes.',
-    'atrial_fibrillation': 'Irregularly irregular rhythm with absent P waves and variable RR intervals.',
-    'ventricular_tachycardia': 'Wide complex tachycardia >150 bpm with AV dissociation. Emergency condition.',
-    'bundle_branch_blocks': 'QRS >120ms with characteristic morphology. Assess for underlying heart disease.',
-    'other_rhythms': 'Supraventricular arrhythmias require careful analysis of P-wave morphology and timing.'
-  };
-  
+  // Fallback question
   return {
-    id: id,
-    question: 'FLASH ANALYSIS: What is the most likely diagnosis?',
-    imageUrl: selectedImage,
-    correctAnswer: correctAnswer,
-    options: options,
-    explanation: explanations[selectedCategory as keyof typeof explanations] || 
-                `This ECG shows features consistent with ${correctAnswer}. Rapid recognition is crucial for appropriate management.`,
-    difficulty: 'medium' as 'easy' | 'medium' | 'hard',
-    category: 'flash_mode',
-    tags: ['flash_mode', 'rapid_analysis', selectedCategory],
-    medicalContext: {
-      mechanism: `Flash Mode: Rapid ECG pattern recognition for ${correctAnswer}`,
-      clinical_significance: 'Quick diagnosis essential for emergency management',
-      management: 'Immediate assessment and appropriate intervention based on findings'
-    }
+    id,
+    question: 'What is the most likely interpretation of this ECG?',
+    imageUrl: '/ecg/best_ecg_images/afib-rvr.png',
+    correctAnswer: 'Normal Sinus Rhythm',
+    options: ['Normal Sinus Rhythm', 'Sinus Bradycardia', 'Sinus Tachycardia', 'Atrial Fibrillation'],
+    explanation: 'This ECG demonstrates normal sinus rhythm with regular P waves and QRS complexes.',
+    difficulty: 'easy',
+    category: 'rhythm-interpretation'
   };
 };
 
-// Generate Practice mode questions - Image recognition without formal quizzes
-const generatePracticeECGQuestion = (id: string): ECGQuestion => {
+// Get Practice mode questions from Firebase - Lesson-based educational quizzes
+const getPracticeQuizFromFirebase = (): ECGQuestion | null => {
+  console.log('🔥 PRACTICE MODE: getPracticeQuizFromFirebase() called');
+  console.log('📊 COMPREHENSIVE_QUIZ_DATABASE length:', COMPREHENSIVE_QUIZ_DATABASE.length);
+  
+  // Filter Firebase quizzes for practice mode only
+  const practiceQuizzes = COMPREHENSIVE_QUIZ_DATABASE.filter(quiz => 
+    (quiz as any).mode === 'practice_only' || 
+    (quiz as any).lesson_image === true ||
+    (quiz as any).created_for === 'ECG Simulator Practice Mode'
+  );
+  
+  console.log('🎯 PRACTICE MODE: Found practice quizzes:', practiceQuizzes.length);
+  
+  if (practiceQuizzes.length > 0) {
+    console.log('📚 PRACTICE MODE: Sample practice quiz IDs:', 
+      practiceQuizzes.slice(0, 3).map(q => q.id)
+    );
+  }
+  
+  if (practiceQuizzes.length === 0) {
+    console.warn('⚠️ PRACTICE MODE: No practice mode quizzes found in Firebase database!');
+    console.warn('⚠️ PRACTICE MODE: Total quizzes in database:', COMPREHENSIVE_QUIZ_DATABASE.length);
+    console.warn('⚠️ PRACTICE MODE: Falling back to generated questions');
+    
+    // Check what's actually in the database
+    if (COMPREHENSIVE_QUIZ_DATABASE.length > 0) {
+      const sampleQuiz = COMPREHENSIVE_QUIZ_DATABASE[0] as any;
+      console.log('📋 PRACTICE MODE: Sample quiz structure:', {
+        id: sampleQuiz.id,
+        mode: sampleQuiz.mode,
+        lesson_image: sampleQuiz.lesson_image,
+        created_for: sampleQuiz.created_for,
+        hasMode: 'mode' in sampleQuiz,
+        hasLessonImage: 'lesson_image' in sampleQuiz
+      });
+    }
+    
+    return generateFallbackPracticeQuestion();
+  }
+  
+  // Select random practice quiz
+  // Note: usedQuizIds will be checked in the component when quiz is answered
+  const randomIndex = Math.floor(Math.random() * practiceQuizzes.length);
+  const selectedQuiz = practiceQuizzes[randomIndex];
+  
+  console.log('✅ PRACTICE MODE: Selected Firebase practice quiz:', {
+    id: selectedQuiz.id,
+    theme: (selectedQuiz as any).theme,
+    category: selectedQuiz.category,
+    hasLessonImage: !!(selectedQuiz as any).lesson_image,
+    mode: (selectedQuiz as any).mode,
+    imageUrl: selectedQuiz.imageUrl?.substring(0, 50) + '...'
+  });
+  
+  return selectedQuiz;
+};
+
+// Fallback function if no practice quizzes are found
+const generateFallbackPracticeQuestion = (): ECGQuestion => {
   // Use only medical_accurate and MI database categories (exclude PTB-XL)
   const medicalCategories = Object.keys(ECG_IMAGE_LIBRARY).filter(key => 
     !key.startsWith('ptbxl_') // Exclude PTB-XL categories
@@ -475,7 +714,7 @@ const generatePracticeECGQuestion = (id: string): ECGQuestion => {
   const options = [correctAnswer, ...shuffledIncorrect].sort(() => 0.5 - Math.random());
   
   return {
-    id,
+    id: `fallback_practice_${Date.now()}`,
     imageUrl: selectedImage,
     question: 'What diagnosis does this 12-lead ECG show?',
     correctAnswer,
@@ -483,7 +722,7 @@ const generatePracticeECGQuestion = (id: string): ECGQuestion => {
     explanation: `This ECG demonstrates ${correctAnswer}. Study the characteristic patterns and morphology.`,
     difficulty: 'medium',
     category: selectedCategory,
-    tags: ['practice', 'ptbxl', 'medical-grade']
+    tags: ['practice', 'fallback', 'medical-grade']
   };
 };
 
@@ -495,7 +734,7 @@ const generateRandomECGQuestion = (id: string): ECGQuestion => {
     const randomQuiz = COMPREHENSIVE_QUIZ_DATABASE[randomIndex];
     
     console.log('🎲 Generated Quiz:', {
-      id: id,
+      id: randomQuiz.id, // Use original quiz ID for tracking
       quizId: randomQuiz.id,
       question: randomQuiz.question,
       category: randomQuiz.category,
@@ -504,8 +743,8 @@ const generateRandomECGQuestion = (id: string): ECGQuestion => {
     });
     
     return {
-      ...randomQuiz,
-      id: id || randomQuiz.id // Use provided id or keep original
+      ...randomQuiz
+      // KEEP ORIGINAL ID - Do not overwrite, otherwise quiz tracking breaks!
     };
   }
   
@@ -544,8 +783,11 @@ const generateRandomECGQuestion = (id: string): ECGQuestion => {
   const shuffledIncorrect = incorrectOptions.sort(() => Math.random() - 0.5).slice(0, 3);
   const options = [correctAnswer, ...shuffledIncorrect].sort(() => Math.random() - 0.5);
   
+  // Generate unique ID based on category and timestamp for fallback tracking
+  const fallbackId = `verified_${selectedCategory}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  
   return {
-    id,
+    id: fallbackId,
     imageUrl: selectedImage,
     question: 'What is the most likely diagnosis?',
     correctAnswer,
@@ -621,15 +863,15 @@ const ECG_CATEGORIES = {
         'Regular cardiac health maintenance'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236889157_normal_sinus_60bpm_1.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236891824_normal_sinus_75bpm_2.png?alt=media'
       ]
     },
     questions: [
       {
         id: '1',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         correctAnswer: 'Normal Sinus Rhythm',
         options: ['Normal Sinus Rhythm', 'Sinus Bradycardia', 'Sinus Tachycardia', 'Atrial Fibrillation'],
         explanation: 'This shows normal sinus rhythm with regular P waves, normal PR interval, and regular QRS complexes.',
@@ -662,16 +904,16 @@ const ECG_CATEGORIES = {
         'Emergency cardiac catheterization and revascularization'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237096075_AMI6.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237098944_AMI8.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237104442_AMI9.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237079998_ami%20(2).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237082396_ami%20(3).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237084726_AMI(7).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237101306_AMI9%20(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237093014_AMI5.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237096075_AMI6.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237098944_AMI8.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237104442_AMI9.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237079998_ami%20(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237082396_ami%20(3).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237084726_AMI(7).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237101306_AMI9%20(2).jpg?alt=media',
         '/ecg/teaching/massive-anterior-mi.jpg',
         '/ecg/teaching/anteroseptal-mi-with-reciprocal-changes.jpg'
       ]
@@ -680,7 +922,7 @@ const ECG_CATEGORIES = {
       {
         id: 'ami_q1',
         question: 'Which leads typically show ST elevation in anterior wall MI?',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237087239_AMI.jpg?alt=media',
         correctAnswer: 'V1-V6 (anterior/precordial leads)',
         options: ['II, III, aVF', 'V1-V6 (anterior/precordial leads)', 'I, aVL, V5-V6', 'V7-V9'],
         explanation: 'Anterior wall MI typically shows ST elevation in the precordial leads V1-V6, representing the anterior and septal walls of the left ventricle supplied by the LAD.',
@@ -690,7 +932,7 @@ const ECG_CATEGORIES = {
       {
         id: 'ami_q2',
         question: 'What artery is typically occluded in anterior wall MI?',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237090536_AMI3.jpg?alt=media',
         correctAnswer: 'Left Anterior Descending (LAD)',
         options: ['Right Coronary Artery (RCA)', 'Left Anterior Descending (LAD)', 'Left Circumflex (LCX)', 'Posterior Descending Artery (PDA)'],
         explanation: 'The LAD supplies the anterior wall and septum of the left ventricle. Its occlusion causes anterior wall MI with characteristic changes in V1-V6.',
@@ -723,17 +965,17 @@ const ECG_CATEGORIES = {
         'Avoid nitroglycerin if RV infarction present'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237132006_imi5.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237134358_imi6.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237136757_imi8.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237114657_imi%20(3).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237117208_imi%20(4).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237119705_imi%20(5).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237122187_imi%20(6).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237124753_IMI(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237132006_imi5.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237134358_imi6.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237136757_imi8.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237111893_imi%20(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237114657_imi%20(3).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237117208_imi%20(4).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237119705_imi%20(5).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237122187_imi%20(6).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237124753_IMI(2).jpg?alt=media',
         '/ecg/teaching/acute-inferior-mi.jpg',
         '/ecg/teaching/inferior-mi-reciprocal-changes.jpg',
         '/ecg/teaching/inferior-wall-mi.jpg'
@@ -743,7 +985,7 @@ const ECG_CATEGORIES = {
       {
         id: 'imi_q1',
         question: 'Which leads show ST elevation in inferior wall MI?',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237127125_IMI.jpg?alt=media',
         correctAnswer: 'II, III, aVF',
         options: ['V1-V4', 'II, III, aVF', 'I, aVL, V5-V6', 'V7-V9'],
         explanation: 'Inferior wall MI shows ST elevation in the inferior leads II, III, and aVF, which look at the inferior (diaphragmatic) surface of the left ventricle.',
@@ -753,7 +995,7 @@ const ECG_CATEGORIES = {
       {
         id: 'imi_q2',
         question: 'What reciprocal changes are seen in inferior MI?',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237129505_IMI4.jpg?alt=media',
         correctAnswer: 'ST depression in leads I and aVL',
         options: ['ST elevation in V1-V4', 'ST depression in leads I and aVL', 'Q waves in lateral leads', 'T wave inversion in V5-V6'],
         explanation: 'Reciprocal changes in inferior MI include ST depression in the high lateral leads I and aVL, which are electrically opposite to the inferior leads.',
@@ -785,17 +1027,17 @@ const ECG_CATEGORIES = {
         'Monitor for extension to posterior territory'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237146458_lmi.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237141339_lmi%20(3).jpg?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237146458_lmi.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237139120_lmi%20(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237141339_lmi%20(3).jpg?alt=media'
       ]
     },
     questions: [
       {
         id: 'lmi_q1',
         question: 'Which leads show ST elevation in lateral wall MI?',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237143625_LMI.jpg?alt=media',
         correctAnswer: 'I, aVL, V5, V6',
         options: ['II, III, aVF', 'V1-V4', 'I, aVL, V5, V6', 'V7-V9'],
         explanation: 'Lateral wall MI shows ST elevation in the high lateral leads (I, aVL) and lateral precordial leads (V5, V6).',
@@ -827,16 +1069,16 @@ const ECG_CATEGORIES = {
         'Echocardiogram to assess posterior wall motion'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237151059_PMI2.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237154127_pmi3.jpg?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237151059_PMI2.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237154127_pmi3.jpg?alt=media'
       ]
     },
     questions: [
       {
         id: 'pmi_q1',
         question: 'What are the typical reciprocal changes seen in posterior MI?',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237148646_PMI.jpg?alt=media',
         correctAnswer: 'Tall R waves and ST depression in V1-V3',
         options: ['ST elevation in II, III, aVF', 'Tall R waves and ST depression in V1-V3', 'Q waves in V4-V6', 'ST elevation in I, aVL'],
         explanation: 'Posterior MI shows reciprocal changes in the anterior leads V1-V3, including tall R waves (mirror image of Q waves) and ST depression (reciprocal to posterior ST elevation).',
@@ -868,15 +1110,15 @@ const ECG_CATEGORIES = {
         'Aggressive post-MI medical therapy'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237106940_anerolateral.jpg?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237106940_anerolateral.jpg?alt=media'
       ]
     },
     questions: [
       {
         id: 'almi_q1',
         question: 'Which leads show ST elevation in anterolateral MI?',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237109462_ANTEROLATERAL.jpg?alt=media',
         correctAnswer: 'V1-V6, I, aVL',
         options: ['II, III, aVF only', 'V1-V6, I, aVL', 'V7-V9 only', 'I, aVL, V5-V6 only'],
         explanation: 'Anterolateral MI shows extensive ST elevation involving both anterior leads (V1-V6) and lateral leads (I, aVL), representing a large territory infarction.',
@@ -908,18 +1150,18 @@ const ECG_CATEGORIES = {
         'Cardiac rehabilitation and lifestyle modifications'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237164510_Post_IWMI.jpg?alt=media', 
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237167440_Post_LWMI.jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237156620_Post_AWMI%20(2).jpg?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237159459_post_awmi%20(3).jpg?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237164510_Post_IWMI.jpg?alt=media', 
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237167440_Post_LWMI.jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237156620_Post_AWMI%20(2).jpg?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237159459_post_awmi%20(3).jpg?alt=media'
       ]
     },
     questions: [
       {
         id: 'post_mi_q1',
         question: 'What is the most persistent ECG finding after MI?',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmi-database%2F1762237161963_Post_AWMI.jpg?alt=media',
         correctAnswer: 'Pathological Q waves',
         options: ['ST elevation', 'T wave inversion', 'Pathological Q waves', 'ST depression'],
         explanation: 'Pathological Q waves are the most persistent finding after MI, representing areas of myocardial scar tissue that cannot conduct electrical impulses normally.',
@@ -951,9 +1193,9 @@ const ECG_CATEGORIES = {
         'Treat underlying conditions (hypertension, CAD)'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237036614_lbbb_65bpm_1.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237038898_lbbb_70bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237036614_lbbb_65bpm_1.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237038898_lbbb_70bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237041135_lbbb_75bpm_2.png?alt=media'
       ]
     },
     questions: []
@@ -981,9 +1223,9 @@ const ECG_CATEGORIES = {
         'Generally no specific treatment required for isolated RBBB'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237022733_rbbb_70bpm_1.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237027146_rbbb_80bpm_2.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237022733_rbbb_70bpm_1.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237024976_rbbb_75bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237027146_rbbb_80bpm_2.png?alt=media'
       ]
     },
     questions: []
@@ -1011,9 +1253,9 @@ const ECG_CATEGORIES = {
         'Consider pacemaker only if symptomatic bradycardia develops'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237075551_first_degree_av_block_70bpm_2.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237077735_first_degree_av_block_80bpm_3.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237073316_first_degree_av_block_60bpm_1.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237075551_first_degree_av_block_70bpm_2.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237077735_first_degree_av_block_80bpm_3.png?alt=media'
       ]
     },
     questions: []
@@ -1041,9 +1283,9 @@ const ECG_CATEGORIES = {
         'Evaluate for reversible causes (medications, ischemia)'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236921135_bradycardia_40bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236921135_bradycardia_40bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media'
       ]
     },
     questions: []
@@ -1071,9 +1313,9 @@ const ECG_CATEGORIES = {
         'Treat underlying causes when possible'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236923591_bradycardia_42bpm_2.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236923591_bradycardia_42bpm_2.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236930771_bradycardia_50bpm.png?alt=media'
       ]
     },
     questions: []
@@ -1101,9 +1343,9 @@ const ECG_CATEGORIES = {
         'Lifestyle modifications (weight loss, exercise, sodium restriction)'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236951842_tachycardia_125bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236958594_tachycardia_135bpm_4.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236951842_tachycardia_125bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236958594_tachycardia_135bpm_4.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media'
       ]
     },
     questions: []
@@ -1131,9 +1373,9 @@ const ECG_CATEGORIES = {
         'Surgical correction of congenital lesions when appropriate'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236967646_tachycardia_155bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237006522_vtach_150bpm.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236967646_tachycardia_155bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236972164_tachycardia_165bpm_7.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237006522_vtach_150bpm.png?alt=media'
       ]
     },
     questions: []
@@ -1258,9 +1500,9 @@ const ECG_CATEGORIES = {
         'Lifestyle modifications and comorbidity management'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236986251_atrial_fibrillation_130bpm_6.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236981812_atrial_fibrillation_110bpm_4.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236986251_atrial_fibrillation_130bpm_6.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236990763_atrial_fibrillation_150bpm_8.png?alt=media',
         '/ecg/teaching/atrial-fibrillation.jpg'
       ]
     },
@@ -1295,9 +1537,9 @@ const ECG_CATEGORIES = {
         'Treat underlying coronary disease and heart failure'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236997578_ventricular_tachycardia_180bpm_3.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237013763_vtach_180bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237002031_ventricular_tachycardia_210bpm_5.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236997578_ventricular_tachycardia_180bpm_3.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237013763_vtach_180bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237002031_ventricular_tachycardia_210bpm_5.png?alt=media',
         '/ecg/teaching/premature-ventricular-contractions.jpg',
         '/ecg/teaching/single-pvcs.jpg'
       ]
@@ -1570,9 +1812,9 @@ const ECG_CATEGORIES = {
         'Address reversible causes (medications, electrolytes)'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236933038_bradycardia_52bpm_4.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236926022_bradycardia_45bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236915919_bradycardia_35bpm.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236933038_bradycardia_52bpm_4.png?alt=media'
       ]
     },
     questions: VIDEO_QUIZ_MODULES.find(m => m.category === 'bradycardia')?.questions || []
@@ -1606,21 +1848,144 @@ const ECG_CATEGORIES = {
         'Catheter ablation for recurrent SVT'
       ],
       images: [
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media',
-        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236954061_tachycardia_125bpm_3.png?alt=media'
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762237068817_supraventricular_tachycardia_180bpm_2.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236963163_tachycardia_145bpm_5.png?alt=media',
+        'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236954061_tachycardia_125bpm_3.png?alt=media'
       ]
     },
     questions: VIDEO_QUIZ_MODULES.find(m => m.category === 'tachycardia')?.questions || []
   }
 };
 
-const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
+const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack, onOpenShop, onNavigatePremiumExam }) => {
   // Sound effects hooks
   const { playCorrectSound, playErrorSound, playRewardSound, playPageTurnSound } = useUISounds() || {};
   
   // Daily task tracking
   const { trackQuizCompletion } = useTaskProgress();
+  
+  // Game state with heart system and XP tracking
+  const { gameState, loseHeart, showHeartShop, hideHeartShop, addXP, addGems, showHeartRestoredPopup, hideHeartRestoredPopup } = useGameState();
+  
+  // AdMob hook for monetization
+  const { showAdAfterQuiz } = useInterstitialAd();
+  
+  // Track questions answered for ad frequency control
+  const [questionsSinceLastAd, setQuestionsSinceLastAd] = useState(0);
+  
+  // Educational module completion tracking
+  const [completedEducationalModules, setCompletedEducationalModules] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('ecg-simulator-completed-modules');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  
+  // Save completed modules to localStorage whenever it changes
+  React.useEffect(() => {
+    localStorage.setItem('ecg-simulator-completed-modules', JSON.stringify(completedEducationalModules));
+  }, [completedEducationalModules]);
+
+  // Quiz tracking - persist completed quiz IDs to prevent repetition
+  const [usedQuizIds, setUsedQuizIds] = useState<Set<string>>(() => {
+    try {
+      const saved = localStorage.getItem('ecg-simulator-used-quiz-ids-v2');
+      return saved ? new Set(JSON.parse(saved)) : new Set();
+    } catch {
+      return new Set();
+    }
+  });
+
+  // Save used quiz IDs to localStorage whenever it changes
+  React.useEffect(() => {
+    localStorage.setItem('ecg-simulator-used-quiz-ids-v2', JSON.stringify([...usedQuizIds]));
+  }, [usedQuizIds]);
+
+  // Function to mark a quiz as used
+  const markQuizAsUsed = (quizId: string) => {
+    if (quizId && !usedQuizIds.has(quizId)) {
+      setUsedQuizIds(prev => new Set([...prev, quizId]));
+      console.log('📝 Quiz marked as used:', quizId, '| Total used:', usedQuizIds.size + 1);
+    }
+  };
+
+  // Function to reset quiz tracking (for admin/testing)
+  const resetQuizTracking = () => {
+    setUsedQuizIds(new Set());
+    localStorage.removeItem('ecg-simulator-used-quiz-ids-v2');
+    console.log('🔄 Quiz tracking reset - all quizzes available again');
+    toast({
+      title: "Quiz Tracking Reset",
+      description: "All quizzes are now available again.",
+      variant: "default"
+    });
+  };
+
+  // Helper function to check if a quiz has been used
+  const isQuizUsed = (quizId: string): boolean => {
+    return usedQuizIds.has(quizId);
+  };
+
+  // Helper function to get an unused quiz from the pool with retries (sync version)
+  const getUnusedQuiz = (generateFn: () => ECGQuestion, maxRetries: number = 10): ECGQuestion => {
+    let attempts = 0;
+    let quiz = generateFn();
+    
+    // Try to find an unused quiz
+    while (attempts < maxRetries && quiz.id && isQuizUsed(quiz.id)) {
+      console.log(`🔄 Quiz ${quiz.id} already used, generating new one (attempt ${attempts + 1}/${maxRetries})`);
+      quiz = generateFn();
+      attempts++;
+    }
+    
+    // If all attempts exhausted and quiz is still used, we've cycled through all quizzes
+    if (quiz.id && isQuizUsed(quiz.id)) {
+      console.warn('⚠️ All quizzes in pool have been completed');
+    }
+    
+    return quiz;
+  };
+
+  // Helper function to get an unused quiz (async version for generateRandomECGQuestion)
+  const getUnusedQuizAsync = async (generateFn: () => Promise<ECGQuestion>, maxRetries: number = 10): Promise<ECGQuestion> => {
+    let attempts = 0;
+    let quiz = await generateFn();
+    
+    // Try to find an unused quiz
+    while (attempts < maxRetries && quiz.id && isQuizUsed(quiz.id)) {
+      console.log(`🔄 Quiz ${quiz.id} already used, generating new one (attempt ${attempts + 1}/${maxRetries})`);
+      quiz = await generateFn();
+      attempts++;
+    }
+    
+    // If all attempts exhausted and quiz is still used, we've cycled through all quizzes
+    if (quiz.id && isQuizUsed(quiz.id)) {
+      console.warn('⚠️ All quizzes in pool have been completed');
+      toast({
+        title: "Quiz Pool Complete",
+        description: "Great progress! You've completed all available quizzes in this mode.",
+        variant: "default"
+      });
+    }
+    
+    return quiz;
+  };
+  
+  // Function to mark a module as completed
+  const markModuleAsCompleted = (moduleId: string) => {
+    if (!completedEducationalModules.includes(moduleId)) {
+      setCompletedEducationalModules(prev => [...prev, moduleId]);
+      
+      // Show completion toast
+      toast({
+        title: "✅ Module Completed!",
+        description: "Great job! You've completed this educational module.",
+        variant: "default"
+      });
+    }
+  };
 
   // Safe function wrappers to prevent errors
   const safePlayPageTurnSound = () => {
@@ -1686,8 +2051,23 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
     
     if (isLeftSwipe && currentView === 'educational') {
       // Swipe left - next slide
-      // Each educational category has 5 slides: overview, pathophysiology, ECG features, clinical impact, treatment
-      const totalSlides = 5;
+      // Calculate total slides dynamically based on available content
+      const categoryData = ECG_CATEGORIES[selectedEducationalCategory as keyof typeof ECG_CATEGORIES];
+      let totalSlides = 5; // Default: overview, pathophysiology, ECG features, clinical impact, treatment
+      
+      // Add video slide if available
+      if (hasVideo(categoryData)) {
+        totalSlides += 1;
+      }
+      
+      // Add video quiz slide if available
+      if (hasVideo(categoryData)) {
+        const videoQuizModule = VIDEO_QUIZ_MODULES.find(m => m.category === selectedEducationalCategory);
+        if (videoQuizModule && videoQuizModule.questions.length > 0) {
+          totalSlides += 1;
+        }
+      }
+      
       safePlayPageTurnSound();
       setCurrentEducationalSlide(Math.min(totalSlides - 1, currentEducationalSlide + 1));
     }
@@ -1718,6 +2098,14 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
   const [imageLoading, setImageLoading] = useState(false);
   const [imageError, setImageError] = useState(false);
   
+  // Image zoom states (Premium Exam-style)
+  const [isImageZoomed, setIsImageZoomed] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const touchStartDistance = useRef<number>(0);
+  
   // Firebase loading state
   const [quizzesLoading, setQuizzesLoading] = useState(true);
   const [quizzesError, setQuizzesError] = useState<string | null>(null);
@@ -1732,8 +2120,38 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
         
         const quizzes = await firebaseQuizService.getAllQuizzes();
         COMPREHENSIVE_QUIZ_DATABASE = quizzes;
+        console.log('✅ Firebase quiz database loaded:', quizzes.length, 'quizzes');
+        
+        // Log quiz distribution by mode
+        const flashQuizzes = quizzes.filter(q => (q as any).mode === 'flash');
+        const boostQuizzes = quizzes.filter(q => (q as any).mode === 'boost');
+        console.log(`📊 Flash Mode quizzes: ${flashQuizzes.length}`);
+        console.log(`🚀 Boost Mode quizzes: ${boostQuizzes.length}`);
+        
+        if (flashQuizzes.length > 0) {
+          console.log('⚡ Sample Flash quiz:', flashQuizzes[0]);
+        }
+        if (boostQuizzes.length > 0) {
+          console.log('🚀 Sample Boost quiz:', boostQuizzes[0]);
+        }
+        
+        // Debug: Check for practice mode quizzes
+        const practiceQuizzes = quizzes.filter(quiz => 
+          (quiz as any).mode === 'practice_only' || 
+          (quiz as any).lesson_image === true ||
+          (quiz as any).created_for === 'ECG Simulator Practice Mode'
+        );
         
         console.log('✅ Firebase quizzes loaded:', quizzes.length);
+        console.log('🎯 Practice mode quizzes found:', practiceQuizzes.length);
+        if (practiceQuizzes.length > 0) {
+          console.log('📚 Sample practice quiz:', {
+            id: practiceQuizzes[0].id,
+            theme: (practiceQuizzes[0] as any).theme,
+            hasLessonImage: !!(practiceQuizzes[0] as any).lesson_image,
+            imageUrl: practiceQuizzes[0].imageUrl?.substring(0, 80) + '...'
+          });
+        }
         setQuizzesLoading(false);
         
         toast({
@@ -1771,7 +2189,7 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       return {
         id: 'verified_fallback',
         question: 'What rhythm is shown in this ECG?',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.firebasestorage.app/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/ecgkid-pulsepoint.appspot.com/o/ecg-images%2Fmedical-accurate%2F1762236885674_normal_75bpm.png?alt=media',
         correctAnswer: 'Normal Sinus Rhythm',
         options: ['Normal Sinus Rhythm', 'Sinus Bradycardia', 'Sinus Tachycardia', 'Atrial Fibrillation'],
         explanation: 'This is a normal sinus rhythm showing regular P waves followed by QRS complexes at a normal rate.',
@@ -1861,16 +2279,20 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
     setQuestionCounter(1); // Reset debug counter
     setStreak(0);
     setGameActive(true);
+    setQuestionsSinceLastAd(0); // Reset ad counter
     
     const modeData = GAME_MODES[mode as keyof typeof GAME_MODES];
     setTimeLeft(modeData.timeLimit);
     
-    // Generate first question using appropriate generator
-    const question = mode === 'boost' 
-      ? generateBoostModeQuestion(`${mode}_${Date.now()}`)
-      : mode === 'flash'
-        ? generateFlashModeQuestion(`${mode}_${Date.now()}`)
-        : generateRandomECGQuestion(`${mode}_${Date.now()}`);
+    // Generate first question using appropriate generator with unused quiz filtering
+    let question: ECGQuestion;
+    if (mode === 'boost') {
+      question = getUnusedQuiz(() => generateBoostModeQuestion(`${mode}_${Date.now()}`));
+    } else if (mode === 'flash') {
+      question = getUnusedQuiz(() => generateFlashModeQuestion(`${mode}_${Date.now()}`));
+    } else {
+      question = getUnusedQuiz(() => generateRandomECGQuestion(`${mode}_${Date.now()}`));
+    }
     setCurrentQuestion(question);
     
     // Reset image states for new question
@@ -1882,11 +2304,41 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
   };
 
   const startGame = async (category: string, mode: string) => {
+    // Reset question counters for Flash and Boost modes
+    if (mode === 'flash') {
+      flashModeQuestionCount = 0;
+      shuffledFlashQuizzes = []; // Clear shuffled array for new randomization
+      console.log('⚡ FLASH MODE: Reset question counter and shuffled quizzes');
+    } else if (mode === 'boost') {
+      boostModeQuestionCount = 0;
+      shuffledBoostQuizzes = []; // Clear shuffled array for new randomization
+      console.log('🚀 BOOST MODE: Reset question counter and shuffled quizzes');
+    }
+    
+    // Reset ad counter
+    setQuestionsSinceLastAd(0);
+    
     // Check if this is learn mode - show categories
     if (mode === 'learn') {
       setCurrentView('categories');
       setSelectedMode('learn');
       return;
+    }
+    
+    // Check if user has hearts before starting game (only for challenge, boost, flash modes)
+    const heartRequiredModes = ['challenge', 'boost', 'flash'];
+    if (heartRequiredModes.includes(mode)) {
+      // CRITICAL: Use ?? 0 NOT || 5 to avoid regenerating hearts
+      const currentHearts = gameState.user?.hearts ?? 0;
+      console.log('💖 startGame: Checking hearts before start:', currentHearts);
+      if (currentHearts <= 0) {
+        console.log('🚨 No hearts remaining - cannot start game in', mode, 'mode');
+        if (showHeartShop) {
+          console.log('❤️ Showing heart shop (game start blocked)...');
+          showHeartShop();
+        }
+        return;
+      }
     }
     
     setSelectedCategory(category);
@@ -1900,17 +2352,29 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
     const modeData = GAME_MODES[mode as keyof typeof GAME_MODES];
     setTimeLeft(modeData.timeLimit);
     
-    // Generate first question based on mode
-    if (mode === 'practice' || mode === 'challenge' || mode === 'boost') {
+    // Generate first question based on mode with unused quiz filtering
+    if (mode === 'practice' || mode === 'challenge' || mode === 'boost' || mode === 'flash') {
       try {
-        const question = (mode as string) === 'boost' 
-          ? generateBoostModeQuestion(`${mode}_${Date.now()}`)
-          : (mode as string) === 'flash'
-            ? generateFlashModeQuestion(`${mode}_${Date.now()}`)
-            : (mode as string) === 'practice'
-              ? generatePracticeECGQuestion(`${mode}_${Date.now()}`)
-              : await generateRandomECGQuestion(difficultyLevel);
-        setCurrentQuestion(question);
+        let question;
+        if ((mode as string) === 'boost') {
+          console.log('🚀 GAME START: Calling generateBoostModeQuestion');
+          question = getUnusedQuiz(() => generateBoostModeQuestion(`${mode}_${Date.now()}`));
+        } else if ((mode as string) === 'flash') {
+          console.log('⚡ GAME START: Calling generateFlashModeQuestion');
+          question = getUnusedQuiz(() => generateFlashModeQuestion(`${mode}_${Date.now()}`));
+        } else if ((mode as string) === 'practice') {
+          const practiceQuiz = getPracticeQuizFromFirebase();
+          question = practiceQuiz ? (isQuizUsed(practiceQuiz.id) ? getUnusedQuiz(() => getPracticeQuizFromFirebase() || generateQuestion(category)) : practiceQuiz) : generateQuestion(category);
+        } else {
+          question = getUnusedQuiz(() => generateRandomECGQuestion(difficultyLevel));
+        }
+        
+        if (question) {
+          setCurrentQuestion(question);
+        } else {
+          const fallbackQuestion = generateQuestion(category);
+          setCurrentQuestion(fallbackQuestion);
+        }
       } catch (error) {
         const question = generateQuestion(category);
         setCurrentQuestion(question);
@@ -1939,6 +2403,23 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       return;
     }
     
+    // Check if user has hearts before generating next question (only for challenge, boost, flash modes)
+    const heartRequiredModes = ['challenge', 'boost', 'flash'];
+    if (heartRequiredModes.includes(selectedMode || '')) {
+      // CRITICAL: Use ?? 0 NOT || 5 to avoid regenerating hearts
+      const currentHearts = gameState.user?.hearts ?? 0;
+      console.log('💖 nextQuestion: Checking hearts before next question:', currentHearts);
+      if (currentHearts <= 0) {
+        console.log('🚨 No hearts remaining - stopping quiz in', selectedMode, 'mode');
+        setGameActive(false);
+        if (showHeartShop) {
+          console.log('❤️ Showing heart shop (next question blocked)...');
+          showHeartShop();
+        }
+        return;
+      }
+    }
+    
     console.log('➡️ Next Question Called:', {
       selectedMode,
       selectedCategory,
@@ -1952,14 +2433,26 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
     let question: ECGQuestion;
     
     // Generate next question using appropriate generator for unlimited challenges
-    if (selectedCategory === 'mixed' || selectedMode === 'practice' || selectedMode === 'challenge' || selectedMode === 'boost') {
-      question = selectedMode === 'boost' 
-        ? generateBoostModeQuestion(`${selectedMode}_${Date.now()}`)
-        : selectedMode === 'flash'
-          ? generateFlashModeQuestion(`${selectedMode}_${Date.now()}`)
-        : selectedMode === 'practice'
-          ? generatePracticeECGQuestion(`${selectedMode}_${Date.now()}`)
-          : generateRandomECGQuestion(`${selectedMode}_${Date.now()}`);
+    if (selectedCategory === 'mixed' || selectedMode === 'practice' || selectedMode === 'challenge' || selectedMode === 'boost' || selectedMode === 'flash') {
+      if (selectedMode === 'practice') {
+        const practiceQuestion = getPracticeQuizFromFirebase();
+        question = practiceQuestion || generateQuestion(selectedCategory);
+        // Try to get unused quiz if possible
+        if (question && question.id && isQuizUsed(question.id)) {
+          question = getUnusedQuiz(() => getPracticeQuizFromFirebase() || generateQuestion(selectedCategory));
+        }
+      } else {
+        if (selectedMode === 'boost') {
+          console.log('🚀 NEXT QUESTION: Calling generateBoostModeQuestion');
+          question = getUnusedQuiz(() => generateBoostModeQuestion(`${selectedMode}_${Date.now()}`));
+        } else if (selectedMode === 'flash') {
+          console.log('⚡ NEXT QUESTION: Calling generateFlashModeQuestion');
+          question = getUnusedQuiz(() => generateFlashModeQuestion(`${selectedMode}_${Date.now()}`));
+        } else {
+          console.log('🔄 NEXT QUESTION: Calling generateRandomECGQuestion for mode:', selectedMode);
+          question = getUnusedQuiz(() => generateRandomECGQuestion(`${selectedMode}_${Date.now()}`));
+        }
+      }
     } else {
       question = generateQuestion(selectedCategory);
     }
@@ -1982,17 +2475,10 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
     setImageLoading(true);
     setImageError(false);
     
-    // Preload image for faster display
+    // Image ready for display
     if (question.imageUrl) {
-      try {
-        console.log('🖼️ Starting image preload:', question.imageUrl);
-        await preloadImage(question.imageUrl);
-        console.log('✅ Image preloaded successfully');
-        setImageLoading(false);
-      } catch (error) {
-        console.warn('⚠️ Image preload failed, will try direct loading:', error);
-        // Don't set error immediately, let the SimpleImageViewer handle it
-      }
+      console.log('🖼️ Image ready for display:', question.imageUrl);
+      setImageLoading(false);
     }
     
     // Reset timer for timed modes
@@ -2014,6 +2500,11 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
   const handleAnswer = async (answer: string) => {
     if (!currentQuestion || userAnswer) return;
     
+    // Mark this quiz as used to prevent repetition
+    if (currentQuestion.id) {
+      markQuizAsUsed(currentQuestion.id);
+    }
+    
     console.log('🎯 Answer Submitted:', {
       userAnswer: answer,
       correctAnswer: currentQuestion.correctAnswer,
@@ -2031,10 +2522,20 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
         playCorrectSound();
       }
       
-      // Award 15 XP for correct answers in boost/challenge modes
-      if (selectedMode === 'boost' || selectedMode === 'challenge') {
-        // XP system removed - just show visual feedback
-        setXpAwarded(15);
+      // Award XP and save to Firebase
+      const xpAmount = selectedMode === 'boost' || selectedMode === 'challenge' ? 15 : 
+                       selectedMode === 'flash' ? 10 : 5;
+      
+      if (xpAmount > 0) {
+        setXpAwarded(xpAmount);
+        
+        // Save XP to Firebase
+        if (addXP) {
+          addXP(xpAmount, `ECG Simulator - ${selectedMode} mode`).catch(err => {
+            console.error('Failed to save XP:', err);
+          });
+        }
+        
         // Play reward sound for achievement
         if (typeof playRewardSound === 'function') {
           playRewardSound();
@@ -2044,7 +2545,16 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       }
       
       setScore(score + 10 + streak);
-      setStreak(streak + 1);
+      const newStreak = streak + 1;
+      setStreak(newStreak);
+      
+      // Award gems for high streaks
+      if (newStreak > 0 && newStreak % 5 === 0 && addGems) {
+        const gemsReward = newStreak === 5 ? 3 : newStreak === 10 ? 5 : 10;
+        addGems(gemsReward, `${newStreak} question streak!`).catch(err => {
+          console.error('Failed to award gems:', err);
+        });
+      }
     } else {
       // Play error sound
       if (typeof playErrorSound === 'function') {
@@ -2052,6 +2562,48 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       }
       setXpAwarded(0);
       setStreak(0);
+      
+      // Heart deduction only applies to challenge, boost, flash modes (not practice mode)
+      const heartRequiredModes = ['challenge', 'boost', 'flash'];
+      if (heartRequiredModes.includes(selectedMode || '')) {
+        // CRITICAL: Check hearts BEFORE deduction (use ?? 0 NOT || 5)
+        const currentHearts = gameState.user?.hearts ?? 0;
+        console.log('💔 handleAnswer: Current hearts BEFORE loss:', currentHearts);
+        
+        // If already at 0, stop immediately and show shop
+        if (currentHearts <= 0) {
+          console.log('🚨 Already at 0 hearts - cannot lose more');
+          setGameActive(false);
+          if (showHeartShop) {
+            console.log('❤️ Showing heart shop (already at 0)...');
+            showHeartShop();
+          }
+          return;
+        }
+        
+        // Deduct heart for wrong answer
+        if (loseHeart) {
+          console.log('💔 Losing 1 heart...');
+          await loseHeart();
+        }
+        
+        // Check if this was the LAST heart (will be 0 after loss)
+        const heartsAfterLoss = currentHearts - 1;
+        console.log('💔 Hearts after loss:', heartsAfterLoss);
+        
+        if (heartsAfterLoss <= 0) {
+          console.log('🚨 Last heart lost - stopping game in', selectedMode, 'mode');
+          setGameActive(false);
+          // Show heart shop immediately
+          if (showHeartShop) {
+            console.log('❤️ Triggering heart shop after last heart...');
+            showHeartShop();
+          } else {
+            console.error('❌ showHeartShop function not available!');
+          }
+          return; // Don't continue the game
+        }
+      }
     }
     
     setQuestionsAnswered(questionsAnswered + 1);
@@ -2089,11 +2641,61 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       currentQuestionId: currentQuestion?.id
     });
     
+    // Check if user has hearts before continuing (only for challenge, boost, flash modes)
+    const heartRequiredModes = ['challenge', 'boost', 'flash'];
+    if (heartRequiredModes.includes(selectedMode || '')) {
+      // CRITICAL: Use ?? 0 NOT || 5 to avoid regenerating hearts
+      const currentHearts = gameState.user?.hearts ?? 0;
+      console.log('❤️ Heart check before continue:', currentHearts, 'hearts remaining');
+      if (currentHearts <= 0) {
+        console.log('🚨 No hearts remaining - stopping game in', selectedMode, 'mode');
+        setShowAnswerFeedback(false);
+        setGameActive(false);
+        if (showHeartShop) {
+          console.log('❤️ Triggering heart shop from continue...');
+          showHeartShop();
+        } else {
+          console.error('❌ showHeartShop function not available in continue!');
+        }
+        return;
+      }
+    }
+    
     setShowAnswerFeedback(false);
     setUserAnswer(null);
     setXpAwarded(0);
     setIsAnswerCorrect(false);
     setShowExplanation(false);
+    
+    // Track questions for ad frequency
+    const newQuestionCount = questionsSinceLastAd + 1;
+    setQuestionsSinceLastAd(newQuestionCount);
+    
+    console.log('📊 ECG Simulator Ad Tracking:', {
+      questionsAnswered: newQuestionCount,
+      threshold: 5,
+      shouldShowAd: newQuestionCount >= 5,
+      mode: selectedMode
+    });
+    
+    // Show interstitial ad after every 5 questions (all modes)
+    if (newQuestionCount >= 5) {
+      console.log('📺 [AD TRIGGER] Showing ad after 5 questions in', selectedMode, 'mode');
+      try {
+        console.log('📺 Calling showAdAfterQuiz()...');
+        await showAdAfterQuiz();
+        console.log('✅ showAdAfterQuiz() completed successfully');
+        setQuestionsSinceLastAd(0); // Reset counter
+        console.log('✅ Ad counter reset to 0');
+      } catch (error) {
+        console.error('❌ Quiz ad display error:', error);
+        console.error('❌ Error details:', error instanceof Error ? error.message : 'Unknown error');
+        console.error('❌ Error stack:', error instanceof Error ? error.stack : 'No stack');
+        setQuestionsSinceLastAd(0); // Reset even on error
+      }
+    } else {
+      console.log(`⏭️ Skipping ad - only ${newQuestionCount} questions answered (need 5)`);
+    }
     
     // Show loading screen
     setIsLoadingNextQuestion(true);
@@ -2127,18 +2729,12 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
       
       // Additional image preloading after question is set
       if (currentQuestion?.imageUrl) {
-        console.log('🖼️ Preloading ECG image:', currentQuestion.imageUrl);
-        try {
-          await preloadImage(currentQuestion.imageUrl);
-          console.log('✅ ECG image preloaded successfully');
-          setImageLoading(false);
-        } catch (error) {
-          console.warn('⚠️ ECG image preload failed:', error);
-          setImageError(false); // Don't show error, let SimpleImageViewer handle it
-          setImageLoading(false);
-        }
+        const mappedImageUrl = currentQuestion.imagePath 
+          ? getECGImagePath(currentQuestion.imagePath)
+          : getECGImageUrl(currentQuestion.imageUrl);
+        console.log('🖼️ ECG image ready:', mappedImageUrl);
+        setImageLoading(false);
       }
-      
     } catch (error) {
       console.error('❌ Error in nextQuestion:', error);
       toast({
@@ -2365,6 +2961,16 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
         </div>
 
         <div className="p-4 space-y-4">
+          {/* Combo Offer Promotion Banner */}
+          <ComboBanner 
+            variant="compact" 
+            onShopClick={() => {
+              if (onOpenShop) {
+                onOpenShop();
+              }
+            }}
+          />
+
           {/* Compact Game Mode Cards */}
           {Object.entries(GAME_MODES).map(([key, mode]) => {
             const IconComponent = mode.icon;
@@ -2401,6 +3007,14 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
               </button>
             );
           })}
+
+          {/* Premium Exam CTA - Positioned at Bottom */}
+          {onNavigatePremiumExam && (
+            <PremiumExamCTA 
+              onNavigate={onNavigatePremiumExam}
+              variant="compact"
+            />
+          )}
         </div>
       </div>
     );
@@ -2410,15 +3024,69 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
   if (currentView === 'game' && currentQuestion) {
     const isBoostMode = selectedMode === 'boost';
     const isFlashMode = selectedMode === 'flash';
+    const isChallengeMode = selectedMode === 'challenge';
+    const currentHearts = gameState.user?.hearts ?? 0;
+    const isOutOfHearts = currentHearts <= 0;
+    const isHeartRequiredMode = isBoostMode || isFlashMode || isChallengeMode;
     
     return (
       <div className={`ecg-simulator w-full min-h-screen relative overflow-hidden ${
         isBoostMode 
           ? 'bg-gradient-to-br from-purple-900 via-pink-900 to-red-900 boost-mode' 
           : isFlashMode
-            ? 'bg-gradient-to-br from-amber-900 via-yellow-900 to-orange-900 flash-mode'
+            ? 'bg-gradient-to-br from-cyan-900 via-blue-900 to-purple-900 flash-mode'
             : 'bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900'
       }`}>
+        {/* Persistent Out of Hearts Banner - Bottom position, only for Boost/Flash/Challenge modes */}
+        {!gameState.isGuestUser && isOutOfHearts && isHeartRequiredMode && (
+          <motion.div
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="fixed bottom-0 left-0 right-0 z-50 bg-gradient-to-r from-red-600 via-pink-600 to-red-600 text-white shadow-2xl"
+          >
+            <div className="max-w-7xl mx-auto px-4 py-3">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <motion.div
+                    animate={{ 
+                      scale: [1, 1.2, 1],
+                      rotate: [0, -10, 10, 0]
+                    }}
+                    transition={{ 
+                      duration: 1.5, 
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                    className="p-2 bg-white/20 backdrop-blur-md rounded-full"
+                  >
+                    <Heart className="h-6 w-6" fill="currentColor" />
+                  </motion.div>
+                  <div>
+                    <p className="font-bold text-lg">Out of Hearts!</p>
+                    <p className="text-sm text-white/90">Get more hearts to continue playing {selectedMode} mode</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => {
+                    console.log('🛒 Persistent banner: Navigating to heart shop');
+                    // Navigate to shop modal for buying hearts
+                    onBack(); // Go back to main app
+                    setTimeout(() => {
+                      // Trigger shop modal with hearts tab
+                      window.location.hash = '#shop-hearts';
+                    }, 100);
+                  }}
+                  className="flex items-center gap-2 px-6 py-2.5 bg-white text-red-600 rounded-xl font-bold hover:scale-105 hover:shadow-xl transition-all duration-200 whitespace-nowrap"
+                >
+                  <Heart className="h-5 w-5" fill="currentColor" />
+                  <span>Get Hearts</span>
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
         {/* Enhanced animated background elements for Special Modes */}
         <div className="absolute inset-0 overflow-hidden">
           {isBoostMode ? (
@@ -2431,13 +3099,13 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
             </>
           ) : isFlashMode ? (
             <>
-              <div className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
-              <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-r from-amber-400 to-red-400 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-bounce"></div>
-              <div className="absolute top-1/3 left-1/3 w-80 h-80 bg-gradient-to-r from-yellow-400 to-amber-400 rounded-full mix-blend-multiply filter blur-2xl opacity-25 animate-ping"></div>
-              <div className="absolute bottom-1/3 right-1/3 w-60 h-60 bg-gradient-to-r from-orange-400 to-red-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+              <div className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
+              <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-bounce"></div>
+              <div className="absolute top-1/3 left-1/3 w-80 h-80 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full mix-blend-multiply filter blur-2xl opacity-25 animate-ping"></div>
+              <div className="absolute bottom-1/3 right-1/3 w-60 h-60 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
               {/* Lightning flash overlay for flash mode */}
               <motion.div 
-                className="absolute inset-0 bg-gradient-to-r from-yellow-500/5 via-transparent to-orange-500/5"
+                className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-transparent to-purple-500/5"
                 animate={{ opacity: [0.1, 0.3, 0.1] }}
                 transition={{ duration: 0.8, repeat: Infinity }}
               />
@@ -2451,7 +3119,9 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
           )}
         </div>
 
-        <div className="max-w-4xl mx-auto p-4 sm:p-6 relative z-10">
+        <div className={`max-w-4xl mx-auto p-4 sm:p-6 relative z-10 ${
+          !gameState.isGuestUser && isOutOfHearts && isHeartRequiredMode ? 'pb-20 sm:pb-24' : ''
+        }`}>
           {/* Modern Header with glassmorphism */}
           <div className="flex items-center justify-between mb-6 sm:mb-8">
             <div className="flex items-center gap-3">
@@ -2464,35 +3134,76 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                 <span className="sm:hidden">Exit</span>
               </button>
               
-              {/* Flash Mode Indicator */}
+              {/* Flash Mode Indicator - App Style Gradient */}
               {selectedMode === 'flash' && (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 backdrop-blur-md border border-yellow-400/30 rounded-xl"
+                  initial={{ opacity: 0, scale: 0.8, y: -10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  className="relative overflow-hidden"
                 >
+                  {/* Animated background gradient - App Style */}
                   <motion.div
-                    animate={{ rotate: [0, 360] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                  >
-                    <Zap className="h-4 w-4 text-yellow-400" />
-                  </motion.div>
-                  <span className="text-yellow-400 font-bold text-sm">FLASH MODE</span>
-                  <div className="flex gap-0.5">
-                    <motion.div 
-                      className="w-1 h-1 bg-yellow-400 rounded-full"
-                      animate={{ opacity: [0.3, 1, 0.3] }}
-                      transition={{ duration: 0.6, repeat: Infinity }}
-                    />
-                    <motion.div 
-                      className="w-1 h-1 bg-orange-400 rounded-full"
-                      animate={{ opacity: [0.3, 1, 0.3] }}
-                      transition={{ duration: 0.8, repeat: Infinity, delay: 0.2 }}
-                    />
-                    <motion.div 
-                      className="w-1 h-1 bg-red-400 rounded-full"
-                      animate={{ opacity: [0.3, 1, 0.3] }}
-                      transition={{ duration: 1, repeat: Infinity, delay: 0.4 }}
+                    className="absolute inset-0 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 opacity-30 blur-sm"
+                    animate={{ 
+                      backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
+                    }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                  />
+                  
+                  <div className="relative flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-purple-500/20 backdrop-blur-md border-2 border-cyan-400/40 rounded-xl shadow-lg shadow-cyan-500/20">
+                    {/* Rotating Lightning Icon */}
+                    <motion.div
+                      className="relative"
+                      animate={{ 
+                        rotate: [0, 15, -15, 0],
+                        scale: [1, 1.1, 1]
+                      }}
+                      transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
+                    >
+                      <Zap className="h-5 w-5 text-cyan-400 filter drop-shadow-lg" fill="currentColor" />
+                      <motion.div
+                        className="absolute inset-0 bg-cyan-400 rounded-full blur-md opacity-50"
+                        animate={{ scale: [1, 1.5, 1], opacity: [0.5, 0.2, 0.5] }}
+                        transition={{ duration: 1, repeat: Infinity }}
+                      />
+                    </motion.div>
+                    
+                    {/* Flash Mode Text */}
+                    <span className="text-cyan-300 font-black text-sm tracking-wider uppercase drop-shadow-lg">
+                      Flash Mode
+                    </span>
+                    
+                    {/* Lightning Animation */}
+                    <div className="flex items-center gap-0.5">
+                      {[0, 1, 2].map((i) => (
+                        <motion.span
+                          key={i}
+                          className="text-cyan-400 text-base filter drop-shadow-lg"
+                          animate={{ 
+                            opacity: [0.3, 1, 0.3],
+                            scale: [0.8, 1.2, 0.8],
+                            y: [0, -2, 0]
+                          }}
+                          transition={{ 
+                            duration: 0.8, 
+                            repeat: Infinity, 
+                            delay: i * 0.15,
+                            ease: "easeInOut"
+                          }}
+                        >
+                          ⚡
+                        </motion.span>
+                      ))}
+                    </div>
+                    
+                    {/* Speed Lines Effect */}
+                    <motion.div
+                      className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-0.5 bg-gradient-to-r from-cyan-400 to-transparent"
+                      animate={{ 
+                        x: [-20, 40],
+                        opacity: [0, 1, 0]
+                      }}
+                      transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
                     />
                   </div>
                 </motion.div>
@@ -2501,6 +3212,39 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
             
             {/* Advanced Stats Display */}
             <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2">
+              {/* Hearts Display */}
+              <div className="flex items-center gap-2">
+                <div className="p-1.5 bg-gradient-to-r from-red-500 to-pink-500 rounded-lg">
+                  <Heart className="h-4 w-4 text-white" fill="currentColor" />
+                </div>
+                <span className="text-white font-bold">{gameState.user?.hearts ?? 0}</span>
+                <span className="text-blue-200 text-sm hidden sm:inline">hearts</span>
+              </div>
+              
+              <div className="w-px h-6 bg-white/20"></div>
+              
+              {/* Gems Display */}
+              <div className="flex items-center gap-2">
+                <div className="p-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-lg">
+                  <Gem className="h-4 w-4 text-white" />
+                </div>
+                <span className="text-white font-bold">{gameState.user?.gems ?? 0}</span>
+                <span className="text-blue-200 text-sm hidden sm:inline">gems</span>
+              </div>
+              
+              <div className="w-px h-6 bg-white/20"></div>
+              
+              {/* PulsePoints Display */}
+              <div className="flex items-center gap-2">
+                <div className="p-1.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg">
+                  <Crown className="h-4 w-4 text-white" />
+                </div>
+                <span className="text-white font-bold">{gameState.user?.pulsepoints !== undefined ? gameState.user.pulsepoints : 1}</span>
+                <span className="text-blue-200 text-sm hidden sm:inline">PP</span>
+              </div>
+              
+              <div className="w-px h-6 bg-white/20"></div>
+              
               <div className="flex items-center gap-2">
                 <div className="p-1.5 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg">
                   <Trophy className="h-4 w-4 text-white" />
@@ -2661,11 +3405,16 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                         onClick={() => {
                           setImageError(false);
                           setImageLoading(true);
-                          // Force image reload by adding timestamp
-                          const currentUrl = currentQuestion.imageUrl;
-                          const separator = currentUrl.includes('?') ? '&' : '?';
-                          const newUrl = `${currentUrl}${separator}t=${Date.now()}`;
-                          setCurrentQuestion(prev => prev ? { ...prev, imageUrl: newUrl } : prev);
+                          // Force image reload by adding timestamp to mapped URL
+                          const imageSource = currentQuestion.imagePath || currentQuestion.imageUrl;
+                          const mappedUrl = currentQuestion.imagePath ? imageSource : getECGImageUrl(currentQuestion.imageUrl);
+                          const separator = mappedUrl.includes('?') ? '&' : '?';
+                          const newUrl = `${mappedUrl}${separator}t=${Date.now()}`;
+                          if (currentQuestion.imagePath) {
+                            setCurrentQuestion(prev => prev ? { ...prev, imagePath: newUrl } : prev);
+                          } else {
+                            setCurrentQuestion(prev => prev ? { ...prev, imageUrl: newUrl } : prev);
+                          }
                         }}
                         className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
                       >
@@ -2675,17 +3424,34 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                     </div>
                   )}
                   
-                  <SimpleImageViewer
-                    src={currentQuestion.imageUrl}
+                  <ECGImageZoomViewer
+                    src={currentQuestion.imagePath 
+                      ? getECGImagePath(currentQuestion.imagePath)
+                      : getECGImageUrl(currentQuestion.imageUrl)}
                     alt="ECG Strip for Analysis"
                     className="rounded-xl"
                     containerClassName="w-full h-full"
                     onLoad={() => {
+                      console.log('✅ ECG image loaded successfully:', currentQuestion.imagePath || currentQuestion.imageUrl);
                       setImageLoading(false);
                       setImageError(false);
                     }}
                     onError={() => {
-                      console.error('❌ Failed to load ECG image:', currentQuestion.imageUrl);
+                      const imageSrc = currentQuestion.imagePath || currentQuestion.imageUrl;
+                      console.error('❌ Failed to load ECG image:', imageSrc);
+                      console.error('❌ Full URL attempted:', currentQuestion.imagePath 
+                        ? getECGImagePath(currentQuestion.imagePath)
+                        : getECGImageUrl(currentQuestion.imageUrl));
+                      
+                      // For development mode, provide more detailed error info
+                      if (import.meta.env.DEV) {
+                        console.error('🔧 Dev Mode Debug Info:');
+                        console.error('  - Original path:', imageSrc);
+                        console.error('  - Resolved path:', currentQuestion.imagePath ? getECGImagePath(currentQuestion.imagePath) : getECGImageUrl(currentQuestion.imageUrl));
+                        console.error('  - Base URL:', window.location.origin);
+                        console.error('  - Consider checking if images are in public/ecg/best_ecg_images/');
+                      }
+                      
                       setImageLoading(false);
                       setImageError(true);
                     }}
@@ -2706,6 +3472,26 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
             
             {/* Question Content */}
             <div className="relative p-6 sm:p-8">
+              {/* Debug: Quiz Source Indicator (only in practice mode) */}
+              {selectedMode === 'practice' && (
+                <div className="mb-2 text-center">
+                  <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${
+                    currentQuestion.id?.startsWith('practice_quiz_') 
+                      ? 'bg-green-500/20 text-green-300 border border-green-500/30'
+                      : currentQuestion.id?.startsWith('fallback_practice_')
+                        ? 'bg-orange-500/20 text-orange-300 border border-orange-500/30'
+                        : 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                  }`}>
+                    {currentQuestion.id?.startsWith('practice_quiz_') 
+                      ? `🎓 Firebase Practice Quiz (${(currentQuestion as any)?.theme || 'Lesson'})`
+                      : currentQuestion.id?.startsWith('fallback_practice_')
+                        ? '⚡ Fallback Practice Quiz'
+                        : '📚 Standard Quiz'
+                    }
+                  </span>
+                </div>
+              )}
+              
               <h2 className={`text-xl sm:text-2xl font-bold mb-6 sm:mb-8 ${
                 isBoostMode 
                   ? 'text-white text-center bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent animate-flash' 
@@ -2923,7 +3709,7 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                                   )}
                                   
                                   {/* Medical Context - Fully Expanded for All Devices */}
-                                  {currentQuestion.medicalContext && (
+                                  {currentQuestion.medicalContext && typeof currentQuestion.medicalContext === 'object' && (
                                     <div className="space-y-2 sm:space-y-3">
                                       {currentQuestion.medicalContext.mechanism && (
                                         <div>
@@ -2970,26 +3756,61 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.6 }}
                     >
-                      <Button
-                        onClick={async () => {
-                          console.log('🖱️ Continue button clicked');
-                          try {
-                            await continueToNextQuestion();
-                          } catch (error) {
-                            console.error('❌ Error in button click:', error);
-                          }
-                        }}
-                        className={`w-full py-3 sm:py-4 text-sm sm:text-base font-bold rounded-lg sm:rounded-xl ${
-                          isAnswerCorrect
-                            ? 'bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600'
-                            : 'bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600'
-                        } text-white shadow-lg transition-all duration-300 transform hover:scale-105`}
-                      >
-                        <span className="hidden sm:inline">Continue to Next Question</span>
-                        <span className="sm:hidden">Continue</span>
-                        <ArrowLeft className="ml-1 sm:ml-2 w-4 h-4 sm:w-5 sm:h-5 rotate-180" />
-                      </Button>
-
+                      {/* Check if heart restrictions apply to current mode */}
+                      {['challenge', 'boost', 'flash'].includes(selectedMode || '') && (gameState.user?.hearts ?? 0) <= 0 ? (
+                        <div className="space-y-3">
+                          <div className="text-center">
+                            <div className="text-red-500 font-bold mb-2">💔 No Hearts Remaining</div>
+                            <p className="text-white/80 text-sm mb-3">
+                              You need hearts to continue playing {selectedMode} mode. Get more hearts to keep learning!
+                            </p>
+                          </div>
+                          <Button
+                            onClick={() => {
+                              if (showHeartShop) {
+                                showHeartShop();
+                              }
+                            }}
+                            className="w-full py-3 sm:py-4 text-sm sm:text-base font-bold rounded-lg sm:rounded-xl bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white shadow-lg transition-all duration-300 transform hover:scale-105"
+                          >
+                            <Heart className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
+                            <span>Get More Hearts</span>
+                          </Button>
+                          <Button
+                            onClick={() => {
+                              setCurrentView('menu');
+                              setGameActive(false);
+                              setShowAnswerFeedback(false);
+                            }}
+                            variant="outline"
+                            className="w-full py-2 text-sm border-white/30 text-white hover:bg-white/10"
+                          >
+                            Back to Menu
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="space-y-2">
+                          <Button
+                            onClick={async () => {
+                              console.log('🖱️ Continue button clicked');
+                              try {
+                                await continueToNextQuestion();
+                              } catch (error) {
+                                console.error('❌ Error in button click:', error);
+                              }
+                            }}
+                            className={`w-full py-3 sm:py-4 text-sm sm:text-base font-bold rounded-lg sm:rounded-xl ${
+                              isAnswerCorrect
+                                ? 'bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600'
+                                : 'bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600'
+                            } text-white shadow-lg transition-all duration-300 transform hover:scale-105`}
+                          >
+                            <span className="hidden sm:inline">Continue to Next Question</span>
+                            <span className="sm:hidden">Continue</span>
+                            <ArrowLeft className="ml-1 sm:ml-2 w-4 h-4 sm:w-5 sm:h-5 rotate-180" />
+                          </Button>
+                        </div>
+                      )}
                     </motion.div>
                   </CardContent>
                 </Card>
@@ -3132,6 +3953,8 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
         <div className="p-4 space-y-3">
           {Object.entries(ECG_CATEGORIES).map(([key, category]) => {
             const IconComponent = category.icon;
+            const isCompleted = completedEducationalModules.includes(key);
+            
             return (
               <button
                 key={key}
@@ -3140,8 +3963,13 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
               >
                 <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 hover:bg-white/20 transition-all duration-300">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl p-2.5 flex items-center justify-center">
+                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl p-2.5 flex items-center justify-center relative">
                       <IconComponent className="h-full w-full text-white" />
+                      {isCompleted && (
+                        <div className="absolute -top-1 -right-1 bg-gradient-to-br from-green-400 to-green-600 rounded-full p-0.5">
+                          <CheckCircle className="h-3 w-3 text-white" />
+                        </div>
+                      )}
                     </div>
                     
                     <div className="flex-1 text-left">
@@ -3154,6 +3982,12 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                       <div className="flex items-center gap-2 mt-1">
                         <div className="w-1 h-1 bg-emerald-400 rounded-full"></div>
                         <span className="text-xs text-emerald-300">{category.questions.length} examples</span>
+                        {isCompleted && (
+                          <>
+                            <div className="w-1 h-1 bg-green-400 rounded-full"></div>
+                            <span className="text-xs text-green-300 font-medium">✓ Completed</span>
+                          </>
+                        )}
                       </div>
                     </div>
                     
@@ -3304,11 +4138,43 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
             ))}
           </div>
 
-          {/* Mobile swipe indicator */}
-          <div className="sm:hidden flex justify-center items-center gap-2 px-4 mb-4">
-            <div className="text-white/60 text-xs font-medium">
-              Swipe to navigate ({currentEducationalSlide + 1}/{slides.length})
+          {/* Mobile swipe indicator and navigation controls */}
+          <div className="sm:hidden flex justify-center items-center gap-4 px-4 mb-4">
+            <button
+              onClick={() => {
+                safePlayPageTurnSound();
+                setCurrentEducationalSlide(Math.max(0, currentEducationalSlide - 1));
+              }}
+              disabled={currentEducationalSlide === 0}
+              className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-all ${
+                currentEducationalSlide === 0 
+                  ? 'bg-white/5 text-white/30 cursor-not-allowed' 
+                  : 'bg-white/10 hover:bg-white/20 text-white active:scale-95'
+              }`}
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span className="text-xs">Back</span>
+            </button>
+            
+            <div className="text-white/60 text-xs font-medium bg-white/10 px-3 py-2 rounded-lg">
+              {currentEducationalSlide + 1} / {slides.length}
             </div>
+            
+            <button
+              onClick={() => {
+                safePlayPageTurnSound();
+                setCurrentEducationalSlide(Math.min(slides.length - 1, currentEducationalSlide + 1));
+              }}
+              disabled={currentEducationalSlide === slides.length - 1}
+              className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-all ${
+                currentEducationalSlide === slides.length - 1
+                  ? 'bg-white/5 text-white/30 cursor-not-allowed' 
+                  : 'bg-white/10 hover:bg-white/20 text-white active:scale-95'
+              }`}
+            >
+              <span className="text-xs">Next</span>
+              <ArrowLeft className="h-4 w-4 rotate-180" />
+            </button>
           </div>
 
           {/* Main Content Slide - with swipe support for mobile */}
@@ -3394,7 +4260,7 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                   /* Regular Educational Slide */
                   <>
                     <div className="bg-gray-900/50 rounded-2xl p-4 mb-4">
-                      <SimpleImageViewer
+                      <ECGImageZoomViewer
                         src={currentSlideData.image}
                         alt={`${currentSlideData.title} ECG Example`}
                         containerClassName="w-full h-48 sm:h-64"
@@ -3420,8 +4286,8 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                 )}
               </div>
 
-              {/* Navigation Controls - Hidden on mobile, use swipe instead */}
-              <div className="p-4 sm:p-6 border-t border-white/20 hidden sm:block">
+              {/* Navigation Controls - Always visible for better UX */}
+              <div className="p-4 sm:p-6 border-t border-white/20">
                 <div className="flex justify-between items-center">
                   <button
                     onClick={() => {
@@ -3436,7 +4302,7 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                     }`}
                   >
                     <ArrowLeft className="h-4 w-4" />
-                    <span className="text-sm">Previous</span>
+                    <span className="text-sm hidden sm:inline">Previous</span>
                   </button>
                   
                   <span className="text-white/70 text-sm">
@@ -3445,10 +4311,15 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                   
                   {currentEducationalSlide === slides.length - 1 ? (
                     <button
-                      onClick={() => startGame(selectedEducationalCategory, 'practice')}
+                      onClick={() => {
+                        // Mark module as completed
+                        markModuleAsCompleted(selectedEducationalCategory!);
+                        startGame(selectedEducationalCategory, 'practice');
+                      }}
                       className={`flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r ${currentSlideData.color} text-white hover:scale-105 transition-all`}
                     >
-                      <span className="text-sm">Start Quiz</span>
+                      <span className="text-sm hidden sm:inline">Start Quiz</span>
+                      <span className="text-sm sm:hidden">Quiz</span>
                       <Play className="h-4 w-4" />
                     </button>
                   ) : (
@@ -3459,7 +4330,7 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                       }}
                       className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all"
                     >
-                      <span className="text-sm">Next</span>
+                      <span className="text-sm hidden sm:inline">Next</span>
                       <ArrowLeft className="h-4 w-4 rotate-180" />
                     </button>
                   )}
@@ -3470,7 +4341,11 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
               {currentEducationalSlide === slides.length - 1 && (
                 <div className="p-4 border-t border-white/20 sm:hidden">
                   <button
-                    onClick={() => startGame(selectedEducationalCategory, 'practice')}
+                    onClick={() => {
+                      // Mark module as completed
+                      markModuleAsCompleted(selectedEducationalCategory!);
+                      startGame(selectedEducationalCategory, 'practice');
+                    }}
                     className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r ${currentSlideData.color} text-white font-medium`}
                   >
                     <span>Start Quiz</span>
@@ -3565,6 +4440,13 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                               src={question.imageUrl} 
                               alt="ECG strip" 
                               className="w-full h-auto rounded"
+                              onError={(e) => {
+                                console.error('Failed to load ECG image:', question.imageUrl);
+                                e.currentTarget.style.display = 'none';
+                              }}
+                              onLoad={() => {
+                                console.log('✅ ECG image loaded:', question.imageUrl.substring(0, 80));
+                              }}
                             />
                           </div>
                         )}
@@ -3647,6 +4529,13 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
                   <p className="text-white/80 mb-4">
                     Your Score: {videoQuizScore} / {currentVideoQuiz.questions.length}
                   </p>
+                  <p className="text-white/70 text-sm mb-4">
+                    {Math.round((videoQuizScore / currentVideoQuiz.questions.length) * 100) >= 80 
+                      ? 'Excellent work! 🎉' 
+                      : Math.round((videoQuizScore / currentVideoQuiz.questions.length) * 100) >= 60 
+                        ? 'Good job! Keep learning! 📚' 
+                        : 'Keep practicing! You\'re improving! 💪'}
+                  </p>
                   <div className="flex gap-3 justify-center flex-wrap">
                     <button
                       onClick={() => {
@@ -3673,6 +4562,22 @@ const ECGSimulator: React.FC<ECGSimulatorProps> = ({ onBack }) => {
             </div>
           )}
         </div>
+        
+        {/* Heart Shop Modal */}
+        <HeartShop
+          isOpen={gameState.showHeartShop || false}
+          onClose={hideHeartShop || (() => {})}
+          onPurchaseSuccess={(hearts) => {
+            console.log(`✅ Hearts purchased: ${hearts}`);
+            if (hideHeartShop) hideHeartShop();
+          }}
+        />
+
+        {/* Heart Restored Popup */}
+        <HeartRestoredPopup
+          isOpen={showHeartRestoredPopup || false}
+          onClose={hideHeartRestoredPopup || (() => {})}
+        />
       </div>
     );
   }

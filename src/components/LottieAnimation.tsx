@@ -58,14 +58,30 @@ const LottieAnimation: React.FC<LottieAnimationProps> = ({
         // Try to fetch the animation data
         const response = await fetch(animationPath);
         if (!response.ok) {
-          throw new Error(`Failed to load animation: ${response.status}`);
+          throw new Error(`Failed to load animation: ${response.status} - ${animationPath}`);
+        }
+        
+        // Check if response is actually JSON
+        const contentType = response.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+          console.warn('⚠️ Lottie animation response is not JSON:', contentType, animationPath);
+          // Try to get text to see what we actually received
+          const textContent = await response.text();
+          if (textContent.startsWith('<!DOCTYPE')) {
+            throw new Error(`Animation file not found: ${animationPath} (got HTML instead)`);
+          }
+          throw new Error(`Invalid animation file format: ${contentType}`);
         }
         
         const data = await response.json();
         setAnimationData(data);
       } catch (err) {
-        console.error('Error loading Lottie animation:', err);
+        console.warn('⚠️ Lottie animation not available:', animationPath);
         setError(err instanceof Error ? err.message : 'Failed to load animation');
+        // In development mode, provide more helpful error info but don't spam the console
+        if (process.env.NODE_ENV === 'development' && !animationPath.includes('heartbeat') && !animationPath.includes('loading-medical')) {
+          console.error('Error loading Lottie animation:', err);
+        }
       } finally {
         setLoading(false);
       }
